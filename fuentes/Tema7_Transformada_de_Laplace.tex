@@ -1,0 +1,993 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Tema 7\ \ ·\ \ Transformada de Laplace}
+\hypersetup{pdftitle={Tema 7. Transformada de Laplace},pdfauthor={Daniel Martín Guerrero}}
+
+% ---------- notación del tema ----------
+\newcommand\Lap[1]{\mathcal L\big[#1\big]}
+\newcommand\Lapi[1]{\mathcal L^{-1}\big[#1\big]}
+\newcommand\fb{\bar f}
+\newcommand\gb{\bar g}
+\newcommand\yb{\bar y}
+\newcommand\Qb{\bar Q}
+\newcommand\Ub{\bar U}
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\mat[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand\smat[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand\leyenda[2]{\textcolor{#1}{\rule[2.2pt]{11pt}{1.1pt}}\ #2}
+\newcommand\leyendad[2]{\textcolor{#1}{\rule[2.2pt]{3.5pt}{1.1pt}\,\rule[2.2pt]{3.5pt}{1.1pt}}\ #2}
+\providecommand\senh{\operatorname{senh}}
+\pgfplotsset{t7/.style={oscuro,axis lines=left,
+  every axis x label/.style={at={(axis description cs:1.0,0)},anchor=west,xshift=5pt},
+  every axis y label/.style={at={(axis description cs:0,1.0)},anchor=south,yshift=3pt},samples=250}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.25cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Tema 7}}}\par
+\vspace{1.25cm}
+{\fontsize{27}{33}\selectfont\bfseries Transformada de Laplace\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries convolución, Heaviside y delta de Dirac\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape Definición y propiedades\quad·\quad Problemas de valor inicial\quad·\quad Convolución\par
+Función de Heaviside\quad·\quad Delta de Dirac\quad·\quad Circuitos y sistemas\par}
+\vspace{0.45cm}
+\includegraphics[width=0.86\textwidth]{figuras/portada_t7.png}\par
+\vspace{0.35cm}
+{\small$\displaystyle \fb(s)=\int_0^\infty\e^{-st}f(t)\,\dd t,\qquad
+\Lap{f^{(n)}}=s^n\fb(s)-\sum_{j=0}^{n-1}s^{\,n-1-j}f^{(j)}(0)$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Teoría y seminario de problemas}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section{Definición y propiedades}\label{sec:def}
+% =====================================================================
+
+\begin{motivacion}{Plan del tema}
+La idea es \emph{convertir una derivada (problema diferencial) en un producto (problema algebraico)}. La intuición es
+la exponencial: $\frac{\dd}{\dd t}\e^{st}=s\,\e^{st}$, de modo que, si medimos una función con el núcleo $\e^{-st}$,
+derivar equivale a multiplicar por $s$. Un problema de valores iniciales se transforma, se despeja $\yb(s)$ y se
+invierte (sección~\ref{sec:edo}). Las fuentes discontinuas o impulsivas, que eran incómodas en el tema~4, se tratan con
+la función de Heaviside y la delta de Dirac (secciones~\ref{sec:heaviside} y~\ref{sec:delta}), y la convolución
+(sección~\ref{sec:conv}) es la función de Green escrita en el dominio $s$.
+\end{motivacion}
+
+\begin{observacion}[notación]
+Transformada: $\fb(s)=\Lap{f(t)}$, también escrita $\mathcal L(f(t):t\to s)$. Inversa: $f(t)=\Lapi{\fb(s)}$. En el
+tema~4 la escalón era $\Theta$; aquí la llamamos $H$ (Heaviside), como en los apuntes. Las variables: $t\ge0$ es el
+tiempo y $s$ la \emph{frecuencia} (real, o compleja con $\Re s$ suficientemente grande).
+\end{observacion}
+
+\subsection{Definición y existencia}
+
+\begin{definicion}[Transformada de Laplace]\label{def:laplace}
+Sea $f$ definida para $t\ge0$. Su \emph{transformada de Laplace} es
+\begin{equation}\label{eq:laplace}
+\res{\fb(s)=\Lap{f(t)}\defeq\int_0^\infty\e^{-st}f(t)\,\dd t}
+\end{equation}
+para los valores de $s$ en los que la integral impropia converge. $\mathcal L$ es el \emph{operador transformada de Laplace}.
+\end{definicion}
+
+\begin{proposicion}[Existencia]\label{prop:existencia}
+Si $f$ es continua a trozos en $[0,\infty)$ y de \emph{orden exponencial} $\alpha$, es decir, $\abs{f(t)}\le M\e^{\alpha t}$
+para $t\ge T$, entonces $\fb(s)$ existe para $s>\alpha$ y $\fb(s)\to0$ cuando $s\to\infty$.
+\end{proposicion}
+
+\begin{demostracion}
+Para $t\ge T$, $\abs{\e^{-st}f(t)}\le M\e^{-(s-\alpha)t}$, cuya integral en $[T,\infty)$ vale $M\e^{-(s-\alpha)T}/(s-\alpha)<\infty$
+si $s>\alpha$; en $[0,T]$ la integral es propia. La misma cota da $\abs{\fb(s)}\lesssim1/(s-\alpha)\to0$.
+\end{demostracion}
+
+\begin{observacion}[cuándo no existe]
+Si $f$ crece en $\infty$ más rápido que cualquier exponencial, la integral impropia no converge: por ejemplo,
+$f(t)=\e^{t^2}$ no tiene transformada. En los problemas físicos (soluciones de EDO lineales con coeficientes
+constantes y fuentes razonables) la condición siempre se cumple.
+\end{observacion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=12cm,height=5.4cm,xmin=0,xmax=10.3,ymin=-1.05,ymax=1.12,
+  xtick={0,2,...,10},ytick={-1,0,1},xlabel={$t$},ylabel={$\e^{-st}f(t)$}]
+\addplot[rulec,line width=0.4pt,domain=0:10.3,samples=2] {0};
+\addplot[muted,dashed,domain=0:10.3] {cos(deg(2*x))};
+\addplot[c0,domain=0:10.3] {exp(-0.1*x)*cos(deg(2*x))};
+\addplot[c3,domain=0:10.3] {exp(-0.4*x)*cos(deg(2*x))};
+\addplot[c5,domain=0:10.3] {exp(-1*x)*cos(deg(2*x))};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyendad{muted}{$f(t)=\cos2t$}\quad\leyenda{c0}{$s=0.1$}\quad\leyenda{c3}{$s=0.4$}\quad\leyenda{c5}{$s=1$}}
+\caption{El núcleo $\e^{-st}$ amortigua $f$: cuanto mayor es $s$, antes se anula el integrando y más pequeña es
+$\fb(s)$. El área bajo cada curva es $\fb(s)=s/(s^2+4)$.}
+\label{fig:nucleo}
+\end{figure}
+
+\subsection{Linealidad, derivada e integral}
+
+\begin{proposicion}[Linealidad]\label{prop:lineal}
+$\Lap{af+bg}=a\,\Lap{f}+b\,\Lap{g}$ para constantes $a,b$.
+\end{proposicion}
+
+\begin{demostracion}
+La integral \eqref{eq:laplace} es lineal en $f$.
+\end{demostracion}
+
+\begin{teorema}[Transformada de la derivada]\label{teo:derivada}
+Si $f$ es continua y de orden exponencial y $f'$ es continua a trozos,
+\begin{equation}\label{eq:derivada}
+\Lap{f'(t)}=s\,\fb(s)-f(0),\qquad
+\Lap{f''(t)}=s^2\fb(s)-s\,f(0)-f'(0),
+\end{equation}
+y, en general,
+\begin{equation}\label{eq:derivadan}
+\res{\Lap{f^{(n)}(t)}=s^n\fb(s)-s^{n-1}f(0)-s^{n-2}f'(0)-\dots-f^{(n-1)}(0)}
+\end{equation}
+\end{teorema}
+
+\begin{demostracion}
+\begin{pasos}
+\item \emph{Por partes} ($u=\e^{-st}$, $\dd v=f'\,\dd t$):
+\begin{equation*}
+\begin{aligned}
+\Lap{f'}&=\int_0^\infty\dd t\,\e^{-st}f'(t)=\Big[\e^{-st}f(t)\Big]_0^\infty-\int_0^\infty(\e^{-st})'f(t)\,\dd t\\
+&=-f(0)+s\int_0^\infty\e^{-st}f(t)\,\dd t=s\,\fb(s)-f(0).
+\end{aligned}
+\end{equation*}
+El término en $\infty$ se anula porque $f$ es de orden exponencial y $s$ es grande. (Si $f$ crece en $\infty$ más rápido
+que la exponencial, la integral impropia no converge.)
+\item \emph{Orden $n$, por inducción:} aplicando el caso $n=1$ a $f^{(n-1)}$,
+$\Lap{f^{(n)}}=s\,\Lap{f^{(n-1)}}-f^{(n-1)}(0)$, y sustituyendo la hipótesis de inducción se obtiene \eqref{eq:derivadan}.
+Para $n=2$: $s\big(s\fb-f(0)\big)-f'(0)$.
+\end{pasos}
+\end{demostracion}
+
+\begin{proposicion}[Transformada de la integral]\label{prop:integral}
+\begin{equation}\label{eq:integral}
+\Lap{\int_0^tf(\tau)\,\dd\tau}=\frac1s\,\fb(s).
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+Sea $F(t)\defeq\int_0^tf(\tau)\,\dd\tau$, con $F'=f$ y $F(0)=0$. Por el teorema~\ref{teo:derivada},
+$\Lap{f}=\Lap{F'}=s\,\Lap{F}-F(0)=s\,\Lap{F}$, de donde $\Lap{F}=\fb(s)/s$.
+\end{demostracion}
+
+\begin{observacion}[la idea en una línea]
+Derivar en $t$ es multiplicar por $s$ (y restar los datos iniciales); integrar es dividir por $s$. Por eso una EDO
+lineal con coeficientes constantes se convierte en una ecuación \emph{algebraica} para $\yb(s)$, y los datos iniciales
+entran solos, sin ajustar constantes al final.
+\end{observacion}
+
+\subsection{Otras propiedades}
+
+\begin{proposicion}[Propiedades de la transformada]\label{prop:propiedades}
+Sea $\fb(s)=\Lap{f(t)}$.
+\begin{enumerate}
+\item \emph{Dualidad (derivada en $s$):} $\Lap{t\,f(t)}=-\dfrac{\dd\fb}{\dd s}$ y, en general,
+$\Lap{t^nf(t)}=(-1)^n\dfrac{\dd^n\fb}{\dd s^n}$.
+\item \emph{Desplazamiento en frecuencia:} $\Lap{\e^{at}f(t)}=\fb(s-a)$.
+\item \emph{Cambio de escala:} $\Lap{f(at)}=\dfrac1a\,\fb\Big(\dfrac sa\Big)$, $a>0$.
+\end{enumerate}
+\end{proposicion}
+
+\begin{demostracion}
+\begin{pasos}
+\item \emph{Dualidad.} Como $\partial_s^n\e^{-st}=(-t)^n\e^{-st}$, derivando bajo el signo integral,
+\begin{equation*}
+\begin{aligned}
+\Lap{t^nf}&=\int_0^\infty t^nf(t)\,\e^{-st}\,\dd t=\int_0^\infty(-1)^n\frac{\dd^n\e^{-st}}{\dd s^n}f(t)\,\dd t\\
+&=(-1)^n\frac{\dd^n}{\dd s^n}\int_0^\infty\e^{-st}f(t)\,\dd t=(-1)^n\frac{\dd^n\fb}{\dd s^n}.
+\end{aligned}
+\end{equation*}
+\item \emph{Desplazamiento.} $\Lap{\e^{at}f}=\int_0^\infty f(t)\,\e^{-(s-a)t}\,\dd t$; con $\omega\defeq s-a$ es
+$\int_0^\infty f(t)\e^{-\omega t}\,\dd t=\fb(\omega)=\fb(s-a)$.
+\item \emph{Escala.} Con $u=at$, $\dd t=\dd u/a$: $\int_0^\infty\e^{-st}f(at)\,\dd t=\frac1a\int_0^\infty\e^{-(s/a)u}f(u)\,\dd u=\frac1a\fb(s/a)$.
+\end{pasos}
+\end{demostracion}
+
+\subsection{Transformadas de funciones elementales}
+
+\begin{ejemplo}[clase: $\sen at$ y $\cos at$]\label{ej:trig}
+Calculamos a la vez las dos con la exponencial compleja, $\e^{\iu at}=\cos at+\iu\sen at$:
+\begin{equation*}
+\int_0^\infty\e^{-st}\e^{\iu at}\,\dd t=\int_0^\infty\e^{(-s+\iu a)t}\,\dd t
+=\frac{1}{-s+\iu a}\,\e^{(-s+\iu a)t}\Big|_0^\infty=\frac{1}{s-\iu a}=\underbrace{\frac{s+\iu a}{s^2+a^2}}_{z}.
+\end{equation*}
+Por linealidad, $\Lap{\cos at}=\Re z$ y $\Lap{\sen at}=\Im z$:
+\begin{equation}\label{eq:trig}
+\res{\Lap{\cos at}=\frac{s}{s^2+a^2},\qquad\Lap{\sen at}=\frac{a}{s^2+a^2}}\qquad(s>0).
+\end{equation}
+\emph{Hiperbólicas.} Como $\cosh at=\cos(\iu at)$ y $\senh at=\frac1\iu\sen(\iu at)$, basta cambiar $a\to\iu a$ en \eqref{eq:trig}:
+\begin{equation*}
+\Lap{\cosh at}=\frac{s}{s^2-a^2},\qquad\Lap{\senh at}=\frac{a}{s^2-a^2}\qquad(s>\abs a).
+\end{equation*}
+\end{ejemplo}
+
+\begin{table}[!htbp]
+\centering
+\caption{Transformadas de funciones sencillas (figura VII.1 de los apuntes de teoría).}
+\label{tab:basicas}
+\renewcommand\arraystretch{1.55}
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+& \textcolor{acc}{$f(t)=\Lapi{\fb(s)}$} & \textcolor{acc}{$\fb(s)=\Lap{f(t)}$} & \textcolor{acc}{validez}\\
+\midrule
+1 & $1$ & $\dfrac1s$ & $s>0$\\
+2 & $\e^{at}$ & $\dfrac1{s-a}$ & $s>a$\\
+3 & $t^n$ ($n\in\N$) & $\dfrac{n!}{s^{n+1}}$ & $s>0$\\
+4 & $t^p$ ($p>-1$) & $\dfrac{\Gamma(p+1)}{s^{p+1}}$ & $s>0$\\
+5 & $\cos at$ & $\dfrac{s}{s^2+a^2}$ & $s>0$\\
+6 & $\sen at$ & $\dfrac{a}{s^2+a^2}$ & $s>0$\\
+7 & $\cosh at$ & $\dfrac{s}{s^2-a^2}$ & $s>\abs a$\\
+8 & $\senh at$ & $\dfrac{a}{s^2-a^2}$ & $s>\abs a$\\
+9 & $\e^{at}\cos bt$ & $\dfrac{s-a}{(s-a)^2+b^2}$ & $s>a$\\
+10 & $\e^{at}\sen bt$ & $\dfrac{b}{(s-a)^2+b^2}$ & $s>a$\\
+11 & $t^n\e^{at}$ ($n\in\N$) & $\dfrac{n!}{(s-a)^{n+1}}$ & $s>a$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{observacion}[cómo se deducen]
+Todas salen de las dos primeras y de las propiedades: la 3 de la dualidad aplicada a $1$ ($\Lap{t^n}=(-1)^n\frac{\dd^n}{\dd s^n}\frac1s$);
+las 9--11 del desplazamiento en frecuencia aplicado a 5, 6 y 3. No hace falta memorizar más que 1, 2, 3, 5 y 6.
+\end{observacion}
+
+% =====================================================================
+\section{Inversión y fracciones simples}\label{sec:inversa}
+% =====================================================================
+
+Para volver de $s$ a $t$ casi nunca se usa una fórmula integral: se escribe $\fb(s)$ como suma de términos de la
+tabla~\ref{tab:basicas} y se invierte cada uno por linealidad. La herramienta es la descomposición en fracciones simples.
+
+\begin{recordatorio}[fracciones simples]
+Si $\fb=P/Q$ con $\deg P<\deg Q$:
+\begin{itemize}
+\item cada factor $(s-a)$ aporta $\dfrac{A}{s-a}\ \to\ A\,\e^{at}$; con $A=\Big[(s-a)\fb(s)\Big]_{s=a}$ (regla de tapar);
+\item cada factor $(s-a)^k$ aporta $\dfrac{A_1}{s-a}+\dots+\dfrac{A_k}{(s-a)^k}\ \to\ \e^{at}\sum_jA_j\dfrac{t^{j-1}}{(j-1)!}$;
+\item cada factor cuadrático irreducible $(s-\alpha)^2+\beta^2$ aporta $\dfrac{B(s-\alpha)+C}{(s-\alpha)^2+\beta^2}\ \to\
+\e^{\alpha t}\Big(B\cos\beta t+\dfrac C\beta\sen\beta t\Big)$ (completar el cuadrado).
+\end{itemize}
+Es exactamente el tema~4: las raíces del denominador son las raíces del polinomio característico.
+\end{recordatorio}
+
+\begin{ejemplo}[completar el cuadrado: $\dfrac{3}{s^2+4s+9}$]\label{ej:cuadrado}
+$s^2+4s+9=(s+2)^2+5$, luego con la fila 10 ($a=-2$, $b=\sqrt5$):
+\begin{equation*}
+\Lapi{\frac{3}{(s+2)^2+5}}=\frac3{\sqrt5}\,\Lapi{\frac{\sqrt5}{(s+2)^2+(\sqrt5)^2}}=\frac{3}{\sqrt5}\,\e^{-2t}\sen\sqrt5\,t.
+\end{equation*}
+\end{ejemplo}
+
+% =====================================================================
+\section{Aplicación a la resolución de EDO}\label{sec:edo}
+% =====================================================================
+
+\begin{metodo}{Resolución de un problema de valores iniciales con $\mathcal L$}
+\begin{enumerate}
+\item \emph{Transformar} los dos miembros con \eqref{eq:derivadan}: los datos $y(0),\dot y(0),\dots$ entran ya en este paso.
+\item \emph{Despejar} $\yb(s)$: queda un cociente de polinomios (y quizá factores $\e^{-as}$).
+\item \emph{Descomponer} en fracciones simples (sección~\ref{sec:inversa}) separando los términos con $\e^{-as}$.
+\item \emph{Invertir} término a término con las tablas~\ref{tab:basicas} y~\ref{tab:propiedades}.
+\item \emph{Comprobar} $y(0)$, $\dot y(0)$ y, si se puede, sustituir en la ecuación.
+\end{enumerate}
+\end{metodo}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  caja/.style={draw=#1,line width=0.6pt,fill=boxbg,rounded corners=2pt,align=center,inner sep=5pt,font=\small,text width=3.6cm}]
+\node[caja=acc] (a) at (0,1.5) {EDO + datos en $t$\\[-1pt]{\scriptsize\color{muted}$a\ddot y+b\dot y+cy=f(t)$}};
+\node[caja=gold] (b) at (6.6,1.5) {ecuación algebraica\\[-1pt]{\scriptsize\color{muted}$(as^2+bs+c)\,\yb=\fb+\dots$}};
+\node[caja=gold] (c) at (6.6,-0.6) {$\yb(s)$ en\\[-1pt] fracciones simples};
+\node[caja=c2] (d) at (0,-0.6) {solución $y(t)$};
+\draw[flecha,acc] (a) -- node[above,font=\scriptsize]{$\mathcal L$} (b);
+\draw[flecha,gold] (b) -- node[right,font=\scriptsize,fg]{despejar} (c);
+\draw[flecha,c2] (c) -- node[above,font=\scriptsize]{$\mathcal L^{-1}$} (d);
+\draw[flecha,muted,dashed] (a) -- (d);
+\node[font=\scriptsize,muted,align=right,anchor=east] at (-1.95,0.45) {resolver\\directamente\\(tema 4)};
+\end{tikzpicture}
+\caption{El rodeo por el dominio $s$: un problema diferencial en $t$ se convierte en uno algebraico en $s$.}
+\label{fig:esquema}
+\end{figure}
+
+\begin{ejemplo}[clase: $\ddot y-4y=0$, $y(0)=1$, $\dot y(0)=2$]\label{ej:edo1}
+\begin{pasos}
+\item \emph{Transformando} con \eqref{eq:derivada}: $\big[s^2\yb(s)-s\,\underbrace{y(0)}_{1}-\underbrace{\dot y(0)}_{2}\big]-4\yb(s)=0$.
+\item \emph{Despejando:} $\yb(s)=\dfrac{s+2}{s^2-4}=\dfrac{s+2}{(s+2)(s-2)}=\dfrac{1}{s-2}$.
+\item \emph{Invirtiendo} (fila 2, «mirar en la tabla»):\quad $\res{y(t)=\e^{2t}}$
+\end{pasos}
+\end{ejemplo}
+
+\begin{ejemplo}[$\ddot y+4y=0$, $y(0)=1$, $\dot y(0)=2$]\label{ej:edo2}
+\begin{pasos}
+\item $s^2\yb-s-2+4\yb=0\Rightarrow\yb(s)=\dfrac{s+2}{s^2+4}=\dfrac{s}{s^2+4}+\dfrac{2}{s^2+4}$.
+\item Filas 5 y 6 con $a=2$:\quad $\res{y(t)=\cos2t+\sen2t}$
+\end{pasos}
+\end{ejemplo}
+
+\begin{observacion}[función de transferencia y función de Green]
+Para $p(D)\,y=f$ con datos nulos, $p(s)\,\yb=\fb$, luego $\yb=\fb/p(s)$. La función $1/p(s)$ es la \emph{función de
+transferencia} del sistema, y su inversa, $G(t)=\Lapi{1/p(s)}$, es la respuesta a un impulso: la función de Green
+causal del tema~4. Por ejemplo, para $p(s)=s^2+\omega^2$, $G(t)=\sen(\omega t)/\omega$, que es (T4, 5.10). La
+sección~\ref{sec:conv} muestra que $y=G*f$.
+\end{observacion}
+
+% =====================================================================
+\section{Convolución}\label{sec:conv}
+% =====================================================================
+
+La transformada inversa de un producto \emph{no} es el producto de las inversas:
+\begin{equation*}
+\Lapi{\frac1s}=1,\qquad\Lapi{\frac1{s^2}}=t,\qquad\Lapi{\frac1{s^3}}=\frac{t^2}{2}\ \neq\ \Lapi{\frac1s}\,\Lapi{\frac1{s^2}}=t .
+\end{equation*}
+Si $\yb=\fb\,\gb$, ¿qué es $y$? No es $fg$: la relación es a través de una operación llamada convolución.
+
+\begin{definicion}[Convolución]\label{def:conv}
+Dadas $f,g$ definidas en $t\ge0$, su \emph{convolución} es
+\begin{equation}\label{eq:conv}
+(f*g)(t)\defeq\int_0^tf(t-u)\,g(u)\,\dd u .
+\end{equation}
+\end{definicion}
+
+Es muy útil en el análisis de señales: permite identificar las frecuencias dominantes de una señal dada.
+
+\begin{teorema}[Teorema de convolución]\label{teo:conv}
+\begin{equation}\label{eq:teoconv}
+\res{\Lap{(f*g)(t)}=\fb(s)\,\gb(s)}\qquad\Longleftrightarrow\qquad\Lapi{\fb(s)\,\gb(s)}=(f*g)(t).
+\end{equation}
+Además, la convolución es conmutativa: $f*g=g*f$.
+\end{teorema}
+
+\begin{demostracion}
+\begin{pasos}
+\item \emph{Definiciones:}
+$\displaystyle\Lap{f*g}=\int_0^\infty\dd t\,\e^{-st}\int_0^t\dd u\,f(t-u)\,g(u)$.
+\item \emph{Cambio del orden de integración.} El dominio es el triángulo $0\le u\le t<\infty$
+(figura~\ref{fig:conv}): para cada $u\ge0$, $t$ recorre $[u,\infty)$. Así
+\begin{equation*}
+\Lap{f*g}=\int_0^\infty\dd u\,g(u)\int_u^\infty\dd t\,\e^{-st}f(t-u).
+\end{equation*}
+\item \emph{Cambio $z=t-u$} ($\dd z=\dd t$; $t=u\Rightarrow z=0$):
+\begin{equation*}
+\begin{aligned}
+\Lap{f*g}&=\int_0^\infty\dd u\,g(u)\int_0^\infty\dd z\,\e^{-s(z+u)}f(z)\\
+&=\underbrace{\int_0^\infty\dd u\,g(u)\,\e^{-su}}_{\gb(s)}\ \underbrace{\int_0^\infty\dd z\,\e^{-sz}f(z)}_{\fb(s)}=\Lap{f}\,\Lap{g}.
+\end{aligned}
+\end{equation*}
+\item \emph{Conmutatividad:} con $v=t-u$ en \eqref{eq:conv}, $\int_0^tf(t-u)g(u)\,\dd u=\int_0^tf(v)g(t-v)\,\dd v=(g*f)(t)$.
+\end{pasos}
+\end{demostracion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=6.4cm,height=6cm,xmin=0,xmax=4.2,ymin=0,ymax=4.2,axis equal image,
+  xtick={1.6},xticklabels={$t$},ytick={1.6},yticklabels={$t$},xlabel={$t$},ylabel={$u$},
+  title={\small\textcolor{acc}{(a)} $\int_0^\infty\!\dd t\int_0^t\!\dd u$},title style={yshift=-2pt}]
+\addplot[draw=none,fill=acc,fill opacity=0.15,samples=2,domain=0:4.2] {x} \closedcycle;
+\addplot[c0,line width=0.8pt,samples=2,domain=0:4.2] {x};
+\draw[gold,line width=0.9pt,-{Stealth[length=4pt]}] (axis cs:1.6,0) -- (axis cs:1.6,1.6);
+\node[c0,font=\scriptsize,anchor=south east] at (axis cs:3.3,3.45) {$u=t$};
+\end{axis}
+\end{tikzpicture}\hspace{1cm}
+\begin{tikzpicture}
+\begin{axis}[t7,width=6.4cm,height=6cm,xmin=0,xmax=4.2,ymin=0,ymax=4.2,axis equal image,
+  xtick={1.6},xticklabels={$u$},ytick={1.6},yticklabels={$u$},xlabel={$t$},ylabel={$u$},
+  title={\small\textcolor{acc}{(b)} $\int_0^\infty\!\dd u\int_u^\infty\!\dd t$},title style={yshift=-2pt}]
+\addplot[draw=none,fill=acc,fill opacity=0.15,samples=2,domain=0:4.2] {x} \closedcycle;
+\addplot[c0,line width=0.8pt,samples=2,domain=0:4.2] {x};
+\draw[gold,line width=0.9pt,-{Stealth[length=4pt]}] (axis cs:1.6,1.6) -- (axis cs:4.1,1.6);
+\node[c0,font=\scriptsize,anchor=south east] at (axis cs:3.3,3.45) {$u=t$};
+\end{axis}
+\end{tikzpicture}
+\caption{Dominio de integración de $\Lap{f*g}$: el triángulo $0\le u\le t$. (a) Para cada $t$, $u\in[0,t]$ (vertical).
+(b) Para cada $u$, $t\in[u,\infty)$ (horizontal). Prestar atención a los dominios al conmutar las integrales es la clave
+de la demostración.}
+\label{fig:conv}
+\end{figure}
+
+\begin{ejemplo}[$\Lapi{1/s^3}$ por convolución]\label{ej:conv1}
+Con $\fb=\frac1s\Rightarrow f=1$ y $\gb=\frac1{s^2}\Rightarrow g=t$:
+\begin{equation*}
+\Lapi{\frac1{s^3}}=(1*t)(t)=\int_0^t1\cdot u\,\dd u=\frac{t^2}{2},
+\end{equation*}
+que coincide con la fila 3 de la tabla ($n=2$).
+\end{ejemplo}
+
+\begin{ejemplo}[clase: $\Lapi{\dfrac{s}{(s^2+1)^2}}$]\label{ej:conv2}
+\begin{pasos}
+\item \emph{Separamos en factores conocidos:} $\dfrac{s}{(s^2+1)^2}=\underbrace{\dfrac{s}{s^2+1}}_{\Lap{\cos t}}\cdot\underbrace{\dfrac{1}{s^2+1}}_{\Lap{\sen t}}$.
+\item \emph{Teorema~\ref{teo:conv}:} $\Lapi{\dfrac{s}{(s^2+1)^2}}=(\sen*\cos)(t)=\displaystyle\int_0^t\sen(t-u)\cos u\,\dd u$.
+\item \emph{Desarrollando} $\sen(t-u)=\sen t\cos u-\cos t\sen u$:
+\begin{equation*}
+(\sen*\cos)(t)=\sen t\int_0^t\cos^2u\,\dd u-\cos t\int_0^t\sen u\cos u\,\dd u .
+\end{equation*}
+\item \emph{Integrales:} $\int_0^t\cos^2u\,\dd u=\frac12\big[u+\sen u\cos u\big]_0^t$ y $\int_0^t\sen u\cos u\,\dd u=\frac12\big[\sen^2u\big]_0^t$:
+\begin{equation*}
+(\sen*\cos)(t)=\frac{\sen t}{2}\big(t+\sen t\cos t\big)-\frac{\cos t}{2}\sen^2t=\frac{t\sen t}{2}.
+\end{equation*}
+\end{pasos}
+\begin{equation*}
+\res{\Lapi{\frac{s}{(s^2+1)^2}}=\frac{t\sen t}{2}}
+\end{equation*}
+\emph{Comprobación por dualidad:} $\Lap{t\sen t}=-\frac{\dd}{\dd s}\frac1{s^2+1}=\frac{2s}{(s^2+1)^2}$. \checkmark
+\end{ejemplo}
+
+\begin{observacion}[erratas de los apuntes digitales]
+En el ejemplo 2 de la sección de convolución aparece $\frac{s}{(s+1)^2}$; debe ser $\frac{s}{(s^2+1)^2}$, y la segunda
+función es $g(t)=\sen t$ (no $f$).
+\end{observacion}
+
+% =====================================================================
+\section{La función de Heaviside}\label{sec:heaviside}
+% =====================================================================
+
+\begin{definicion}[Función de Heaviside]\label{def:heaviside}
+La \emph{función salto} o de Heaviside es
+\begin{equation}\label{eq:heaviside}
+H(t-a)\defeq\begin{cases}0,&t<a,\\ 1,&t\ge a,\end{cases}\qquad a\ge0 .
+\end{equation}
+(En otros textos, $\Theta(t-a)$ o $\epsilon(t-a)$.)
+\end{definicion}
+
+\begin{proposicion}[Transformada y desplazamiento en el tiempo]\label{prop:heaviside}
+\begin{equation}\label{eq:Lheaviside}
+\Lap{H(t-a)}=\frac{\e^{-as}}{s},\qquad
+\res{\Lap{H(t-a)\,f(t-a)}=\e^{-as}\fb(s)}
+\end{equation}
+o, a la inversa, $\Lapi{\e^{-as}\fb(s)}=H(t-a)\,f(t-a)$.
+\end{proposicion}
+
+\begin{demostracion}
+\begin{pasos}
+\item $\Lap{H(t-a)}=\int_0^\infty\e^{-st}H(t-a)\,\dd t\overset{a>0}{=}\int_a^\infty\e^{-st}\,\dd t=\dfrac{\e^{-as}}{s}$.
+\item $\Lap{H(t-a)f(t-a)}=\int_a^\infty f(t-a)\e^{-st}\,\dd t$; con $\omega=t-a$ ($\dd t=\dd\omega$):
+$\int_0^\infty f(\omega)\e^{-s(\omega+a)}\,\dd\omega=\e^{-as}\int_0^\infty f(\omega)\e^{-s\omega}\,\dd\omega=\e^{-as}\fb(s)$.
+\end{pasos}
+\end{demostracion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=6.6cm,height=4.4cm,xmin=0,xmax=6.3,ymin=-0.1,ymax=1.35,
+  xtick={2},xticklabels={$a$},ytick={0,1},xlabel={$t$},
+  title={\small\textcolor{acc}{(a)} escalón $H(t-a)$},title style={yshift=-2pt}]
+\addplot[c0,line width=1.1pt,samples=2,domain=0:2] {0};
+\addplot[c0,line width=1.1pt,samples=2,domain=2:6.3] {1};
+\draw[muted,dashed,line width=0.4pt] (axis cs:2,0) -- (axis cs:2,1);
+\addplot[only marks,mark=*,mark size=1.6pt,c0] coordinates {(2,1)};
+\addplot[only marks,mark=o,mark size=1.6pt,c0] coordinates {(2,0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[t7,width=8.2cm,height=4.4cm,xmin=0,xmax=12.6,ymin=-1.15,ymax=1.35,
+  xtick={0,3.1416},xticklabels={$0$,$a$},ytick={-1,0,1},xlabel={$t$},
+  title={\small\textcolor{acc}{(b)} $f(t)$ y $H(t-a)f(t-a)$},title style={yshift=-2pt}]
+\addplot[rulec,line width=0.4pt,samples=2,domain=0:12.6] {0};
+\addplot[muted,dashed,domain=0:12.6] {exp(-0.15*x)*sin(deg(1.5*x))};
+\addplot[c3,line width=1.1pt,samples=2,domain=0:3.1416] {0};
+\addplot[c3,line width=1.1pt,domain=3.1416:12.6] {exp(-0.15*(x-3.1416))*sin(deg(1.5*(x-3.1416)))};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyendad{muted}{$f(t)$}\qquad\leyenda{c3}{$H(t-a)f(t-a)$: la misma señal, retrasada $a$ y nula antes}}
+\caption{Multiplicar por $\e^{-as}$ en el dominio $s$ equivale a \emph{retrasar} la señal un tiempo $a$ y apagarla antes.}
+\label{fig:heaviside}
+\end{figure}
+
+\begin{ejemplo}[$\Lapi{\dfrac{1-\e^{-\pi s/2}}{1+s^2}}$]\label{ej:heav1}
+\begin{pasos}
+\item \emph{Linealidad:} $\Lapi{\dfrac1{1+s^2}}-\Lapi{\dfrac{\e^{-\pi s/2}}{1+s^2}}$.
+\item \emph{Primer término:} $\sen t$. \emph{Segundo:} desplazamiento \eqref{eq:Lheaviside} con $a=\pi/2$ y $f=\sen$:
+$H(t-\tfrac\pi2)\sen(t-\tfrac\pi2)$.
+\item \emph{Como} $\sen(t-\frac\pi2)=-\cos t$:
+\begin{equation*}
+\res{\Lapi{\frac{1-\e^{-\pi s/2}}{1+s^2}}=\sen t+H\Big(t-\frac\pi2\Big)\cos t}
+\end{equation*}
+\end{pasos}
+\end{ejemplo}
+
+\begin{observacion}[errata de los apuntes digitales]
+En la sección 4 de los apuntes de teoría el resultado se escribe con «$-H(t-\pi/2)\cos t$»; como
+$-\sen(t-\pi/2)=+\cos t$, el signo correcto es $+$ (así aparece en la solución del problema~2).
+\end{observacion}
+
+\begin{ejemplo}[oscilador forzado durante un intervalo]\label{ej:pulso}
+Un oscilador armónico en reposo, $y(0)=\dot y(0)=0$, sometido a una fuerza que actúa sólo en $0<t<1$:
+\begin{equation*}
+m\ddot y+m\omega^2y=f_0\big\{H(t)-H(t-1)\big\}.
+\end{equation*}
+\begin{pasos}
+\item \emph{Transformando:} $m\big(s^2\yb-s\,y(0)-\dot y(0)\big)+m\omega^2\yb=f_0\Big(\dfrac1s-\dfrac{\e^{-s}}{s}\Big)$.
+\item \emph{Despejando:} $\yb(s)=\dfrac{f_0}{m}\Big[\dfrac{1}{s(s^2+\omega^2)}-\dfrac{\e^{-s}}{s(s^2+\omega^2)}\Big]$.
+\item \emph{Fracciones simples:} $\dfrac{1}{s(s^2+\omega^2)}=\dfrac1{\omega^2}\Big(\dfrac1s-\dfrac{s}{s^2+\omega^2}\Big)$, luego
+\begin{equation*}
+\yb(s)=\frac{f_0}{m\omega^2}\Big[\frac1s-\frac{s}{s^2+\omega^2}-\frac{\e^{-s}}{s}+\frac{s\,\e^{-s}}{s^2+\omega^2}\Big].
+\end{equation*}
+\item \emph{Invirtiendo} (desplazamiento para los términos con $\e^{-s}$):
+\begin{equation*}
+y(t)=\frac{f_0}{m\omega^2}\Big(1-\cos\omega t-H(t-1)\big[1-\cos\omega(t-1)\big]\Big),
+\end{equation*}
+es decir,
+\begin{equation*}
+y(t)=\begin{cases}\dfrac{f_0}{m\omega^2}\big[1-\cos\omega t\big],&0\le t<1,\\[8pt]
+\dfrac{f_0}{m\omega^2}\big[\cos\omega(t-1)-\cos\omega t\big],&t\ge1.\end{cases}
+\end{equation*}
+\end{pasos}
+\end{ejemplo}
+
+\begin{observacion}[errata y alternativa por convolución]
+En los apuntes digitales la ecuación aparece como $m\ddot y+\omega^2y$ y el prefactor como $f_0/(m\omega^4)$. Con
+$\frac{1}{s(s^2+\omega^2)}=\frac1{\omega^2}\big(\frac1s-\frac{s}{s^2+\omega^2}\big)$ el prefactor es $f_0/(m\omega^2)$ (escribiendo la
+ecuación como $\ddot y+\omega^2y=\frac{f_0}m\{H(t)-H(t-1)\}$). La inversa también sale por convolución:
+\begin{equation*}
+\Lapi{\frac{1}{s(s^2+\omega^2)}}=\Lapi{\frac1s\cdot\frac1{s^2+\omega^2}}=1*\frac{\sen\omega t}{\omega}=\int_0^t\frac{\sen\omega u}{\omega}\,\dd u=\frac{1-\cos\omega t}{\omega^2}.
+\end{equation*}
+\end{observacion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=12.6cm,height=5.4cm,xmin=0,xmax=15.2,ymin=-1.2,ymax=2.3,
+  xtick={0,1,5,10,15},ytick={-1,0,1,2},xlabel={$t$},samples=400]
+\addplot[rulec,line width=0.4pt,samples=2,domain=0:15.2] {0};
+\addplot[gold,line width=0.9pt,samples=2,domain=0:1] {1};
+\addplot[gold,line width=0.9pt,samples=2,domain=1:15.2] {0};
+\draw[gold,line width=0.4pt,dashed] (axis cs:1,0) -- (axis cs:1,1);
+\addplot[c0,line width=1.1pt,domain=0:1] {1-cos(deg(x))};
+\addplot[c0,line width=1.1pt,domain=1:15.2] {cos(deg(x-1))-cos(deg(x))};
+\addplot[only marks,mark=*,mark size=1.5pt,c0] coordinates {(1,0.4597)};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{gold}{fuerza $f(t)=H(t)-H(t-1)$}\qquad\leyenda{c0}{respuesta $y(t)$ ($\omega=1$, $f_0/m=1$)}}
+\caption{Oscilador en reposo bajo un pulso rectangular. Mientras actúa la fuerza el oscilador se desplaza
+($1-\cos t$); después oscila libremente con amplitud constante $\abs{2\sen\frac12}\approx0.96$. La solución es continua y
+derivable en $t=1$ aunque la fuerza no lo sea.}
+\label{fig:pulso}
+\end{figure}
+
+% =====================================================================
+\section{La delta de Dirac}\label{sec:delta}
+% =====================================================================
+
+\begin{definicion}[Delta de Dirac]\label{def:delta}
+$\delta(t-a)$ \emph{no es una función, sino una distribución}: una aplicación que a cada función le asigna un número,
+$\delta\colon\{\text{funciones}\}\to\R$, mediante
+\begin{equation}\label{eq:delta}
+\int_{-\infty}^{\infty}\delta(t-a)\,f(t)\,\dd t=f(a).
+\end{equation}
+En particular, con $f\equiv1$, $\int_{-\infty}^{\infty}\delta(t-a)\,\dd t=1$.
+\end{definicion}
+
+De forma intuitiva (no rigurosa), $\delta(t-a)$ es «cero en todas partes excepto en $t=a$», con área total uno. Sólo
+adquiere sentido bajo el signo integral.
+
+\subsection{Relación con la función de Heaviside}
+
+\begin{proposicion}[$H'=\delta$]\label{prop:Hdelta}
+En sentido distribucional,
+\begin{equation}\label{eq:Hdelta}
+\frac{\dd H(t-a)}{\dd t}=\delta(t-a).
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+Integrando por partes, para $f$ derivable:
+\begin{equation*}
+\begin{aligned}
+\int_{-\infty}^\infty f(t)\,\frac{\dd H(t-a)}{\dd t}\,\dd t&=\Big[f(t)H(t-a)\Big]_{-\infty}^{\infty}-\int_{-\infty}^\infty f'(t)H(t-a)\,\dd t\\
+&=f(\infty)-\int_a^\infty f'(t)\,\dd t=f(\infty)-\big[f(\infty)-f(a)\big]=f(a).
+\end{aligned}
+\end{equation*}
+Comparando con \eqref{eq:delta}, $H'$ actúa como $\delta$.
+\end{demostracion}
+
+\begin{proposicion}[Transformada de la delta]\label{prop:Ldelta}
+\begin{equation}\label{eq:Ldelta}
+\res{\Lap{\delta(t-a)}=\e^{-as}}\qquad(a\ge0).
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+$\Lap{\delta(t-a)}=\int_0^\infty\delta(t-a)\e^{-st}\,\dd t=\int_{-\infty}^\infty\delta(t-a)\e^{-st}\,\dd t=\e^{-as}$ por \eqref{eq:delta}.
+\end{demostracion}
+
+\subsection{La delta como límite de funciones}
+
+La delta puede verse como límite de sucesiones de funciones de área uno cada vez más concentradas:
+\begin{equation}\label{eq:limites}
+f_n(t)=\begin{cases}n,&t\in\big[a-\frac1{2n},\,a+\frac1{2n}\big],\\ 0,&\text{en el resto},\end{cases}
+\qquad\text{o}\qquad
+g_n(t)=\frac{n}{\sqrt\pi}\,\e^{-n^2(t-a)^2},
+\end{equation}
+con $f_n,\,g_n\to\delta(t-a)$ cuando $n\to\infty$: campanas cada vez más altas y estrechas, pero de área siempre $1$.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=6.9cm,height=5.2cm,xmin=-1.6,xmax=1.6,ymin=0,ymax=5.6,
+  xtick={0},xticklabels={$a$},ytick={1,2,4},xlabel={$t$},
+  title={\small\textcolor{acc}{(a)} pulsos rectangulares $f_n$},title style={yshift=-2pt}]
+\addplot[c0,line width=0.9pt,const plot] coordinates {(-1.6,0) (-0.5,1) (0.5,0) (1.6,0)};
+\addplot[c2,line width=0.9pt,const plot] coordinates {(-1.6,0) (-0.25,2) (0.25,0) (1.6,0)};
+\addplot[c4,line width=0.9pt,const plot] coordinates {(-1.6,0) (-0.125,4) (0.125,0) (1.6,0)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[t7,width=6.9cm,height=5.2cm,xmin=-1.6,xmax=1.6,ymin=0,ymax=5.6,
+  xtick={0},xticklabels={$a$},ytick={1,2,4},xlabel={$t$},samples=300,
+  title={\small\textcolor{acc}{(b)} gaussianas $g_n$},title style={yshift=-2pt}]
+\addplot[c0,line width=0.9pt,domain=-1.6:1.6] {1.7725/sqrt(pi)*exp(-pi*x^2)};
+\addplot[c2,line width=0.9pt,domain=-1.6:1.6] {3.545/sqrt(pi)*exp(-4*pi*x^2)};
+\addplot[c4,line width=0.9pt,domain=-1.6:1.6] {7.09/sqrt(pi)*exp(-16*pi*x^2)};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{altura máx.\ $1$}\qquad\leyenda{c2}{$2$}\qquad\leyenda{c4}{$4$}\qquad(área $=1$ en todos los casos)}
+\caption{Dos sucesiones que tienden a $\delta(t-a)$: la anchura tiende a $0$, la altura a $\infty$ y el área se mantiene.}
+\label{fig:delta}
+\end{figure}
+
+\begin{ejemplo}[oscilador amortiguado con impulso instantáneo]\label{ej:impulso}
+Resolver $\ddot y+2\dot y+y=\delta(t-1)$, $y(0)=2$, $\dot y(0)=3$.
+\begin{pasos}
+\item \emph{Transformando:} $\big[s^2\yb-2s-3\big]+2\big[s\yb-2\big]+\yb=\e^{-s}$.
+\item \emph{Despejando:} $(s^2+2s+1)\,\yb=2s+7+\e^{-s}$, luego
+\begin{equation*}
+\yb(s)=\frac{2s+7+\e^{-s}}{(s+1)^2}=\frac{2}{s+1}+\frac{5}{(s+1)^2}+\frac{\e^{-s}}{(s+1)^2},
+\end{equation*}
+usando $2s+7=2(s+1)+5$.
+\item \emph{Invirtiendo:} filas 2 y 11, y desplazamiento para el último término ($\Lapi{1/(s+1)^2}=t\e^{-t}$):
+\begin{equation*}
+\res{y(t)=2\e^{-t}+5t\e^{-t}+(t-1)\,\e^{-(t-1)}H(t-1)}
+\end{equation*}
+\end{pasos}
+\end{ejemplo}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=12.6cm,height=5.2cm,xmin=0,xmax=8.2,ymin=0,ymax=3.3,
+  xtick={0,1,2,...,8},ytick={0,1,2,3},xlabel={$t$},ylabel={$y$},samples=300]
+\addplot[muted,dashed,domain=1:8.2] {2*exp(-x)+5*x*exp(-x)};
+\addplot[c0,line width=1.1pt,domain=0:1] {2*exp(-x)+5*x*exp(-x)};
+\addplot[c0,line width=1.1pt,domain=1:8.2] {2*exp(-x)+5*x*exp(-x)+(x-1)*exp(-(x-1))};
+\draw[gold,line width=0.9pt,-{Stealth[length=5pt]}] (axis cs:1,0) -- (axis cs:1,1.0);
+\node[gold,font=\scriptsize,anchor=west] at (axis cs:1.05,0.55) {$\delta(t-1)$};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{con impulso}\qquad\leyendad{muted}{sin impulso, $2\e^{-t}+5t\e^{-t}$}}
+\caption{Oscilador crítico con un golpe en $t=1$. La posición es continua, pero la velocidad salta en una unidad:
+el impulso comunica velocidad instantáneamente (como la función de Green causal del tema~4).}
+\label{fig:impulso}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Propiedades operativas (figura VII.3 de los apuntes de teoría).}
+\label{tab:propiedades}
+\renewcommand\arraystretch{1.55}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textcolor{acc}{$f(t)$} & \textcolor{acc}{$\fb(s)$} & \textcolor{acc}{nota}\\
+\midrule
+$H(t-a)$ & $\dfrac{\e^{-as}}{s}$ & $s>0$\\
+$H(t-a)\,f(t-a)$ & $\e^{-as}\fb(s)$ & retraso en $t$\\
+$\e^{at}f(t)$ & $\fb(s-a)$ & desplazamiento en $s$\\
+$f(at)$ & $\dfrac1a\,\fb\big(\frac sa\big)$ & $a>0$\\
+$\displaystyle\int_0^tf(t-w)\,g(w)\,\dd w$ & $\fb(s)\,\gb(s)$ & convolución\\
+$\delta(t-a)$ & $\e^{-as}$ & impulso\\
+$f^{(n)}(t)$ & $s^n\fb(s)-\displaystyle\sum_{j=0}^{n-1}s^{\,n-j-1}f^{(j)}(0)$ & derivada\\
+$(-t)^nf(t)$ & $\fb^{(n)}(s)$ & dualidad\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Circuitos eléctricos}\label{sec:circuitos}
+% =====================================================================
+
+En un circuito $RLC$ en serie con fuerza electromotriz $U(t)$, la carga $Q(t)$ del condensador cumple
+\begin{equation}\label{eq:rlc}
+L\ddot Q(t)+R\dot Q(t)+\frac{Q(t)}{C}=U(t),\qquad I=\dot Q .
+\end{equation}
+Transformando, con $\Qb(s)=\Lap{Q}$ y $\Ub(s)=\Lap{U}$:
+\begin{equation*}
+L\big[s^2\Qb-I(0)-sQ(0)\big]+R\big[s\Qb-Q(0)\big]+\frac{\Qb}{C}=\Ub(s),
+\end{equation*}
+y despejando,
+\begin{equation}\label{eq:rlcQ}
+\res{\Qb(s)=\frac{\Ub(s)+LQ(0)\,s+LI(0)+RQ(0)}{Ls^2+Rs+\frac1C}}
+\end{equation}
+El denominador es el polinomio característico del circuito; el numerador recoge la fuente y el estado inicial.
+El ejemplo de los apuntes ($\ddot Q+6\dot Q+9Q=\frac14\cos t$, $Q(0)=I(0)=0$) es el problema~\ref{prob:5} del seminario.
+
+% =====================================================================
+\section{Puente con el tema 6: sistemas lineales}\label{sec:sistemas}
+% =====================================================================
+
+La transformada también resuelve sistemas. Para $\dot{\bm y}=A\bm y$, $\bm y(0)=\bm y_0$:
+\begin{equation*}
+s\bar{\bm y}-\bm y_0=A\bar{\bm y}\quad\Longrightarrow\quad\bar{\bm y}(s)=(sI-A)^{-1}\bm y_0 .
+\end{equation*}
+Comparando con $\bm y=\e^{At}\bm y_0$ (T6, teorema~3.2) obtenemos una forma de calcular la exponencial sin Jordan:
+\begin{equation}\label{eq:eAt}
+\res{\e^{At}=\Lapi{(sI-A)^{-1}}}
+\end{equation}
+
+\begin{ejemplo}[$A=\smat{-3&-4\\1&1}$, el problema 1 del tema 6]\label{ej:eAt}
+\begin{pasos}
+\item $sI-A=\smat{s+3&4\\-1&s-1}$, con $\det(sI-A)=(s+3)(s-1)+4=s^2+2s+1=(s+1)^2$.
+\item \emph{Inversa $2\times2$:}
+$(sI-A)^{-1}=\dfrac{1}{(s+1)^2}\smat{s-1&-4\\1&s+3}$.
+\item \emph{Fracciones simples por entradas:} $\frac{s-1}{(s+1)^2}=\frac{1}{s+1}-\frac{2}{(s+1)^2}$, $\ \frac{s+3}{(s+1)^2}=\frac{1}{s+1}+\frac{2}{(s+1)^2}$.
+\item \emph{Invirtiendo} con las filas 2 y 11:
+\begin{equation*}
+\e^{At}=\e^{-t}\mat{1-2t&-4t\\ t&1+2t},
+\end{equation*}
+exactamente el resultado obtenido en el tema~6 con $\e^{-t}(I+tN)$.
+\end{pasos}
+\end{ejemplo}
+
+% =====================================================================
+\section{Resumen operativo}\label{sec:resumen}
+% =====================================================================
+
+\begin{metodo}{Cómo afrontar un ejercicio de Laplace}
+\begin{enumerate}
+\item \emph{Transformada directa:} buscar en las tablas~\ref{tab:basicas} y~\ref{tab:propiedades}; si no está, usar
+desplazamiento ($\e^{at}$), dualidad ($t^n$) o escala, o integrar \eqref{eq:laplace} directamente.
+\item \emph{Inversa:} fracciones simples; completar cuadrados; separar los términos con $\e^{-as}$ (Heaviside).
+\item \emph{Productos que no se descomponen bien:} convolución, $\Lapi{\fb\gb}=f*g$.
+\item \emph{EDO:} método de la sección~\ref{sec:edo}. Fuentes a trozos $\Rightarrow$ escribirlas con $H$; impulsos $\Rightarrow\delta$.
+\item \emph{Ecuaciones integrales de convolución} $\int_0^tk(t-u)f(u)\,\dd u$: transformar, despejar $\fb$ e invertir.
+\end{enumerate}
+\end{metodo}
+
+\begin{nota}{Errores típicos}
+(i) Olvidar los datos iniciales al transformar $\dot y$, $\ddot y$ (o el signo de $s\,y(0)$).
+(ii) Invertir un producto como producto de inversas.
+(iii) En $\e^{-as}\fb(s)$, desplazar sólo la $H$ y no el argumento de $f$: es $H(t-a)f(t-a)$.
+(iv) Confundir $\e^{at}\leftrightarrow\fb(s-a)$ (desplazamiento en $s$) con $H(t-a)f(t-a)\leftrightarrow\e^{-as}\fb$ (retraso en $t$).
+(v) No completar el cuadrado: $\frac{1}{s^2+4s+9}$ no es una fila de la tabla hasta escribir $(s+2)^2+5$.
+\end{nota}
+
+\begin{consejo}{Conexión con temas anteriores}
+Las raíces de $p(s)$ son las del polinomio característico (tema~4): raíz simple $\to\e^{at}$, doble $\to t\e^{at}$, complejas
+$\to\e^{\alpha t}\cos,\sen$. $\Lapi{1/p(s)}$ es la función de Green causal y $y=G*f$ es la fórmula de variación de las
+constantes. En sistemas, $(sI-A)^{-1}$ es la transformada de $\e^{At}$ (tema~6).
+\end{consejo}
+
+% =====================================================================
+\section{Seminario de problemas}\label{sec:seminario}
+% =====================================================================
+
+\begin{problema}[transformadas directas e inversas]\label{prob:1}
+Calcular $\Lap{\e^{-t-1/2}}$ y $\Lap{\cos(at+b)}$, y las inversas de $\dfrac{s-2}{s^2-2}$ y $\dfrac{3}{s^2+4s+9}$.
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{$\e^{-t-1/2}$.} Es la constante $\e^{-1/2}$ por $\e^{-t}$; por linealidad y la fila 2:
+\begin{equation*}
+\Lap{\e^{-t-1/2}}=\e^{-1/2}\,\Lap{\e^{-t}}=\frac{\e^{-1/2}}{s+1}.
+\end{equation*}
+\item \emph{$\cos(at+b)$.} Cambio $\omega=at+b$, $\dd t=\dd\omega/a$, $t=0\Rightarrow\omega=b$:
+\begin{equation*}
+\Lap{\cos(at+b)}=\int_b^\infty\cos\omega\,\e^{-s\frac{\omega-b}{a}}\,\frac{\dd\omega}{a}=\frac1a\,\e^{sb/a}\int_b^\infty\cos\omega\,\e^{-s\omega/a}\,\dd\omega .
+\end{equation*}
+Con la primitiva $\int\e^{-k\omega}\cos\omega\,\dd\omega=\dfrac{\e^{-k\omega}(\sen\omega-k\cos\omega)}{1+k^2}$, $k=s/a$:
+\begin{equation*}
+\Lap{\cos(at+b)}=\frac1a\,\e^{sb/a}\,\frac{\e^{-sb/a}\big(\frac sa\cos b-\sen b\big)}{1+\frac{s^2}{a^2}}=\frac{s\cos b-a\sen b}{s^2+a^2}.
+\end{equation*}
+\emph{Atajo:} $\cos(at+b)=\cos b\cos at-\sen b\sen at$ y las filas 5 y 6 dan lo mismo en una línea.
+\item \emph{$\dfrac{s-2}{s^2-2}$.} Con $a=\sqrt2$, $\dfrac{s-2}{s^2-2}=\dfrac{s}{s^2-a^2}-\sqrt2\,\dfrac{\sqrt2}{s^2-a^2}$; filas 7 y 8:
+\begin{equation*}
+\Lapi{\frac{s-2}{s^2-2}}=\cosh\sqrt2\,t-\sqrt2\,\senh\sqrt2\,t .
+\end{equation*}
+\item \emph{$\dfrac{3}{s^2+4s+9}$:} es el ejemplo~\ref{ej:cuadrado}, $\dfrac{3}{\sqrt5}\e^{-2t}\sen\sqrt5\,t$.
+\end{pasos}
+\end{resolucion}
+
+\begin{observacion}[errata de los apuntes digitales]
+En la solución de $\Lap{\e^{-t-1/2}}$ aparece $\frac{\e^{-1/2}}{s+a}$; el denominador es $s+1$.
+\end{observacion}
+
+\begin{problema}[propiedades y dos inversas]\label{prob:2}
+Probar $\Lap{t^nf}=(-1)^n\fb^{(n)}$, $\Lap{\e^{at}f}=\fb(s-a)$, $\Lap{f(t-a)H(t-a)}=\e^{-as}\fb$ y $\Lap{f*g}=\fb\gb$, y usarlas
+para calcular $\Lapi{\dfrac{s}{(s^2+1)^2}}$ y $\Lapi{\dfrac{1-\e^{-\pi s/2}}{1+s^2}}$.
+\end{problema}
+\begin{resolucion}
+Las cuatro propiedades están demostradas en la proposición~\ref{prop:propiedades} (dualidad y desplazamiento), la
+proposición~\ref{prop:heaviside} (retraso) y el teorema~\ref{teo:conv} (convolución, figura~\ref{fig:conv}). Con ellas:
+\begin{pasos}
+\item $\Lapi{\dfrac{s}{(s^2+1)^2}}=(\sen*\cos)(t)=\dfrac{t\sen t}{2}$ (ejemplo~\ref{ej:conv2}).
+\item $\Lapi{\dfrac{1-\e^{-\pi s/2}}{1+s^2}}=\sen t-H\big(t-\frac\pi2\big)\sen\big(t-\frac\pi2\big)=\sen t+H\big(t-\frac\pi2\big)\cos t$ (ejemplo~\ref{ej:heav1}).
+\end{pasos}
+\end{resolucion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=12.6cm,height=5cm,xmin=0,xmax=12.6,ymin=-1.6,ymax=1.6,
+  xtick={0,1.5708,3.1416,6.2832,9.4248,12.566},xticklabels={$0$,$\frac\pi2$,$\pi$,$2\pi$,$3\pi$,$4\pi$},
+  ytick={-1.41,0,1.41},yticklabels={$-\sqrt2$,$0$,$\sqrt2$},xlabel={$t$},samples=400]
+\addplot[rulec,line width=0.4pt,samples=2,domain=0:12.6] {0};
+\addplot[muted,dashed,domain=1.5708:12.6] {sin(deg(x))};
+\addplot[c0,line width=1.1pt,domain=0:1.5708] {sin(deg(x))};
+\addplot[c0,line width=1.1pt,domain=1.5708:12.6] {sin(deg(x))+cos(deg(x))};
+\draw[gold,line width=0.4pt,dashed] (axis cs:1.5708,-1.6) -- (axis cs:1.5708,1.6);
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$\sen t+H(t-\frac\pi2)\cos t$}\qquad\leyendad{muted}{$\sen t$}\qquad\leyendad{gold}{$t=\pi/2$}}
+\caption{Problema~\ref{prob:2}: a partir de $t=\pi/2$ se suma $\cos t$ y la amplitud pasa de $1$ a $\sqrt2$; la función es
+continua porque $\cos\frac\pi2=0$.}
+\label{fig:prob2}
+\end{figure}
+
+\begin{problema}[problemas de valor inicial]\label{prob:3}
+Resolver $\ddot y-4y=0$ y $\ddot y+4y=0$, ambos con $y(0)=1$, $\dot y(0)=2$.
+\end{problema}
+\begin{resolucion}
+Son los ejemplos~\ref{ej:edo1} y~\ref{ej:edo2}: $y=\e^{2t}$ y $y=\cos2t+\sen2t$.
+\end{resolucion}
+
+\begin{problema}[fuentes discontinuas, impulsos y resonancia]\label{prob:4}
+Resolver: (a) $\ddot y+y=f(t)$, $y(0)=\dot y(0)=0$, con $f=1$ en $0\le t<1$ y $f=0$ si $t\ge1$; (b) $\ddot y+2\dot y+y=\delta(t-1)$,
+$y(0)=2$, $\dot y(0)=3$; (c) $\ddot y-y=t\e^{2t}$, $y(0)=0$, $\dot y(0)=1$.
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{(a)} Escribimos $f(t)=H(t)-H(t-1)$; transformando, $(s^2\yb-s\,y(0)-\dot y(0))+\yb=\frac1s-\frac{\e^{-s}}{s}$, luego
+\begin{equation*}
+\yb(s)=\frac{1-\e^{-s}}{s(s^2+1)}=\frac1s-\frac{s}{s^2+1}-\frac{\e^{-s}}{s}+\frac{s\,\e^{-s}}{s^2+1}
+\ \Longrightarrow\ y(t)=1-\cos t-\big(1-\cos(t-1)\big)H(t-1),
+\end{equation*}
+es decir, $y=1-\cos t$ en $0\le t<1$ e $y=\cos(t-1)-\cos t$ si $t\ge1$ (ejemplo~\ref{ej:pulso} con $\omega=1$, $f_0/m=1$;
+figura~\ref{fig:pulso}). La solución es continua aunque la fuerza no lo sea.
+\item \emph{(b)} Es el ejemplo~\ref{ej:impulso}: $y=2\e^{-t}+5t\e^{-t}+(t-1)\e^{-(t-1)}H(t-1)$ (figura~\ref{fig:impulso}). Representa un oscilador
+amortiguado forzado por un término de magnitud infinita que actúa durante un tiempo infinitamente corto.
+\item \emph{(c) Transformando:} $s^2\yb-s\,y(0)-\dot y(0)-\yb=\Lap{t\e^{2t}}=\dfrac{1}{(s-2)^2}$, luego
+\begin{equation*}
+\yb(s)=\frac{1}{(s-2)^2(s^2-1)}+\frac{1}{s^2-1}.
+\end{equation*}
+\item \emph{Convolución para el primer término:} con $\fb=\frac1{s^2-1}\Rightarrow f=\senh t=\frac{\e^t-\e^{-t}}2$ y
+$\gb=\frac1{(s-2)^2}\Rightarrow g=t\e^{2t}$,
+\begin{equation*}
+\Lapi{\frac{1}{(s-2)^2(s^2-1)}}=\int_0^t\frac{\e^{t-u}-\e^{u-t}}{2}\,u\,\e^{2u}\,\dd u
+=\frac{\e^t}{2}\int_0^tu\,\e^{u}\,\dd u-\frac{\e^{-t}}{2}\int_0^tu\,\e^{3u}\,\dd u .
+\end{equation*}
+\item \emph{Integrales por partes:} $\int_0^tu\e^u\dd u=\big[u\e^u-\e^u\big]_0^t=t\e^t-\e^t+1$ y
+$\int_0^tu\e^{3u}\dd u=\big[\frac{u\e^{3u}}3-\frac{\e^{3u}}9\big]_0^t=\frac{t\e^{3t}}{3}-\frac{\e^{3t}}{9}+\frac19$. Así
+\begin{equation*}
+\Lapi{\frac{1}{(s-2)^2(s^2-1)}}=\frac{t\e^{2t}-\e^{2t}+\e^t}{2}-\frac{1}{2}\Big(\frac{t\e^{2t}}{3}-\frac{\e^{2t}}{9}+\frac{\e^{-t}}{9}\Big)
+=\frac{t}{3}\e^{2t}-\frac49\e^{2t}+\frac{\e^t}{2}-\frac{\e^{-t}}{18}.
+\end{equation*}
+\item \emph{Sumando} $\senh t=\frac{\e^t}2-\frac{\e^{-t}}2$:
+\begin{equation*}
+\res{y(t)=\e^{t}-\frac59\,\e^{-t}+\Big(\frac t3-\frac49\Big)\e^{2t}}
+\end{equation*}
+\item \emph{Comprobación:} $y(0)=1-\frac59-\frac49=0$; $\dot y(0)=1+\frac59+\frac13-\frac89=1$. \checkmark
+\end{pasos}
+\end{resolucion}
+
+\begin{observacion}[errata de los apuntes digitales]
+En el resultado final de (c) los apuntes escriben $\frac59\e^t-\e^{-t}$: los coeficientes están intercambiados. Con
+ellos $y(0)=\frac59-1-\frac49\neq0$. Lo correcto es $\e^t-\frac59\e^{-t}$, como se obtiene sumando las dos contribuciones arriba.
+\end{observacion}
+
+\begin{problema}[circuito RLC]\label{prob:5}
+Un circuito con $L=10^3$\,H, $R=6000\,\Omega$, un condensador descargado de $C=\frac19\times10^{-3}$\,F y una fem $U(t)=250\cos t$\,V
+en serie se activa en $t=0$. Determinar la carga del condensador y la corriente para $t\ge0$.
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{Ecuación.} Dividiendo \eqref{eq:rlc} por $L=10^3$: $R/L=6$, $1/(LC)=9$, $U/L=\frac14\cos t$:
+\begin{equation*}
+\ddot Q+6\dot Q+9Q=\tfrac14\cos t,\qquad Q(0)=0,\quad I(0)=\dot Q(0)=0 .
+\end{equation*}
+\item \emph{Transformando:} $(s^2\Qb-sQ(0)-\dot Q(0))+6(s\Qb-Q(0))+9\Qb=\dfrac14\,\dfrac{s}{s^2+1}$, luego
+\begin{equation*}
+\Qb(s)=\frac{s}{4(s^2+1)(s^2+6s+9)}=\frac{s}{4(s^2+1)(s+3)^2}.
+\end{equation*}
+\item \emph{Fracciones simples:} $\Qb(s)=\dfrac{1}{200}\Big[\dfrac{4s}{s^2+1}+\dfrac{3}{s^2+1}-\dfrac{4}{s+3}-\dfrac{15}{(s+3)^2}\Big]$.
+\item \emph{Invirtiendo} término a término:
+\begin{equation*}
+\res{Q(t)=\frac{1}{200}\Big(4\cos t+3\sen t-4\e^{-3t}-15t\,\e^{-3t}\Big)}
+\end{equation*}
+\item \emph{Corriente,} $I=\dot Q$:
+\begin{equation*}
+\begin{aligned}I(t)&=\frac{1}{200}\Big(-4\sen t+3\cos t+12\e^{-3t}-15\e^{-3t}+45t\,\e^{-3t}\Big)\\&=\frac{1}{200}\Big(-4\sen t+3\cos t-3\e^{-3t}+45t\,\e^{-3t}\Big).\end{aligned}
+\end{equation*}
+\end{pasos}
+El transitorio ($\e^{-3t}$, $t\e^{-3t}$: raíz doble $s=-3$, amortiguamiento crítico) se extingue y queda el régimen
+estacionario $\frac{1}{200}(4\cos t+3\sen t)=\frac1{40}\cos(t-\varphi)$, $\tan\varphi=\frac34$ (figura~\ref{fig:rlc}).
+\end{resolucion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=12.6cm,height=5.2cm,xmin=0,xmax=15.2,ymin=-0.032,ymax=0.032,
+  xtick={0,5,10,15},ytick={-0.025,0,0.025},yticklabels={$-\frac1{40}$,$0$,$\frac1{40}$},xlabel={$t$},samples=400,
+  scaled y ticks=false]
+\addplot[rulec,line width=0.4pt,samples=2,domain=0:15.2] {0};
+\addplot[muted,dashed,domain=0:15.2] {(4*cos(deg(x))+3*sin(deg(x)))/200};
+\addplot[c0,line width=1.1pt,domain=0:15.2] {(4*cos(deg(x))+3*sin(deg(x))-4*exp(-3*x)-15*x*exp(-3*x))/200};
+\addplot[c4,line width=0.9pt,domain=0:15.2] {(-4*sin(deg(x))+3*cos(deg(x))-3*exp(-3*x)+45*x*exp(-3*x))/200};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{carga $Q(t)$ [C]}\qquad\leyenda{c4}{corriente $I(t)$ [A]}\qquad\leyendad{muted}{régimen estacionario de $Q$}}
+\caption{Problema~\ref{prob:5}. Tras un transitorio de duración $\sim1$\,s, $Q$ e $I$ oscilan con la frecuencia de la
+fuente, con amplitud $\frac1{40}$; $I$ va adelantada $\frac\pi2$ respecto de $Q$.}
+\label{fig:rlc}
+\end{figure}
+
+\begin{problema}[ecuaciones integrales de convolución]\label{prob:6}
+Resolver (a) $\sen t-t=\displaystyle\int_0^t(t-u)^2f(u)\,\dd u$; (b) $f(t)=1+\displaystyle\int_0^tf(u)\cos(t-u)\,\dd u$.
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{(a)} Con $g(t)=t^2\Rightarrow\gb=\frac{2}{s^3}$, la ecuación es $\sen t-t=(g*f)(t)$. Transformando:
+\begin{equation*}
+\frac{1}{s^2+1}-\frac{1}{s^2}=\fb(s)\,\gb(s)=\frac{2}{s^3}\fb(s)
+\ \Longrightarrow\ \fb(s)=\frac{s^3}{2}\cdot\frac{-1}{s^2(s^2+1)}=-\frac12\,\frac{s}{s^2+1}.
+\end{equation*}
+\item Invirtiendo:\quad $\res{f(t)=-\frac12\cos t}$
+\item \emph{(b)} Con $g(t)=\cos t\Rightarrow\gb=\frac{s}{s^2+1}$, la ecuación es $f=1+(f*g)$. Transformando:
+\begin{equation*}
+\fb=\frac1s+\fb\,\frac{s}{s^2+1}\ \Longrightarrow\ \fb\Big(1-\frac{s}{s^2+1}\Big)=\frac1s\ \Longrightarrow\ \fb(s)=\frac{s^2+1}{s\,(s^2-s+1)}.
+\end{equation*}
+\item \emph{Fracciones simples:} $\fb(s)=\dfrac1s+\dfrac{1}{s^2-s+1}=\dfrac1s+\dfrac{1}{(s-\frac12)^2+\frac34}$ (se comprueba
+sumando: $\frac{s^2-s+1+s}{s(s^2-s+1)}$).
+\item \emph{Fila 10} con $a=\frac12$, $b=\frac{\sqrt3}2$:\quad
+$\res{f(t)=1+\frac{2}{\sqrt3}\,\e^{t/2}\sen\frac{\sqrt3}{2}t}$
+\end{pasos}
+\end{resolucion}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=1pt]
+\item Apuntes de teoría de la asignatura: \emph{Capítulo VII. Transformada de Laplace}, pp.~221--244.
+\item Apuntes manuscritos de clase, tema 7.
+\item K.~F.~Riley, M.~P.~Hobson, S.~J.~Bence. \emph{Mathematical Methods for Physics and Engineering}. Cambridge University Press, 2008, cap.~13.
+\item W.~S.~Weiglhofer, K.~A.~Lindsay. \emph{Ordinary Differential Equations and Applications}. Albion Publishing, 1999.
+\item W.~E.~Boyce, R.~C.~DiPrima. \emph{Elementary Differential Equations and Boundary Value Problems}. 11.ª ed. Wiley, 2017, cap.~6.
+\end{enumerate}}
+
+\end{document}
