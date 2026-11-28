@@ -15,6 +15,7 @@
 \newcommand\Qb{\bar Q}
 \newcommand\Ub{\bar U}
 \newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\fila{\rule[-2.4ex]{0pt}{6.4ex}}
 \newcommand\mat[1]{\begin{pmatrix}#1\end{pmatrix}}
 \newcommand\smat[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
 \newcommand\leyenda[2]{\textcolor{#1}{\rule[2.2pt]{11pt}{1.1pt}}\ #2}
@@ -246,22 +247,22 @@ Por linealidad, $\Lap{\cos at}=\Re z$ y $\Lap{\sen at}=\Im z$:
 \centering
 \caption{Transformadas de funciones sencillas (figura VII.1 de los apuntes de teoría).}
 \label{tab:basicas}
-\renewcommand\arraystretch{1.55}
+\renewcommand\arraystretch{1.0}
 \begin{tabular}{@{}r l l l@{}}
 \toprule
 & \textcolor{acc}{$f(t)=\Lapi{\fb(s)}$} & \textcolor{acc}{$\fb(s)=\Lap{f(t)}$} & \textcolor{acc}{validez}\\
 \midrule
-1 & $1$ & $\dfrac1s$ & $s>0$\\
-2 & $\e^{at}$ & $\dfrac1{s-a}$ & $s>a$\\
-3 & $t^n$ ($n\in\N$) & $\dfrac{n!}{s^{n+1}}$ & $s>0$\\
-4 & $t^p$ ($p>-1$) & $\dfrac{\Gamma(p+1)}{s^{p+1}}$ & $s>0$\\
-5 & $\cos at$ & $\dfrac{s}{s^2+a^2}$ & $s>0$\\
-6 & $\sen at$ & $\dfrac{a}{s^2+a^2}$ & $s>0$\\
-7 & $\cosh at$ & $\dfrac{s}{s^2-a^2}$ & $s>\abs a$\\
-8 & $\senh at$ & $\dfrac{a}{s^2-a^2}$ & $s>\abs a$\\
-9 & $\e^{at}\cos bt$ & $\dfrac{s-a}{(s-a)^2+b^2}$ & $s>a$\\
-10 & $\e^{at}\sen bt$ & $\dfrac{b}{(s-a)^2+b^2}$ & $s>a$\\
-11 & $t^n\e^{at}$ ($n\in\N$) & $\dfrac{n!}{(s-a)^{n+1}}$ & $s>a$\\
+1 & $1$ & $\dfrac1s$ & $s>0$\fila\\
+2 & $\e^{at}$ & $\dfrac1{s-a}$ & $s>a$\fila\\
+3 & $t^n$ ($n\in\N$) & $\dfrac{n!}{s^{n+1}}$ & $s>0$\fila\\
+4 & $t^p$ ($p>-1$) & $\dfrac{\Gamma(p+1)}{s^{p+1}}$ & $s>0$\fila\\
+5 & $\cos at$ & $\dfrac{s}{s^2+a^2}$ & $s>0$\fila\\
+6 & $\sen at$ & $\dfrac{a}{s^2+a^2}$ & $s>0$\fila\\
+7 & $\cosh at$ & $\dfrac{s}{s^2-a^2}$ & $s>\abs a$\fila\\
+8 & $\senh at$ & $\dfrac{a}{s^2-a^2}$ & $s>\abs a$\fila\\
+9 & $\e^{at}\cos bt$ & $\dfrac{s-a}{(s-a)^2+b^2}$ & $s>a$\fila\\
+10 & $\e^{at}\sen bt$ & $\dfrac{b}{(s-a)^2+b^2}$ & $s>a$\fila\\
+11 & $t^n\e^{at}$ ($n\in\N$) & $\dfrac{n!}{(s-a)^{n+1}}$ & $s>a$\fila\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -702,19 +703,19 @@ el impulso comunica velocidad instantáneamente (como la función de Green causa
 \centering
 \caption{Propiedades operativas (figura VII.3 de los apuntes de teoría).}
 \label{tab:propiedades}
-\renewcommand\arraystretch{1.55}
+\renewcommand\arraystretch{1.0}
 \begin{tabular}{@{}l l l@{}}
 \toprule
 \textcolor{acc}{$f(t)$} & \textcolor{acc}{$\fb(s)$} & \textcolor{acc}{nota}\\
 \midrule
-$H(t-a)$ & $\dfrac{\e^{-as}}{s}$ & $s>0$\\
-$H(t-a)\,f(t-a)$ & $\e^{-as}\fb(s)$ & retraso en $t$\\
-$\e^{at}f(t)$ & $\fb(s-a)$ & desplazamiento en $s$\\
-$f(at)$ & $\dfrac1a\,\fb\big(\frac sa\big)$ & $a>0$\\
-$\displaystyle\int_0^tf(t-w)\,g(w)\,\dd w$ & $\fb(s)\,\gb(s)$ & convolución\\
-$\delta(t-a)$ & $\e^{-as}$ & impulso\\
-$f^{(n)}(t)$ & $s^n\fb(s)-\displaystyle\sum_{j=0}^{n-1}s^{\,n-j-1}f^{(j)}(0)$ & derivada\\
-$(-t)^nf(t)$ & $\fb^{(n)}(s)$ & dualidad\\
+$H(t-a)$ & $\dfrac{\e^{-as}}{s}$ & $s>0$\fila\\
+$H(t-a)\,f(t-a)$ & $\e^{-as}\fb(s)$ & retraso en $t$\fila\\
+$\e^{at}f(t)$ & $\fb(s-a)$ & desplazamiento en $s$\fila\\
+$f(at)$ & $\dfrac1a\,\fb\big(\frac sa\big)$ & $a>0$\fila\\
+$\displaystyle\int_0^tf(t-w)\,g(w)\,\dd w$ & $\fb(s)\,\gb(s)$ & convolución\fila\\
+$\delta(t-a)$ & $\e^{-as}$ & impulso\fila\\
+$f^{(n)}(t)$ & $s^n\fb(s)-\displaystyle\sum_{j=0}^{n-1}s^{\,n-j-1}f^{(j)}(0)$ & derivada\fila\\
+$(-t)^nf(t)$ & $\fb^{(n)}(s)$ & dualidad\fila\\
 \bottomrule
 \end{tabular}
 \end{table}
