@@ -1,0 +1,44 @@
+% ==========================================================
+\section{Resumen operativo}\label{sec:resumen}
+% ==========================================================
+
+\begin{metodo}{Cómo resolver un circuito en el examen}
+\begin{enumerate}
+  \item \emph{Identificar el tipo:} pasivo $RC$ (divisor de impedancias), AO con realimentación negativa (reglas R1--R2) u oscilador (Barkhausen o comparador).
+  \item \emph{Pasar a $s$:} $Z_R=R$, $Z_C=1/(sC)$; asociar en serie y en paralelo \eqref{eq:zrc}.
+  \item \emph{Plantear:} divisor, Thévenin o KCL por nudos; con AO, los cuatro pasos (tierra virtual, $i_\pm=0$).
+  \item \emph{Normalizar} $H(s)$: término independiente $1$ en cada factor, para leer $K$, $\tau$, $\omega_0$, $Q$.
+  \item \emph{Módulo y fase:} $\abs{H(\iu\omega)}$ como cociente de módulos, $\arg H$ como diferencia de argumentos ($K<0$ suma $180^\circ$).
+  \item \emph{$\wc$:} $\abs H^2=\abs H_{\max}^2/2$.
+  \item \emph{Bode:} meseta, cortes y pendientes de $\pm20\dB$/década por polo o cero.
+  \item \emph{Comprobar límites:} $\omega\to0$ ($C$ abierto) y $\omega\to\infty$ ($C$ cortocircuito); y $\abs{\vout}<\Vsat$.
+\end{enumerate}
+\end{metodo}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Resultados del tema.}
+  \label{tab:resumen}
+  \renewcommand{\arraystretch}{2.5}
+  \begin{tabular}{@{}l l r@{}}
+    \toprule
+    {\color{acc}Circuito} & {\color{acc}Resultado} & \\
+    \midrule
+    {\color{sky}Divisor} & $v_2=\dfrac{R_2}{R_1+R_2}\,v$; \ $Z_{R\Vert C}=\dfrac{R}{1+sRC}$ & \eqref{eq:divisor}, \eqref{eq:zrc}\\
+    {\color{sky}$RC$ en el tiempo} & $x(t)=x_\infty+(x_0-x_\infty)\e^{-t/\tau}$, \ $\tau=\Rth C$ & \eqref{eq:tresdatos}\\
+    {\color{sky}Paso bajo / alto $RC$} & $\dfrac{1}{1+sRC}$, \ $\dfrac{sRC}{1+sRC}$; \ $\wc=\dfrac1{RC}$ & \eqref{eq:pb}, \eqref{eq:pa}\\
+    {\color{sky}$R_1$ -- $R_2\Vert C$} & $\dfrac{K}{1+s\tau}$, \ $K=\dfrac{R_2}{R_1+R_2}$, \ $\tau=(R_1\Vert R_2)C$ & \eqref{eq:divrc}\\
+    {\color{sky}Efecto de carga} & $\dfrac{v_o}{v_s}=\dfrac{\Rin}{\Rin+R_s}A_{vo}\dfrac{R_L}{R_L+\Rout}$ & prop.~\ref{prop:carga}\\
+    {\color{sky}Inversor / no inversor} & $-\dfrac{R_2}{R_1}$ \ ($Z_{\mathrm{in}}=R_1$); \ $1+\dfrac{R_2}{R_1}$ \ ($Z_{\mathrm{in}}\to\infty$) & \eqref{eq:inversor}, \eqref{eq:noinversor}\\
+    {\color{sky}Sumador / diferencial} & $-R_f\sum\dfrac{v_k}{R_k}$; \ $\dfrac{R_2}{R_1}(v_2-v_1)$ & \eqref{eq:sumador}\\
+    {\color{sky}Inversor generalizado} & $H=-\dfrac{Z_2}{Z_1}$; \ integrador $-\dfrac{1}{sRC}$ & \eqref{eq:generalizado}\\
+    {\color{sky}Paso bajo activo} & $-\dfrac{R_F}{R}\dfrac{1}{1+sR_FC}$, \ $f_c=\dfrac{1}{2\pi R_FC}$ & \eqref{eq:pasobajo}\\
+    {\color{sky}Sallen--Key} & $\omega_0=\dfrac{1}{\sqrt{R_1R_2C_1C_2}}$, \ $T(0)=K$; \ iguales: $Q=\dfrac1{3-K}$ & \eqref{eq:skparam}\\
+    {\color{sky}Segundo orden} & $\abs T=\dfrac{K}{\sqrt{(1-u^2)^2+u^2/Q^2}}$; \ pico si $Q>\tfrac1{\sqrt2}$ & \eqref{eq:modsk}\\
+    {\color{sky}Wien} & $f_0=\dfrac1{2\pi RC}$, \ $R_4=2R_3$ & pr.~\ref{pr:wien}\\
+    {\color{sky}Relajación} & $T=2RC\ln\dfrac{1+\beta}{1-\beta}$, \ $\beta=\dfrac{R_1}{R_1+R_2}$ & \eqref{eq:relajacion}\\
+    {\color{sky}D/A de $N$ bits} & $v_o=-\Vref D$, \ LSB $=\Vref/2^N$ & pr.~\ref{pr:dac}\\
+    {\color{sky}Límites del AO} & $f_{3\mathrm{dB}}=\dfrac{f_t}{1+R_2/R_1}$; \ $2\pi fV_p\le\mathrm{SR}$ & prop.~\ref{prop:gbw}\\
+    \bottomrule
+  \end{tabular}
+\end{table}

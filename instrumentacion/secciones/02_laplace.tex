@@ -1,0 +1,105 @@
+% ==========================================================
+\section{Señales, impedancia y función de transferencia}\label{sec:laplace}
+% ==========================================================
+
+\subsection{Valores de una señal y decibelios}
+
+\begin{definicion}[Valores de una señal periódica]
+Para $y(t)$ de periodo $T=1/f$ y pulsación $\omega=2\pi f$:
+\begin{equation}
+  y_p=\max_t\abs{y},\quad y_{pp}=\max_t y-\min_t y,\quad
+  y_m=\frac1T\int_0^T y\,\dd t,\quad
+  y_{\mathrm{rms}}=\sqrt{\frac1T\int_0^T y^2\,\dd t}.
+\end{equation}
+Sinusoide: $y_{\mathrm{rms}}=y_p/\sqrt2$. Cuadrada: $y_p$. Triangular: $y_p/\sqrt3$. Con media nula y simetría, $y_{pp}=2y_p$.
+\end{definicion}
+
+\begin{definicion}[Ganancias en decibelios]
+\begin{equation}
+  A_V(\mathrm{dB})=20\log_{10}\abs{A_V},\qquad A_W(\mathrm{dB})=10\log_{10}A_W .
+\end{equation}
+Valores que hay que saber: $\abs{A}=10\mapsto20\dB$, $100\mapsto40\dB$, $2\mapsto6.02\dB$, $1\mapsto0\dB$, $1/\sqrt2\mapsto-3.01\dB$, $1/2\mapsto-6.02\dB$.
+\end{definicion}
+
+\subsection{Régimen sinusoidal e impedancia}
+
+En un circuito lineal excitado con $\cos\omega t$, en régimen permanente todo oscila a la misma $\omega$; cada magnitud queda fijada por amplitud y fase, que guardamos en un complejo, el \emph{fasor}:
+\begin{equation}
+  v(t)=V_p\cos(\omega t+\varphi)=\operatorname{Re}\bigl\{\mathbf V\e^{\iu\omega t}\bigr\},\qquad
+  \mathbf V=V_p\e^{\iu\varphi},\qquad
+  \dv{}{t}\e^{\iu\omega t}=\iu\omega\,\e^{\iu\omega t}.
+\end{equation}
+Derivar equivale a multiplicar por $\iu\omega$ (en electrónica, $\iu^2=-1$, para no confundir con la corriente).
+
+\begin{proposicion}[Impedancias elementales]
+Con $Z\defeq\mathbf V/\mathbf I$,
+\begin{equation}
+  Z_R=R,\qquad Z_C=\frac{1}{\iu\omega C},\qquad Z_L=\iu\omega L,
+  \label{eq:impedancias}
+\end{equation}
+y se asocian como resistencias. En particular,
+\begin{equation}
+  Z_{R\paralelo C}=\frac{R\cdot\frac1{\iu\omega C}}{R+\frac1{\iu\omega C}}=\frac{R}{1+\iu\omega RC},\qquad
+  Z_{R+C}=R+\frac1{\iu\omega C}=\frac{1+\iu\omega RC}{\iu\omega C}.
+  \label{eq:zrc}
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+Sustituimos $v=\operatorname{Re}\{\mathbf V\e^{\iu\omega t}\}$ en \eqref{eq:elementos}: $i=C\dot v\Rightarrow\mathbf I=\iu\omega C\,\mathbf V$, y $v=L\,\dot\imath\Rightarrow\mathbf V=\iu\omega L\,\mathbf I$. Kirchhoff es lineal, luego vale para fasores.
+\end{demostracion}
+
+\begin{fisica}[límites del condensador]
+$\abs{Z_C}=1/(\omega C)$: en continua ($\omega\to0$) el condensador es un \emph{circuito abierto}; a alta frecuencia ($\omega\to\infty$), un \emph{cortocircuito}. Casi todos los límites de los problemas se comprueban con esta frase.
+\end{fisica}
+
+\subsection{Transformada de Laplace y función de transferencia}
+
+\begin{definicion}[Transformada de Laplace]
+\begin{equation}
+  F(s)=\mathcal L\{f\}(s)=\int_0^\infty f(t)\,\e^{-st}\,\dd t,\qquad s=\sigma+\iu\omega\in\C .
+\end{equation}
+\end{definicion}
+
+\begin{proposicion}[Propiedades que usamos]
+\begin{equation}
+  \mathcal L\{af+bg\}=aF+bG,\qquad
+  \mathcal L\Bigl\{\dv{f}{t}\Bigr\}=sF(s)-f(0),\qquad
+  \mathcal L\Bigl\{\int_0^t f\Bigr\}=\frac{F(s)}{s}.
+  \label{eq:laplace}
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+Linealidad de la integral. Por partes: $\int_0^\infty f'\e^{-st}\dd t=\bigl[f\e^{-st}\bigr]_0^\infty+s\int_0^\infty f\e^{-st}\dd t=sF-f(0)$. Si $g=\int_0^tf$, entonces $g'=f$ y $g(0)=0$, luego $F=sG$.
+\end{demostracion}
+
+Con condiciones iniciales nulas, derivar es multiplicar por $s$: $i=C\dot v\Rightarrow I=sC\,V$. Así
+\begin{equation}
+  Z_R(s)=R,\qquad Z_C(s)=\frac1{sC},\qquad Z_L(s)=sL,
+  \label{eq:zs}
+\end{equation}
+y \emph{un circuito con condensadores se resuelve en $s$ exactamente igual que uno resistivo}.
+
+\begin{definicion}[Función de transferencia]
+Para un circuito lineal con condiciones iniciales nulas,
+\begin{equation}
+  H(s)=\frac{\Vout(s)}{\Vin(s)}=\frac{N(s)}{D(s)} .
+\end{equation}
+Las raíces de $N$ son los \emph{ceros} y las de $D$, los \emph{polos}. $H(\iu\omega)$ es la \emph{respuesta en frecuencia}.
+\end{definicion}
+
+\begin{proposicion}[Respuesta a una sinusoide]
+Si los polos de $H$ tienen $\operatorname{Re}p<0$ y $\vin=V_p\cos\omega t$, en régimen permanente
+\begin{equation}
+  \res{\vout(t)=\abs{H(\iu\omega)}\,V_p\cos\bigl(\omega t+\arg H(\iu\omega)\bigr)}
+  \label{eq:sinusoide}
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+$\e^{\iu\omega t}$ es autofunción de todo sistema lineal e invariante: la respuesta forzada a $\e^{\iu\omega t}$ es $H(\iu\omega)\e^{\iu\omega t}$, y los términos libres $\propto\e^{pt}$ decaen. Tomamos la parte real.
+\end{demostracion}
+
+\begin{observacion}[conexión con las EDO]
+$H=N/D$ codifica la EDO lineal que liga $\vout$ y $\vin$: $D(\tfrac{\dd}{\dd t})\vout=N(\tfrac{\dd}{\dd t})\vin$. $D(s)$ es su \emph{polinomio característico}: los polos son las raíces características y $\operatorname{Re}p<0$ es la condición de que la solución homogénea (el transitorio) se amortigüe. Lo usaremos en los osciladores (sección~\ref{sec:osciladores}).
+\end{observacion}
+
+Lo que mide el osciloscopio para una sinusoide de frecuencia $f$ es, por tanto, $\abs{A_V}=\abs{H(\iu2\pi f)}$ (cociente de amplitudes o de valores pico a pico) y el desfase entre canales, $\arg H(\iu2\pi f)$.

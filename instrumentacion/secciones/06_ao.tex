@@ -1,0 +1,103 @@
+% ==========================================================
+\section{El amplificador operacional}\label{sec:ao}
+% ==========================================================
+
+\begin{definicion}[Amplificador operacional]
+Amplificador de tensión con dos entradas, inversora ($-$) y no inversora ($+$), y salida referida a tierra:
+\begin{equation}
+  \vout=A\,(v_+-v_-),\qquad -\Vsat\le\vout\le\Vsat,
+  \label{eq:ao}
+\end{equation}
+con $A$ la \emph{ganancia en lazo abierto}. Se alimenta con $\pm V_{CC}$ ($\pm\SI{10}{V}$ en el laboratorio) y satura en $\Vsat\simeq V_{CC}-\SI{1}{V}$. En el $\mu$A741: patillas $2\,(-)$, $3\,(+)$, $6$ (salida), $7\,(+V_{CC})$, $4\,(-V_{EE})$.
+\end{definicion}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.42\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) node[op amp, fill=boxbg] (A) {};
+      \draw (A.-) -- ++(-0.6,0) node[left] {$v_-$};
+      \draw (A.+) -- ++(-0.6,0) node[left] {$v_+$};
+      \draw (A.out) -- ++(0.6,0) node[right] {$\vout$};
+      \draw (A.up) -- ++(0,0.45) node[above,font=\small,text=muted] {$+V_{CC}$};
+      \draw (A.down) -- ++(0,-0.45) node[below,font=\small,text=muted] {$-V_{EE}$};
+    \end{circuitikz}
+  \end{minipage}\hfill
+  \begin{minipage}{0.54\linewidth}\centering
+    \begin{tikzpicture}[x=0.85cm,y=1.05cm]
+      \draw[muted,line width=0.5pt,-{Stealth[length=4pt]}] (-3.1,0) -- (3.3,0) node[right,font=\small,text=fg] {$v_+-v_-$};
+      \draw[muted,line width=0.5pt,-{Stealth[length=4pt]}] (0,-1.45) -- (0,1.55) node[above,font=\small,text=fg] {$\vout$};
+      \draw[muted,dotted,line width=0.5pt] (1,0) -- (1,1);
+      \draw[muted,dotted,line width=0.5pt] (-1,0) -- (-1,-1);
+      \draw[gold,line width=1pt] (-3,-1) -- (-1,-1) -- (1,1) -- (3,1);
+      \node[font=\scriptsize,text=gold,anchor=south] at (2.1,1.02) {$\Vsat$};
+      \node[font=\scriptsize,text=gold,anchor=north] at (-2.1,-1.02) {$-\Vsat$};
+      \node[font=\scriptsize,text=muted,anchor=north] at (1,-0.04) {$\Vsat/A$};
+      \node[font=\scriptsize,text=muted,anchor=south] at (-1,0.04) {$-\Vsat/A$};
+      \node[font=\scriptsize,text=gold,anchor=east] at (-0.15,0.75) {pendiente $A$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Izquierda: símbolo del AO (la alimentación se omite en los esquemas, pero siempre está). Derecha: característica en lazo abierto; la zona lineal mide $2\Vsat/A\sim\SI{0.1}{mV}$, de modo que sin realimentación el AO es un comparador.}
+  \label{fig:ao}
+\end{figure}
+
+\begin{definicion}[AO ideal]
+\begin{equation}
+  \Rin\to\infty,\qquad \Rout\to0,\qquad A\to\infty\ \ (\text{independiente de la frecuencia}).
+\end{equation}
+\end{definicion}
+
+\begin{proposicion}[Reglas del AO ideal]\label{prop:reglas}
+Si el AO ideal trabaja en zona lineal gracias a una \emph{realimentación negativa} (una red que lleva parte de la salida a la entrada $-$):
+\begin{align}
+  \text{(R1)}\quad & i_+=i_-=0, \label{eq:R1}\\
+  \text{(R2)}\quad & v_+=v_- \quad(\text{cortocircuito virtual}). \label{eq:R2}
+\end{align}
+Además, por $\Rout=0$, $\vout$ no depende de la carga.
+\end{proposicion}
+\begin{demostracion}
+(R1): entre las entradas solo hay $\Rin\to\infty$. (R2): en zona lineal $\abs{\vout}\le\Vsat$ es finita y, por \eqref{eq:ao}, $v_+-v_-=\vout/A\to0$. La realimentación negativa hace estable esa situación: si $\vout$ sube, $v_-$ sube con ella, $v_+-v_-$ baja y $\vout$ se corrige.
+\end{demostracion}
+
+\begin{observacion}[tierra virtual]
+Si $v_+=0$, (R2) da $v_-=0$: la entrada inversora está a potencial de tierra sin estar conectada a ella, y por (R1) no absorbe corriente. Las reglas dejan de valer si el AO satura ($\abs{\vout}=\Vsat$) o si la realimentación es positiva (osciladores de relajación, sección~\ref{sec:relajacion}).
+\end{observacion}
+
+\begin{metodo}{Análisis de un circuito con AO ideal (cuatro pasos)}
+\begin{enumerate}
+  \item Obtenemos $v_+$ del circuito conectado a la entrada $+$ (por R1, sin carga sobre él).
+  \item Imponemos $v_-=v_+$ (R2).
+  \item Escribimos KCL en el nudo inversor con $i_-=0$ (R1), con impedancias $Z(s)$ si hay condensadores.
+  \item Despejamos $\vout$ y comprobamos que $\abs{\vout}<\Vsat$ (si no, el resultado no vale).
+\end{enumerate}
+\end{metodo}
+
+\subsection{Límites del modelo ideal}
+
+\begin{proposicion}[Ganancia real y producto ganancia--ancho de banda]\label{prop:gbw}
+La ganancia en lazo abierto tiene un polo dominante a frecuencia muy baja, $f_b\approx\SI{5}{Hz}$:
+\begin{equation}
+  A(s)=\frac{A_0}{1+s/\omega_b},\qquad \abs{A}\simeq\frac{A_0\omega_b}{\omega}=\frac{\omega_t}{\omega}\ \ (\omega\gg\omega_b),\qquad f_t=A_0f_b\approx\SI{1}{MHz}.
+\end{equation}
+Con ella, inversor y no inversor son redes de un polo con
+\begin{equation}
+  \res{f_{3\mathrm{dB}}=\frac{f_t}{1+R_2/R_1}}
+  \qquad\Longrightarrow\qquad \abs{A_V}\cdot f_{3\mathrm{dB}}\approx f_t :
+\end{equation}
+se intercambian ganancia y ancho de banda.
+\end{proposicion}
+\begin{demostracion}
+Con $i_-=0$, el nudo inversor es un divisor entre salida y entrada. En el no inversor, $v_-=\beta\vout$ con $\beta=R_1/(R_1+R_2)$ y $\vout=A(\vin-\beta\vout)$, luego
+$\dfrac{\vout}{\vin}=\dfrac{A}{1+A\beta}=\dfrac{1/\beta}{1+1/(A\beta)}$. Con $A=\omega_t/s$ el denominador es $1+s/(\beta\omega_t)$: un polo en $\beta\omega_t=\omega_t/(1+R_2/R_1)$. El inversor tiene el mismo denominador.
+\end{demostracion}
+
+\begin{observacion}[velocidad de subida]
+La salida no puede variar más rápido que el \emph{slew rate}: $\abs{\dd\vout/\dd t}\le\mathrm{SR}$ ($\SI{0.5}{V/\mu s}$ en el 741). Una sinusoide $V_p\sin\omega t$ tiene pendiente máxima $\omega V_p$; para no deformarse en triángulo,
+\begin{equation}
+  2\pi f\,V_p\le\mathrm{SR}.
+\end{equation}
+\end{observacion}
+
+\begin{ejemplo}[741 con $\abs{A_V}=10$]
+$f_{3\mathrm{dB}}=\SI{1}{MHz}/11\approx\SI{91}{kHz}$. Con $V_p=\SI{5}{V}$ a la salida, el slew rate limita a $f\le\SI{0.5e6}{}/(2\pi\cdot5)\approx\SI{16}{kHz}$: en la práctica esta limitación llega antes que la del ancho de banda.
+\end{ejemplo}

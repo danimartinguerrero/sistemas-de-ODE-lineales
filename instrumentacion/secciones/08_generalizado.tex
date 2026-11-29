@@ -1,0 +1,202 @@
+% ==========================================================
+\section{Inversor generalizado: integrador y filtros de primer orden}\label{sec:generalizado}
+% ==========================================================
+
+Si sustituimos las resistencias del inversor por impedancias, la misma deducción da una ganancia que depende de la frecuencia: el circuito pasa a ser un \emph{filtro}, y en el tiempo integra o deriva.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.47\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) node[op amp, fill=boxbg] (A) {};
+      \draw (A.-) -- ++(-0.5,0) coordinate (n);
+      \draw ($(n)+(-2.3,0)$) node[left,nv] {$\Vin$} to[generic, l=$Z_1$, i_>=$I_1$, o-*] (n) -- (A.-);
+      \draw (A.out) -- ++(0.3,0) coordinate (o);
+      \draw (n) -- ++(0,1.3) coordinate (t) to[generic, l=$Z_2$, i_>=$I_2$] (t -| o) -- (o);
+      \draw (o) to[short, *-o] ++(0.5,0) node[right,nv] {$\Vout$};
+      \draw (A.+) -- ++(-0.5,0) -- ++(0,-0.35) node[ground] {};
+    \end{circuitikz}\\[2pt]
+    {\small\color{muted}(a) $Z_1$, $Z_2$ arbitrarias}
+  \end{minipage}\hfill
+  \begin{minipage}{0.5\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) node[op amp, fill=boxbg] (A) {};
+      \draw (A.-) -- ++(-0.5,0) coordinate (n);
+      \draw ($(n)+(-2.3,0)$) node[left,nv] {$\Vin$} to[R, l=$R$, o-*] (n) -- (A.-);
+      \draw (A.out) -- ++(0.3,0) coordinate (o);
+      \draw (n) -- ++(0,1.15) coordinate (c) to[C, l=$C$, *-*] (c -| o) -- (o);
+      \draw (c) -- ++(0,1.05) coordinate (r) to[R, l=$R_F$] (r -| o) -- ($(c -| o)$);
+      \draw (o) to[short, *-o] ++(0.5,0) node[right,nv] {$\Vout$};
+      \draw (A.+) -- ++(-0.5,0) -- ++(0,-0.35) node[ground] {};
+    \end{circuitikz}\\[2pt]
+    {\small\color{muted}(b) $Z_1=R$, $Z_2=R_F\Vert C$ (figura 5a del guion)}
+  \end{minipage}
+  \caption{(a) Amplificador inversor generalizado. (b) Integrador con pérdidas: filtro paso bajo activo; con $R_F\to\infty$, integrador ideal.}
+  \label{fig:generalizado}
+\end{figure}
+
+\begin{problema}[inversor generalizado · PreLab 3a]\label{pr:generalizado}
+Obtener la ganancia del circuito de la figura~\ref{fig:generalizado}\,(a) con $Z_1(s)$ y $Z_2(s)$ arbitrarias.
+\end{problema}
+\resolucion
+Trabajamos en $s$ con condiciones iniciales nulas: cada elemento cumple $V=Z(s)I$ y Kirchhoff, (R1) y (R2) se mantienen por linealidad.
+\begin{enumerate}
+  \item \emph{Tierra virtual:} $V_-=V_+=0$.
+  \item \emph{Ohm en $Z_1$ y KCL} ($I_-=0$): $I_2=I_1=\Vin/Z_1$.
+  \item \emph{Ohm en $Z_2$:} $\Vout=V_--Z_2I_2=-\dfrac{Z_2}{Z_1}\Vin$.
+\end{enumerate}
+\begin{equation}
+  \res{H(s)=\frac{\Vout(s)}{\Vin(s)}=-\frac{Z_2(s)}{Z_1(s)}},\qquad A_V(\iu\omega)=-\frac{Z_2(\iu\omega)}{Z_1(\iu\omega)}
+  \label{eq:generalizado}
+\end{equation}
+Con $Z_k=R_k$ recuperamos \eqref{eq:inversor}; en cuanto aparece un condensador, $Z_C=1/(\iu\omega C)$ introduce la dependencia con la frecuencia.
+
+\subsection{Integrador y derivador}
+
+\begin{corolario}[Integrador]\label{cor:integrador}
+Con $Z_1=R$ y $Z_2=1/(sC)$:
+\begin{equation}
+  H(s)=-\frac{1}{sRC}\qquad\Longleftrightarrow\qquad
+  \res{\vout(t)=-\frac{1}{RC}\int_0^t\vin(t')\,\dd t'+\vout(0)}
+  \label{eq:integrador}
+\end{equation}
+Bode: recta de $-20\dB$/década que corta $0\dB$ en $\omega=1/(RC)$; fase constante $+90^\circ$.
+\end{corolario}
+\begin{demostracion}
+\emph{En $s$:} \eqref{eq:generalizado} y $\mathcal L\{\int\}=F/s$ \eqref{eq:laplace}. \emph{En el tiempo:} por la tierra virtual, $i=\vin/R$ entra en el condensador, cuya placa derecha está a $\vout$: $i=C\,\dv{}{t}(0-\vout)$. Igualando, $\dot v_{\mathrm{out}}=-\vin/(RC)$ e integramos. \emph{Fase:} $-1/(\iu\omega RC)=\iu/(\omega RC)$, un imaginario puro positivo.
+\end{demostracion}
+
+\begin{observacion}[por qué hace falta $R_F$]
+En continua $\abs H\to\infty$: cualquier tensión de \emph{offset} o corriente de polarización se integra y lleva el AO a saturación. Una $R_F$ en paralelo con $C$ fija la ganancia en continua en $R_F/R$: es el circuito de la figura~\ref{fig:generalizado}\,(b).
+\end{observacion}
+
+\begin{corolario}[Derivador]
+Con $Z_1=1/(sC)$ y $Z_2=R$: $H(s)=-sRC$, es decir, $\vout=-RC\,\dot v_{\mathrm{in}}$. Bode: $+20\dB$/década y fase $-90^\circ$; amplifica el ruido de alta frecuencia.
+\end{corolario}
+
+\subsection{Filtro paso bajo activo (integrador con pérdidas)}
+
+\begin{problema}[PreLab 3b · figura 5a del guion]\label{pr:pasobajo}
+En el circuito de la figura~\ref{fig:generalizado}\,(b), obtener $H(s)$ y demostrar que es un filtro paso bajo. ¿Influye la frecuencia en la ganancia? Calcular $\abs{A_V}$ y la fase a varias frecuencias para $R=\SI{1}{k\ohm}$, $R_F=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Impedancias} \eqref{eq:zrc}: $Z_1=R$ y
+  \begin{equation*}
+    Z_2(s)=R_F\paralelo\frac1{sC}=\frac{R_F\cdot\frac{1}{sC}}{R_F+\frac1{sC}}=\frac{R_F}{1+sR_FC}.
+  \end{equation*}
+  \item \emph{Función de transferencia}, sustituyendo en \eqref{eq:generalizado}:
+  \begin{equation}
+    \res{H(s)=-\frac{R_F}{R}\,\frac{1}{1+sR_FC}}
+    \label{eq:pasobajo}
+  \end{equation}
+  Es una red de un polo paso bajo \eqref{eq:pb} con
+  \begin{equation*}
+    K=-\frac{R_F}{R},\qquad \tau=R_FC,\qquad f_c=\frac{1}{2\pi R_FC}.
+  \end{equation*}
+  \item \emph{Módulo y fase} ($s=\iu2\pi f$; el signo $-$ aporta $180^\circ$):
+  \begin{equation}
+    \abs{A_V(f)}=\frac{R_F/R}{\sqrt{1+(f/f_c)^2}},\qquad \arg A_V(f)=180^\circ-\atan\frac{f}{f_c}.
+    \label{eq:pasobajomod}
+  \end{equation}
+  \item \emph{Límites.}
+  \begin{align*}
+    f\ll f_c:&\quad \abs{A_V}\simeq\frac{R_F}{R}\quad(C\ \text{abierto: inversor resistivo}),\\
+    f\gg f_c:&\quad \abs{A_V}\simeq\frac{R_F}{R}\frac{f_c}{f}=\frac{1}{2\pi fRC}\quad(C\ \text{cortocircuita } R_F\text{: integrador, } -20\dB/\text{déc.}).
+  \end{align*}
+  \item \emph{Respuesta a la pregunta:} sí. La ganancia es constante por debajo de $f_c$ y cae como $1/f$ por encima; en $f_c$, $\abs{A_V}=(R_F/R)/\sqrt2$ ($-3\dB$). Corta $0\dB$ en $f_1=1/(2\pi RC)$.
+  \item \emph{Números.} $K=-10$ ($20\dB$), $f_c=\SI{1.59}{kHz}$, $f_1=\SI{15.9}{kHz}$:
+\end{enumerate}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Respuesta del filtro del problema~\ref{pr:pasobajo} según \eqref{eq:pasobajomod}.}
+  \label{tab:pasobajo}
+  \begin{tabular}{@{}r r r r r@{}}
+    \toprule
+    {\color{acc}$f$} & {\color{acc}$f/f_c$} & {\color{acc}$\abs{A_V}$} & {\color{acc}$\abs{A_V}$ (dB)} & {\color{acc}$\arg A_V$}\\
+    \midrule
+    \SI{100}{Hz}  & $0.063$ & $9.98$ & $19.98$ & $176.4^\circ$\\
+    \SI{1}{kHz}   & $0.628$ & $8.47$ & $18.55$ & $147.9^\circ$\\
+    \SI{1.59}{kHz} & $1$    & $7.07$ & $16.99$ & $135.0^\circ$\\
+    \SI{10}{kHz}  & $6.28$  & $1.57$ & $3.93$  & $99.0^\circ$\\
+    \SI{100}{kHz} & $62.8$  & $0.159$ & $-15.96$ & $90.9^\circ$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.9cm},
+        oscuro,width=7.0cm,height=5.0cm,xmode=log,xmin=10,xmax=1e6,
+        xtick={10,100,1000,10000,100000,1000000},
+        xlabel={$f$ (Hz)},x label style={at={(axis description cs:0.5,-0.17)},anchor=north}]
+      \nextgroupplot[ymin=-28,ymax=26,ytick={-20,0,20},
+          ylabel={$\abs{A_V}$ (dB)},y label style={at={(axis description cs:-0.2,0.5)},anchor=south}]
+        \addplot[muted,dashed,line width=0.5pt] coordinates {(10,20) (1591.5,20) (1e6,-36)};
+        \addplot[muted,dotted,line width=0.4pt] coordinates {(10,0) (1e6,0)};
+        \addplot[acc,domain=10:1e6,samples=160] {20-10*log10(1+(x/1591.5)^2)};
+        \fill[gold] (axis cs:1591.5,16.99) circle (1.7pt);
+        \fill[gold] (axis cs:15915,-0.04) circle (1.7pt);
+        \node[font=\scriptsize,text=gold,anchor=north east] at (axis cs:1300,15) {$f_c$};
+        \node[font=\scriptsize,text=gold,anchor=north east] at (axis cs:13000,-1.5) {$f_1$};
+        \node[font=\scriptsize,text=muted,anchor=south west] at (axis cs:20000,6) {$-20\dB$/déc.};
+      \nextgroupplot[ymin=80,ymax=190,ytick={90,135,180},
+          ylabel={$\arg A_V$ (grados)},y label style={at={(axis description cs:-0.2,0.5)},anchor=south}]
+        \addplot[acc,domain=10:1e6,samples=160] {180-atan(x/1591.5)};
+        \fill[gold] (axis cs:1591.5,135) circle (1.7pt);
+        \node[font=\scriptsize,text=gold,anchor=west] at (axis cs:2500,145) {$135^\circ$};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Bode del filtro de la figura~\ref{fig:generalizado}\,(b) con $R=\SI{1}{k\ohm}$, $R_F=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$: meseta de $20\dB$, corte en $f_c=\SI{1.59}{kHz}$, $0\dB$ en $f_1=\SI{15.9}{kHz}$. La fase pasa de $180^\circ$ (inversión) a $90^\circ$.}
+  \label{fig:bodepb}
+\end{figure}
+
+\begin{corolario}[Onda cuadrada a la entrada]\label{cor:cuadrada}
+Si $f\gg f_c$ y $\vin$ es cuadrada de amplitud $V_p$, la salida es triangular con
+\begin{equation}
+  \res{V_{pp,\mathrm{out}}=\frac{V_p}{2fRC}}
+\end{equation}
+\end{corolario}
+\begin{demostracion}
+Por encima de $f_c$ el circuito es el integrador \eqref{eq:integrador}. Durante cada semiperiodo $T/2$, $\vin=\pm V_p$ es constante y $\vout$ es una recta de pendiente $\mp V_p/(RC)$; su variación total es $\dfrac{V_p}{RC}\dfrac T2=\dfrac{V_p}{2fRC}$.
+\end{demostracion}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=1 by 2,vertical sep=0.5cm,xticklabels at=edge bottom},
+        oscuro,axis lines=left,width=10cm,height=2.9cm,xmin=0,xmax=2.15,ymin=-1.35,ymax=1.35,
+        xtick={0,0.5,1,1.5,2},xticklabels={$0$,$T/2$,$T$,$3T/2$,$2T$},ytick=\empty]
+      \nextgroupplot[ylabel={$\vin$},y label style={rotate=-90,anchor=east,at={(axis description cs:-0.02,0.5)}}]
+        \addplot[muted,dotted,line width=0.4pt] coordinates {(0,0) (2.1,0)};
+        \addplot[acc,line width=0.9pt] coordinates {(0,1) (0.5,1) (0.5,-1) (1,-1) (1,1) (1.5,1) (1.5,-1) (2,-1)};
+        \node[font=\scriptsize,text=acc,anchor=west] at (axis cs:2.03,-1) {$\pm V_p$};
+      \nextgroupplot[ylabel={$\vout$},y label style={rotate=-90,anchor=east,at={(axis description cs:-0.02,0.5)}}]
+        \addplot[muted,dotted,line width=0.4pt] coordinates {(0,0) (2.1,0)};
+        \addplot[gold,line width=0.9pt] coordinates {(0,0.9) (0.5,-0.9) (1,0.9) (1.5,-0.9) (2,0.9)};
+        \node[font=\scriptsize,text=gold,anchor=west] at (axis cs:2.03,0) {$\dfrac{V_p}{2fRC}$ pico a pico};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Integración de una onda cuadrada ($f\gg f_c$): cada tramo constante de $\vin$ da una rampa de pendiente $\mp V_p/(RC)$.}
+  \label{fig:cuadrada}
+\end{figure}
+
+\subsection{Otras elecciones de \texorpdfstring{$Z_1$}{Z1} y \texorpdfstring{$Z_2$}{Z2}}
+
+\begin{ejemplo}[paso alto activo]
+$Z_1=R+\dfrac1{sC}=\dfrac{1+sRC}{sC}$ (serie) y $Z_2=R_F$:
+\begin{equation*}
+  H(s)=-\frac{R_F}{Z_1}=-\frac{R_F}{R}\,\frac{sRC}{1+sRC},\qquad \abs{A_V}=\frac{R_F}{R}\frac{f/f_c}{\sqrt{1+(f/f_c)^2}},\qquad f_c=\frac1{2\pi RC}.
+\end{equation*}
+Ganancia $R_F/R$ por encima de $f_c$ ($C$ cortocircuito) y nula en continua ($C$ abierto).
+\end{ejemplo}
+
+\begin{ejemplo}[paso banda]
+$Z_1=R_1+\dfrac1{sC_1}$ y $Z_2=R_2\paralelo\dfrac1{sC_2}$:
+\begin{equation*}
+  H(s)=-\frac{R_2}{1+sR_2C_2}\cdot\frac{sC_1}{1+sR_1C_1}=-\frac{R_2}{R_1}\,\frac{sR_1C_1}{(1+sR_1C_1)(1+sR_2C_2)} .
+\end{equation*}
+Si $R_1C_1\gg R_2C_2$, es un paso alto en $1/(R_1C_1)$ seguido de un paso bajo en $1/(R_2C_2)$, con ganancia $R_2/R_1$ en la banda (compárese con el ejemplo~\ref{ej:pasobanda}).
+\end{ejemplo}

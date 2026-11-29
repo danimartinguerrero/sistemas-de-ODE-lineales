@@ -1,0 +1,118 @@
+% ==========================================================
+\cleardoublepage
+\section{Leyes de Kirchhoff y método de análisis}\label{sec:kirchhoff}
+% ==========================================================
+
+Todo lo que sigue sale de tres ingredientes: la relación tensión--corriente de cada elemento y las dos leyes de Kirchhoff.
+El resto (divisores, Thévenin, impedancias, reglas del AO) son atajos para no escribir siempre las mismas ecuaciones.
+
+\begin{definicion}[Magnitudes y convenio de signos]
+La corriente es $i=\dd q/\dd t$ y la tensión entre dos nudos, $v_{AB}=v_A-v_B$. Tomamos un nudo de referencia (\emph{tierra}, $v=0$) y llamamos \emph{tensión del nudo} $A$ a $v_A$.
+En cada elemento usamos el \emph{convenio pasivo}: la corriente entra por el terminal $+$. Con él, la potencia absorbida es
+\begin{equation}
+  p=v\,i\qquad(p>0:\ \text{absorbe};\ p<0:\ \text{entrega}).
+\end{equation}
+\end{definicion}
+
+\begin{definicion}[Elementos lineales]
+\begin{equation}
+  \text{resistencia: } v=R\,i\ \ \text{(Ohm)},\qquad
+  \text{condensador: } i=C\dv{v}{t},\qquad
+  \text{bobina: } v=L\dv{i}{t}.
+  \label{eq:elementos}
+\end{equation}
+El condensador almacena $E_C=\tfrac12Cv^2$; como la energía no puede saltar, \emph{$v_C(t)$ es continua}. Análogamente, $i_L(t)$ es continua.
+\end{definicion}
+
+\begin{teorema}[Leyes de Kirchhoff]
+\begin{align}
+  \text{(KCL) en cada nudo:}\quad & \sum_k i_k=0 \quad(\text{entrantes} = \text{salientes}),\label{eq:kcl}\\
+  \text{(KVL) en cada malla:}\quad & \sum_k v_k=0 .\label{eq:kvl}
+\end{align}
+\end{teorema}
+\begin{demostracion}
+KCL es la conservación de la carga en un nudo, que no la acumula. KVL dice que la tensión es una diferencia de potencial: al volver al mismo nudo, $\oint \bm E\cdot\dd\bm\ell=0$ (campo cuasiestático).
+\end{demostracion}
+
+\subsection{Asociaciones, divisores y Thévenin}
+
+\begin{proposicion}[Asociaciones]
+\begin{equation}
+  \text{serie: } R=\sum_k R_k,\qquad
+  \text{paralelo: } \frac1R=\sum_k\frac1{R_k},\qquad
+  R_1\paralelo R_2=\frac{R_1R_2}{R_1+R_2}.
+  \label{eq:asoc}
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+En serie circula la misma $i$ y las tensiones se suman (KVL): $v=\sum R_k i$. En paralelo la tensión es común y las corrientes se suman (KCL): $i=\sum v/R_k$.
+\end{demostracion}
+
+\begin{proposicion}[Divisores de tensión y de corriente]
+\begin{equation}
+  v_2=\frac{R_2}{R_1+R_2}\,v,\qquad\qquad
+  i_2=\frac{R_1}{R_1+R_2}\,i .
+  \label{eq:divisor}
+\end{equation}
+El de tensión exige que \emph{no se extraiga corriente} del punto medio.
+\end{proposicion}
+\begin{demostracion}
+\emph{Tensión:} $i=v/(R_1+R_2)$ y $v_2=R_2\,i$. \emph{Corriente:} $v=i\,(R_1\paralelo R_2)$ y $i_2=v/R_2=i\,R_1/(R_1+R_2)$.
+\end{demostracion}
+
+\begin{teorema}[Thévenin y Norton]
+Visto desde dos terminales, todo circuito lineal equivale a una fuente $\vth$ en serie con $\Rth$ (o a $i_N=\vth/\Rth$ en paralelo con $\Rth$), con
+\begin{equation}
+  \vth=v_{\mathrm{abierto}},\qquad \Rth=R_{\text{vista con fuentes anuladas}}
+  \label{eq:thevenin}
+\end{equation}
+(anular: fuente de tensión $\to$ cortocircuito; fuente de corriente $\to$ circuito abierto). Se admite.
+\end{teorema}
+
+\begin{observacion}[superposición]
+Por linealidad, la respuesta a varias fuentes es la suma de las respuestas a cada una con las demás anuladas. Lo usaremos en el amplificador diferencial (problema~\ref{pr:dif}).
+\end{observacion}
+
+\begin{metodo}{Método de nudos}
+\begin{enumerate}
+  \item Elegimos tierra y llamamos $v_1,\dots,v_n$ a las tensiones de los nudos restantes.
+  \item En cada nudo escribimos KCL con las corrientes por Ohm: la que va de $a$ a $b$ por $Z$ es $(v_a-v_b)/Z$.
+  \item Resolvemos el sistema lineal. Con condensadores, $Z_C=1/(sC)$ (sección~\ref{sec:laplace}) y el sistema es algebraico en $s$.
+  \item Comprobamos límites: $\omega\to0$ (condensador abierto) y $\omega\to\infty$ (condensador en cortocircuito).
+\end{enumerate}
+\end{metodo}
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[cto]
+    \draw (0,0) to[sV, l=$v$] (0,2.4) to[R, l=$R_1$] (2.6,2.4) to[short,-*] (3.2,2.4)
+          to[R, l=$R_2$, *-*] (3.2,0) -- (0,0);
+    \draw (3.2,2.4) -- (5.0,2.4) to[R, l=$R_L$] (5.0,0) -- (3.2,0);
+    \draw (2.2,0) node[ground]{};
+    \node[nv, above] at (3.2,2.45) {$v_o$};
+    % equivalente Thévenin
+    \draw[-{Stealth[length=4pt]}, muted, line width=0.5pt] (6.2,1.2) -- (7.0,1.2);
+    \draw (8.6,0) to[sV, l=$\vth$] (8.6,2.4) to[R, l=$\Rth$, -*] (11.0,2.4) -- (12.0,2.4) to[R, l=$R_L$] (12.0,0) -- (8.6,0);
+    \node[nv, above] at (11.0,2.45) {$v_o$};
+  \end{circuitikz}
+  \caption{Divisor de tensión cargado con $R_L$ y su equivalente de Thévenin visto desde $R_L$: $\vth=v\,R_2/(R_1+R_2)$, $\Rth=R_1\paralelo R_2$.}
+  \label{fig:divisor}
+\end{figure}
+
+\begin{ejemplo}[divisor cargado: dos caminos]\label{ej:divisor}
+Circuito de la figura~\ref{fig:divisor}.
+\begin{enumerate}
+  \item \emph{Directo.} $R_2$ y $R_L$ están en paralelo; por \eqref{eq:divisor},
+  $\displaystyle v_o=\frac{R_2\paralelo R_L}{R_1+R_2\paralelo R_L}\,v .$
+  \item \emph{Thévenin.} Quitando $R_L$: $\vth=\dfrac{R_2}{R_1+R_2}v$; anulando $v$: $\Rth=R_1\paralelo R_2$. Entonces
+  \begin{equation}
+    v_o=\frac{R_L}{\Rth+R_L}\,\vth=\frac{R_2}{R_1+R_2}\,\frac{R_L}{R_1\paralelo R_2+R_L}\,v .
+  \end{equation}
+  \item \emph{Comprobación.} Multiplicando arriba y abajo por $(R_1+R_2)$, ambas expresiones dan
+  \begin{equation*}
+    v_o=\frac{R_2R_L}{R_1R_2+R_1R_L+R_2R_L}\,v .
+  \end{equation*}
+  Si $R_L\gg\Rth$, $v_o\to\vth$: la carga no afecta.
+\end{enumerate}
+La moraleja, que reaparece en la sección~\ref{sec:cuadripolo}, es que una fuente con $\Rth$ solo entrega su tensión a cargas $R_L\gg\Rth$.
+\end{ejemplo}

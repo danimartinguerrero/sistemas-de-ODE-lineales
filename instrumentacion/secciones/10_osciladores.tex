@@ -1,0 +1,168 @@
+% ==========================================================
+\section{Osciladores}\label{sec:osciladores}
+% ==========================================================
+
+Un oscilador da una salida periódica sin entrada. Hay dos mecanismos: un lazo lineal que se sostiene justo en el límite de estabilidad (sinusoidal) o un comparador que conmuta al cargarse un condensador (relajación).
+
+\subsection{Criterio de Barkhausen}
+
+\begin{teorema}[Criterio de Barkhausen]\label{teo:barkhausen}
+Un amplificador de ganancia $A$ con una red de realimentación $\beta(s)$ que devuelve $v_+=\beta\,\vout$ sostiene una oscilación sinusoidal de pulsación $\omega_0$ si
+\begin{equation}
+  A\,\beta(\iu\omega_0)=1\qquad\Longleftrightarrow\qquad \abs{A\beta(\iu\omega_0)}=1,\quad \arg\bigl(A\beta(\iu\omega_0)\bigr)=0^\circ .
+  \label{eq:barkhausen}
+\end{equation}
+\end{teorema}
+\begin{demostracion}
+Sin entrada, $\Vout=A\,V_+=A\beta(s)\Vout$, es decir, $\bigl(1-A\beta(s)\bigr)\Vout=0$. Hay solución no nula solo en las raíces de $1-A\beta(s)=0$; para una sinusoide permanente, la raíz debe estar en el eje imaginario, $s=\iu\omega_0$.
+\end{demostracion}
+
+\subsection{Oscilador en puente de Wien (sesión 3)}\label{sec:wien}
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[cto]
+    \draw (0,0) node[op amp, noinv input up, fill=boxbg] (A) {};
+    \draw (A.out) -- ++(0.4,0) coordinate (o);
+    \coordinate (p) at ($(A.+)+(-2.7,0)$);
+    \draw (p) -- (A.+);
+    \draw (p) -- ++(0,1.9) coordinate (tl) to[C, l=$C_1$] ++(2.4,0) to[R, l=$R_1$] (tl -| o) -- (o);
+    \draw (p) to[short, *-] ++(0,-0.7) coordinate (pp);
+    \draw (pp) -- ++(-0.6,0) to[R, l_=$R_2$] ++(0,-1.7) coordinate (b1) -- ++(0.6,0) coordinate (g);
+    \draw (pp) -- ++(0.6,0) to[C, l=$C_2$] ++(0,-1.7) -- (g);
+    \draw (g) node[ground] {};
+    \draw (A.-) -- ++(-0.4,0) coordinate (m) -- ++(0,-0.9) coordinate (vm);
+    \draw (vm) to[R, l_=$R_4$, *-] (vm -| o) -- (o);
+    \draw (vm) to[R, l=$R_3$] ++(0,-1.5) node[ground] {};
+    \draw (o) to[short, *-o] ++(0.6,0) node[right,nv] {$\vout$};
+    \node[font=\scriptsize,text=acc,anchor=south east] at ($(p)+(-0.05,0.05)$) {$v_+$};
+  \end{circuitikz}
+  \caption{Oscilador en puente de Wien: red $\beta$ formada por $R_1$--$C_1$ en serie y $R_2\Vert C_2$, y no inversor de ganancia $A=1+R_4/R_3$. Con $R_1=R_2=R$, $C_1=C_2=C$.}
+  \label{fig:wien}
+\end{figure}
+
+\begin{problema}[condiciones de oscilación]\label{pr:wien}
+Demostrar que el circuito de la figura~\ref{fig:wien}, con $R_1=R_2=R$ y $C_1=C_2=C$, oscila si $R_4=2R_3$, con $f_0=1/(2\pi RC)$. Aplicación: $R=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Amplificador:} no inversor \eqref{eq:noinversor}, $A=1+R_4/R_3$ (real).
+  \item \emph{Red de realimentación} (divisor sin carga, $i_+=0$), con $Z_s=R+\dfrac1{sC}=\dfrac{1+sRC}{sC}$ y $Z_p=\dfrac{R}{1+sRC}$:
+  \begin{equation*}
+    \beta(s)=\frac{Z_p}{Z_s+Z_p}=\frac{\dfrac{R}{1+sRC}}{\dfrac{1+sRC}{sC}+\dfrac{R}{1+sRC}}
+    =\frac{sRC}{(1+sRC)^2+sRC}=\frac{sRC}{s^2R^2C^2+3sRC+1}.
+  \end{equation*}
+  \item \emph{En régimen sinusoidal:}
+  \begin{equation*}
+    \beta(\iu\omega)=\frac{\iu\omega RC}{(1-\omega^2R^2C^2)+3\iu\omega RC}.
+  \end{equation*}
+  \item \emph{Condición de fase} ($A\beta$ real y positivo): el denominador debe ser imaginario puro, $1-\omega_0^2R^2C^2=0$:
+  \begin{equation*}
+    \res{\omega_0=\frac1{RC}},\qquad \beta(\iu\omega_0)=\frac{\iu\omega_0RC}{3\iu\omega_0RC}=\frac13 .
+  \end{equation*}
+  \item \emph{Condición de módulo:} $A\cdot\tfrac13=1\Rightarrow A=3$, es decir,
+  \begin{equation*}
+    \res{1+\frac{R_4}{R_3}=3\iff R_4=2R_3}
+  \end{equation*}
+  \item \emph{Números:} $f_0=\dfrac{1}{2\pi\cdot\SI{10}{k\ohm}\cdot\SI{10}{nF}}=\SI{1.59}{kHz}$, con $R_3=\SI{10}{k\ohm}$ y $R_4=\SI{20}{k\ohm}$.
+\end{enumerate}
+
+\begin{fisica}[la EDO del oscilador]
+La ecuación del lazo $1-A\beta(s)=0$ es $s^2R^2C^2+(3-A)\,sRC+1=0$, el polinomio característico de
+\begin{equation*}
+  R^2C^2\,\ddot v+(3-A)\,RC\,\dot v+v=0,
+\end{equation*}
+un oscilador amortiguado con coeficiente de amortiguamiento $(3-A)$. Si $A<3$ la oscilación se apaga; si $A=3$ se mantiene a $\omega_0=1/RC$; si $A>3$ crece hasta que la saturación del AO la limita, y se deforma. Por eso en el laboratorio se pone $R_4$ ligeramente mayor que $2R_3$ (potenciómetro) para que arranque, y se ajusta hasta que la salida parece una sinusoide limpia.
+\end{fisica}
+
+\subsection{Oscilador de relajación (sesión 4)}\label{sec:relajacion}
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[cto]
+    \draw (0,0) node[op amp, noinv input up, fill=boxbg] (A) {};
+    \draw (A.out) -- ++(0.4,0) coordinate (o);
+    \draw (A.+) -- ++(-0.6,0) coordinate (p);
+    \draw (p) to[R, l_=$R_1$, *-] ++(-2.2,0) -- ++(0,-0.3) node[ground] {};
+    \draw (p) -- ++(0,1.3) coordinate (t) to[R, l=$R_2$] (t -| o) -- (o);
+    \draw (A.-) -- ++(-0.6,0) coordinate (m);
+    \draw (m) to[short, *-] ++(0,-1.2) coordinate (b) to[R, l_=$R$] (b -| o) -- (o);
+    \draw (m) -- ++(-1.2,0) to[C, l_=$C$] ++(0,-1.9) node[ground] {};
+    \draw (o) to[short, *-o] ++(0.6,0) node[right,nv] {$v_o$};
+    \node[font=\scriptsize,text=acc,anchor=south west] at ($(p)+(0.05,0.05)$) {$v_+$};
+    \node[font=\scriptsize,text=acc,anchor=south east] at ($(m)+(-0.08,0.05)$) {$v_-$};
+  \end{circuitikz}
+  \caption{Oscilador de relajación (de onda cuadrada): comparador con histéresis ($R_1$--$R_2$, realimentación positiva) y red $RC$ que realimenta la entrada inversora.}
+  \label{fig:relajacion}
+\end{figure}
+
+\begin{problema}[periodo del oscilador de relajación]\label{pr:relajacion}
+Verificar que el circuito de la figura~\ref{fig:relajacion} da una onda rectangular y obtener su periodo. Aplicación: $R_1=R_2=\SI{22}{k\ohm}$, $R=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Realimentación positiva:} la red $R_1$--$R_2$ va a la entrada $+$, así que (R2) no vale y el AO está siempre saturado, $v_o=\pm\Vsat$. Por el divisor ($i_+=0$):
+  \begin{equation*}
+    v_+=\beta\,v_o=\pm\beta\Vsat,\qquad \beta=\frac{R_1}{R_1+R_2}.
+  \end{equation*}
+  \item \emph{Red $RC$:} el condensador se carga a través de $R$ hacia $v_o$, con $\tau=RC$.
+  \item \emph{Semiciclo de subida.} Justo tras conmutar a $v_o=+\Vsat$, $v_-(0)=-\beta\Vsat$. Por la regla de los tres datos \eqref{eq:tresdatos}:
+  \begin{equation*}
+    v_-(t)=\Vsat+\bigl(-\beta\Vsat-\Vsat\bigr)\e^{-t/\tau}.
+  \end{equation*}
+  \item \emph{Conmutación:} cuando $v_-$ alcanza $v_+=+\beta\Vsat$, $v_+-v_-$ cambia de signo y $v_o$ salta a $-\Vsat$. Por \eqref{eq:t12}:
+  \begin{equation*}
+    T_1=\tau\ln\frac{\Vsat-(-\beta\Vsat)}{\Vsat-\beta\Vsat}=\tau\ln\frac{1+\beta}{1-\beta}.
+  \end{equation*}
+  \item \emph{Semiciclo de bajada:} idéntico con los signos cambiados, $T_2=T_1$ (si $\pm\Vsat$ son simétricas). Periodo:
+  \begin{equation}
+    \res{T=2RC\ln\frac{1+\beta}{1-\beta}}
+    \label{eq:relajacion}
+  \end{equation}
+  \item \emph{Caso $R_1=R_2$:} $\beta=1/2$ y $\ln3=1.0986$, luego $T=2\ln3\,RC\approx2.2\,RC$.
+  \item \emph{Números:} $T=2.2\cdot\SI{10}{k\ohm}\cdot\SI{10}{nF}=\SI{0.22}{ms}$ ($f=\SI{4.55}{kHz}$), semiperiodo de \SI{110}{\mu s}.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=1 by 2,vertical sep=0.55cm,xticklabels at=edge bottom},
+        oscuro,axis lines=left,width=11cm,height=3.3cm,xmin=0,xmax=4.5,ymin=-1.3,ymax=1.3,
+        xtick={0,1.0986,2.1972,3.2958,4.3944},xticklabels={$0$,$T/2$,$T$,$3T/2$,$2T$}]
+      \nextgroupplot[ytick={-1,1},yticklabels={$-\Vsat$,$\Vsat$}]
+        \addplot[muted,dotted,line width=0.4pt] coordinates {(0,0) (4.45,0)};
+        \addplot[gold] coordinates {(0,1) (1.0986,1) (1.0986,-1) (2.1972,-1) (2.1972,1) (3.2958,1) (3.2958,-1) (4.3944,-1) (4.3944,1)};
+        \node[font=\scriptsize,text=gold,anchor=west] at (axis cs:4.5,0.6) {$v_o$};
+      \nextgroupplot[ytick={-0.5,0.5},yticklabels={$-\beta\Vsat$,$\beta\Vsat$}]
+        \addplot[muted,dotted,line width=0.4pt] coordinates {(0,0) (4.45,0)};
+        \addplot[lav,dashed,line width=0.7pt] coordinates {(0,0.5) (1.0986,0.5) (1.0986,-0.5) (2.1972,-0.5) (2.1972,0.5) (3.2958,0.5) (3.2958,-0.5) (4.3944,-0.5) (4.3944,0.5)};
+        \addplot[acc,domain=0:1.0986,samples=50] {1-1.5*exp(-x)};
+        \addplot[acc,domain=1.0986:2.1972,samples=50] {-1+1.5*exp(-(x-1.0986))};
+        \addplot[acc,domain=2.1972:3.2958,samples=50] {1-1.5*exp(-(x-2.1972))};
+        \addplot[acc,domain=3.2958:4.3944,samples=50] {-1+1.5*exp(-(x-3.2958))};
+        \node[font=\scriptsize,text=acc,anchor=west] at (axis cs:4.5,0.15) {$v_-$};
+        \node[font=\scriptsize,text=lav,anchor=west] at (axis cs:4.5,0.75) {$v_+$};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Formas de onda con $R_1=R_2$ ($\beta=1/2$). Arriba, salida cuadrada. Abajo, $v_+=\pm\beta\Vsat$ (discontinuo) y la carga exponencial de $v_-$ hacia $\pm\Vsat$, que conmuta al tocar $v_+$.}
+  \label{fig:relajacionondas}
+\end{figure}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Periodo calculado con $T\approx2.2RC$ y medido en la sesión 4 ($R=\SI{9.92}{k\ohm}$).}
+  \label{tab:relajacion}
+  \begin{tabular}{@{}r r r r@{}}
+    \toprule
+    {\color{acc}$C$ (pF)} & {\color{acc}$T$ calculado (ms)} & {\color{acc}$T$ medido (ms)} & {\color{acc}$T_{\mathrm{med}}-T_{\mathrm{calc}}$ ($\mu$s)}\\
+    \midrule
+    $1840$  & $0.040$ & $0.099$ & $59$\\
+    $9110$  & $0.199$ & $0.272$ & $73$\\
+    $29600$ & $0.648$ & $0.784$ & $136$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{observacion}[por qué se mide más]
+El exceso es de decenas de $\mu$s en todos los casos, así que pesa más cuanto menor es $C$. Lo explica el \emph{slew rate}: cada conmutación recorre $2\Vsat\approx\SI{18}{V}$ a $\SI{0.5}{V/\mu s}$, unos \SI{36}{\mu s}, dos veces por periodo. Durante ese tiempo $v_o$ aún no vale $\pm\Vsat$ y la carga se retrasa. También influyen la asimetría de $\pm\Vsat$ y las tolerancias.
+\end{observacion}

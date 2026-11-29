@@ -1,0 +1,128 @@
+% ==========================================================
+%  Instrumentación Electrónica · Teoría de circuitos y electrónica analógica
+%  Apuntes formalizados (estilo oscuro) · compilar con LuaLaTeX
+% ==========================================================
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+% --- Notación propia del tema ---
+\newcommand{\vin}{v_{\mathrm{in}}}
+\newcommand{\vout}{v_{\mathrm{out}}}
+\newcommand{\Vin}{V_{\mathrm{in}}}
+\newcommand{\Vout}{V_{\mathrm{out}}}
+\newcommand{\Vsat}{V_{\mathrm{sat}}}
+\newcommand{\Vref}{V_{\mathrm{REF}}}
+\newcommand{\Rin}{R_{\mathrm{in}}}
+\newcommand{\Rout}{R_{\mathrm{out}}}
+\newcommand{\Rth}{R_{\mathrm{Th}}}
+\newcommand{\vth}{v_{\mathrm{Th}}}
+\newcommand{\wc}{\omega_{-3\,\mathrm{dB}}}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\paralelo}{\,\Vert\,}
+\newcommand{\atan}{\operatorname{arctg}}
+
+\renewcommand{\cabeceraizq}{Instrumentación Electrónica}
+\renewcommand{\cabeceradcha}{Circuitos \ \textperiodcentered\ \ Electrónica analógica}
+
+\hypersetup{pdftitle={Teoría de circuitos y electrónica analógica},pdfauthor={Daniel Martín Guerrero}}
+
+\begin{document}
+
+% ==========================================================
+%  PORTADA
+% ==========================================================
+\begin{titlepage}
+\newgeometry{left=2.4cm,right=2.4cm,top=1.8cm,bottom=1.6cm}
+\pagecolor{bg}\color{fg}
+\centering
+\includegraphics[height=1.15cm]{logo-usal-blanco.png}\par
+\vspace{0.9cm}
+{\color{muted}\rule{\linewidth}{0.4pt}}\par
+\vspace{0.75cm}
+{\addfontfeature{LetterSpace=14}\scshape\color{muted} Facultad de Ciencias \quad·\quad Grado en Física}\par
+\vspace{1.3cm}
+{\addfontfeature{LetterSpace=14}\large\scshape\color{acc} Instrumentación Electrónica}\par
+\vspace{0.25cm}
+{\addfontfeature{LetterSpace=14}\scshape\color{muted} Laboratorio de circuitos}\par
+\vspace{1.25cm}
+{\fontsize{27}{35}\selectfont\bfseries Teoría de circuitos\\[0.15cm] y electrónica analógica\par}
+\vspace{0.75cm}
+{\color{acc}\rule{3.2cm}{0.6pt}}\par
+\vspace{0.75cm}
+{\itshape\color{muted}\small
+Kirchhoff y Ohm \ · \ Circuitos $RC$ \ · \ Impedancia y Laplace \ · \ Diagrama de Bode\\[2pt]
+Amplificador operacional \ · \ Filtros activos \ · \ Osciladores \ · \ Conversión D/A\par}
+\vspace{0.6cm}
+% --- Figura de portada: familia de respuestas de segundo orden ---
+\begin{tikzpicture}
+  \pgfplotscreateplotcyclelist{nada}{{}}
+  \pgfplotsset{colormap={cubierta}{color(0)=(c0) color(250)=(c1) color(450)=(c2) color(650)=(c3) color(850)=(c4) color(1000)=(c5)}}
+  \begin{axis}[width=16.4cm,height=7.4cm,xmode=log,xmin=0.12,xmax=8,ymin=-0.05,ymax=3.45,
+      hide axis,clip=false,colormap name=cubierta]
+    \pgfplotsinvokeforeach{0,40,...,1000}{
+      \addplot[color of colormap={#1},line width=0.45pt,opacity=0.8,domain=0.12:8,samples=220]
+        {1/sqrt((1-x^2)^2+x^2/(0.36*exp(#1*0.00215))^2)};
+    }
+    \addplot[white,line width=4.5pt,opacity=0.10,domain=0.12:8,samples=200] {1/sqrt(1+x^4)};
+    \addplot[white,line width=1.5pt,domain=0.12:8,samples=200] {1/sqrt(1+x^4)};
+    \fill[white,opacity=0.16] (axis cs:0.12,1.0) circle (6pt);
+    \fill[white] (axis cs:0.12,1.0) circle (2.3pt);
+    \fill[white,opacity=0.16] (axis cs:1,0.7071) circle (6pt);
+    \fill[white] (axis cs:1,0.7071) circle (2.3pt);
+    \fill[white,opacity=0.16] (axis cs:8,0.0156) circle (6pt);
+    \fill[white] (axis cs:8,0.0156) circle (2.3pt);
+  \end{axis}
+\end{tikzpicture}\par
+\vspace{0.45cm}
+{\small$\displaystyle
+  i_\pm=0,\quad v_+=v_-
+  \qquad\Longrightarrow\qquad
+  H(s)=-\frac{Z_2(s)}{Z_1(s)},
+  \qquad
+  T(s)=\frac{T_0}{s^2+\dfrac{\omega_0}{Q}\,s+\omega_0^2}$\par}
+\vfill
+{\color{muted}\rule{\linewidth}{0.4pt}}\par
+\vspace{0.3cm}
+{\small
+\begin{minipage}[t]{0.32\linewidth}\raggedright
+{\addfontfeature{LetterSpace=12}\scshape\color{acc}Autor}\\[2pt]
+Daniel Martín Guerrero
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\centering
+{\addfontfeature{LetterSpace=12}\scshape\color{acc}Asignatura}\\[2pt]
+Instrumentación Electrónica\\
+{\color{muted}Teoría y problemas resueltos}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\raggedleft
+{\addfontfeature{LetterSpace=12}\scshape\color{acc}Apuntes formalizados}\\[2pt]
+Salamanca, curso 2026/2027
+\end{minipage}\par}
+\restoregeometry
+\end{titlepage}
+
+% ==========================================================
+%  ÍNDICE
+% ==========================================================
+\tableofcontents
+\vspace{1.2em}
+\begin{fisica}[cómo usar estas notas]
+La prueba es \emph{solo de resolución de problemas sobre papel}: circuitos $RC$, módulos y fases,
+$\wc$, diagramas de Bode (a mano alzada) y circuitos con amplificador operacional (ganancias,
+impedancias y funciones de transferencia). Cada sección da lo mínimo de teoría y luego resuelve
+paso a paso los circuitos de clase y de los PreLab. La receta general está en la sección~\ref{sec:resumen}.
+\end{fisica}
+
+\input{secciones/01_kirchhoff}
+\input{secciones/02_laplace}
+\input{secciones/03_rc}
+\input{secciones/04_bode}
+\input{secciones/05_cuadripolo}
+\input{secciones/06_ao}
+\input{secciones/07_basicos}
+\input{secciones/08_generalizado}
+\input{secciones/09_segundo_orden}
+\input{secciones/10_osciladores}
+\input{secciones/11_dac}
+\input{secciones/12_resumen}
+
+\end{document}

@@ -1,0 +1,51 @@
+% ==========================================================
+\section{Conversor D/A y sensor de temperatura (sesión 4)}\label{sec:dac}
+% ==========================================================
+
+
+\begin{problema}[conversor D/A de 4 bits]\label{pr:dac}
+Demostrar que $v_o=-\Vref D$ con $D=\sum_{j=1}^N b_j/2^j$ si $R_f=R/2$. Calcular el bit de precisión (LSB), el error de cuantización y el fondo de escala para $N=4$ y $\Vref=\SI{5}{V}$.
+\end{problema}
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[cto]
+    \draw (9.6,0) node[op amp, anchor=-, fill=boxbg] (A) {};
+    \foreach \x/\k/\r in {0/1/R, 2/2/2R, 4/3/4R, 6/4/8R}{
+      \draw (\x,2.5) node[above,font=\small,text=acc] {$b_{\k}\Vref$} to[R, l_=$\r$, o-] (\x,0);
+    }
+    \draw (0,0) -- (8.9,0) coordinate (n) -- (A.-);
+    \foreach \x in {2,4,6}{ \fill[fg] (\x,0) circle (1.6pt); }
+    \fill[fg] (n) circle (1.6pt);
+    \draw (A.out) -- ++(0.3,0) coordinate (o);
+    \draw (n) -- ++(0,1.5) coordinate (t) to[R, l=$R_f$] (t -| o) -- (o);
+    \draw (o) to[short, *-o] ++(0.6,0) node[right,nv] {$v_o$};
+    \draw (A.+) -- ++(-0.4,0) -- ++(0,-0.35) node[ground] {};
+    \draw[gold,line width=0.5pt,-{Stealth[length=4pt]}] (7.2,-0.45) -- node[below,font=\scriptsize,text=gold] {$i_0$} (8.4,-0.45);
+  \end{circuitikz}
+  \caption{Conversor digital--analógico de 4 bits de resistencias ponderadas: cada bit $b_j\in\{0,1\}$ conecta su resistencia a $\Vref=\SI{5}{V}$ o a tierra. Es un sumador inversor.}
+  \label{fig:dac}
+\end{figure}
+
+\resolucion
+\begin{enumerate}
+  \item \emph{Tierra virtual:} $v_-=0$; la rama $j$ (resistencia $2^{j-1}R$) aporta $i_j=b_j\Vref/(2^{j-1}R)$, y nada si $b_j=0$.
+  \item \emph{KCL} ($i_-=0$): toda la corriente pasa por $R_f$,
+  \begin{equation*}
+    i_0=\sum_{j=1}^N\frac{b_j\Vref}{2^{j-1}R}=\frac{2\Vref}{R}\sum_{j=1}^N\frac{b_j}{2^j}=\frac{2\Vref}{R}\,D .
+  \end{equation*}
+  \item \emph{Ohm en $R_f$} (sumador \eqref{eq:sumador}): $v_o=-R_f\,i_0=-\dfrac{2R_f}{R}\Vref D$. Con $R_f=R/2$:
+  \begin{equation}
+    \res{v_o=-\Vref\Bigl(\frac{b_1}{2}+\frac{b_2}{4}+\frac{b_3}{8}+\frac{b_4}{16}\Bigr)}
+  \end{equation}
+  \item \emph{Resolución (LSB):} el salto mínimo, $b_4$, vale $\Delta V=\Vref/2^N=\SI{5}{V}/16=\SI{312.5}{mV}$. $b_1$ (MSB) vale media escala, \SI{2.5}{V}.
+  \item \emph{Error de cuantización:} cualquier tensión se representa con un error máximo de medio escalón, $\pm\Delta V/2=\pm\SI{156}{mV}$.
+  \item \emph{Fondo de escala:} $D=1111_2=15/16$, $\abs{v_o}_{\max}=\tfrac{15}{16}\Vref=\SI{4.69}{V}$; $16$ niveles, siempre $v_o\le0$.
+\end{enumerate}
+
+\begin{observacion}[comprobación con lo medido]
+Con los valores medidos ($R=\SI{9.92}{k\ohm}$, $2R=\SI{21.7}{k\ohm}$, $4R=\SI{39}{k\ohm}$, $8R=\SI{74.8}{k\ohm}$, $R_f=\SI{4.57}{k\ohm}$), cada bit aislado da $\abs{v_o}=\Vref R_f/R_j$: $2.30$, $1.05$, $0.59$ y \SI{0.31}{V}, frente a los medidos $2.22$, $1.06$, $0.60$ y \SI{0.29}{V}. Las diferencias son las de las tolerancias; el fondo de escala medido, \SI{4.17}{V}, queda por debajo del ideal porque $2R_f/R=0.92<1$.
+\end{observacion}
+
+\begin{ejemplo}[sensor de temperatura LM61]
+Alimentado a $+\SI{5}{V}$, da $V_o=\bigl(\SI{10}{mV/\celsius}\bigr)\,T+\SI{600}{mV}$. Despejando, $T=(V_o-\SI{600}{mV})/(\SI{10}{mV/\celsius})$; con $V_o=\SI{891}{mV}$, $T=\SI{29.1}{\celsius}$.
+\end{ejemplo}

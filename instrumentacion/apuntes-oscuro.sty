@@ -1,0 +1,238 @@
+% ==========================================================
+%  apuntes-oscuro.sty — estilo oscuro de los apuntes formalizados
+%  Motor: LuaLaTeX · Latin Modern · fondo negro
+% ==========================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apuntes-oscuro}[2026/11/29 Apuntes formalizados, estilo oscuro]
+
+\RequirePackage{fontspec}
+\RequirePackage[spanish,es-noshorthands,es-tabla,es-lcroman,es-nodecimaldot]{babel}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{bm}
+\RequirePackage[a4paper,inner=2.6cm,outer=2.4cm,top=2.7cm,bottom=2.6cm,headsep=0.9cm]{geometry}
+\RequirePackage[final]{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs,array}
+\RequirePackage{float}
+\RequirePackage{fancyhdr}
+\RequirePackage{needspace}
+\RequirePackage{titlesec}
+\RequirePackage{caption}
+\RequirePackage{multicol}
+\RequirePackage[per-mode=symbol]{siunitx}
+\sisetup{output-decimal-marker={.},group-digits=false,inter-unit-product=\ensuremath{{}\,{}}}
+
+% ----------------------------------------------------------
+%  Paleta
+% ----------------------------------------------------------
+\definecolor{bg}{HTML}{000000}
+\definecolor{fg}{HTML}{ECECEC}
+\definecolor{boxbg}{HTML}{0E1014}
+\definecolor{acc}{HTML}{5AA9E6}
+\definecolor{lav}{HTML}{8FA3D6}
+\definecolor{gold}{HTML}{D6B25E}
+\definecolor{muted}{HTML}{9CA0A8}
+\definecolor{rulec}{HTML}{2E3036}
+\definecolor{sky}{HTML}{B7CCE8}
+% gradiente para familias de curvas
+\definecolor{c0}{HTML}{5AA9E6}
+\definecolor{c1}{HTML}{4FC1C0}
+\definecolor{c2}{HTML}{7CC47F}
+\definecolor{c3}{HTML}{D6B25E}
+\definecolor{c4}{HTML}{E08A4C}
+\definecolor{c5}{HTML}{D9605A}
+
+\pagecolor{bg}
+\color{fg}
+\AtBeginDocument{\pagecolor{bg}\color{fg}}
+
+% ----------------------------------------------------------
+%  Enlaces e índice
+% ----------------------------------------------------------
+\RequirePackage[colorlinks=true,linkcolor=acc,citecolor=acc,urlcolor=acc,
+  bookmarksnumbered=true,pdfpagelayout=TwoPageRight]{hyperref}
+\RequirePackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{fg}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-0.6ex}{\color{rulec}\rule{\linewidth}{0.5pt}}}
+\renewcommand{\cftsecfont}{\bfseries\color{sky}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{acc}}
+\renewcommand{\cftsecleader}{\color{rulec}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecfont}{\small\color{muted}}
+\renewcommand{\cftsubsecpagefont}{\small\color{muted}}
+\renewcommand{\cftsubsecleader}{\color{rulec}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecpresnum}{\color{acc}}
+\renewcommand{\cftsubsecpresnum}{\color{muted}}
+\setlength{\cftbeforesecskip}{1.15ex}
+\setlength{\cftsecnumwidth}{2.2em}
+\setlength{\cftsubsecnumwidth}{2.6em}
+\setlength{\cftsubsecindent}{2.2em}
+\setcounter{tocdepth}{2}
+
+% ----------------------------------------------------------
+%  Página, cabeceras y secciones
+% ----------------------------------------------------------
+\linespread{1.06}
+\raggedbottom
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\newcommand{\cabeceraizq}{}
+\newcommand{\cabeceradcha}{}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrule}{{\color{rulec}\hrule height 0.4pt width\headwidth}}
+\setlength{\headheight}{14pt}
+\fancyhead[LE]{\small\color{muted}\thepage}
+\fancyhead[RE]{\small\scshape\color{muted}\cabeceraizq}
+\fancyhead[LO]{\small\scshape\color{muted}\cabeceradcha}
+\fancyhead[RO]{\small\color{muted}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}}
+
+\titleformat{\section}[block]{\Needspace{9\baselineskip}\Large\bfseries\color{fg}}{\color{acc}\thesection}{0.7em}{}[{\color{rulec}\vspace{-0.4ex}\rule{\linewidth}{0.5pt}}]
+\titleformat{\subsection}[block]{\Needspace{6\baselineskip}\large\bfseries\color{fg}}{\color{acc}\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}[runin]{\bfseries\color{sky}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{3.2ex plus 1ex}{2ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus .8ex}{1.2ex}
+\titlespacing*{\subsubsection}{0pt}{1.6ex plus .5ex}{0.6em}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\captionsetup{font={small,color=muted},labelfont={sc,color=acc},labelsep=period,
+  margin=0.6cm,skip=6pt}
+
+% listas
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[itemize]{label={\color{acc}\scriptsize$\blacksquare$},leftmargin=1.4em}
+\setlist[enumerate]{label={\color{acc}\bfseries\arabic*.},leftmargin=1.8em}
+
+% ----------------------------------------------------------
+%  Entornos
+% ----------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\newcounter{entorno}[section]
+\renewcommand{\theentorno}{\thesection.\arabic{entorno}}
+
+\tcbset{
+  oscurobase/.style={enhanced,breakable,sharp corners=downhill,arc=2pt,
+    colback=boxbg,boxrule=0.5pt,left=9pt,right=9pt,top=7pt,bottom=6pt,
+    before skip=12pt,after skip=10pt,coltext=fg,
+    attach boxed title to top left={xshift=10pt,yshift*=-\tcboxedtitleheight/2},
+    boxed title style={colback=boxbg,boxrule=0.5pt,arc=2pt,left=5pt,right=5pt,top=2pt,bottom=2pt},
+    fonttitle=\normalfont},
+}
+\newcommand{\nombreent}[1]{\if\relax\detokenize{#1}\relax\else\ \textit{(#1)}\fi}
+
+% Definición: marco azul, cuerpo recto
+\newenvironment{definicion}[1][]{%
+  \refstepcounter{entorno}%
+  \begin{tcolorbox}[oscurobase,colframe=acc,boxed title style={colframe=acc},
+    title={{\scshape\color{acc}Definición \theentorno}{\color{fg}\nombreent{#1}}}]}%
+  {\end{tcolorbox}}
+
+% Proposición / lema / corolario: marco lavanda, cuerpo en cursiva
+\newcommand{\nuevoresultado}[3]{%
+  \newenvironment{#1}[1][]{%
+    \refstepcounter{entorno}%
+    \begin{tcolorbox}[oscurobase,colframe=#3,boxed title style={colframe=#3},
+      title={{\scshape\color{#3}#2 \theentorno}{\color{fg}\nombreent{##1}}}]\itshape}%
+    {\end{tcolorbox}}}
+\nuevoresultado{proposicion}{Proposición}{lav}
+\nuevoresultado{lema}{Lema}{lav}
+\nuevoresultado{corolario}{Corolario}{lav}
+\nuevoresultado{teorema}{Teorema}{gold}
+
+% Demostración
+\newenvironment{demostracion}[1][]{%
+  \par\smallskip\noindent{\bfseries\itshape Demostración\if\relax\detokenize{#1}\relax\else\ #1\fi.}\ }%
+  {\par\nopagebreak\hfill{\color{muted}\scriptsize$\blacksquare$}\par\medskip}
+
+% Observación y ejemplo: etiqueta en línea
+\newenvironment{observacion}[1][]{%
+  \refstepcounter{entorno}\par\medskip\noindent
+  {\bfseries\itshape\color{lav}Observación \theentorno}%
+  \if\relax\detokenize{#1}\relax\else\ {\color{muted}(#1)}\fi.\ }{\par\medskip}
+\newenvironment{ejemplo}[1][]{%
+  \refstepcounter{entorno}\par\medskip\noindent
+  {\bfseries\color{acc}Ejemplo \theentorno}%
+  \if\relax\detokenize{#1}\relax\else\ {\color{muted}(#1)}\fi.\ }{\par\medskip}
+
+% Problema resuelto: etiqueta dorada, enunciado en cursiva
+\newenvironment{problema}[1][]{%
+  \refstepcounter{entorno}\par\medskip\noindent
+  {\bfseries\color{gold}Problema \theentorno}%
+  \if\relax\detokenize{#1}\relax\else\ {\color{muted}(#1)}\fi.\ \itshape}{\par\smallskip}
+\newcommand{\resolucion}{\par\smallskip\noindent{\bfseries\itshape Resolución.}\par\nopagebreak}
+
+% Método: barra azul a la izquierda
+\newtcolorbox{metodo}[1]{enhanced,breakable,blanker,colback=boxbg,
+  borderline west={2pt}{0pt}{acc},left=12pt,right=10pt,top=7pt,bottom=7pt,
+  before skip=12pt,after skip=12pt,coltext=fg,
+  before upper={{\scshape\color{acc}#1}\par\vspace{4pt}}}
+
+% Nota física: barra dorada
+\newtcolorbox{fisica}[1][]{enhanced,breakable,blanker,colback=boxbg,
+  borderline west={2pt}{0pt}{gold},left=12pt,right=10pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt,coltext=fg,
+  before upper={{\scshape\color{gold}Física\if\relax\detokenize{#1}\relax\else\ · #1\fi.}\ }}
+
+% Resultado destacado
+\newcommand{\res}[1]{{\fboxsep=5pt\fboxrule=0.5pt\fcolorbox{acc}{boxbg}{$\displaystyle #1$}}}
+
+% Cabeceras compactas (resumen / formulario)
+\newcommand{\titular}[3]{%
+  \begin{center}{\scshape\color{acc}#2}\\[2pt]{\LARGE\bfseries #1}\\[3pt]
+  {\small\itshape\color{muted}#3}\\[-2pt]{\color{rulec}\rule{\linewidth}{0.5pt}}\end{center}}
+
+% ----------------------------------------------------------
+%  Notación
+% ----------------------------------------------------------
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\iu}{\mathrm{j}}
+\newcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\dvn}[3]{\frac{\dd^{#3} #1}{\dd #2^{#3}}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+% ----------------------------------------------------------
+%  Gráficas
+% ----------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.markings,shadows}
+\RequirePackage[siunitx,american]{circuitikz}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween,groupplots}
+\pgfplotsset{
+  oscuro/.style={
+    axis lines=left, axis line style={muted,line width=0.5pt,-{Stealth[length=4pt]}},
+    tick style={muted,line width=0.4pt}, major tick length=3pt,
+    tick label style={font=\scriptsize,color=muted},
+    label style={font=\small,color=fg},
+    every axis label/.append style={color=fg},
+    grid=none, enlargelimits=false, clip=false,
+    legend style={font=\footnotesize,draw=none,fill=none,text=fg},
+    legend cell align=left,
+    every axis plot/.append style={line width=0.9pt},
+  },
+  log basis x=10,
+}
+\ctikzset{resistors/scale=0.75, capacitors/scale=0.75, sources/scale=0.85,
+  amplifiers/scale=0.85, bipoles/thickness=1}
+\tikzset{
+  cto/.style={color=fg, line width=0.6pt},
+  nv/.style={font=\small, text=acc},
+  ni/.style={font=\small, text=gold},
+}
+
+\endinput

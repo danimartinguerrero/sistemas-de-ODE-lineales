@@ -1,0 +1,53 @@
+% ==========================================================
+\section{El amplificador como cuadripolo}\label{sec:cuadripolo}
+% ==========================================================
+
+Visto desde sus dos puertos (entrada y salida, con tierra común), todo amplificador lineal se describe con tres números: impedancia de entrada, impedancia de salida y ganancia en vacío.
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[cto]
+    \draw (0,0) to[sV, l=$v_s$] (0,2.4) to[R, l=$R_s$] (2.0,2.4) to[short,-o] (2.4,2.4);
+    \draw (2.4,2.4) -- (3.4,2.4) to[R, l=$\Rin$] (3.4,0) -- (0,0);
+    \draw (2.4,0) node[ocirc]{};
+    \node[font=\small] at (2.15,1.2) {$v_i$};
+    \node[font=\scriptsize,muted] at (2.15,1.75) {$+$};
+    \node[font=\scriptsize,muted] at (2.15,0.65) {$-$};
+    \draw (5.2,2.4) to[american controlled voltage source, l=$A_{vo}v_i$] (5.2,0);
+    \draw (5.2,2.4) to[R, l=$\Rout$] (7.4,2.4) to[short,-o] (7.8,2.4) -- (8.9,2.4) to[R, l=$R_L$] (8.9,0) -- (3.4,0);
+    \draw (7.8,0) node[ocirc]{};
+    \node[font=\small] at (8.15,1.2) {$v_o$};
+    \node[font=\scriptsize,muted] at (8.15,1.75) {$+$};
+    \node[font=\scriptsize,muted] at (8.15,0.65) {$-$};
+    \draw[muted,dashed,line width=0.4pt] (2.85,-0.35) rectangle (7.6,3.15);
+    \node[font=\scriptsize,muted,anchor=south] at (5.2,3.15) {amplificador};
+    \draw (1.2,0) node[ground]{};
+  \end{circuitikz}
+  \caption{Modelo de cuadripolo de un amplificador de tensión: la fuente $v_s$ tiene resistencia interna $R_s$ (\SI{50}{\ohm} en el generador del laboratorio) y el amplificador alimenta una carga $R_L$.}
+  \label{fig:cuadripolo}
+\end{figure}
+
+\begin{definicion}[Parámetros de un amplificador]
+Con las magnitudes de la figura~\ref{fig:cuadripolo},
+\begin{equation}
+  Z_{\mathrm{in}}=\frac{v_i}{i_i},\qquad A_V=\frac{v_o}{v_i},\qquad A_I=\frac{i_o}{i_i},\qquad A_W=\frac{v_oi_o}{v_ii_i}=A_VA_I,
+\end{equation}
+$Z_{\mathrm{out}}$ es la impedancia de Thévenin vista desde la salida con $v_s=0$, y $A_{vo}$ la ganancia en circuito abierto ($R_L\to\infty$).
+\end{definicion}
+
+\begin{proposicion}[Efecto de carga]\label{prop:carga}
+\begin{equation}
+  \frac{v_o}{v_s}=\underbrace{\frac{\Rin}{\Rin+R_s}}_{\text{divisor de entrada}}\;A_{vo}\;\underbrace{\frac{R_L}{R_L+\Rout}}_{\text{divisor de salida}} .
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+En la entrada, $R_s$ y $\Rin$ forman un divisor: $v_i=v_s\Rin/(\Rin+R_s)$. En la salida, la fuente $A_{vo}v_i$ ve $\Rout$ en serie con $R_L$: $v_o=A_{vo}v_iR_L/(R_L+\Rout)$. Multiplicamos.
+\end{demostracion}
+
+\begin{corolario}[Amplificador de tensión ideal]
+La ganancia no depende de la fuente ni de la carga si $\Rin\gg R_s$ y $\Rout\ll R_L$; en el límite, $\Rin\to\infty$, $\Rout\to0$ y $v_o/v_s=A_{vo}$.
+\end{corolario}
+
+\begin{observacion}[medir $Z_{\mathrm{in}}$ y $Z_{\mathrm{out}}$]
+Del mismo resultado salen los métodos de medida: si una resistencia serie $R_s$ a la entrada reduce la salida a la mitad, $\Rin=R_s$; si una carga $R_L$ reduce $v_o$ a la mitad respecto a vacío, $\Rout=R_L$.
+\end{observacion}

@@ -1,0 +1,141 @@
+% ==========================================================
+\section{Configuraciones básicas con AO}\label{sec:basicos}
+% ==========================================================
+
+Todos los problemas de esta sección se resuelven con el método de los cuatro pasos. Con $R_1=\SI{1}{k\ohm}$ y $R_L=\SI{10}{k\ohm}$ son los PreLab~1 y~2 de la sesión~1.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.49\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) node[op amp, fill=boxbg] (A) {};
+      \draw (A.-) -- ++(-0.5,0) coordinate (n);
+      \draw ($(n)+(-2.4,0)$) node[left,nv] {$\vin$} to[R, l=$R_1$, i_>=$i_1$, o-*] (n) -- (A.-);
+      \draw (A.out) -- ++(0.3,0) coordinate (o);
+      \draw (n) -- ++(0,1.3) coordinate (t) to[R, l=$R_2$, i_>=$i_2$] (t -| o) -- (o);
+      \draw (o) to[short, *-o] ++(0.6,0) node[right,nv] {$\vout$};
+      \draw (A.+) -- ++(-0.5,0) -- ++(0,-0.35) node[ground] {};
+    \end{circuitikz}\\[2pt]
+    {\small\color{muted}(a) inversor}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) node[op amp, noinv input up, fill=boxbg] (A) {};
+      \draw (A.+) to[short, -o] ++(-1.4,0) node[left,nv] {$\vin$};
+      \draw (A.out) -- ++(0.3,0) coordinate (o);
+      \draw (A.-) -- ++(-0.5,0) coordinate (n) -- ++(0,-1.0) coordinate (b);
+      \draw (b) to[R, l_=$R_2$, *-] (b -| o) -- (o);
+      \draw (b) to[R, l_=$R_1$] ++(0,-1.6) node[ground] {};
+      \draw (o) to[short, *-o] ++(0.6,0) node[right,nv] {$\vout$};
+    \end{circuitikz}\\[2pt]
+    {\small\color{muted}(b) no inversor}
+  \end{minipage}
+  \caption{(a) Amplificador inversor: el nudo inversor es tierra virtual y $i_1=i_2$. (b) No inversor: $v_-$ sigue a $\vin$ y $R_1$--$R_2$ forman un divisor de $\vout$.}
+  \label{fig:invnoinv}
+\end{figure}
+
+\begin{problema}[inversor · PreLab 1]\label{pr:inversor}
+Con el AO ideal, obtener $A_V=\vout/\vin$ y $Z_{\mathrm{in}}$ del circuito de la figura~\ref{fig:invnoinv}\,(a). Con $R_1=\SI{1}{k\ohm}$, hallar $R_2$ para $A_V=-10$ a \SI{1}{kHz}.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Tierra virtual} (R2): $v_-=v_+=0$.
+  \item \emph{Ohm en $R_1$:} $i_1=\dfrac{\vin-v_-}{R_1}=\dfrac{\vin}{R_1}$.
+  \item \emph{KCL en el nudo inversor} con $i_-=0$ (R1): $i_2=i_1=\vin/R_1$.
+  \item \emph{Ohm en $R_2$} ($i_2$ va del nudo a la salida): $\vout=v_--i_2R_2=-\dfrac{R_2}{R_1}\vin$.
+\end{enumerate}
+\begin{equation}
+  \res{A_V=-\frac{R_2}{R_1}},\qquad Z_{\mathrm{in}}=\frac{\vin}{i_1}=R_1,\qquad Z_{\mathrm{out}}=0 .
+  \label{eq:inversor}
+\end{equation}
+\emph{Diseño:} $R_2=\abs{A_V}R_1=\SI{10}{k\ohm}$. El signo indica contrafase ($180^\circ$). En el modelo ideal no depende de la frecuencia ni de $R_L$.
+
+\begin{problema}[no inversor · PreLab 2]\label{pr:noinversor}
+Obtener $A_V$ y $Z_{\mathrm{in}}$ del circuito de la figura~\ref{fig:invnoinv}\,(b). Con $R_1=\SI{1}{k\ohm}$, hallar $R_2$ para $A_V=+11$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Cortocircuito virtual:} $v_-=v_+=\vin$.
+  \item \emph{Ohm en $R_1$} (del nudo inversor a tierra): $i_1=\vin/R_1$.
+  \item \emph{KCL} con $i_-=0$: la corriente que baja por $R_1$ llega por $R_2$, $i_2=i_1$.
+  \item \emph{Ohm en $R_2$} (de la salida al nudo): $\vout=v_-+i_2R_2=\Bigl(1+\dfrac{R_2}{R_1}\Bigr)\vin$.
+\end{enumerate}
+\begin{equation}
+  \res{A_V=1+\frac{R_2}{R_1}},\qquad Z_{\mathrm{in}}=\frac{\vin}{i_+}\to\infty .
+  \label{eq:noinversor}
+\end{equation}
+\emph{Diseño:} $R_2=(A_V-1)R_1=\SI{10}{k\ohm}$. Salida en fase y $A_V\ge1$ siempre.
+
+\begin{corolario}[seguidor de tensión]
+Con $R_2=0$ y $R_1\to\infty$: $A_V=1$, $Z_{\mathrm{in}}\to\infty$, $Z_{\mathrm{out}}=0$. No amplifica, pero aísla: copia una tensión sin cargar la fuente (proposición~\ref{prop:carga}).
+\end{corolario}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.49\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) node[op amp, fill=boxbg] (A) {};
+      \coordinate (bm) at ($(A.-)+(-1.1,0)$);
+      \draw (bm) -- (A.-);
+      \draw ($(bm)+(-2.2,1.05)$) node[left,nv] {$v_1$} to[R, l=$R_1$, o-] ($(bm)+(0,1.05)$);
+      \draw ($(bm)+(-2.2,0)$) node[left,nv] {$v_2$} to[R, l=$R_2$, o-*] (bm);
+      \draw ($(bm)+(-2.2,-1.05)$) node[left,nv] {$v_3$} to[R, l=$R_3$, o-] ($(bm)+(0,-1.05)$);
+      \draw ($(bm)+(0,-1.05)$) -- ($(bm)+(0,1.05)$) -- ++(0,1.0) coordinate (t);
+      \draw (A.out) -- ++(0.3,0) coordinate (o);
+      \draw (t) to[R, l=$R_f$] (t -| o) -- (o);
+      \draw (o) to[short, *-o] ++(0.5,0) node[right,nv] {$\vout$};
+      \draw (A.+) -- ++(-0.35,0) -- ++(0,-0.3) node[ground] {};
+    \end{circuitikz}\\[2pt]
+    {\small\color{muted}(a) sumador inversor}
+  \end{minipage}\hfill
+  \begin{minipage}{0.49\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) node[op amp, fill=boxbg] (A) {};
+      \draw (A.-) -- ++(-0.8,0) coordinate (n);
+      \draw ($(n)+(-2.2,0)$) node[left,nv] {$v_1$} to[R, l=$R_1$, o-*] (n);
+      \draw (A.+) -- ++(-0.4,0) coordinate (p);
+      \draw ($(p)+(-2.6,0)$) node[left,nv] {$v_2$} to[R, l_=$R_3$, o-*] (p);
+      \draw (p) to[R, l=$R_4$] ++(0,-1.5) node[ground] {};
+      \draw (A.out) -- ++(0.3,0) coordinate (o);
+      \draw (n) -- ++(0,1.1) coordinate (t) to[R, l=$R_2$] (t -| o) -- (o);
+      \draw (o) to[short, *-o] ++(0.5,0) node[right,nv] {$\vout$};
+    \end{circuitikz}\\[2pt]
+    {\small\color{muted}(b) diferencial}
+  \end{minipage}
+  \caption{(a) Sumador inversor: las corrientes de entrada se suman en la tierra virtual. (b) Amplificador diferencial (restador).}
+  \label{fig:sumdif}
+\end{figure}
+
+\begin{problema}[sumador inversor]\label{pr:sumador}
+Obtener $\vout$ en el circuito de la figura~\ref{fig:sumdif}\,(a).
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Tierra virtual:} $v_-=0$, luego cada entrada inyecta $i_k=v_k/R_k$, independiente de las demás.
+  \item \emph{KCL en el nudo inversor} ($i_-=0$): por $R_f$ circula $i_f=\sum_k i_k$.
+  \item \emph{Ohm en $R_f$:} $\vout=0-R_f\,i_f$, es decir,
+  \begin{equation}
+    \res{\vout=-R_f\sum_k\frac{v_k}{R_k}}
+    \label{eq:sumador}
+  \end{equation}
+\end{enumerate}
+Con $R_k=R_f$ suma (cambiada de signo); con $R_k$ distintas, pondera. Es la base del conversor D/A (sección~\ref{sec:dac}).
+
+\begin{problema}[amplificador diferencial]\label{pr:dif}
+Obtener $\vout$ en el circuito de la figura~\ref{fig:sumdif}\,(b) y la condición para que solo dependa de $v_2-v_1$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Entrada $+$} (divisor sin carga, R1): $v_+=\dfrac{R_4}{R_3+R_4}\,v_2$.
+  \item \emph{R2:} $v_-=v_+$.
+  \item \emph{KCL en el nudo inversor:} $\dfrac{v_1-v_-}{R_1}=\dfrac{v_--\vout}{R_2}\Rightarrow\vout=\Bigl(1+\dfrac{R_2}{R_1}\Bigr)v_--\dfrac{R_2}{R_1}v_1$.
+  \item \emph{Sustituyendo $v_-$:}
+  \begin{equation}
+    \vout=\Bigl(1+\frac{R_2}{R_1}\Bigr)\frac{R_4}{R_3+R_4}\,v_2-\frac{R_2}{R_1}\,v_1 .
+  \end{equation}
+  \item \emph{Condición.} Si $R_4/R_3=R_2/R_1$, el coeficiente de $v_2$ vale $\dfrac{R_1+R_2}{R_1}\cdot\dfrac{R_2}{R_1+R_2}=\dfrac{R_2}{R_1}$ y
+  \begin{equation}
+    \res{\vout=\frac{R_2}{R_1}\,(v_2-v_1)}
+  \end{equation}
+\end{enumerate}
+\emph{Comprobación por superposición:} con $v_2=0$ es un inversor ($-R_2/R_1$); con $v_1=0$, un no inversor ($1+R_2/R_1$) precedido del divisor $R_3$--$R_4$.

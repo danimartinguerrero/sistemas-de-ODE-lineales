@@ -1,0 +1,173 @@
+% ==========================================================
+\section{Filtro activo paso bajo de segundo orden}\label{sec:segundo}
+% ==========================================================
+
+Con dos condensadores y un AO (PreLab de la sesión~2) la caída es de $-40\dB$/década, el doble que en primer orden, y aparece un parámetro nuevo, $Q$, que controla la forma del codo.
+
+\begin{definicion}[Forma canónica]
+Un paso bajo de segundo orden tiene
+\begin{equation}
+  T(s)=\frac{T_0}{s^2+\dfrac{\omega_0}{Q}\,s+\omega_0^2},
+  \qquad\text{polos}\quad s_\pm=-\frac{\omega_0}{2Q}\pm\omega_0\sqrt{\frac{1}{4Q^2}-1},
+  \label{eq:canonica}
+\end{equation}
+con $\omega_0>0$ la \emph{frecuencia natural}, $Q>0$ el \emph{factor de calidad} y $T(0)=T_0/\omega_0^2$. $Q>0$ da polos en $\operatorname{Re}s<0$ (estable); $Q>1/2$, polos complejos.
+\end{definicion}
+
+\begin{figure}[H]
+  \centering
+  \begin{circuitikz}[cto]
+    \draw (0,0) node[op amp, noinv input up, fill=boxbg] (A) {};
+    \coordinate (vp) at ($(A.+)+(-1.5,0)$);
+    \coordinate (vx) at ($(vp)+(-2.2,0)$);
+    \coordinate (vi) at ($(vx)+(-2.4,0)$);
+    \draw (A.out) -- ++(0.4,0) coordinate (o);
+    \draw (vi) node[left,nv] {$\Vin$} to[R, l=$R_1$, i_>=$I_1$, o-*] (vx) to[R, l=$R_2$, i_>=$I_2$, -*] (vp) -- (A.+);
+    \draw (vp) to[C, l_=$C_2$] ++(0,-2.0) node[ground] {};
+    \draw (vx) -- ++(0,1.5) coordinate (t) to[C, l=$C_1$] (t -| o) -- (o);
+    \draw (A.-) -- ++(-0.3,0) coordinate (m) -- ++(0,-0.9) coordinate (vm);
+    \draw (vm) to[R, l_=$R_A$, *-] (vm -| o) -- (o);
+    \draw (vm) to[R, l=$R_B$] ++(0,-1.5) node[ground] {};
+    \draw (o) to[short, *-o] ++(0.6,0) node[right,nv] {$\Vout$};
+    \node[font=\scriptsize,text=acc,anchor=south east] at ($(vx)+(-0.05,0.05)$) {$V_x$};
+    \node[font=\scriptsize,text=acc,anchor=south] at ($(vp)+(0.25,0.05)$) {$V_+$};
+    \node[font=\scriptsize,text=acc,anchor=east] at ($(vm)+(-0.1,0)$) {$V_-$};
+  \end{circuitikz}
+  \caption{Filtro activo paso bajo de segundo orden (Sallen--Key). La red $R_A$--$R_B$ hace del AO un no inversor de ganancia $K=1+R_A/R_B$; $C_1$ devuelve parte de la salida al nudo $V_x$.}
+  \label{fig:sallen}
+\end{figure}
+
+\begin{problema}[función de transferencia · PreLab 1, sesión 2]\label{pr:sallen}
+Obtener $T(s)=\Vout/\Vin$ del circuito de la figura~\ref{fig:sallen} con el AO ideal, llevarla a la forma \eqref{eq:canonica} y expresar $T_0$, $\omega_0$ y $Q$ en función de los componentes.
+\end{problema}
+\resolucion
+Trabajamos en $s$ ($Z_C=1/(sC)$) y escribimos KCL en $V_-$, $V_+$ y $V_x$.
+\begin{enumerate}
+  \item \emph{Nudo $V_-$: divisor $R_A$--$R_B$} ($I_-=0$): $V_-=\dfrac{R_B}{R_A+R_B}\Vout$. Por (R2), $V_+=V_-$:
+  \begin{equation}
+    V_+=\frac{\Vout}{K},\qquad K\defeq1+\frac{R_A}{R_B}.
+    \label{eq:sk1}
+  \end{equation}
+  \item \emph{Nudo $V_+$} ($I_+=0$): lo que llega por $R_2$ baja por $C_2$:
+  \begin{equation}
+    \frac{V_x-V_+}{R_2}=sC_2V_+\ \Longrightarrow\ V_x=(1+sR_2C_2)\,V_+=\frac{1+sR_2C_2}{K}\,\Vout .
+    \label{eq:sk2}
+  \end{equation}
+  \item \emph{Nudo $V_x$:} lo que entra por $R_1$ sale por $R_2$ y por $C_1$:
+  \begin{equation}
+    \frac{\Vin-V_x}{R_1}=\underbrace{\frac{V_x-V_+}{R_2}}_{sC_2V_+}+sC_1(V_x-\Vout).
+  \end{equation}
+  Multiplicando por $R_1$ y despejando, con $V_+=\Vout/K$:
+  \begin{equation}
+    \Vin=(1+sR_1C_1)V_x+\frac{sR_1C_2}{K}\Vout-sR_1C_1\Vout .
+    \label{eq:sk3}
+  \end{equation}
+  \item \emph{Sustituyendo} \eqref{eq:sk2} en \eqref{eq:sk3} y sacando $\Vout/K$ factor común:
+  \begin{equation*}
+    \Vin=\frac{\Vout}{K}\Bigl[(1+sR_1C_1)(1+sR_2C_2)+sR_1C_2-sKR_1C_1\Bigr].
+  \end{equation*}
+  Desarrollando, $(1+sR_1C_1)(1+sR_2C_2)=1+s(R_1C_1+R_2C_2)+s^2R_1R_2C_1C_2$, y agrupando por potencias de $s$:
+  \begin{equation}
+    T(s)=\frac{\Vout}{\Vin}=\frac{K}{s^2R_1R_2C_1C_2+s\bigl[(R_1+R_2)C_2+(1-K)R_1C_1\bigr]+1}.
+    \label{eq:sk}
+  \end{equation}
+  \item \emph{Forma canónica}, dividiendo entre $R_1R_2C_1C_2$:
+  \begin{equation*}
+    T(s)=\frac{\dfrac{K}{R_1R_2C_1C_2}}{s^2+s\Bigl(\dfrac1{R_1C_1}+\dfrac1{R_2C_1}+\dfrac{1-K}{R_2C_2}\Bigr)+\dfrac1{R_1R_2C_1C_2}} .
+  \end{equation*}
+  \item \emph{Identificación} término a término con \eqref{eq:canonica}, y usando $1-K=-R_A/R_B$:
+  \begin{equation}
+    \res{\omega_0=\frac{1}{\sqrt{R_1R_2C_1C_2}},\qquad T_0=K\omega_0^2,\qquad
+    Q=\frac{\sqrt{R_1R_2C_1C_2}}{(R_1+R_2)C_2-\dfrac{R_A}{R_B}R_1C_1}} .
+    \label{eq:skparam}
+  \end{equation}
+  \item \emph{Comprobaciones.} $s\to0$: condensadores abiertos, no circula corriente por $R_1,R_2$, $V_+=\Vin$ y es un no inversor: $T(0)=K$ \checkmark. $s\to\infty$: $C_2$ cortocircuita $V_+$ a tierra y $T\simeq T_0/s^2\to0$ \checkmark.
+\end{enumerate}
+
+\begin{corolario}[Componentes iguales]\label{cor:iguales}
+Si $R_1=R_2=R$ y $C_1=C_2=C$:
+\begin{equation}
+  \omega_0=\frac{1}{RC},\qquad Q=\frac{1}{3-K},\qquad \text{estable}\iff K<3 .
+\end{equation}
+Respuesta máximamente plana (Butterworth, $Q=1/\sqrt2$) para $K=3-\sqrt2\approx1.586$.
+\end{corolario}
+\begin{demostracion}
+En \eqref{eq:skparam}: $\sqrt{R^2C^2}=RC$ y el denominador es $2RC-(K-1)RC=(3-K)RC$. $Q>0\iff K<3$.
+\end{demostracion}
+
+\begin{observacion}[papel de cada componente]
+$\omega_0$ solo depende de la red $RC$; la ganancia $K$ entra en $T_0$ y en $Q$. Aumentar $R_A/R_B$ reduce el denominador de $Q$: $C_1$ realimenta positivamente $V_x$ y realza la respuesta cerca de $\omega_0$. Con $K=3$ los polos llegan al eje imaginario y el circuito oscila (compárese con el puente de Wien, sección~\ref{sec:wien}).
+\end{observacion}
+
+\begin{problema}[respuesta en frecuencia · PreLab 2, sesión 2]\label{pr:respsk}
+Obtener (a) $T(0)$, (b) $\abs{T(\iu\omega)}$, (c) $\wc$, y (d) cuántos máximos tiene $\abs T$, dónde y cuánto valen.
+\end{problema}
+\resolucion
+Con $s=\iu\omega$, $s^2=-\omega^2$:
+\begin{equation}
+  T(\iu\omega)=\frac{T_0}{(\omega_0^2-\omega^2)+\iu\,\dfrac{\omega_0\omega}{Q}} .
+\end{equation}
+\begin{enumerate}
+  \item \emph{Ganancia en continua.} $T(0)=T_0/\omega_0^2=K=1+R_A/R_B$: real y positiva, sin desfase.
+  \item \emph{Módulo.} $\abs{a+\iu b}=\sqrt{a^2+b^2}$; dividiendo entre $\omega_0^2$ y con $u=\omega/\omega_0$:
+  \begin{equation}
+    \res{\abs{T(\iu\omega)}=\frac{K}{\sqrt{(1-u^2)^2+u^2/Q^2}}},\qquad u=\frac{\omega}{\omega_0}.
+    \label{eq:modsk}
+  \end{equation}
+  $u\ll1$: $\abs T\to K$. $u\gg1$: $\abs T\simeq K/u^2$, $-40\dB$/década. En $u=1$: $\abs T=KQ$.
+  \item \emph{Frecuencia de corte.} $\abs T^2=K^2/2\iff(1-u^2)^2+u^2/Q^2=2$. Con $x=u^2\ge0$:
+  \begin{equation*}
+    x^2-\Bigl(2-\frac1{Q^2}\Bigr)x-1=0 .
+  \end{equation*}
+  El producto de las raíces es $-1$: una positiva y otra negativa. Nos quedamos con la positiva y deshacemos $\omega=\omega_0\sqrt x$:
+  \begin{equation}
+    \res{\wc=\omega_0\sqrt{1-\frac{1}{2Q^2}+\sqrt{\Bigl(1-\frac1{2Q^2}\Bigr)^2+1}}}
+    \label{eq:wcsk}
+  \end{equation}
+  Para $Q=1/\sqrt2$: $\wc=\omega_0$.
+  \item \emph{Máximos.} $\abs T$ es máximo donde es mínima $D(x)=(1-x)^2+x/Q^2$:
+  \begin{equation*}
+    D'(x)=-2(1-x)+\frac1{Q^2}=0\ \Longrightarrow\ x_p=1-\frac{1}{2Q^2},\qquad D''=2>0 .
+  \end{equation*}
+  \begin{itemize}
+    \item $Q>1/\sqrt2$: $x_p>0$ y hay un pico de resonancia en
+    \begin{equation}
+      \res{\omega_p=\omega_0\sqrt{1-\frac{1}{2Q^2}}},\qquad
+      \abs T_{\max}=\frac{K}{\sqrt{D(x_p)}}=\frac{KQ}{\sqrt{1-\dfrac{1}{4Q^2}}}>K,
+    \end{equation}
+    usando $D(x_p)=\dfrac{1}{4Q^4}+\dfrac{1}{Q^2}-\dfrac{1}{2Q^4}=\dfrac{4Q^2-1}{4Q^4}$.
+    \item $Q\le1/\sqrt2$: $x_p\le0$, $D$ crece en $x\ge0$ y $\abs T$ decrece monótonamente: único máximo en $\omega=0$, $\abs T_{\max}=K$.
+  \end{itemize}
+\end{enumerate}
+\emph{Conclusión:} $\abs T$ tiene un único máximo, en $\omega=0$ si $Q\le1/\sqrt2$ y en $\omega_p$ si $Q>1/\sqrt2$. $Q=1/\sqrt2$ es la respuesta más plana sin pico (figura~\ref{fig:qfamilia}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[oscuro,width=11.5cm,height=6.0cm,xmode=log,xmin=0.1,xmax=10,ymin=-42,ymax=10,
+        xtick={0.1,1,10},xticklabels={$0.1$,$1$,$10$},ytick={-40,-20,-3,6},
+        xlabel={$\omega/\omega_0$},ylabel={$\abs T/K$ (dB)},
+        x label style={at={(axis description cs:1.02,0)},anchor=west},
+        y label style={at={(axis description cs:0,1.03)},anchor=south,rotate=-90},
+        legend style={at={(axis description cs:0.03,0.06)},anchor=south west}]
+      \addplot[muted,dashed,line width=0.4pt,forget plot] coordinates {(0.1,-3.01) (10,-3.01)};
+      \addplot[c0,domain=0.1:10,samples=200] {-10*log10((1-x^2)^2+x^2/0.25)};
+      \addlegendentry{$Q=1/2$}
+      \addplot[fg,line width=1.2pt,domain=0.1:10,samples=200] {-10*log10((1-x^2)^2+2*x^2)};
+      \addlegendentry{$Q=1/\sqrt2$}
+      \addplot[c3,domain=0.1:10,samples=200] {-10*log10((1-x^2)^2+x^2)};
+      \addlegendentry{$Q=1$}
+      \addplot[c5,domain=0.1:10,samples=200] {-10*log10((1-x^2)^2+x^2/4)};
+      \addlegendentry{$Q=2$}
+      \fill[c3] (axis cs:0.7071,1.249) circle (1.7pt);
+      \fill[c5] (axis cs:0.9354,6.301) circle (1.7pt);
+      \node[font=\scriptsize,text=muted,anchor=south west] at (axis cs:3.2,-22) {$-40\dB$/década};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Módulo normalizado \eqref{eq:modsk}. Para $Q>1/\sqrt2$ hay un máximo en $\omega_p<\omega_0$ (puntos); con $Q=1/\sqrt2$ (blanco) la curva corta $-3\dB$ justo en $\omega_0$.}
+  \label{fig:qfamilia}
+\end{figure}
+
+\begin{ejemplo}[valores de laboratorio]
+$R_1=R_2=\SI{10}{k\ohm}$, $C_1=C_2=\SI{10}{nF}$, $R_A=\SI{5.6}{k\ohm}$, $R_B=\SI{10}{k\ohm}$. Por el corolario~\ref{cor:iguales}: $K=1.56$ ($3.86\dB$), $f_0=1/(2\pi RC)=\SI{1.59}{kHz}$, $Q=1/(3-1.56)=0.694<1/\sqrt2$: sin pico. Por \eqref{eq:wcsk}, $f_{-3\,\mathrm{dB}}=\SI{1.56}{kHz}$, ligeramente por debajo de $f_0$.
+\end{ejemplo}

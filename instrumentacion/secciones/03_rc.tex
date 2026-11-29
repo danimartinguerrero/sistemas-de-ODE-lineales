@@ -1,0 +1,171 @@
+% ==========================================================
+\section{Circuitos \texorpdfstring{$RC$}{RC} de primer orden}\label{sec:rc}
+% ==========================================================
+
+Un circuito con un solo condensador (y resistencias y fuentes) se describe con una EDO lineal de primer orden. En el tiempo da exponenciales con constante $\tau$; en frecuencia, un solo polo en $\omega=1/\tau$. Son las dos caras del mismo número.
+
+\subsection{Dominio del tiempo: carga y descarga}
+
+\begin{proposicion}[Ecuación del circuito $RC$]\label{prop:rc}
+Una fuente constante $V$ (para $t>0$) carga $C$ a través de $R$. Entonces
+\begin{equation}
+  \tau\dv{v_C}{t}+v_C=V,\qquad \tau\defeq RC,
+  \qquad\Longrightarrow\qquad
+  \res{v_C(t)=V+\bigl(v_C(0)-V\bigr)\e^{-t/\tau}}
+  \label{eq:rc}
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+\begin{enumerate}
+  \item \emph{KVL en la malla:} $V=R\,i+v_C$.
+  \item \emph{Condensador:} $i=C\,\dot v_C$, luego $RC\,\dot v_C+v_C=V$.
+  \item \emph{Separando variables} con $u=v_C-V$: $\tau\dot u=-u\Rightarrow \dd u/u=-\dd t/\tau\Rightarrow u(t)=u(0)\e^{-t/\tau}$. Deshaciendo el cambio se obtiene \eqref{eq:rc}.
+\end{enumerate}
+\end{demostracion}
+
+\begin{corolario}[Regla de los tres datos]\label{cor:tresdatos}
+En cualquier circuito de primer orden con fuentes constantes, toda tensión o corriente cumple
+\begin{equation}
+  x(t)=x(\infty)+\bigl[x(0^+)-x(\infty)\bigr]\e^{-t/\tau},\qquad \tau=\Rth C,
+  \label{eq:tresdatos}
+\end{equation}
+con $\Rth$ la resistencia que ve el condensador. El tiempo que tarda en pasar de $x_1$ a $x_2$ es
+\begin{equation}
+  t_{12}=\tau\ln\frac{x(\infty)-x_1}{x(\infty)-x_2}.
+  \label{eq:t12}
+\end{equation}
+\end{corolario}
+\begin{demostracion}
+Por Thévenin, el condensador ve $\vth$ en serie con $\Rth$, que es la proposición~\ref{prop:rc} con $R\to\Rth$. Cualquier otra magnitud es combinación lineal de $v_C$ y de las fuentes. Para \eqref{eq:t12}, despejamos $t$ de $x_2-x_\infty=(x_1-x_\infty)\e^{-t_{12}/\tau}$.
+\end{demostracion}
+
+\begin{metodo}{Cómo usar la regla de los tres datos}
+\begin{enumerate}
+  \item $x(0^+)$: $v_C(0^+)=v_C(0^-)$ (continuidad); con eso, el resto del circuito en $t=0^+$.
+  \item $x(\infty)$: condensador \emph{abierto} (régimen de continua).
+  \item $\tau=\Rth C$: anulamos fuentes y calculamos la resistencia vista desde $C$.
+\end{enumerate}
+\end{metodo}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[oscuro,width=10.5cm,height=5.6cm,xmin=0,xmax=5.2,ymin=0,ymax=1.12,
+        xtick={0,1,2,3,4,5},xticklabels={$0$,$\tau$,$2\tau$,$3\tau$,$4\tau$,$5\tau$},
+        ytick={0,0.368,0.632,1},yticklabels={$0$,$0.37$,$0.63$,$1$},
+        xlabel={$t$},ylabel={$v_C/V$},
+        x label style={at={(axis description cs:1.02,0)},anchor=west},
+        y label style={at={(axis description cs:0,1.02)},anchor=south,rotate=-90}]
+      \addplot[muted,dashed,line width=0.5pt,domain=0:1] {x};
+      \addplot[muted,dotted,line width=0.5pt] coordinates {(1,0) (1,0.632)};
+      \addplot[muted,dotted,line width=0.5pt] coordinates {(0,0.632) (1,0.632)};
+      \addplot[muted,dotted,line width=0.5pt] coordinates {(0,0.368) (1,0.368)};
+      \addplot[muted,dotted,line width=0.4pt] coordinates {(0,1) (5.2,1)};
+      \addplot[acc,domain=0:5.2,samples=120] {1-exp(-x)};
+      \addplot[gold,domain=0:5.2,samples=120] {exp(-x)};
+      \fill[acc] (axis cs:1,0.632) circle (1.6pt);
+      \fill[gold] (axis cs:1,0.368) circle (1.6pt);
+      \node[font=\footnotesize,text=acc,anchor=south] at (axis cs:3.6,1.0) {carga $1-\e^{-t/\tau}$};
+      \node[font=\footnotesize,text=gold,anchor=south] at (axis cs:3.6,0.06) {descarga $\e^{-t/\tau}$};
+      \node[font=\scriptsize,text=muted,anchor=south west] at (axis cs:1.0,1.0) {tangente};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Carga ($v_C(0)=0$, azul) y descarga ($V=0$, dorado) normalizadas. En $t=\tau$ se ha recorrido el $63\%$ del salto; en $5\tau$, el $99.3\%$. La tangente en el origen corta la asíntota en $t=\tau$.}
+  \label{fig:carga}
+\end{figure}
+
+\subsection{Dominio de la frecuencia: redes de un solo polo}
+
+\begin{proposicion}[Paso bajo $RC$ y paso alto $CR$]\label{prop:stc}
+Con $\omega_0=1/(RC)$ y $x=\omega/\omega_0$. Paso bajo ($R$ serie, $C$ a tierra) y paso alto ($C$ serie, $R$ a tierra):
+\begin{align}
+  H_{\mathrm{pb}}&=\frac{1}{1+sRC}, & \abs{H_{\mathrm{pb}}}&=\frac{1}{\sqrt{1+x^2}}, & \arg H_{\mathrm{pb}}&=-\atan x, \label{eq:pb}\\
+  H_{\mathrm{pa}}&=\frac{sRC}{1+sRC}, & \abs{H_{\mathrm{pa}}}&=\frac{x}{\sqrt{1+x^2}}, & \arg H_{\mathrm{pa}}&=90^\circ-\atan x. \label{eq:pa}
+\end{align}
+En ambos, $\wc=\omega_0=1/(RC)$: ahí $\abs H=1/\sqrt2$ ($-3\dB$) y la fase vale $\mp45^\circ$ respecto a su valor extremo.
+\end{proposicion}
+\begin{demostracion}
+Divisor \eqref{eq:divisor} con impedancias: $H_{\mathrm{pb}}=\dfrac{1/(sC)}{R+1/(sC)}=\dfrac1{1+sRC}$ y $H_{\mathrm{pa}}=\dfrac{R}{R+1/(sC)}=\dfrac{sRC}{1+sRC}$. Con $s=\iu\omega$: $\abs{1+\iu x}=\sqrt{1+x^2}$, $\arg(1+\iu x)=\atan x$ y $\arg(\iu x)=90^\circ$. En $x=1$, $\abs H=1/\sqrt2$.
+\end{demostracion}
+
+\begin{metodo}{Cómo obtener $\omega_{-3\,\mathrm{dB}}$}
+\begin{enumerate}
+  \item Calculamos $\abs{H(\iu\omega)}$ y su valor máximo (meseta) $\abs H_{\max}$, normalmente en $\omega\to0$ (paso bajo) o $\omega\to\infty$ (paso alto).
+  \item Imponemos $\abs{H(\iu\wc)}^2=\tfrac12\abs H_{\max}^2$ (elevar al cuadrado evita raíces).
+  \item Despejamos $\omega$ y nos quedamos con la raíz positiva. En redes de un polo $1+x^2=2\Rightarrow x=1$.
+\end{enumerate}
+\end{metodo}
+
+\subsection{Problema tipo: divisor \texorpdfstring{$R_1$}{R1} -- \texorpdfstring{$R_2\Vert C$}{R2||C}}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.47\linewidth}\centering
+    \begin{circuitikz}[cto]
+      \draw (0,0) to[sV, l=$\vin$] (0,2.6) to[R, l=$R_1$, i>^=$i$] (2.6,2.6) to[short,-*] (3.0,2.6);
+      \draw (3.0,2.6) to[R, l_=$R_2$, *-*] (3.0,0);
+      \draw (3.0,2.6) -- (4.4,2.6) to[C, l=$C$] (4.4,0) -- (0,0);
+      \draw (3.0,0) node[ground]{};
+      \node[nv, above] at (3.0,2.65) {$v_C$};
+    \end{circuitikz}
+  \end{minipage}\hfill
+  \begin{minipage}{0.5\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[oscuro,width=6.9cm,height=4.6cm,xmin=0,xmax=300,ymin=0,ymax=0.62,
+          xtick={0,50,100,200,300},ytick={0,0.316,0.5},yticklabels={$0$,$0.32$,$0.5$},
+          xlabel={$t$ ($\mu$s)},ylabel={$v_C/V_0$},
+          x label style={at={(axis description cs:0.5,-0.18)},anchor=north},
+          y label style={at={(axis description cs:0,1.03)},anchor=south,rotate=-90}]
+        \addplot[muted,dashed,line width=0.5pt] coordinates {(0,0.5) (300,0.5)};
+        \addplot[muted,dotted,line width=0.5pt] coordinates {(50,0) (50,0.316)};
+        \addplot[acc,domain=0:300,samples=100] {0.5*(1-exp(-x/50))};
+        \fill[gold] (axis cs:50,0.316) circle (1.6pt);
+        \node[font=\scriptsize,text=muted,anchor=south east] at (axis cs:300,0.51) {$K V_0$};
+        \node[font=\scriptsize,text=gold,anchor=west] at (axis cs:56,0.27) {$t=\tau$};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Izquierda: circuito del problema~\ref{pr:divrc}. Derecha: respuesta a un escalón $V_0$ con $R_1=R_2=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$: $K=1/2$, $\tau=(R_1\paralelo R_2)C=\SI{50}{\mu s}$.}
+  \label{fig:divrc}
+\end{figure}
+
+\begin{problema}[examen de cursos anteriores]\label{pr:divrc}
+En el circuito de la figura~\ref{fig:divrc}, obtener $H(s)=V_C/\Vin$, su módulo y su fase, la frecuencia de corte a $-3\dB$, la impedancia de entrada y la respuesta a un escalón $\vin=V_0$ con $v_C(0)=0$. Esbozar el diagrama de Bode. Aplicación numérica: $R_1=R_2=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Impedancia del paralelo} \eqref{eq:zrc}: $Z_p(s)=R_2\paralelo\dfrac1{sC}=\dfrac{R_2}{1+sR_2C}$.
+  \item \emph{Divisor de tensión} (no se extrae corriente de $v_C$):
+  \begin{equation*}
+    H(s)=\frac{Z_p}{R_1+Z_p}=\frac{\dfrac{R_2}{1+sR_2C}}{R_1+\dfrac{R_2}{1+sR_2C}}
+    =\frac{R_2}{R_1(1+sR_2C)+R_2}=\frac{R_2}{R_1+R_2+sR_1R_2C}.
+  \end{equation*}
+  \item \emph{Forma normalizada}, dividiendo entre $R_1+R_2$:
+  \begin{equation}
+    \res{H(s)=\frac{K}{1+s\tau},\qquad K=\frac{R_2}{R_1+R_2},\qquad \tau=\frac{R_1R_2}{R_1+R_2}\,C=(R_1\paralelo R_2)\,C}
+    \label{eq:divrc}
+  \end{equation}
+  Es un paso bajo de un polo, \eqref{eq:pb}, con ganancia $K<1$.
+  \item \emph{Comprobación por nudos.} KCL en $v_C$: $\dfrac{\Vin-V_C}{R_1}=\dfrac{V_C}{R_2}+sC\,V_C\Rightarrow V_C\Bigl(\dfrac1{R_1}+\dfrac1{R_2}+sC\Bigr)=\dfrac{\Vin}{R_1}$, que multiplicando por $R_1R_2$ da lo mismo.
+  \item \emph{Comprobación por Thévenin.} Desde $C$: $\vth=K\vin$ y $\Rth=R_1\paralelo R_2$. Es un $RC$ simple: $H=K/(1+s\Rth C)$.
+  \item \emph{Módulo y fase} ($s=\iu\omega$):
+  \begin{equation*}
+    \abs{H(\iu\omega)}=\frac{K}{\sqrt{1+\omega^2\tau^2}},\qquad \arg H(\iu\omega)=-\atan(\omega\tau).
+  \end{equation*}
+  \item \emph{Frecuencia de corte.} $\abs H^2=K^2/2\iff1+\omega^2\tau^2=2$:
+  \begin{equation*}
+    \res{\wc=\frac1\tau=\frac{R_1+R_2}{R_1R_2C}},\qquad f_c=\frac{1}{2\pi\tau}.
+  \end{equation*}
+  \item \emph{Límites.} $\omega\to0$: $C$ abierto, divisor resistivo, $H\to K$. $\omega\to\infty$: $C$ cortocircuita $v_C$ a tierra, $H\to0$ con $\abs H\simeq K/(\omega\tau)$ ($-20\dB$/década).
+  \item \emph{Impedancia de entrada.} $Z_{\mathrm{in}}=R_1+Z_p=R_1+\dfrac{R_2}{1+sR_2C}$: vale $R_1+R_2$ en continua y $R_1$ a alta frecuencia.
+  \item \emph{Escalón} (regla de los tres datos): $v_C(0^+)=0$, $v_C(\infty)=KV_0$, $\tau=(R_1\paralelo R_2)C$:
+  \begin{equation*}
+    v_C(t)=KV_0\bigl(1-\e^{-t/\tau}\bigr).
+  \end{equation*}
+  \item \emph{Números.} $K=1/2$ ($-6.02\dB$), $\tau=\SI{5}{k\ohm}\cdot\SI{10}{nF}=\SI{50}{\mu s}$, $\wc=\SI{2e4}{rad/s}$, $f_c=\SI{3.18}{kHz}$.
+  \item \emph{Bode asintótico.} Meseta en $20\log K=-6\dB$ hasta $f_c$; por encima, recta de $-20\dB$/década. Fase de $0^\circ$ a $-90^\circ$, con $-45^\circ$ en $f_c$ (figura~\ref{fig:bodestc} con $K=1/2$).
+\end{enumerate}
+
+\begin{observacion}[polaridad de la fuente]
+Si la fuente está dibujada con el $+$ hacia tierra, la tensión del nudo superior es $-v_g$ y todo cambia de signo: $H\to-H$, que añade $180^\circ$ a la fase y deja igual el módulo y $\wc$.
+\end{observacion}

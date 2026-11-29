@@ -1,0 +1,117 @@
+% ==========================================================
+\section{Diagrama de Bode}\label{sec:bode}
+% ==========================================================
+
+\begin{definicion}[Diagrama de Bode]
+Es la representación de $20\log_{10}\abs{H(\iu\omega)}$ (dB) y de $\arg H(\iu\omega)$ frente a $\omega$ en escala logarítmica. Una \emph{década} es un factor $10$ en frecuencia; una \emph{octava}, un factor $2$.
+\end{definicion}
+
+La escala logarítmica convierte productos en sumas: basta saber dibujar cuatro factores elementales y sumarlos.
+
+\begin{proposicion}[Forma de Bode y aditividad]\label{prop:bodeforma}
+Si escribimos
+\begin{equation}
+  H(\iu\omega)=K\,(\iu\omega)^{n}\,\frac{\prod_i\bigl(1+\iu\omega/z_i\bigr)}{\prod_k\bigl(1+\iu\omega/p_k\bigr)},\qquad n\in\Z,
+  \label{eq:bodeforma}
+\end{equation}
+entonces
+\begin{align}
+  \abs H_{\mathrm{dB}}&=20\log\abs K+20n\log\omega+\sum_i20\log\abs{1+\iu\tfrac{\omega}{z_i}}-\sum_k20\log\abs{1+\iu\tfrac{\omega}{p_k}},\\
+  \arg H&=\arg K+n\cdot90^\circ+\sum_i\atan\frac{\omega}{z_i}-\sum_k\atan\frac{\omega}{p_k}.
+\end{align}
+\end{proposicion}
+\begin{demostracion}
+$\log\abs{ab/c}=\log\abs a+\log\abs b-\log\abs c$ y $\arg(ab/c)=\arg a+\arg b-\arg c$; además $\arg(\iu\omega)^n=n\cdot90^\circ$ y $\arg(1+\iu x)=\atan x$.
+\end{demostracion}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Factores elementales del diagrama de Bode ($x=\omega/\omega_0$).}
+  \label{tab:bode}
+  \begin{tabular}{@{}l l l l@{}}
+    \toprule
+    {\color{acc}Factor} & {\color{acc}Módulo asintótico} & {\color{acc}Fase} & {\color{acc}En $\omega_0$}\\
+    \midrule
+    $K$ & recta horizontal $20\log\abs K$ & $0^\circ$ ($K>0$), $180^\circ$ ($K<0$) & --\\
+    $(\iu\omega/\omega_0)^{\pm1}$ & recta $\pm20\dB$/déc., $0\dB$ en $\omega_0$ & $\pm90^\circ$ constante & $0\dB$\\
+    $1/(1+\iu x)$ (polo) & $0\dB$ y luego $-20\dB$/déc. & $0^\circ\to-90^\circ$ & $-3\dB$, $-45^\circ$\\
+    $1+\iu x$ (cero) & $0\dB$ y luego $+20\dB$/déc. & $0^\circ\to+90^\circ$ & $+3\dB$, $+45^\circ$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.9cm},
+        oscuro,width=7.0cm,height=5.0cm,xmode=log,xmin=0.01,xmax=100,
+        xtick={0.01,0.1,1,10,100},xticklabels={$10^{-2}$,$10^{-1}$,$1$,$10$,$10^{2}$},
+        xlabel={$\omega/\omega_0$},
+        x label style={at={(axis description cs:0.5,-0.17)},anchor=north}]
+      \nextgroupplot[ymin=-42,ymax=6,ytick={-40,-20,0},
+          ylabel={$\abs{H/K}$ (dB)},y label style={at={(axis description cs:-0.2,0.5)},anchor=south}]
+        \addplot[muted,dashed,line width=0.5pt] coordinates {(0.01,0) (1,0) (100,-40)};
+        \addplot[acc,domain=0.01:100,samples=150] {-10*log10(1+x^2)};
+        \fill[gold] (axis cs:1,-3.0103) circle (1.7pt);
+        \node[font=\scriptsize,text=gold,anchor=north east] at (axis cs:0.8,-4.5) {$-3\dB$};
+        \node[font=\scriptsize,text=muted,anchor=south west] at (axis cs:5,-7) {$-20\dB$/década};
+      \nextgroupplot[ymin=-95,ymax=8,ytick={-90,-45,0},
+          ylabel={$\arg H-\arg K$ (grados)},y label style={at={(axis description cs:-0.2,0.5)},anchor=south}]
+        \addplot[muted,dashed,line width=0.5pt] coordinates {(0.01,0) (0.1,0) (10,-90) (100,-90)};
+        \addplot[acc,domain=0.01:100,samples=150] {-atan(x)};
+        \fill[gold] (axis cs:1,-45) circle (1.7pt);
+        \node[font=\scriptsize,text=gold,anchor=west] at (axis cs:1.5,-33) {$-45^\circ$};
+    \end{groupplot}
+  \end{tikzpicture}
+  \caption{Bode de la red de un polo $H=K/(1+s/\omega_0)$. En trazo discontinuo, las asíntotas (en la fase, la aproximación de $-45^\circ$/década entre $\omega_0/10$ y $10\,\omega_0$). En $\omega_0$: $-3\dB$ y $-45^\circ$.}
+  \label{fig:bodestc}
+\end{figure}
+
+\begin{metodo}{Cómo trazar un diagrama de Bode}
+\begin{enumerate}
+  \item Escribimos $H(\iu\omega)$ en la forma \eqref{eq:bodeforma}: cada factor con término independiente $1$ (se saca factor común).
+  \item Ordenamos las frecuencias de corte $z_i,p_k$ de menor a mayor.
+  \item Asíntota de baja frecuencia: $K(\iu\omega)^n$, recta de pendiente $20n\dB$/década.
+  \item En cada corte la pendiente cambia: $+20\dB$/década por cero y $-20\dB$/década por polo.
+  \item Fase: cada polo resta $90^\circ$ (cada cero suma), repartidos entre $\omega_0/10$ y $10\,\omega_0$, con la mitad en $\omega_0$. $K<0$ suma $180^\circ$.
+  \item Corregimos la curva real: $\mp3\dB$ en cada polo o cero aislado.
+\end{enumerate}
+\end{metodo}
+
+\begin{ejemplo}[un paso banda]\label{ej:pasobanda}
+$H(s)=\dfrac{10^5\,s}{(s+10)(s+10^4)}$ (en $\mathrm{rad/s}$).
+\begin{enumerate}
+  \item \emph{Forma de Bode.} Sacamos $10$ y $10^4$ de los paréntesis:
+  \begin{equation*}
+    H=\frac{10^5\,s}{10\cdot10^4\,(1+s/10)(1+s/10^4)}=\frac{s}{(1+s/10)(1+s/10^4)}.
+  \end{equation*}
+  \item \emph{Factores:} cero en el origen ($n=1$, $K=1$), polos en $p_1=10$ y $p_2=10^4$.
+  \item \emph{Módulo.} $\omega<10$: $\abs H\simeq\omega$, recta de $+20\dB$/década que pasa por $0\dB$ en $\omega=1$. Entre $10$ y $10^4$: $\abs H\simeq\omega/(\omega/10)=10$, meseta de $20\dB$. Para $\omega>10^4$: $\abs H\simeq10\cdot10^4/\omega$, $-20\dB$/década.
+  \item \emph{Fase.} $+90^\circ$ (origen) a baja frecuencia, $0^\circ$ en la banda central y $-90^\circ$ a alta frecuencia.
+  \item \emph{Ancho de banda.} Los cortes están separados tres décadas, así que en cada uno la curva real cae $3\dB$: $\omega_{L}\simeq10$ y $\omega_{H}\simeq10^4\ \mathrm{rad/s}$.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[oscuro,width=11cm,height=5.2cm,xmode=log,xmin=0.1,xmax=1e6,ymin=-22,ymax=27,
+        xtick={0.1,1,10,100,1000,10000,100000,1000000},
+        ytick={-20,0,17,20},yticklabels={$-20$,$0$,$17$,$20$},
+        xlabel={$\omega$ (rad/s)},ylabel={$\abs H$ (dB)},
+        x label style={at={(axis description cs:1.02,0)},anchor=west},
+        y label style={at={(axis description cs:0,1.04)},anchor=south,rotate=-90}]
+      \addplot[muted,dashed,line width=0.5pt] coordinates {(0.1,-20) (10,20) (10000,20) (1000000,-20)};
+      \addplot[acc,domain=0.1:1e6,samples=200] {20*log10(x)-10*log10(1+(x/10)^2)-10*log10(1+(x/1e4)^2)};
+      \fill[gold] (axis cs:10,16.99) circle (1.6pt);
+      \fill[gold] (axis cs:10000,16.99) circle (1.6pt);
+      \node[font=\scriptsize,text=muted,anchor=north west] at (axis cs:2.5,3) {$+20\dB$/déc.};
+      \node[font=\scriptsize,text=muted,anchor=south west] at (axis cs:50000,10) {$-20\dB$/déc.};
+      \node[font=\scriptsize,text=gold,anchor=north] at (axis cs:10,15) {$\omega_L$};
+      \node[font=\scriptsize,text=gold,anchor=north] at (axis cs:10000,15) {$\omega_H$};
+      \node[font=\scriptsize,text=muted,anchor=south] at (axis cs:316,20.5) {meseta $20\dB$};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Módulo del paso banda del ejemplo~\ref{ej:pasobanda}: asíntotas (discontinuo) y curva real (azul), $3\dB$ por debajo de la meseta en $\omega_L=10$ y $\omega_H=10^4\ \mathrm{rad/s}$.}
+  \label{fig:pasobanda}
+\end{figure}
