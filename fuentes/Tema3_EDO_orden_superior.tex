@@ -93,27 +93,105 @@ con velocidad límite y el oscilador amortiguado. El seminario (sección~\ref{se
 seminarios 4 y 5 por los dos caminos.
 \end{motivacion}
 
+\subsection{La ecuación}
+
 \begin{definicion}[EDO de orden $n$]\label{def:orden-n}
 Una \emph{ecuación diferencial ordinaria de orden $n$} es una relación entre la variable independiente $x$, la función
-$y(x)$ y sus $n$ primeras derivadas. Puede escribirse en
+incógnita $y(x)$ y sus derivadas hasta la $n$-ésima. Puede escribirse en
 \begin{itemize}
 \item \emph{forma implícita:}\quad $f\big(x;y,y',y'',\dots,y^{(n)}\big)=0$;
 \item \emph{forma normal:}\quad $y^{(n)}=F\big(x;y,y',\dots,y^{(n-1)}\big)$, cuando puede despejarse la derivada de mayor orden.
 \end{itemize}
+El orden es el de la derivada más alta que aparece de forma efectiva.
 \end{definicion}
+
+\subsection{Solución general: familia \texorpdfstring{$n$}{n}-paramétrica de curvas}
+
+Resolver una ecuación de orden $n$ equivale, de forma intuitiva, a «integrar $n$ veces», y cada integración introduce
+una constante arbitraria. Por eso la solución general no es una única función, sino una familia de funciones que
+depende de $n$ constantes $c_1,\dots,c_n$: cada elección concreta de las constantes da una curva distinta, que es una
+\emph{solución particular}.
 
 \begin{definicion}[Solución general]\label{def:sol-general}
-La \emph{solución general} de una EDO de orden $n$ es una familia $n$-paramétrica de curvas
+La \emph{solución general} de una EDO de orden $n$ en un intervalo $J$ es una familia $n$-paramétrica de curvas
 \begin{equation}\label{eq:sol-general}
-y=\varphi(x;c_1,c_2,\dots,c_n)\qquad\text{tal que}\qquad f\big(x;\varphi(x),\varphi'(x),\dots,\varphi^{(n)}(x)\big)\equiv0\quad\forall x .
+y=\varphi(x;c_1,c_2,\dots,c_n)\qquad\text{tal que}\qquad f\big(x;\varphi(x),\varphi'(x),\dots,\varphi^{(n)}(x)\big)\equiv0\quad\forall x\in J,
 \end{equation}
-\emph{Aparecen tantas constantes como el orden de la ecuación}: cada integración aporta una.
+donde las constantes $c_1,\dots,c_n$ son \emph{esenciales}. \emph{Aparecen tantas constantes como el orden de la ecuación.}
 \end{definicion}
 
-\subsection{El caso más sencillo: $y^{(n)}=F(x)$}
+\begin{definicion}[Constantes esenciales]\label{def:esenciales}
+Las constantes de $\varphi(x;c_1,\dots,c_n)$ son \emph{esenciales} si son independientes entre sí, es decir, si la familia
+no puede reescribirse con menos de $n$ constantes. Una condición suficiente es que no se anule el jacobiano
+\begin{equation}\label{eq:jacobiano-c}
+\frac{\partial\big(\varphi,\varphi',\dots,\varphi^{(n-1)}\big)}{\partial(c_1,\dots,c_n)}\neq0 ,
+\end{equation}
+que es precisamente lo que permite despejar las constantes en la sección~\ref{sec:ip}.
+\end{definicion}
+
+\begin{ejemplo}[constantes esenciales y no esenciales]
+$y=c_1+c_2x$ tiene dos constantes esenciales: el jacobiano de $(y,y')=(c_1+c_2x,\,c_2)$ respecto de $(c_1,c_2)$ vale $1$.
+En cambio, $y=c_1+c_2$ sólo tiene una, porque se renombra como $y=C$ (el jacobiano de $(y,y')=(c_1+c_2,\,0)$ es nulo).
+Del mismo modo, $y=c_1\e^{x+c_2}=(c_1\e^{c_2})\,\e^x$ tiene una sola constante esencial.
+\end{ejemplo}
+
+\begin{observacion}[forma explícita e implícita de la solución]
+«Si se puede expresar en forma normal» significa aquí que la familia se escribe despejando $y$ explícitamente,
+$y=\varphi(x;c_1,\dots,c_n)$. No siempre es posible: a veces la solución sale en forma implícita,
+\begin{equation*}
+\Phi(x,y;c_1,\dots,c_n)=0,
+\end{equation*}
+y no puede despejarse $y$ (así ocurre en el problema~\ref{prob:3}). En ese caso la condición de solución se comprueba
+derivando implícitamente.
+\end{observacion}
+
+\subsection{La condición de solución}
+
+\begin{proposicion}[Identidad en $x$]\label{prop:identidad}
+La función $\varphi$ es solución si, al sustituir $y$ por $\varphi$, $y'$ por $\varphi'$, \dots, $y^{(n)}$ por $\varphi^{(n)}$, se obtiene
+\begin{equation}\label{eq:identidad}
+\res{f\big(x;\varphi(x),\varphi'(x),\dots,\varphi^{(n)}(x)\big)\equiv0}
+\end{equation}
+El símbolo $\equiv$ (en lugar de $=$) indica una \emph{identidad}, que debe cumplirse
+\begin{itemize}
+\item para todo $x$ del intervalo donde se trabaja, no sólo en algunos puntos aislados;
+\item para cualquier valor de las constantes $c_1,\dots,c_n$ (en el caso de la solución general).
+\end{itemize}
+\end{proposicion}
+
+\begin{observacion}
+Una igualdad que se cumple sólo para ciertos valores de $x$ sería una \emph{ecuación que se resuelve en $x$}, no una
+solución de la ecuación diferencial.
+\end{observacion}
+
+\begin{ejemplo}[$y''+y=0$]\label{ej:armonico-general}
+Ecuación de segundo orden ($n=2$), con $f(x;y,y',y'')=y''+y$. Su solución general es la familia biparamétrica
+\begin{equation*}
+\varphi(x;c_1,c_2)=c_1\cos x+c_2\sen x .
+\end{equation*}
+\begin{pasos}
+\item \emph{Comprobación.} $\varphi'=-c_1\sen x+c_2\cos x$, $\varphi''=-c_1\cos x-c_2\sen x$, y
+\begin{equation*}
+\varphi''+\varphi=(-c_1\cos x-c_2\sen x)+(c_1\cos x+c_2\sen x)\equiv0\qquad\forall x .
+\end{equation*}
+\item \emph{Constantes esenciales.} $\dfrac{\partial(\varphi,\varphi')}{\partial(c_1,c_2)}=\begin{vmatrix}\cos x&\sen x\\-\sen x&\cos x\end{vmatrix}=1\neq0$.
+\item \emph{Solución particular.} Imponiendo $y(0)=1$ e $y'(0)=0$: $c_1=1$, $c_2=0$, es decir, $y=\cos x$.
+\end{pasos}
+\end{ejemplo}
+
+\begin{nota}{Resumen}
+La solución general es una fórmula con tantas constantes arbitrarias (esenciales) como el orden de la ecuación. Al
+sustituirla en la ecuación junto con sus derivadas, la convierte en una identidad válida para todo $x$ y para todo valor
+de las constantes.
+\end{nota}
+
+\subsection{El caso más sencillo: \texorpdfstring{$y^{(n)}=F(x)$}{y(n)=F(x)}}
+
+Si la ecuación sólo depende de $x$, cada integración «baja» un orden de derivada hasta llegar a la propia $y$. (Escribimos
+$F$ para no confundirla con la $f$ de la forma implícita.)
 
 \begin{proposicion}[Integración reiterada]\label{prop:reiterada}
-Si la ecuación es de la forma $y^{(n)}=F(x)$, con $F$ continua, basta integrar $n$ veces:
+Si la ecuación es de la forma $y^{(n)}=F(x)$, con $F$ continua, la integración es inmediata:
 \begin{equation}\label{eq:reiterada}
 \res{y=\underbrace{\int\!\dd x\int\!\dd x\cdots\int}_{n}F(x)\,\dd x+C_1x^{n-1}+C_2x^{n-2}+\cdots+C_{n-1}x+C_n}
 \end{equation}
@@ -123,16 +201,56 @@ y(x)=\frac{1}{(n-1)!}\int_{x_0}^{x}(x-s)^{n-1}F(s)\,\dd s+\sum_{k=0}^{n-1}\frac{
 \end{equation}
 \end{proposicion}
 
-\begin{demostracion}
-Cada integración indefinida de $y^{(k)}$ introduce una constante, que tras las integraciones restantes queda
-multiplicada por una potencia de $x$; tras $n$ pasos se obtiene un polinomio arbitrario de grado $n-1$. Para
-\eqref{eq:cauchy}, el término integral $u(x)$ cumple $u(x_0)=\dots=u^{(n-1)}(x_0)=0$ y, derivando bajo el signo integral
-$n$ veces (el integrando y sus $n-2$ primeras derivadas en $x$ se anulan en $s=x$), $u^{(n)}=F$; el polinomio de
-Taylor ajusta los datos iniciales.
+\begin{demostracion}[derivación paso a paso]
+\emph{Primera integración:}\quad $y^{(n-1)}=\displaystyle\int F(x)\,\dd x+K_1$.
+
+\emph{Segunda integración:} la constante $K_1$ pasa a ser $K_1x$ y aparece una nueva constante $K_2$:
+\begin{equation*}
+y^{(n-2)}=\iint F(x)\,\dd x\,\dd x+K_1x+K_2 .
+\end{equation*}
+\emph{Tercera integración:} $K_1x$ pasa a $K_1\frac{x^2}{2}$, $K_2$ pasa a $K_2x$ y aparece $K_3$:
+\begin{equation*}
+y^{(n-3)}=\iiint F(x)\,\dd x\,\dd x\,\dd x+K_1\frac{x^2}{2}+K_2x+K_3 .
+\end{equation*}
+El patrón es claro: cada integración añade una constante nueva y sube un grado a las anteriores. Tras $n$ integraciones,
+\begin{equation*}
+y=\underbrace{\int\!\cdots\!\int F(x)\,\dd x\cdots\dd x}_{n\ \text{veces}}+K_1\frac{x^{n-1}}{(n-1)!}+K_2\frac{x^{n-2}}{(n-2)!}+\cdots+K_{n-1}x+K_n .
+\end{equation*}
+Como las constantes son arbitrarias, los factoriales se absorben en ellas definiendo
+\begin{equation*}
+C_1=\frac{K_1}{(n-1)!},\qquad C_2=\frac{K_2}{(n-2)!},\qquad\dots,\qquad C_n=K_n ,
+\end{equation*}
+y se obtiene \eqref{eq:reiterada}. Para \eqref{eq:cauchy}, el término integral $u(x)$ cumple $u(x_0)=\dots=u^{(n-1)}(x_0)=0$ y,
+derivando bajo el signo integral $n$ veces (el integrando y sus $n-2$ primeras derivadas en $x$ se anulan en $s=x$),
+$u^{(n)}=F$; el polinomio de Taylor ajusta los datos iniciales.
 \end{demostracion}
+
+\Needspace{6\baselineskip}
+\begin{observacion}[estructura de la solución]
+\begin{itemize}
+\item La parte de las constantes es siempre un \emph{polinomio arbitrario de grado $n-1$}: justo lo que se anula al derivar $n$ veces.
+\item Salen exactamente $n$ constantes, una por integración, en coherencia con que la solución general es una familia
+$n$-paramétrica; y son esenciales, porque las potencias $1,x,\dots,x^{n-1}$ son linealmente independientes.
+\end{itemize}
+\end{observacion}
 
 \begin{ejemplo}[$y''=x$]
 Integrando dos veces: $y'=\frac{x^2}{2}+C_1$ y $y=\frac{x^3}{6}+C_1x+C_2$. Dos constantes para una ecuación de orden dos.
+\end{ejemplo}
+
+\begin{ejemplo}[$y'''=24x$]\label{ej:y3}
+Aquí $n=3$.
+\begin{pasos}
+\item \emph{Primera integración:} $y''=12x^2+K_1$.
+\item \emph{Segunda integración:} $y'=4x^3+K_1x+K_2$.
+\item \emph{Tercera integración:} $y=x^4+K_1\frac{x^2}{2}+K_2x+K_3$. Renombrando $C_1=K_1/2$, $C_2=K_2$, $C_3=K_3$:
+\begin{equation*}
+\res{y=x^4+C_1x^2+C_2x+C_3}
+\end{equation*}
+\item \emph{Comprobación.} Al derivar tres veces, el polinomio $C_1x^2+C_2x+C_3$ desaparece y queda $(x^4)'''=24x$.
+\item \emph{Solución particular} con $y(0)=1$, $y'(0)=0$, $y''(0)=2$: $y''(0)=2C_1=2\Rightarrow C_1=1$; $y'(0)=C_2=0$;
+$y(0)=C_3=1$. Por tanto, $y=x^4+x^2+1$.
+\end{pasos}
 \end{ejemplo}
 
 % =====================================================================
@@ -434,7 +552,7 @@ que resulta de definir
 \begin{equation}\label{eq:cambio-z}
 \vz=\begin{pmatrix}z_1\\z_2\\\vdots\\z_n\end{pmatrix}\defeq\begin{pmatrix}y\\y'\\\vdots\\y^{(n-1)}\end{pmatrix},
 \qquad
-\dv{\vz}{x}=\vf(x;\vz)\defeq\begin{pmatrix}z_2\\z_3\\\vdots\\z_n\\f(x;z_1,\dots,z_n)\end{pmatrix}.
+\dv{\vz}{x}=\vf(x;\vz)\defeq\begin{pmatrix}z_2\\z_3\\\vdots\\z_n\\f(x;\vz)\end{pmatrix}.
 \end{equation}
 Pasamos así de una ecuación de orden $n$ a una curva en un espacio de $n$ dimensiones (el \emph{espacio de fases}).
 \end{proposicion}
@@ -480,7 +598,7 @@ calculan escribiendo el sistema en \emph{forma continua} o simétrica:
 \begin{definicion}[Sistema característico]\label{def:caracteristico}
 El \emph{sistema característico} asociado a \eqref{eq:cambio-z} es la cadena de igualdades
 \begin{equation}\label{eq:caracteristico}
-\res{\dd x=\frac{\dd z_1}{z_2}=\frac{\dd z_2}{z_3}=\cdots=\frac{\dd z_n}{f(x;z_1,\dots,z_n)}}
+\res{\dd x=\frac{\dd z_1}{z_2}=\frac{\dd z_2}{z_3}=\cdots=\frac{\dd z_n}{f(x;\vz)}}
 \end{equation}
 Cada pareja de fracciones que pueda integrarse (aislada o combinada con otras) proporciona una integral primera.
 \end{definicion}
