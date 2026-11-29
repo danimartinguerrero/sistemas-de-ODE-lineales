@@ -1,0 +1,1207 @@
+% =====================================================================
+%  TEMA 5 · PARTE I: MOTIVACIÓN, ANALITICIDAD, POLOS Y PUNTOS ORDINARIOS
+% =====================================================================
+
+% =====================================================================
+\section{Motivación: la analogía con las ecuaciones en diferencias}\label{sec:motivacion}
+% =====================================================================
+
+\begin{motivacion}{Plan del tema}
+Estudiamos la ecuación lineal homogénea de segundo orden $P(x)\,y''+A(x)\,y'+B(x)\,y=0$ con coeficientes variables.
+El ansatz exponencial ya no sirve; lo sustituimos por una \emph{serie de potencias}, que traduce la EDO en una
+ecuación en diferencias para los coeficientes (sección~\ref{sec:motivacion}). Fijamos los fundamentos analíticos
+---funciones analíticas, polos y por qué las singularidades complejas acotan el radio de convergencia de las
+soluciones reales--- (secciones~\ref{sec:analiticas} y~\ref{sec:polos}), y probamos el \emph{teorema de Fuchs} en un
+punto ordinario (sección~\ref{sec:ordinarios}), con los ejemplos del oscilador, Airy, una gaussiana y Legendre
+(sección~\ref{sec:ejemplos}). En los puntos singulares regulares la serie entera se sustituye por la \emph{serie de
+Frobenius} (sección~\ref{sec:frobenius}); el cambio $x\mapsto1/x$ permite estudiar el \emph{entorno del infinito}
+(sección~\ref{sec:infinito}). Las \emph{ecuaciones clásicas de la Física} ---Hermite, Chebyshev, Legendre, Laguerre,
+Bessel--- son los grandes ejemplos (sección~\ref{sec:clasicas}), y un breve interludio muestra su origen común en el
+\emph{problema de Sturm--Liouville} (sección~\ref{sec:sl}).
+\end{motivacion}
+
+Las ecuaciones diferenciales lineales con coeficientes constantes se resuelven con el ansatz exponencial
+$y=\e^{\lambda x}$, que transforma la ecuación en un polinomio característico. Existe un mecanismo idéntico para las
+ecuaciones discretas, y es precisamente ese mundo discreto el que reaparecerá, de forma inesperada, cuando busquemos
+soluciones en serie de ecuaciones con coeficientes variables.
+
+\subsection{Ecuaciones en diferencias con coeficientes constantes}
+
+\begin{definicion}[Ecuación en diferencias lineal]\label{def:diferencias}
+Sean $k\in\N$, $k\ge1$, y $a_0,\dots,a_k\in\C$ con $a_k\neq0$ y $a_0\neq0$. Una \emph{ecuación en diferencias lineal
+homogénea de orden $k$ con coeficientes constantes} es una relación
+\begin{equation}\label{eq:diferencias}
+a_kf(n+k)+a_{k-1}f(n+k-1)+\cdots+a_1f(n+1)+a_0f(n)=0,\qquad n\in\N,
+\end{equation}
+cuya incógnita es una sucesión $f:\N\to\C$. Su \emph{polinomio característico} es $\chi(\lambda)=a_k\lambda^k+a_{k-1}\lambda^{k-1}+\cdots+a_0$.
+\end{definicion}
+
+Como $a_k\neq0$, la ecuación~\eqref{eq:diferencias} permite despejar $f(n+k)$ en función de los $k$ valores
+anteriores: fijados $f(0),\dots,f(k-1)$, la sucesión queda determinada por inducción. El conjunto de soluciones es,
+por tanto, un espacio vectorial de dimensión $k$, en perfecto paralelismo con el teorema de existencia y unicidad de
+las EDO lineales.
+
+\begin{proposicion}[Ansatz exponencial discreto]\label{prop:ansatz-discreto}
+La sucesión $f(n)=\lambda^n$, con $\lambda\neq0$, es solución de~\eqref{eq:diferencias} si y sólo si $\chi(\lambda)=0$. Si $\chi$
+tiene $k$ raíces distintas $\lambda_1,\dots,\lambda_k$, la solución general es
+\begin{equation}\label{eq:sol-diferencias}
+f(n)=C_1\lambda_1^n+C_2\lambda_2^n+\cdots+C_k\lambda_k^n,\qquad C_1,\dots,C_k\in\C.
+\end{equation}
+Si $\lambda_j$ es raíz de multiplicidad $m_j$, las sucesiones $n^i\lambda_j^n$, $0\le i<m_j$, sustituyen a las potencias repetidas.
+\end{proposicion}
+
+\begin{demostracion}
+Sustituyendo $f(n)=\lambda^n$ y extrayendo el factor común $\lambda^n\neq0$,
+\begin{equation*}
+\lambda^n\big(a_k\lambda^k+a_{k-1}\lambda^{k-1}+\cdots+a_0\big)=\lambda^n\chi(\lambda)=0\iff\chi(\lambda)=0 .
+\end{equation*}
+Por linealidad, \eqref{eq:sol-diferencias} es solución. Para ver que es la general basta comprobar que se pueden
+imponer datos iniciales arbitrarios $f(0),\dots,f(k-1)$: el sistema lineal resultante para $(C_1,\dots,C_k)$ tiene por
+matriz la de Vandermonde $\big(\lambda_j^i\big)_{0\le i<k,\,1\le j\le k}$, cuyo determinante $\prod_{i<j}(\lambda_j-\lambda_i)$ no se anula por
+ser las raíces distintas. El caso de raíces múltiples es análogo al de las EDO y se omite.
+\end{demostracion}
+
+\begin{ejemplo}[sucesión de Fibonacci]
+La ecuación $f(n+2)=f(n+1)+f(n)$, con $f(0)=0$, $f(1)=1$, tiene polinomio característico $\lambda^2-\lambda-1$, de raíces
+$\varphi=\frac{1+\sqrt5}{2}$ y $\psi=\frac{1-\sqrt5}{2}$. Imponiendo los datos iniciales en $f(n)=C_1\varphi^n+C_2\psi^n$ se obtiene la
+\emph{fórmula de Binet},
+\begin{equation*}
+f(n)=\frac{\varphi^n-\psi^n}{\sqrt5},
+\end{equation*}
+exactamente como se resolvería $y''-y'-y=0$ con $y=\e^{\lambda x}$.
+\end{ejemplo}
+
+El paralelismo es completo y se resume en la tabla~\ref{tab:diccionario}: el operador de derivación $D=\dd/\dd x$ desempeña
+en el continuo el papel del operador de desplazamiento $E:f(n)\mapsto f(n+1)$ en el discreto.
+
+\begin{table}[!htbp]
+\centering
+\caption{Diccionario entre las EDO lineales con coeficientes constantes y las ecuaciones en diferencias lineales con
+coeficientes constantes.}\label{tab:diccionario}
+\renewcommand\arraystretch{1.0}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+& \textcolor{acc}{Continuo (EDO)} & \textcolor{acc}{Discreto (diferencias)}\\
+\midrule
+Incógnita & $y(x)$, $x\in\R$ & $f(n)$, $n\in\N$\fila\\
+Operador básico & $D:y\mapsto y'$ & $E:f(n)\mapsto f(n+1)$\fila\\
+Ecuación & $\sum_ja_jD^jy=0$ & $\sum_ja_jE^jf=0$\fila\\
+Ansatz & $y=\e^{\lambda x}$ & $f(n)=\lambda^n$\fila\\
+Polinomio característico & $\sum_ja_j\lambda^j=0$ & $\sum_ja_j\lambda^j=0$\fila\\
+Raíz de multiplicidad $m$ & $x^i\e^{\lambda x}$, $i<m$ & $n^i\lambda^n$, $i<m$\fila\\
+Datos que fijan la solución & $y(x_0),\dots,y^{(k-1)}(x_0)$ & $f(0),\dots,f(k-1)$\fila\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{observacion}[$E=\e^{D}$]
+El diccionario no es una mera coincidencia formal. Si $y$ es una función cuya serie de Taylor en $x$ converge a $y$ en
+un radio mayor que $1$,
+\begin{equation*}
+y(x+1)=\sum_{k=0}^\infty\frac{y^{(k)}(x)}{k!}=\Big(\sum_{k=0}^\infty\frac{D^k}{k!}\Big)y(x)\eqqcolon\e^{D}y(x),
+\end{equation*}
+de modo que $E=\e^D$ y el ansatz $\lambda^n=\e^{n\ln\lambda}$ es el ansatz exponencial evaluado en los enteros. Esta identidad
+exige que $y$ sea analítica (definición~\ref{def:analitica}): la noción central de este tema aparece ya en la motivación.
+\end{observacion}
+
+\subsection{Por qué nos interesa: de la EDO a la recurrencia}
+
+Cuando los coeficientes de la EDO dependen de $x$, el ansatz $y=\e^{\lambda x}$ deja de funcionar. La estrategia de este
+tema consiste en proponer una serie de potencias $y=\sum a_n(x-x_0)^n$ y traducir la ecuación diferencial para $y(x)$ en
+una ecuación en diferencias ---una \emph{relación de recurrencia}--- para la sucesión de coeficientes $(a_n)_{n\ge0}$.
+Cambiamos así un problema continuo por uno discreto (figura~\ref{fig:esquema}). Dos diferencias con respecto a la
+definición~\ref{def:diferencias} merecen destacarse desde ahora:
+\begin{enumerate}[label=(\roman*)]
+\item los coeficientes de la recurrencia dependen de $n$; por ejemplo, $y''+y=0$ conduce a $(n+2)(n+1)\,a_{n+2}+a_n=0$;
+\item si los coeficientes de la EDO no son polinómicos, la recurrencia involucra todos los coeficientes anteriores (es
+de orden no acotado), como veremos en el apartado~\ref{sec:recurrencia}.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[caja5,minimum width=4.2cm] (edo) at (0,0) {\textcolor{acc}{EDO}\\[2pt] $P\,y''+A\,y'+B\,y=0$\\[2pt]
+  {\scriptsize\color{muted} incógnita: la función $y(x)$}};
+\node[caja5,minimum width=4.2cm] (rec) at (8,0) {\textcolor{acc}{Recurrencia}\\[2pt] $a_{n+2}=\Phi_n(a_0,\dots,a_{n+1})$\\[2pt]
+  {\scriptsize\color{muted} incógnita: la sucesión $(a_n)_{n\ge0}$}};
+\node[caja5,minimum width=5.0cm] (sol) at (4,-2.6) {\textcolor{gold}{Solución}\quad $y(x)=\sum_{n\ge0}a_n(x-x_0)^n$};
+\draw[flecha,acc] (edo.east) -- node[above,font=\scriptsize,fg]{ansatz en serie} node[below,font=\scriptsize,muted]{continuo $\to$ discreto} (rec.west);
+\draw[flecha,lav] (rec.south) |- node[pos=0.25,right,font=\scriptsize,fg,align=left]{resolver\\por inducción} (sol.east);
+\draw[flecha,lav] (sol.west) -| node[pos=0.75,left,font=\scriptsize,fg,align=right]{sumar la serie\\(radio $R>0$)} (edo.south);
+\end{tikzpicture}
+\caption{Estructura del método de series. La ecuación diferencial para $y(x)$ se convierte en una ecuación en
+diferencias para los coeficientes $a_n$; resuelta ésta, la serie reconstruye la solución en el disco de convergencia.}
+\label{fig:esquema}
+\end{figure}
+
+% =====================================================================
+\section{Planteamiento del problema y funciones analíticas}\label{sec:analiticas}
+% =====================================================================
+
+\subsection{La ecuación}
+
+Nos limitamos a ecuaciones lineales homogéneas de segundo orden que, tras «quitar denominadores», adoptan la forma
+\begin{equation}\label{eq:edo}
+\res{P(x)\,y''(x)+A(x)\,y'(x)+B(x)\,y(x)=0}
+\end{equation}
+sobre un intervalo abierto $I\subseteq\R$, donde $P$ es un polinomio de grado bajo (habitualmente dos, a lo sumo tres) y
+$A$, $B$ son funciones analíticas en $I$. Son ejemplos típicos
+\begin{equation*}
+y''-x^3y'+y=0,\qquad y''+(\sen x)\,y=0,\qquad (1-x^2)\,y''-2x\,y'+\ell(\ell+1)\,y=0,
+\end{equation*}
+la última de las cuales es la \emph{ecuación de Legendre}. Para las ecuaciones completas $Py''+Ay'+By=g(x)$ se aplican los
+métodos ya conocidos (variación de las constantes) para obtener una solución particular, de modo que basta estudiar
+la homogénea.
+
+Los coeficientes ya no son constantes y el ansatz exponencial fracasa: en $y''-x\,y=0$, por ejemplo, $y=\e^{\lambda x}$
+conduce a $(\lambda^2-x)\,\e^{\lambda x}=0$, que no puede cumplirse para todo $x$ con $\lambda$ constante. Necesitamos otra herramienta.
+
+\begin{recordatorio}[Existencia y unicidad]\label{teo:eu}
+Sea $J\subseteq I$ un intervalo abierto en el que $P$ no se anula, y sea $x_0\in J$. Para cualesquiera $\alpha,\beta\in\R$ existe
+una única solución $y\in C^2(J)$ de~\eqref{eq:edo} con $y(x_0)=\alpha$, $y'(x_0)=\beta$. En consecuencia, las soluciones
+de~\eqref{eq:edo} en $J$ forman un espacio vectorial real de dimensión $2$ (tema~4).
+\end{recordatorio}
+
+Este resultado garantiza que las soluciones existen, pero no dice cómo construirlas. El método de series
+proporcionará una construcción explícita y, además, una propiedad cualitativa nueva: la analiticidad de las soluciones.
+
+\subsection{Funciones analíticas}
+
+\begin{definicion}[Función analítica]\label{def:analitica}
+Una función $f:I\to\R$ es \emph{analítica} en $x_0\in I$ si existen $R>0$ y coeficientes $(c_k)_{k\ge0}\subset\R$ tales que
+\begin{equation}\label{eq:analitica}
+f(x)=\sum_{k=0}^\infty c_k(x-x_0)^k\qquad\text{para todo $x$ con }\abs{x-x_0}<R.
+\end{equation}
+Es decir: (i) $f$ admite un desarrollo en serie de potencias centrado en $x_0$ y (ii) dicha serie converge a la propia
+función en un entorno de $x_0$. Se dice que $f$ es analítica en $I$ si lo es en cada punto de $I$, y se escribe $f\in C^\omega(I)$.
+\end{definicion}
+
+La herramienta técnica que legitima todo el método es la siguiente.
+
+\begin{teorema}[Series de potencias]\label{teo:series}
+Sea $\sum_{k\ge0}c_k(x-x_0)^k$ una serie de potencias y sea $R\in[0,\infty]$ su radio de convergencia, dado por la fórmula
+de Cauchy--Hadamard
+\begin{equation}\label{eq:cauchy-hadamard}
+\frac1R=\limsup_{k\to\infty}\abs{c_k}^{1/k}.
+\end{equation}
+\begin{enumerate}[label=(\roman*)]
+\item La serie converge absolutamente si $\abs{x-x_0}<R$, y uniformemente en cada intervalo cerrado $\abs{x-x_0}\le r<R$;
+diverge si $\abs{x-x_0}>R$.
+\item Su suma $f$ es derivable en $(x_0-R,x_0+R)$ y se deriva término a término: $f'(x)=\sum_{k\ge1}k\,c_k(x-x_0)^{k-1}$; la
+serie derivada tiene el mismo radio $R$.
+\item En consecuencia $f\in C^\infty(x_0-R,x_0+R)$ y $c_k=f^{(k)}(x_0)/k!$: la serie es la serie de Taylor de su suma.
+\end{enumerate}
+\end{teorema}
+
+\begin{demostracion}
+(i) es el criterio de la raíz aplicado a $\sum\abs{c_k}\abs{x-x_0}^k$, junto con el criterio M de Weierstrass. (ii) Como
+$k^{1/k}\to1$, $\limsup\abs{k\,c_k}^{1/k}=\limsup\abs{c_k}^{1/k}$, de modo que la serie derivada tiene radio $R$ y converge
+uniformemente en cada $\abs{x-x_0}\le r<R$; el teorema de derivación de sucesiones de funciones con derivadas
+uniformemente convergentes permite intercambiar suma y derivada. (iii) Se obtiene iterando (ii) y evaluando en $x=x_0$.
+\end{demostracion}
+
+\begin{corolario}[Unicidad del desarrollo]\label{cor:unicidad}
+Si $\sum_{k\ge0}c_k(x-x_0)^k=0$ para todo $\abs{x-x_0}<R$, con $R>0$, entonces $c_k=0$ para todo $k$. En particular, si dos
+series de potencias coinciden en un entorno de $x_0$, sus coeficientes son iguales uno a uno.
+\end{corolario}
+
+\begin{demostracion}
+Por el teorema~\ref{teo:series}~(iii), $c_k=f^{(k)}(x_0)/k!$ con $f\equiv0$. La segunda afirmación se obtiene aplicando la
+primera a la diferencia.
+\end{demostracion}
+
+El corolario~\ref{cor:unicidad} es el \emph{principio de identificación de coeficientes} que usaremos para obtener la
+relación de recurrencia. La siguiente proposición garantiza que las operaciones algebraicas que haremos con los
+coeficientes de la EDO no destruyen la analiticidad.
+
+\begin{proposicion}[Álgebra de funciones analíticas]\label{prop:algebra}
+Si $f$ y $g$ son analíticas en $x_0$, también lo son $f+g$, $fg$ y, si $g(x_0)\neq0$, el cociente $f/g$. Los radios de
+convergencia de $f+g$ y $fg$ son al menos $\min(R_f,R_g)$.
+\end{proposicion}
+
+\begin{demostracion}[comentario]
+Para la suma es inmediato; para el producto se usa el producto de Cauchy de series absolutamente convergentes
+(lema~\ref{lema:cauchy}). El cociente se reduce a probar que $1/g$ es analítica cuando $g(x_0)\neq0$, lo que resulta
+inmediato en variable compleja: $1/g$ es holomorfa en un disco donde $g$ no se anula y toda función holomorfa en un
+disco es suma de su serie de Taylor en él.
+\end{demostracion}
+
+\paragraph{Analítica es más que $C^\infty$.} La condición (ii) de la definición~\ref{def:analitica} no es trivial: existen
+funciones infinitamente derivables cuya serie de Taylor converge, pero no a la función.
+
+\begin{proposicion}[Una función $C^\infty$ que no es analítica]\label{prop:noanalitica}
+La función
+\begin{equation}\label{eq:noanalitica}
+f(x)=\begin{cases}\e^{-1/x^2},& x\neq0,\\ 0,& x=0,\end{cases}
+\end{equation}
+es de clase $C^\infty(\R)$ y $f^{(k)}(0)=0$ para todo $k\ge0$. Su serie de Taylor en $0$ es idénticamente nula y converge en
+todo $\R$, pero sólo coincide con $f$ en $x=0$. Por tanto $f$ no es analítica en $0$, y $C^\omega(I)\subsetneq C^\infty(I)$.
+\end{proposicion}
+
+\begin{demostracion}
+Por inducción, para $x\neq0$ se tiene $f^{(k)}(x)=Q_k(1/x)\,\e^{-1/x^2}$ con $Q_k$ un polinomio: $Q_0=1$ y
+$Q_{k+1}(t)=2t^3Q_k(t)-t^2Q_k'(t)$. Como $\lim_{x\to0}x^{-m}\e^{-1/x^2}=\lim_{t\to\infty}t^m\e^{-t^2}=0$ para todo $m\in\N$, se sigue que
+$f^{(k)}(x)\to0$ cuando $x\to0$. Si $f^{(k)}(0)=0$, entonces
+\begin{equation*}
+f^{(k+1)}(0)=\lim_{x\to0}\frac{f^{(k)}(x)-0}{x}=\lim_{x\to0}\frac1x\,Q_k(1/x)\,\e^{-1/x^2}=0,
+\end{equation*}
+lo que completa la inducción. La serie de Taylor es $\sum0\cdot x^k\equiv0$, y $f(x)>0$ para $x\neq0$.
+\end{demostracion}
+
+\begin{observacion}[la explicación está en el plano complejo]
+Sobre el eje imaginario, $z=\iu t$, la misma expresión vale $\e^{-1/z^2}=\e^{+1/t^2}$, que diverge de forma explosiva cuando
+$t\to0$. Vista como función de variable compleja, $\e^{-1/z^2}$ tiene en $z=0$ una \emph{singularidad esencial}
+(sección~\ref{sec:polos}), y ninguna serie de potencias centrada en $0$ puede representarla. La regularidad sobre la
+recta real es engañosa: la analiticidad real es una propiedad que sólo se entiende cabalmente en $\C$.
+\end{observacion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=7.2cm,height=5.4cm,xmin=-4.2,xmax=4.2,ymin=-0.06,ymax=1.1,
+  xtick={-4,-2,0,2,4},ytick={0,0.5,1},yticklabels={$0$,$0{,}5$,$1$},xlabel={$x$},ylabel={$f(x)$}]
+\addplot[c0,domain=-4.2:4.2,samples=401] {x==0 ? 0 : exp(-1/(x*x))};
+\addplot[gold,densely dashed,domain=-4.2:4.2,samples=2] {0};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\scriptsize\leyenda{c0}{$\e^{-1/x^2}$}\quad\leyendad{gold}{serie de Taylor en $0$: $\equiv0$}}\\[2pt]
+{\footnotesize\color{muted}(a) Vista global}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=7.2cm,height=5.4cm,xmin=-0.52,xmax=0.52,ymin=-0.001,ymax=0.021,
+  xtick={-0.5,-0.25,0,0.25,0.5},xticklabels={$-0{,}5$,$-0{,}25$,$0$,$0{,}25$,$0{,}5$},
+  ytick={0,0.01,0.02},yticklabels={$0$,$0{,}01$,$0{,}02$},scaled y ticks=false,xlabel={$x$},ylabel={$f(x)$}]
+\addplot[c0,domain=-0.52:0.52,samples=401] {x==0 ? 0 : exp(-1/(x*x))};
+\addplot[gold,densely dashed,domain=-0.52:0.52,samples=2] {0};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\scriptsize\leyenda{c0}{$\e^{-1/x^2}$}\quad\leyendad{gold}{$\equiv0$}}\\[2pt]
+{\footnotesize\color{muted}(b) Detalle cerca del origen}
+\end{minipage}
+\caption{La función $f(x)=\e^{-1/x^2}$ ($f(0)=0$) es de clase $C^\infty$ y todas sus derivadas se anulan en el origen, de
+modo que su serie de Taylor en $0$ es la función nula (trazo discontinuo). En (b) se aprecia lo extraordinariamente plana
+que es $f$ cerca de $0$: en $x=\pm0{,}25$ vale apenas $\e^{-16}\approx1{,}1\cdot10^{-7}$.}
+\label{fig:noanalitica}
+\end{figure}
+
+\subsection{Las soluciones se comportan mejor que los coeficientes}
+
+Una idea guía de todo el tema es que \emph{integrar mejora la regularidad y derivar la empeora}. En los puntos donde
+$P\neq0$, despejando en~\eqref{eq:edo},
+\begin{equation}\label{eq:normal-heur}
+y''=-\frac AP\,y'-\frac BP\,y .
+\end{equation}
+Para recuperar $y$ hay que integrar dos veces, de modo que $y$ es, en un sentido heurístico, «dos grados más regular»
+que los coeficientes $A/P$ y $B/P$. El ejemplo extremo lo proporciona la delta de Dirac, que ni siquiera es una función:
+en el sentido de las distribuciones,
+\begin{equation}\label{eq:delta-rampa}
+y''=\delta(x)\ \Longrightarrow\ y'=\Theta(x)\ \text{(escalón)}\ \Longrightarrow\ y=x\,\Theta(x)\ \text{(rampa, continua)},
+\end{equation}
+donde se han tomado nulas las constantes de integración. Cada integración «suaviza»: $\int\delta\,\dd x$ ya es una función
+acotada (con un salto), y la siguiente integral es continua (con un pico); véase la figura~\ref{fig:regularidad}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (-1.5,0) -- (1.5,0) node[right,font=\scriptsize,fg]{$x$};
+\draw[c5,line width=1pt,-{Stealth[length=5pt]}] (0,0) -- (0,1.6);
+\node[font=\small,fg] at (0.55,1.5) {$\delta(x)$};
+\node[font=\scriptsize,muted] at (0,-0.35) {$0$};
+\node[font=\scriptsize,c5] at (0,-0.85) {singular};
+\end{scope}
+\draw[flecha,lav] (1.9,0.8) -- node[above,font=\small,fg]{$\int$} (2.9,0.8);
+\begin{scope}[xshift=4.4cm]
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (-1.5,0) -- (1.5,0) node[right,font=\scriptsize,fg]{$x$};
+\draw[c3,line width=1pt] (-1.4,0) -- (0,0); \draw[c3,line width=1pt] (0,1) -- (1.4,1);
+\draw[c3,densely dotted,line width=0.5pt] (0,0) -- (0,1);
+\node[font=\small,fg] at (0.75,1.4) {$\Theta(x)$};
+\node[font=\scriptsize,muted] at (-0.25,1) {$1$};
+\node[font=\scriptsize,muted] at (0,-0.35) {$0$};
+\node[font=\scriptsize,c3] at (0,-0.85) {acotada, discontinua};
+\end{scope}
+\draw[flecha,lav] (6.3,0.8) -- node[above,font=\small,fg]{$\int$} (7.3,0.8);
+\begin{scope}[xshift=8.8cm]
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (-1.5,0) -- (1.5,0) node[right,font=\scriptsize,fg]{$x$};
+\draw[c0,line width=1pt] (-1.4,0) -- (0,0) -- (1.4,1.4);
+\node[font=\small,fg] at (0.0,1.45) {$x\,\Theta(x)$};
+\node[font=\scriptsize,muted] at (0,-0.35) {$0$};
+\node[font=\scriptsize,c0] at (0,-0.85) {continua};
+\end{scope}
+\end{tikzpicture}
+\caption{Cada integración gana un grado de regularidad: la delta de Dirac (singular) se integra en el escalón de
+Heaviside $\Theta$ (acotado pero discontinuo), y éste en la rampa $x\,\Theta(x)$ (continua, con derivada discontinua). Por
+\eqref{eq:normal-heur}, la solución $y$ se obtiene integrando dos veces una expresión en los coeficientes.}
+\label{fig:regularidad}
+\end{figure}
+
+\begin{observacion}[singularidades fijas]
+Para ecuaciones lineales, las únicas singularidades posibles de las soluciones están en los puntos donde los
+coeficientes de la forma normal~\eqref{eq:normal-heur} son singulares, es decir, en los ceros de $P$; por eso se llaman
+\emph{singularidades fijas}. Las ecuaciones no lineales no tienen esta propiedad: la solución de $y'=y^2$, $y(0)=1$, es
+$y=1/(1-x)$, que explota en $x=1$ aunque el «coeficiente» $y^2$ sea perfectamente regular. El teorema~\ref{teo:fuchs} hará
+precisa esta idea en el contexto analítico.
+\end{observacion}
+
+% =====================================================================
+\section{Singularidades aisladas: polos}\label{sec:polos}
+% =====================================================================
+
+Los puntos donde $P$ se anula son aquellos en los que los coeficientes de la forma normal~\eqref{eq:normal-heur}
+pueden dejar de ser analíticos. Para clasificarlos necesitamos medir \emph{cómo} diverge una función. La herramienta
+adecuada procede de la variable compleja, y por eso adoptamos desde ahora el punto de vista de que $x$ puede tomar
+valores en $\C$.
+
+\subsection{Definición y caracterizaciones}
+
+\begin{consejo}{Idea intuitiva}
+Un polo es un punto donde la función se va a infinito como una potencia, igual que $1/x$ o $1/x^2$ en $x=0$. El orden
+mide lo rápido que diverge: $1/x^2$ explota más deprisa que $1/x$.
+\end{consejo}
+
+\begin{definicion}[Polo de orden $p$]\label{def:polo}
+Sea $f$ analítica en un entorno reducido $U^*=\{x:0<\abs{x-x_0}<\rho\}$ de $x_0$. Se dice que $f$ tiene un \emph{polo de orden
+$p$} en $x_0$, con $p\in\N$, $p\ge1$, si $f$ no admite extensión analítica a $x_0$ pero
+\begin{equation}\label{eq:polo}
+g(x)\defeq(x-x_0)^p f(x)\ \text{es analítica en $x_0$ y}\ g(x_0)\neq0 .
+\end{equation}
+Si $f$ coincide en $U^*$ con una función analítica en $x_0$, se dice que $x_0$ es una \emph{singularidad evitable} (o «polo de
+orden $0$»).
+\end{definicion}
+
+Multiplicar por $(x-x_0)^p$ «compensa» exactamente la divergencia. Despejando, $f=g/(x-x_0)^p$, y como $g(x)\to g(x_0)\eqqcolon c\neq0$,
+\begin{equation}\label{eq:polo-asint}
+f(x)\sim\frac{c}{(x-x_0)^p},\qquad x\to x_0 .
+\end{equation}
+
+\begin{proposicion}[Caracterizaciones del orden]\label{prop:orden}
+Sea $f$ analítica en un entorno reducido de $x_0$ y no extensible analíticamente a $x_0$. Para $p\ge1$, son equivalentes:
+\begin{enumerate}[label=(\alph*)]
+\item $f$ tiene un polo de orden $p$ en $x_0$;
+\item $p$ es el menor entero $m\ge0$ tal que $(x-x_0)^mf$ es analítica en $x_0$;
+\item $f$ admite en un entorno reducido de $x_0$ un desarrollo de Laurent con un número finito de potencias negativas,
+la más negativa de las cuales es $(x-x_0)^{-p}$:
+\begin{equation}\label{eq:laurent}
+f(x)=\underbrace{\frac{g_0}{(x-x_0)^p}+\frac{g_1}{(x-x_0)^{p-1}}+\cdots+\frac{g_{p-1}}{x-x_0}}_{\text{parte singular}}
++\underbrace{g_p+g_{p+1}(x-x_0)+\cdots}_{\text{parte analítica}},\qquad g_0\neq0 .
+\end{equation}
+\end{enumerate}
+\end{proposicion}
+
+\begin{demostracion}
+(a)$\Rightarrow$(c). Escribiendo $g=\sum_{j\ge0}g_j(x-x_0)^j$ con $g_0=g(x_0)\neq0$ y dividiendo por $(x-x_0)^p$ se
+obtiene~\eqref{eq:laurent}. (c)$\Rightarrow$(a). Multiplicando~\eqref{eq:laurent} por $(x-x_0)^p$ se obtiene una serie de potencias
+convergente $g$ con $g(x_0)=g_0\neq0$.
+
+(a)$\Rightarrow$(b). Si $(x-x_0)^mf\eqqcolon h$ fuese analítica con $m<p$, entonces $g=(x-x_0)^{p-m}h$ se anularía en $x_0$, en
+contra de $g(x_0)\neq0$. (b)$\Rightarrow$(a). Sea $m$ el mínimo; $m\ge1$ porque $f$ no es extensible. Si $h=(x-x_0)^mf$ cumpliera
+$h(x_0)=0$, se podría extraer un factor, $h=(x-x_0)h_1$ con $h_1$ analítica, y $(x-x_0)^{m-1}f=h_1$ sería analítica, contra la
+minimalidad. Luego $h(x_0)\neq0$ y $m=p$.
+\end{demostracion}
+
+\begin{observacion}[por qué «el menor $p$»]
+Si $(x-x_0)^2f$ es analítica, también lo son $(x-x_0)^3f$, $(x-x_0)^4f,\dots$, por ser productos de funciones analíticas:
+multiplicar de más siempre «funciona». Por eso el orden es el \emph{mínimo} exponente que lo consigue, y exigir
+$g(x_0)\neq0$ en~\eqref{eq:polo} es una forma equivalente de imponer esa minimalidad. Un polo de orden $p$ es, en suma, una
+serie de potencias a la que se le permiten potencias negativas, pero sólo hasta $(x-x_0)^{-p}$.
+\end{observacion}
+
+\subsection{Ejemplos y clasificación}
+
+\begin{ejemplo}[polos simples y dobles]\label{ej:polos}
+\begin{enumerate}[label=(\roman*)]
+\item $f(x)=1/x$ en $x_0=0$: $x\,f=1$ es analítica y no nula, luego polo de orden $1$ (\emph{polo simple}).
+\item $f(x)=\dfrac{1}{x^2(x-1)}$ tiene dos polos de órdenes distintos.
+\begin{itemize}
+\item En $x_0=0$: $x\,f=\dfrac{1}{x(x-1)}$ sigue divergiendo, pero $x^2f=\dfrac1{x-1}$ es analítica en $0$, con $g(0)=-1\neq0$:
+polo de orden $2$, con $f\sim-1/x^2$ cerca de $0$.
+\item En $x_0=1$: $(x-1)\,f=1/x^2$ es analítica en $1$ y vale $1\neq0$: polo de orden $1$, con $f\sim1/(x-1)$.
+\item En cualquier otro punto (por ejemplo, $x_0=2$) $f$ es analítica: no hay polo.
+\end{itemize}
+\item $f(x)=\dfrac{\sen x}{x^3}$ en $x_0=0$. Parece de orden $3$, pero
+\begin{equation*}
+\frac{\sen x}{x^3}=\frac{x-\frac{x^3}{6}+\frac{x^5}{120}-\cdots}{x^3}=\frac1{x^2}-\frac16+\frac{x^2}{120}-\cdots,
+\end{equation*}
+de modo que $x^2f=1-\frac{x^2}6+\cdots$ es analítica con valor $1\neq0$, mientras que $x\,f\sim1/x$ todavía diverge: polo de orden
+$2$. El cero del numerador «se come» una potencia.
+\item $f(x)=\dfrac{\sen x}{x}=1-\dfrac{x^2}{6}+\cdots$ no tiene un polo: definiendo $f(0)=1$ es analítica (singularidad evitable).
+\end{enumerate}
+\end{ejemplo}
+
+\begin{proposicion}[Regla práctica para cocientes de polinomios]\label{prop:cocientes}
+Sean $N$, $D$ polinomios sin factores comunes salvo, eventualmente, una potencia de $(x-x_0)$. Si $x_0$ es un cero de
+multiplicidad $m$ de $D$ y de multiplicidad $k\ge0$ de $N$, entonces $N/D$ tiene en $x_0$ un polo de orden $m-k$ si $m>k$, y
+una singularidad evitable si $m\le k$.
+\end{proposicion}
+
+\begin{demostracion}
+Escribiendo $N=(x-x_0)^k\tilde N$ y $D=(x-x_0)^m\tilde D$ con $\tilde N(x_0)\tilde D(x_0)\neq0$, se tiene
+$(x-x_0)^{m-k}N/D=\tilde N/\tilde D$, analítica y no nula en $x_0$ (proposición~\ref{prop:algebra}).
+\end{demostracion}
+
+No toda singularidad es un polo. Las funciones $\sqrt x$, $\ln x$ y $\e^{1/x}$ en $x_0=0$ no lo son, porque ninguna potencia
+$x^p$ las vuelve analíticas: $x^p\sqrt x=x^{p+1/2}$ tiene exponente no entero; $x^p\ln x$ conserva el logaritmo; y
+$\e^{1/x}=\sum_{m\ge0}\frac{1}{m!\,x^m}$ tiene infinitas potencias negativas. Son singularidades «peores» que un polo. La
+tabla~\ref{tab:singularidades} resume la clasificación.
+
+\begin{table}[!htbp]
+\centering
+\caption{Clasificación de las singularidades en $x_0$ según el desarrollo de Laurent $f=\sum_jc_j(x-x_0)^j$ y el
+comportamiento de $\abs f$.}\label{tab:singularidades}
+\renewcommand\arraystretch{1.0}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+\textcolor{acc}{Tipo} & \textcolor{acc}{Laurent} & \textcolor{acc}{Comportamiento} & \textcolor{acc}{Ejemplo}\\
+\midrule
+Evitable & sin potencias negativas & $f$ acotada & $\dfrac{\sen x}{x}$\fila\\
+Polo de orden $p$ & la más negativa es $(x-x_0)^{-p}$ & $\abs f\sim\abs c\,\abs{x-x_0}^{-p}$ & $\dfrac{1}{x^2(x-1)}$\fila\\
+Esencial & infinitas potencias negativas & sin límite en $\C$ & $\e^{1/x}$\fila\\
+Punto de ramificación & no existe desarrollo de Laurent & $f$ multivaluada en $\C$ & $\sqrt x$, $\ln x$\fila\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La figura~\ref{fig:polos} muestra la firma de cada polo en el plano complejo: en un \emph{retrato de fase} se colorea
+cada punto $z$ según el argumento $\arg f(z)$, y alrededor de un polo de orden $p$ el círculo cromático se recorre
+exactamente $p$ veces (en sentido opuesto al de un cero de orden $p$), de acuerdo con el principio del argumento.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{figuras/t5/polos.png}\\[3pt]
+\includegraphics[width=5.2cm]{figuras/t5/barra_arg.png}
+\caption{Retratos de fase: cada punto $z$ se colorea según $\arg f(z)$ (barra inferior); las bandas más oscuras son
+isolíneas de $\abs f$. Alrededor de un polo de orden $p$ (marcado con $\times$) el círculo cromático se recorre $p$ veces: una
+vez en (a), dos en (b). En (c) conviven un polo doble en $z=0$ y uno simple en $z=1$, que son los del
+ejemplo~\ref{ej:polos}~(ii).}
+\label{fig:polos}
+\end{figure}
+
+\subsection{Relación con la ecuación diferencial}
+
+Escribamos~\eqref{eq:edo} en forma normal con $p\defeq A/P$ y $q\defeq B/P$. Si $P(x_0)\neq0$, $p$ y $q$ son analíticas en $x_0$
+(proposición~\ref{prop:algebra}): no hay nada que compensar. Si $P$ tiene un cero de orden $m$ en $x_0$, por la
+proposición~\ref{prop:cocientes} los cocientes pueden tener polos de orden a lo sumo $m$ (menos, si $A$ o $B$ se anulan
+también en $x_0$ y cancelan factores).
+
+\begin{ejemplo}[Legendre y Bessel]\label{ej:legendre-bessel-polos}
+\begin{enumerate}[label=(\roman*)]
+\item Legendre, $P=1-x^2$: $\;p=\dfrac{-2x}{(1-x)(1+x)}$, $\;q=\dfrac{\ell(\ell+1)}{(1-x)(1+x)}$ tienen polos de orden $1$ en $x=\pm1$
+(si $\ell(\ell+1)\neq0$).
+\item Bessel, $x^2y''+x\,y'+(x^2-\nu^2)\,y=0$: $\;p=\dfrac1x$ (orden $1$), $\;q=\dfrac{x^2-\nu^2}{x^2}$ (orden $2$ si $\nu\neq0$) en $x=0$.
+Si $\nu=0$, $q\equiv1$ es analítica.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{observacion}[avance: puntos singulares regulares]
+El orden de estos polos es lo que distinguirá (sección~\ref{sec:frobenius}) los puntos \emph{singulares regulares}
+---en los que $p$ tiene a lo sumo un polo de orden $1$ y $q$ a lo sumo uno de orden $2$, es decir, $(x-x_0)\,p$ y
+$(x-x_0)^2q$ son analíticas--- de los \emph{irregulares}. En los primeros se buscan soluciones de la forma
+$(x-x_0)^r\sum a_n(x-x_0)^n$ (método de Frobenius), con un exponente $r$ fijado por la ecuación indicial. Tanto $x=\pm1$ en
+Legendre como $x=0$ en Bessel son singulares regulares.
+\end{observacion}
+
+\subsection{Por qué los polos complejos limitan el radio}
+
+La función $f(x)=1/(1+x^2)$ no tiene ninguna singularidad real: es analítica en todo $\R$, acotada y de clase $C^\infty$.
+Y, sin embargo, su desarrollo en $x_0=0$,
+\begin{equation}\label{eq:geometrica}
+\frac1{1+x^2}=1-x^2+x^4-x^6+\cdots=\sum_{n=0}^\infty(-1)^nx^{2n},
+\end{equation}
+sólo converge para $\abs x<1$: es una serie geométrica de razón $-x^2$. La razón está en el plano complejo: $1+z^2=0$ en
+$z=\pm\iu$, que son polos de orden $1$ situados a distancia $1$ del origen. Una serie de potencias converge en un
+\emph{disco}, y ese disco no puede contener un polo; por eso el radio es la distancia al polo complejo más cercano
+(figura~\ref{fig:radio}).
+
+\begin{teorema}[Radio de convergencia y singularidades]\label{teo:radio}
+Sea $f$ holomorfa en el disco $D(z_0,\rho)=\{z\in\C:\abs{z-z_0}<\rho\}$. Entonces la serie de Taylor de $f$ en $z_0$ converge a $f$ en
+todo $D(z_0,\rho)$. En particular, si $f$ es racional, el radio de convergencia de su serie de Taylor en $z_0$ es exactamente
+la distancia de $z_0$ al polo más próximo.
+\end{teorema}
+
+\begin{demostracion}
+La primera afirmación es el teorema de Cauchy--Taylor. Para la segunda, sea $d$ la distancia al polo más cercano $z_1$;
+la primera parte da $R\ge d$. Si fuera $R>d$, la suma de la serie sería continua en el disco cerrado $\overline D(z_0,d)$, y por
+tanto acotada en él, y coincidiría con $f$ en $D(z_0,d)$; pero $\abs{f(z)}\to\infty$ cuando $z\to z_1$ dentro de ese disco.
+Luego $R=d$.
+\end{demostracion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.45\textwidth}\centering
+\includegraphics[width=\textwidth]{figuras/t5/radio_complejo.png}\\[2pt]
+{\footnotesize\color{muted}(a) Plano complejo: $\arg\dfrac{1}{1+z^2}$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=7.4cm,height=6.4cm,xmin=-1.55,xmax=1.55,ymin=-0.6,ymax=1.6,
+  xtick={-1.5,-1,-0.5,0,0.5,1,1.5},xticklabels={$-1{,}5$,$-1$,$-0{,}5$,$0$,$0{,}5$,$1$,$1{,}5$},
+  ytick={-0.5,0,0.5,1,1.5},yticklabels={$-0{,}5$,$0$,$0{,}5$,$1$,$1{,}5$},xlabel={$x$}]
+\fill[rulec,opacity=0.35] (axis cs:-1.55,-0.6) rectangle (axis cs:-1,1.6);
+\fill[rulec,opacity=0.35] (axis cs:1,-0.6) rectangle (axis cs:1.55,1.6);
+\addplot[c0,domain=-1.55:1.55,restrict y to domain=-20:20] {(1-x^10)/(1+x^2)};
+\addplot[c3,domain=-1.55:1.55,restrict y to domain=-20:20] {(1-x^22)/(1+x^2)};
+\addplot[c5,domain=-1.55:1.55,restrict y to domain=-20:20] {(1-x^50)/(1+x^2)};
+\addplot[fg,line width=1.2pt,domain=-1.55:1.55] {1/(1+x^2)};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\scriptsize\leyenda{c0}{$S_4$}\quad\leyenda{c3}{$S_{10}$}\quad\leyenda{c5}{$S_{24}$}\quad\leyenda{fg}{$\frac{1}{1+x^2}$}}\\[2pt]
+{\footnotesize\color{muted}(b) Recta real: sumas parciales $S_{2N}$}
+\end{minipage}
+\caption{(a) Retrato de fase de $f(z)=1/(1+z^2)$. Los polos $z=\pm\iu$ ($\times$) están a distancia $1$ del origen; el mayor
+disco centrado en $0$ que no los contiene es $\abs z<1$ (círculo discontinuo), cuya intersección con la recta real es el
+intervalo $(-1,1)$ (trazo grueso). (b) Las sumas parciales $S_{2N}(x)=\sum_{n=0}^N(-1)^nx^{2n}$ de~\eqref{eq:geometrica} se
+acercan a $f$ en $\abs x<1$ y se separan bruscamente de ella en $\abs x>1$ (zonas sombreadas), pese a que $f$ es perfectamente
+regular sobre $\R$.}
+\label{fig:radio}
+\end{figure}
+
+Ésta es la idea que explota el teorema~\ref{teo:fuchs}: para conocer dónde converge la serie de una solución real hay
+que mirar dónde se anula $P$ en el plano complejo.
+
+% =====================================================================
+\section{Puntos ordinarios: soluciones en serie entera}\label{sec:ordinarios}
+% =====================================================================
+
+\subsection{Puntos ordinarios y puntos singulares}
+
+\begin{definicion}[Punto ordinario y punto singular]\label{def:ordinario}
+Un punto $x_0\in\R$ es un \emph{punto ordinario} de la ecuación~\eqref{eq:edo} si no anula el polinomio $P$, es decir,
+$P(x_0)\neq0$. En caso contrario, $P(x_0)=0$, se dice que $x_0$ es un \emph{punto singular}.
+\end{definicion}
+
+\begin{ejemplo}
+En $(1-x^2)\,y''-2x\,y'+\frac34y=0$ el punto $x_0=0$ es ordinario. De hecho, todo $x_0\neq\pm1$ es ordinario, mientras que
+$x_0=\pm1$ son singulares.
+\end{ejemplo}
+
+Si $x_0$ es ordinario podemos dividir por $P$ en un entorno de $x_0$. Definimos
+\begin{equation}\label{eq:pq}
+p(x)\defeq\frac{A(x)}{P(x)},\qquad q(x)\defeq\frac{B(x)}{P(x)},\qquad z\defeq x-x_0,
+\end{equation}
+con lo que la ecuación adopta la forma normal
+\begin{equation}\label{eq:normal}
+y''+p\,y'+q\,y=0 .
+\end{equation}
+Como $P(x_0)\neq0$, $p$ y $q$ son analíticas en $x_0$ por ser cocientes de funciones analíticas con denominador no nulo
+(proposición~\ref{prop:algebra}):
+\begin{equation}\label{eq:pq-serie}
+p=\sum_{k=0}^\infty p_kz^k,\qquad q=\sum_{k=0}^\infty q_kz^k,\qquad\abs z<R\defeq\min(R_p,R_q).
+\end{equation}
+
+\begin{observacion}[una definición más general]
+Lo que interviene en toda la teoría es la analiticidad de $p$ y $q$ en $x_0$, no el valor de $P(x_0)$. Por eso muchos
+textos llaman ordinario a todo punto en el que $p$ y $q$ son analíticas. Por ejemplo, en $x\,y''+(\sen x)\,y=0$ se tiene
+$P(0)=0$, pero $q=\sen x/x$ tiene en $0$ una singularidad evitable (ejemplo~\ref{ej:polos}~(iv)): el punto $x_0=0$ es
+ordinario en sentido amplio y todos los resultados de esta sección se le aplican.
+\end{observacion}
+
+\subsection{El teorema de Fuchs}
+
+El resultado central del tema afirma que en un punto ordinario el método de series no sólo es formalmente viable, sino
+que produce soluciones convergentes, y da una cota inferior explícita del radio.
+
+\begin{teorema}[Fuchs, puntos ordinarios]\label{teo:fuchs}
+Sea $x_0$ un punto ordinario de~\eqref{eq:edo} y sean $p,q$ analíticas en $\abs z<R$, con $z=x-x_0$ y $R=\min(R_p,R_q)$. Entonces:
+\begin{enumerate}[label=(\roman*)]
+\item para cada par $(a_0,a_1)\in\R^2$ existe una única serie $y=\sum_{n\ge0}a_nz^n$ que es solución de~\eqref{eq:normal} con
+$y(x_0)=a_0$, $y'(x_0)=a_1$, y converge al menos en $\abs z<R$;
+\item toda solución de~\eqref{eq:normal} en $(x_0-R,x_0+R)$ es de esta forma; en particular, toda solución es analítica en $x_0$;
+\item si $A$ y $B$ son polinomios (o, más en general, funciones enteras),
+\begin{equation}\label{eq:cota-fuchs}
+\res{R\ge\dist\big(x_0,Z(P)\big)},\qquad Z(P)\defeq\{\zeta\in\C:P(\zeta)=0\},
+\end{equation}
+es decir, el radio es al menos la distancia, en el plano complejo, de $x_0$ al cero de $P$ más cercano.
+\end{enumerate}
+\end{teorema}
+
+La demostración se da en el apartado~\ref{sec:dem-fuchs}, una vez obtenida la relación de recurrencia. La
+figura~\ref{fig:fuchs} ilustra la cota~\eqref{eq:cota-fuchs}: es la versión, para las soluciones de la EDO, de lo que el
+teorema~\ref{teo:radio} afirma para funciones racionales. La portada del tema muestra la familia completa: al mover
+$x_0$ sobre la recta real, los discos garantizados pasan todos por el par de ceros complejos.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (-3.6,0) -- (5.6,0) node[right,font=\small,fg]{$\Re z$};
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (0,-2.6) -- (0,2.7) node[above,font=\small,fg]{$\Im z$};
+\fill[acc,opacity=0.10] (0.4,0) circle (2.06);
+\draw[acc,line width=0.8pt,densely dashed] (0.4,0) circle (2.06);
+\draw[gold,line width=2.4pt] (-1.66,0) -- (2.46,0);
+\node[punto] at (0.4,0) {};
+\draw[fg,line width=0.5pt,-{Stealth[length=4pt]}] (0.4,0) -- (0.9,2.0);
+\node[font=\small,fg] at (0.33,1.05) {$R$};
+\node[c5,font=\Large] at (0.9,2.0) {$\times$}; \node[c5,font=\Large] at (0.9,-2.0) {$\times$};
+\node[c5,font=\Large] at (4.2,0) {$\times$};
+\node[font=\small,c5,anchor=west] at (1.05,2.2) {$\zeta_2$};
+\node[font=\small,c5,anchor=west] at (1.05,-2.2) {$\zeta_3=\bar\zeta_2$};
+\node[font=\small,c5,anchor=south] at (4.2,0.15) {$\zeta_1$};
+\node[font=\scriptsize,muted,anchor=north east] at (-1.74,-0.06) {$x_0-R$};
+\node[font=\scriptsize,muted,anchor=north] at (0.62,-0.12) {$x_0$};
+\node[font=\scriptsize,muted,anchor=north west] at (2.54,-0.06) {$x_0+R$};
+\node[font=\scriptsize,acc,anchor=west] at (2.25,1.55) {$\abs{z-x_0}<R$};
+\end{tikzpicture}\\[2pt]
+{\scriptsize\textcolor{c5}{$\times$}\ ceros de $P$ en $\C$\quad\leyenda{gold}{convergencia en $\R$}\quad\leyendad{acc}{disco garantizado}}
+\caption{Teorema de Fuchs. El disco de convergencia garantizado está centrado en el punto ordinario $x_0$ y llega hasta
+el cero complejo de $P$ más próximo, aquí el par conjugado $\zeta_{2,3}$. Aunque el único cero real, $\zeta_1$, está más lejos,
+es $\zeta_2$ quien fija $R=\abs{\zeta_2-x_0}$ y, con él, el intervalo real $(x_0-R,x_0+R)$ en el que converge la serie.}
+\label{fig:fuchs}
+\end{figure}
+
+\begin{observacion}[el radio garantizado es una cota inferior]
+La cota~\eqref{eq:cota-fuchs} puede no alcanzarse: si una de las series solución se trunca en un polinomio, ésta
+converge en todo $\R$ aunque $P$ tenga ceros (polinomios de Legendre, apartado~\ref{sec:legendre-ord}). Lo que el
+teorema asegura es que ninguna solución deja de converger antes de llegar al cero complejo de $P$ más próximo.
+\end{observacion}
+
+\subsection{Ansatz y derivación término a término}
+
+Proponemos
+\begin{equation}\label{eq:ansatz}
+y=\sum_{n=0}^\infty a_nz^n .
+\end{equation}
+Derivando término a término (teorema~\ref{teo:series}),
+\begin{equation}\label{eq:derivadas}
+y'=\sum_{n=1}^\infty n\,a_nz^{n-1},\qquad y''=\sum_{n=2}^\infty n(n-1)\,a_nz^{n-2}.
+\end{equation}
+Los límites inferiores suben porque el término $n=0$ de $y'$ (y los $n=0,1$ de $y''$) son nulos. De momento el cálculo
+es \emph{formal}: la convergencia de~\eqref{eq:ansatz} se establecerá en el apartado~\ref{sec:dem-fuchs}, y es entonces
+cuando el teorema~\ref{teo:series} legitima a posteriori cada paso.
+
+\subsection{Sustitución y cambio de índices}
+
+Introduciendo~\eqref{eq:pq-serie} y~\eqref{eq:derivadas} en~\eqref{eq:normal}:
+\begin{equation}\label{eq:sustitucion}
+\sum_{n=2}^\infty n(n-1)\,a_nz^{n-2}+\Big(\sum_{k=0}^\infty p_kz^k\Big)\Big(\sum_{n=1}^\infty n\,a_nz^{n-1}\Big)
++\Big(\sum_{k=0}^\infty q_kz^k\Big)\Big(\sum_{n=0}^\infty a_nz^n\Big)=0 .
+\end{equation}
+Queremos escribir todas las series en potencias $z^n$. El índice de suma es mudo y puede desplazarse libremente:
+\begin{equation}\label{eq:desplazar}
+\sum_{n=m}^\infty c_nz^{n-m}\ \overset{n\mapsto n+m}{=}\ \sum_{n=0}^\infty c_{n+m}z^n .
+\end{equation}
+\begin{itemize}
+\item En $y''$ tomamos $m=2$ (es decir, llamamos $n$ a $n-2$): $\;y''=\sum_{n\ge0}(n+2)(n+1)\,a_{n+2}z^n$.
+\item En $y'$ tomamos $m=1$: $\;y'=\sum_{n\ge0}(n+1)\,a_{n+1}z^n$.
+\end{itemize}
+Ahora las tres series empiezan en $n=0$ y llevan $z^n$; usando un índice $n'$ en los factores para no confundirlo con el
+de los productos,
+\begin{equation}\label{eq:sustitucion2}
+\sum_n(n+2)(n+1)a_{n+2}z^n+\Big(\sum_kp_kz^k\Big)\Big(\sum_{n'}(n'+1)a_{n'+1}z^{n'}\Big)+\Big(\sum_kq_kz^k\Big)\Big(\sum_{n'}a_{n'}z^{n'}\Big)=0 .
+\end{equation}
+
+\subsection{Producto de Cauchy}
+
+\begin{lema}[Producto de Cauchy]\label{lema:cauchy}
+Si las series $\sum_{k\ge0}c_kz^k$ y $\sum_{n'\ge0}b_{n'}z^{n'}$ convergen absolutamente en $\abs z<R$, entonces, en ese disco,
+\begin{equation}\label{eq:cauchy-prod}
+\Big(\sum_{k=0}^\infty c_kz^k\Big)\Big(\sum_{n'=0}^\infty b_{n'}z^{n'}\Big)=\sum_{n=0}^\infty\Big(\sum_{k=0}^nc_k\,b_{n-k}\Big)z^n,
+\end{equation}
+y la serie del miembro derecho converge también absolutamente.
+\end{lema}
+
+\begin{demostracion}
+Al multiplicar aparecen los términos $c_kb_{n'}z^kz^{n'}=c_kb_{n'}z^{k+n'}$ para todos los pares $(k,n')\in\N^2$. La serie doble
+correspondiente converge absolutamente, pues $\sum_{k,n'}\abs{c_k}\abs{b_{n'}}\abs z^{k+n'}=\big(\sum_k\abs{c_k}\abs z^k\big)\big(\sum_{n'}\abs{b_{n'}}\abs z^{n'}\big)<\infty$,
+y por tanto puede sumarse en cualquier orden. Agrupamos los términos con la misma potencia total $n=k+n'$, es decir,
+recorremos las diagonales de la figura~\ref{fig:cauchy}. Fijado $n$, se tiene $n'=n-k$, y como $n'\ge0$, el índice $k$
+sólo recorre $0,1,\dots,n$.
+\end{demostracion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=0.82cm,y=0.82cm]
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (-0.3,0) -- (5.8,0) node[right,font=\small,fg]{$k$};
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (0,-0.3) -- (0,5.8) node[above,font=\small,fg]{$n'$};
+\foreach \i in {0,...,5}{\node[font=\scriptsize,muted] at (\i,-0.45) {$\i$};\node[font=\scriptsize,muted] at (-0.4,\i) {$\i$};}
+\foreach \i in {0,...,5}{\foreach \j in {0,...,5}{\fill[rulec] (\i,\j) circle (2.2pt);}}
+\draw[gold,line width=0.9pt] (-0.3,4.3) -- (4.3,-0.3);
+\foreach \i in {0,...,4}{\fill[gold] (\i,4-\i) circle (2.8pt);}
+\node[font=\small,gold,anchor=west] at (7.0,4.6) {Diagonal $n=4$};
+\node[font=\small,fg,anchor=west] at (7.0,3.9) {$c_0b_4+c_1b_3+c_2b_2+c_3b_1+c_4b_0$};
+\node[font=\scriptsize,muted,anchor=west] at (7.0,3.3) {coeficiente de $z^4$ en el producto};
+\node[font=\scriptsize,fg,anchor=west,align=left] at (7.0,1.8) {Cada punto $(k,n')$ es el término\\ $c_kb_{n'}z^{k+n'}$; en la diagonal\\ $k+n'=n$ todos llevan $z^n$.};
+\end{tikzpicture}
+\caption{Producto de Cauchy de dos series de potencias. Los términos $c_kb_{n'}z^{k+n'}$ se agrupan por diagonales
+$k+n'=n$; como $n'=n-k\ge0$, en la diagonal $n$ el índice $k$ sólo recorre $0,1,\dots,n$, lo que da el coeficiente
+$\sum_{k=0}^nc_kb_{n-k}$ de~\eqref{eq:cauchy-prod}.}
+\label{fig:cauchy}
+\end{figure}
+
+Aplicando el lema~\ref{lema:cauchy} con $b_{n'}=(n'+1)\,a_{n'+1}$, de modo que $b_{n-k}=(n-k+1)\,a_{n-k+1}$, y con $b_{n'}=a_{n'}$:
+\begin{equation}\label{eq:productos}
+p\,y'=\sum_{n=0}^\infty\Big(\sum_{k=0}^n(n-k+1)\,p_k\,a_{n-k+1}\Big)z^n,\qquad
+q\,y=\sum_{n=0}^\infty\Big(\sum_{k=0}^nq_k\,a_{n-k}\Big)z^n .
+\end{equation}
+
+\subsection{Identificación de coeficientes: la relación de recurrencia}\label{sec:recurrencia}
+
+Toda la ecuación es ahora una única serie $\sum_nC_nz^n=0$ válida para todo $\abs z<R$. Por la unicidad del desarrollo en
+serie de potencias (corolario~\ref{cor:unicidad}) ---la serie nula sólo tiene coeficientes nulos---, cada coeficiente debe
+anularse.
+
+\begin{proposicion}[Relación de recurrencia en un punto ordinario]\label{prop:recurrencia}
+Los coeficientes de toda solución~\eqref{eq:ansatz} de~\eqref{eq:normal} satisfacen, para todo $n\ge0$,
+\begin{equation}\label{eq:recurrencia}
+\res{(n+2)(n+1)\,a_{n+2}+\sum_{k=0}^n\Big[(n-k+1)\,p_k\,a_{n-k+1}+q_k\,a_{n-k}\Big]=0}
+\end{equation}
+\end{proposicion}
+
+Ésta es la ecuación en diferencias anunciada en la sección~\ref{sec:motivacion}: la EDO se ha convertido en una relación
+de recurrencia para los coeficientes. Si $p$ y $q$ son polinomios de grado $\le d$, la suma en~\eqref{eq:recurrencia} tiene a
+lo sumo $d+1$ términos no nulos y la recurrencia es de orden finito; en general involucra todos los coeficientes
+anteriores.
+
+\begin{nota}{Erratas frecuentes}
+Al transcribir~\eqref{eq:recurrencia} conviene vigilar dos detalles en los que es fácil equivocarse: en el término de $q$
+la potencia que acompaña a $q_k$ es $z^k$, no $z^2$; y en el de $p$ el subíndice correcto es $a_{n-k+1}$, multiplicado por el
+factor $(n-k+1)$ procedente de la derivada.
+\end{nota}
+
+\subsection{Resolución de la recurrencia}
+
+Como $(n+2)(n+1)\neq0$ para $n\ge0$, podemos despejar el coeficiente de mayor índice:
+\begin{equation}\label{eq:recurrencia-despejada}
+a_{n+2}=-\frac{1}{(n+2)(n+1)}\sum_{k=0}^n\Big[(n-k+1)\,p_k\,a_{n-k+1}+q_k\,a_{n-k}\Big],\qquad n\ge0 .
+\end{equation}
+El miembro derecho sólo contiene $a_0,a_1,\dots,a_{n+1}$: conocidos todos los anteriores, $a_{n+2}$ queda determinado
+(figura~\ref{fig:cadena}).
+
+\begin{proposicion}[Determinación por inducción]\label{prop:induccion}
+Para cada par $(a_0,a_1)$ existe una única sucesión $(a_n)_{n\ge0}$ que cumple~\eqref{eq:recurrencia-despejada}. Además, cada $a_n$
+es una combinación lineal de $a_0$ y $a_1$.
+\end{proposicion}
+
+\begin{demostracion}
+Por inducción fuerte sobre $n$: \eqref{eq:recurrencia-despejada} define $a_{n+2}$ a partir de $a_0,\dots,a_{n+1}$, ya
+determinados. La linealidad se debe a que~\eqref{eq:recurrencia-despejada} es lineal en los $a_j$.
+\end{demostracion}
+
+\paragraph{Primeros términos.} Particularizando~\eqref{eq:recurrencia-despejada}:
+\begin{align}
+n=0\ (k=0):&\quad a_2=-\tfrac12\big(p_0a_1+q_0a_0\big),\label{eq:a2}\\
+n=1\ (k=0,1):&\quad a_3=-\tfrac16\big(2p_0a_2+q_0a_1+p_1a_1+q_1a_0\big),\label{eq:a3}\\
+n=2\ (k=0,1,2):&\quad a_4=-\tfrac1{12}\big(3p_0a_3+(q_0+2p_1)\,a_2+(q_1+p_2)\,a_1+q_2a_0\big).\label{eq:a4}
+\end{align}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm]
+\foreach \i in {0,...,6}{\node[nodo5] (a\i) at (\i,0) {$a_{\i}$};}
+\node[font=\small,muted] at (7,0) {$\cdots$};
+\foreach \i in {0,1}{\node[nodo5,draw=gold,fill=boxbg] at (\i,0) {$a_{\i}$};}
+\node[nodo5,draw=c5,line width=1pt] at (4,0) {$a_4$};
+\foreach \i in {0,...,3}{\draw[c5,line width=0.5pt,-{Stealth[length=4pt]}] (a\i.north) to[out=55,in=125] (a4.north);}
+\node[font=\scriptsize,c5,align=center] at (4.6,1.55) {$a_4$ depende de $a_0,a_1,a_2,a_3$\\($n=2$ en la recurrencia)};
+\draw[gold,line width=0.5pt] (-0.3,-0.55) -- (1.3,-0.55);
+\node[font=\scriptsize,gold,align=center] at (0.5,-1.15) {datos libres\\$a_0=y(x_0)$, $a_1=y'(x_0)$};
+\draw[acc,line width=0.5pt] (1.7,-0.55) -- (6.3,-0.55);
+\node[font=\scriptsize,acc,align=center] at (4,-1.15) {determinados por~\eqref{eq:recurrencia-despejada}, uno tras otro};
+\end{tikzpicture}
+\caption{Estructura de la recurrencia~\eqref{eq:recurrencia-despejada}: el coeficiente $a_{n+2}$ depende de todos los anteriores
+(aquí, $a_4$). Sólo $a_0$ y $a_1$ quedan libres; son las dos constantes de integración.}
+\label{fig:cadena}
+\end{figure}
+
+\begin{observacion}[comprobación]
+La fórmula~\eqref{eq:a2} puede verificarse sin series: evaluando~\eqref{eq:normal} en $x_0$ se obtiene
+$y''(x_0)=-p(x_0)\,y'(x_0)-q(x_0)\,y(x_0)=-p_0a_1-q_0a_0$, y por el teorema~\ref{teo:series}~(iii), $a_2=y''(x_0)/2$. Del mismo
+modo, derivando la ecuación sucesivamente se recupera cada $a_n=y^{(n)}(x_0)/n!$: la recurrencia es el algoritmo de
+Taylor organizado.
+\end{observacion}
+
+\subsection{Condiciones iniciales y sistema fundamental}
+
+Evaluando la serie~\eqref{eq:ansatz} y su derivada~\eqref{eq:derivadas} en $z=0$,
+\begin{equation}\label{eq:ci}
+a_0=y(x_0),\qquad a_1=y'(x_0).
+\end{equation}
+Son las condiciones iniciales: las dos constantes de integración que se esperan en una EDO de segundo orden. La
+recurrencia no las fija; quedan libres. Como la ecuación es lineal, basta elegir dos juegos de condiciones iniciales:
+\begin{equation}\label{eq:y1y2}
+y_1\defeq y\big|_{(a_0,a_1)=(1,0)},\qquad y_2\defeq y\big|_{(a_0,a_1)=(0,1)}.
+\end{equation}
+
+\begin{proposicion}[Sistema fundamental]\label{prop:fundamental}
+Las funciones $y_1$, $y_2$ forman un sistema fundamental de soluciones de~\eqref{eq:normal} en $(x_0-R,x_0+R)$, y la
+solución general es
+\begin{equation}\label{eq:general}
+\res{y=a_0\,y_1+a_1\,y_2},\qquad a_0,a_1\in\R .
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+Su wronskiano en $x_0$ es
+\begin{equation*}
+W(x_0)=\begin{vmatrix}y_1(x_0)&y_2(x_0)\\y_1'(x_0)&y_2'(x_0)\end{vmatrix}=\begin{vmatrix}1&0\\0&1\end{vmatrix}=1\neq0 .
+\end{equation*}
+Además $W'=y_1y_2''-y_1''y_2=-p\,W$, de donde (fórmula de Abel) $W(x)=\exp\big(-\int_{x_0}^xp(t)\,\dd t\big)\neq0$ en todo el
+intervalo: $y_1$ e $y_2$ son linealmente independientes. Por la proposición~\ref{prop:induccion}, la solución con datos
+$(a_0,a_1)$ tiene coeficientes lineales en $(a_0,a_1)$, luego es $a_0y_1+a_1y_2$.
+\end{demostracion}
+
+\subsection{Demostración del teorema de Fuchs}\label{sec:dem-fuchs}
+
+La única afirmación no trivial del teorema~\ref{teo:fuchs} es que la serie formal construida
+con~\eqref{eq:recurrencia-despejada} converge. Lo probaremos con el \emph{método de las series mayorantes} de Cauchy:
+acotaremos $\abs{a_n}$ por una sucesión $b_n$ cuyo comportamiento conocemos exactamente.
+
+\begin{demostracion}[del teorema~\ref{teo:fuchs}]
+Si $a_0=a_1=0$, todos los $a_n$ son nulos y no hay nada que probar; supongamos $(a_0,a_1)\neq(0,0)$.
+\begin{pasosalg}
+\item \emph{Cotas de Cauchy.} Fijemos $0<r<R$. Como $\sum p_kr^k$ y $\sum q_kr^k$ convergen, sus términos están acotados: existe
+$M>0$ tal que
+\begin{equation}\label{eq:cotas}
+\abs{p_k}\le M\,r^{-k},\qquad\abs{q_k}\le M\,r^{-k}\qquad\forall k\ge0 .
+\end{equation}
+\item \emph{Sucesión mayorante.} Definimos $b_0=\abs{a_0}$, $b_1=\abs{a_1}$ y, para $n\ge0$,
+\begin{equation}\label{eq:mayorante}
+(n+2)(n+1)\,b_{n+2}=M\sum_{j=0}^nr^{\,j-n}\big[(j+1)\,b_{j+1}+b_j\big]+M\,r\,b_{n+1}.
+\end{equation}
+Veamos por inducción que $\abs{a_n}\le b_n$. Tomando módulos en~\eqref{eq:recurrencia}, usando~\eqref{eq:cotas} y cambiando $j=n-k$,
+\begin{equation*}
+\begin{aligned}
+(n+2)(n+1)\abs{a_{n+2}}&\le\sum_{k=0}^n\Big[(n-k+1)\abs{p_k}\abs{a_{n-k+1}}+\abs{q_k}\abs{a_{n-k}}\Big]\\
+&\le M\sum_{j=0}^nr^{\,j-n}\big[(j+1)\,b_{j+1}+b_j\big]\le(n+2)(n+1)\,b_{n+2}.
+\end{aligned}
+\end{equation*}
+\item \emph{El cociente $b_{n+2}/b_{n+1}$.} Escribiendo~\eqref{eq:mayorante} para $n$ (multiplicada por $r$) y para $n-1$, con $n\ge1$, y
+restando, todos los términos de la suma salvo el de $j=n$ se cancelan:
+\begin{equation*}
+r(n+2)(n+1)\,b_{n+2}-(n+1)n\,b_{n+1}=M\,r\big[(n+1)\,b_{n+1}+b_n\big]+M\,r^2b_{n+1}-M\,r\,b_n,
+\end{equation*}
+es decir,
+\begin{equation}\label{eq:cociente-b}
+\frac{b_{n+2}}{b_{n+1}}=\frac{n(n+1)+M\,r\,(n+1)+M\,r^2}{r\,(n+2)(n+1)}\ \xrightarrow[n\to\infty]{}\ \frac1r .
+\end{equation}
+(Todos los $b_n$ con $n\ge2$ son positivos: $b_2=\frac M2(b_0+b_1+rb_1)>0$ y~\eqref{eq:cociente-b} propaga la positividad.)
+\item \emph{Convergencia.} Por el criterio del cociente, $\sum b_n\abs z^n$ converge si $\abs z<r$, y por comparación $\sum a_nz^n$ converge
+absolutamente en $\abs z<r$. Como $r<R$ es arbitrario, la serie converge en $\abs z<R$.
+\item \emph{Es solución.} En $\abs z<R$ son lícitas la derivación término a término (teorema~\ref{teo:series}) y el producto de
+Cauchy (lema~\ref{lema:cauchy}); el coeficiente de $z^n$ en $y''+py'+qy$ es exactamente el miembro izquierdo
+de~\eqref{eq:recurrencia}, que es nulo. Además $y(x_0)=a_0$ e $y'(x_0)=a_1$. Esto prueba (i).
+\item \emph{Toda solución es una serie.} Si $\varphi$ es una solución en $(x_0-R,x_0+R)$, la serie $y$ con $a_0=\varphi(x_0)$, $a_1=\varphi'(x_0)$
+es otra solución con los mismos datos, y por la unicidad, $\varphi=y$. Esto prueba (ii).
+\item \emph{Cota mediante los ceros de $P$.} Si $A$ y $B$ son enteras, $p=A/P$ y $q=B/P$ son holomorfas en el disco $D(x_0,d)$,
+$d=\dist(x_0,Z(P))$, y por el teorema~\ref{teo:radio} sus series de Taylor convergen en él: $R_p,R_q\ge d$. Esto prueba (iii).
+\end{pasosalg}
+\end{demostracion}
+
+% =====================================================================
+\section{Ejemplos en puntos ordinarios}\label{sec:ejemplos}
+% =====================================================================
+
+Aplicamos ahora el método a cuatro ecuaciones de complejidad creciente. En todas ellas $x_0=0$, de modo que $z=x$. La
+figura~\ref{fig:cadenas} anticipa la estructura de las recurrencias que aparecerán: cuando $p$ y $q$ son polinomios
+sencillos, la recurrencia «salta» de dos en dos o de tres en tres y desacopla los coeficientes en cadenas independientes.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}\centering
+\begin{tikzpicture}[x=1.05cm,y=0.95cm]
+\foreach \i/\n in {0/0,1/2,2/4,3/6}{\node[nodo5] (p\i) at (\i,1) {$a_{\n}$};}
+\foreach \i/\n in {0/1,1/3,2/5,3/7}{\node[nodo5,draw=lav] (q\i) at (\i,0) {$a_{\n}$};}
+\node[muted] at (4,1) {$\cdots$}; \node[muted] at (4,0) {$\cdots$};
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,1,2}{\draw[flecha,acc] (p\i) -- (p\j); \draw[flecha,lav] (q\i) -- (q\j);}
+\end{tikzpicture}\\[3pt]
+{\scriptsize\color{muted} cadena par $\propto a_0$, cadena impar $\propto a_1$\\ $y''+y=0$, Legendre, $y''+xy'+y=0$}\\[2pt]
+{\footnotesize\color{muted}(a) Salto de dos: $a_{n+2}\propto a_n$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\centering
+\begin{tikzpicture}[x=1.05cm,y=0.95cm]
+\foreach \i/\n in {0/0,1/3,2/6,3/9}{\node[nodo5] (p\i) at (\i,2) {$a_{\n}$};}
+\foreach \i/\n in {0/1,1/4,2/7,3/10}{\node[nodo5,draw=lav] (q\i) at (\i,1) {$a_{\n}$};}
+\foreach \i/\n in {0/2,1/5,2/8,3/11}{\node[nodo5,draw=rulec,text=muted] (r\i) at (\i,0) {$a_{\n}$};}
+\node[muted] at (4,2) {$\cdots$}; \node[muted] at (4,1) {$\cdots$}; \node[font=\scriptsize,c5] at (4.2,0) {$\equiv0$};
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,1,2}{\draw[flecha,acc] (p\i) -- (p\j); \draw[flecha,lav] (q\i) -- (q\j); \draw[flecha,rulec] (r\i) -- (r\j);}
+\end{tikzpicture}\\[3pt]
+{\scriptsize\color{muted} $a_2=0$ anula la tercera cadena; ecuación de Airy}\\[2pt]
+{\footnotesize\color{muted}(b) Salto de tres: $a_{n+2}\propto a_{n-1}$}
+\end{minipage}
+\caption{Cuando $p$ y $q$ son polinomios sencillos, la recurrencia desacopla los coeficientes en cadenas
+independientes. (a) Si sólo intervienen $a_n$ y $a_{n+2}$, la cadena par depende de $a_0$ y la impar de $a_1$. (b) En la
+ecuación de Airy intervienen $a_{n-1}$ y $a_{n+2}$: hay tres cadenas, y la que arranca en $a_2=0$ es idénticamente nula.}
+\label{fig:cadenas}
+\end{figure}
+
+\subsection{Comprobación: el oscilador armónico}
+
+\begin{ejemplo}[$y''+y=0$]\label{ej:oscilador}
+Aquí $p\equiv0$ y $q\equiv1$, es decir, $q_0=1$ y el resto de coeficientes son nulos. En~\eqref{eq:recurrencia} sólo sobrevive el
+término $k=0$ de $q$:
+\begin{equation}\label{eq:rec-osc}
+(n+2)(n+1)\,a_{n+2}+a_n=0\quad\Longrightarrow\quad a_{n+2}=-\frac{a_n}{(n+2)(n+1)}.
+\end{equation}
+La recurrencia salta de dos en dos (figura~\ref{fig:cadenas}~(a)) y una inducción inmediata da $a_{2m}=(-1)^ma_0/(2m)!$ y
+$a_{2m+1}=(-1)^ma_1/(2m+1)!$:
+\begin{itemize}
+\item con $a_0=1$, $a_1=0$: $a_2=-\frac1{2!}$, $a_4=\frac1{4!}$, \dots, e impares nulos;
+\item con $a_0=0$, $a_1=1$: $a_3=-\frac1{3!}$, $a_5=\frac1{5!}$, \dots, y pares nulos.
+\end{itemize}
+Por tanto
+\begin{equation}\label{eq:cos-sen}
+y_1=\sum_{m=0}^\infty\frac{(-1)^mx^{2m}}{(2m)!}=\cos x,\qquad y_2=\sum_{m=0}^\infty\frac{(-1)^mx^{2m+1}}{(2m+1)!}=\sen x .
+\end{equation}
+Recuperamos lo que ya sabíamos, lo cual es una buena señal. Como $P\equiv1$ no tiene ceros, el radio es $R=\infty$ (figura~\ref{fig:cos}).
+\end{ejemplo}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=12.5cm,height=5.4cm,xmin=-6.6,xmax=6.6,ymin=-2.3,ymax=2.3,
+  xtick={-6.2832,-3.1416,0,3.1416,6.2832},xticklabels={$-2\pi$,$-\pi$,$0$,$\pi$,$2\pi$},ytick={-2,-1,0,1,2},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=-6.6:6.6,samples=2] {0};
+\addplot[c0,domain=-6.6:6.6] {1-x^2/2};
+\addplot[c2,domain=-6.6:6.6] {1-x^2/2+x^4/24};
+\addplot[c3,domain=-6.6:6.6] {1-x^2/2+x^4/24-x^6/720+x^8/40320};
+\addplot[c5,domain=-6.6:6.6] {1-x^2/2+x^4/24-x^6/720+x^8/40320-x^10/3628800+x^12/479001600};
+\addplot[fg,line width=1.1pt,densely dashed,domain=-6.6:6.6] {cos(deg(x))};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$S_2$}\quad\leyenda{c2}{$S_4$}\quad\leyenda{c3}{$S_8$}\quad\leyenda{c5}{$S_{12}$}\quad\leyendad{fg}{$\cos x$}}
+\caption{Sumas parciales $S_{2m}(x)=\sum_{k=0}^m(-1)^kx^{2k}/(2k)!$ de la solución $y_1=\cos x$ del ejemplo~\ref{ej:oscilador}. Como
+$P\equiv1$ no tiene ceros, el radio es infinito: al aumentar el orden, la aproximación es buena en intervalos cada vez
+mayores, sin barrera alguna.}
+\label{fig:cos}
+\end{figure}
+
+\subsection{La ecuación de Airy}
+
+\begin{ejemplo}[$y''-x\,y=0$]\label{ej:airy}
+Ahora $p\equiv0$ y $q=-x$, es decir, $q_1=-1$ y el resto nulos. En el sumatorio de~\eqref{eq:recurrencia} sólo sobrevive $k=1$, que
+existe si $n\ge1$:
+\begin{equation}\label{eq:rec-airy}
+(n+2)(n+1)\,a_{n+2}-a_{n-1}=0\quad(n\ge1),\qquad a_2=0\quad(n=0).
+\end{equation}
+La recurrencia salta de tres en tres, $a_{n+2}=a_{n-1}/\big((n+2)(n+1)\big)$ (figura~\ref{fig:cadenas}~(b)):
+\begin{equation*}
+a_3=\frac{a_0}{3\cdot2},\quad a_6=\frac{a_0}{6\cdot5\cdot3\cdot2},\qquad a_4=\frac{a_1}{4\cdot3},\quad a_7=\frac{a_1}{7\cdot6\cdot4\cdot3},\qquad a_2=a_5=a_8=\cdots=0 .
+\end{equation*}
+En general, como $(3j-1)(3j)=9j\big(j-\frac13\big)$ y $3j(3j+1)=9j\big(j+\frac13\big)$,
+\begin{equation}\label{eq:airy-coef}
+a_{3m}=\frac{\Gamma(\frac23)}{9^m\,m!\,\Gamma(m+\frac23)}\,a_0,\qquad a_{3m+1}=\frac{\Gamma(\frac43)}{9^m\,m!\,\Gamma(m+\frac43)}\,a_1,
+\end{equation}
+y el sistema fundamental es
+\begin{equation}\label{eq:airy-y}
+y_1=1+\frac{x^3}{6}+\frac{x^6}{180}+\cdots,\qquad y_2=x+\frac{x^4}{12}+\frac{x^7}{504}+\cdots,
+\end{equation}
+con radio $R=\infty$. Estas funciones no son elementales: \emph{el método de series define funciones nuevas}. Las funciones de
+Airy de uso habitual son las combinaciones
+\begin{equation}\label{eq:airy-AiBi}
+\Ai(x)=c_1\,y_1(x)-c_2\,y_2(x),\qquad\Bi(x)=\sqrt3\,\big(c_1\,y_1(x)+c_2\,y_2(x)\big),
+\end{equation}
+con $c_1=\Ai(0)=3^{-2/3}/\Gamma(\frac23)\approx0{,}355028$ y $c_2=-\Ai'(0)=3^{-1/3}/\Gamma(\frac13)\approx0{,}258819$.
+\end{ejemplo}
+
+\begin{observacion}[interpretación cualitativa]
+Para $x<0$ la ecuación es $y''=-\abs x\,y$: un oscilador de «frecuencia» $\sqrt{\abs x}$ creciente, y las soluciones oscilan cada
+vez más deprisa con amplitud decreciente. Para $x>0$ es $y''=x\,y$ y las soluciones crecen o decrecen exponencialmente;
+$\Ai$ es la única (salvo múltiplos) que decae. La ecuación de Airy es la ecuación de Schrödinger en un potencial lineal
+y describe el comportamiento de las funciones de onda cerca de un punto de retroceso clásico.
+\end{observacion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=12.5cm,height=5.0cm,xmin=-8,xmax=2.3,ymin=-1.1,ymax=3.2,ytick={-1,0,1,2,3},xtick={-8,-6,-4,-2,0,2},
+  xlabel={$x$}]
+\fill[rulec,opacity=0.35] (axis cs:0,-1.1) rectangle (axis cs:2.3,3.2);
+\addplot[rulec,line width=0.4pt,domain=-8:2.3,samples=2] {0};
+\addplot[c0] table[x=x,y=y1] {figuras/datos/t5_airy.dat};
+\addplot[c4] table[x=x,y=y2] {figuras/datos/t5_airy.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\scriptsize\leyenda{c0}{$y_1$}\quad\leyenda{c4}{$y_2$}\quad\leyendaz{rulec}{crecimiento ($x>0$)}}\\[1pt]
+{\footnotesize\color{muted}(a) Sistema fundamental $y_1$, $y_2$ (series~\eqref{eq:airy-y})}\\[6pt]
+\begin{tikzpicture}
+\begin{axis}[t5,width=12.5cm,height=5.0cm,xmin=-8,xmax=2.3,ymin=-0.6,ymax=1.6,
+  ytick={-0.5,0,0.5,1,1.5},yticklabels={$-0{,}5$,$0$,$0{,}5$,$1$,$1{,}5$},xtick={-8,-6,-4,-2,0,2},xlabel={$x$}]
+\fill[rulec,opacity=0.35] (axis cs:0,-0.6) rectangle (axis cs:2.3,1.6);
+\addplot[rulec,line width=0.4pt,domain=-8:2.3,samples=2] {0};
+\addplot[c2] table[x=x,y=Ai] {figuras/datos/t5_airy.dat};
+\addplot[gold] table[x=x,y=Bi] {figuras/datos/t5_airy.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\scriptsize\leyenda{c2}{$\Ai$}\quad\leyenda{gold}{$\Bi$}}\\[1pt]
+{\footnotesize\color{muted}(b) Funciones de Airy $\Ai$ y $\Bi$, combinaciones~\eqref{eq:airy-AiBi}}
+\caption{Ecuación de Airy $y''=x\,y$. Para $x<0$ las soluciones oscilan con frecuencia creciente y amplitud decreciente;
+para $x>0$ (zona sombreada) crecen exponencialmente, salvo $\Ai$, que decae.}
+\label{fig:airy}
+\end{figure}
+
+\subsection{Un problema de valores iniciales}
+
+\begin{ejemplo}[$y''+x\,y'+y=0$, $y(0)=y_0$, $y'(0)=v_0$]\label{ej:gauss}
+Es el ejemplo de clase y de los apuntes de teoría. Ahora $P=1$, $A=x$, $B=1$, es decir, $p_1=1$ y $q_0=1$: con la delta de
+Kronecker, $p_m=\delta_{m1}$ y $q_m=\delta_{m0}$. En~\eqref{eq:recurrencia-despejada} sobreviven el término $k=1$ de $p$, que vale $n\,p_1a_n$,
+y el término $k=0$ de $q$:
+\begin{equation}\label{eq:rec-gauss}
+a_{n+2}=-\frac{1}{(n+2)(n+1)}\big[n\,a_n+a_n\big]=-\frac{a_n}{n+2},\qquad n\ge0 .
+\end{equation}
+\begin{pasos}
+\item \emph{Primeros términos.} $n=0$: $a_2=-\frac12a_0$; $n=1$: $a_3=-\frac13a_1$; $n=2$: $a_4=-\frac14a_2=\frac18a_0$; $n=3$:
+$a_5=-\frac15a_3=\frac1{15}a_1$. El coeficiente $a_0$ va «pastoreando» las potencias pares y $a_1$ las impares.
+\item \emph{Término general.} Con la notación del \emph{doble factorial} ---producto de los pares (impares) consecutivos:
+$(2i)!!=2\cdot4\cdots(2i)=2^ii!$ y $(2i+1)!!=1\cdot3\cdots(2i+1)$; por ejemplo $4!!=4\cdot2=8$---,
+\begin{equation}\label{eq:gauss-coef}
+a_{2i}=\frac{(-1)^i}{(2i)!!}\,a_0,\qquad a_{2i+1}=\frac{(-1)^i}{(2i+1)!!}\,a_1 .
+\end{equation}
+\item \emph{Sistema fundamental.}
+\begin{equation}\label{eq:gauss-y}
+y_1=\sum_{i=0}^\infty\frac{(-1)^i}{(2i)!!}x^{2i}=\sum_{i=0}^\infty\frac1{i!}\Big(-\frac{x^2}{2}\Big)^i=\e^{-x^2/2},\qquad
+y_2=\sum_{i=0}^\infty\frac{(-1)^i}{(2i+1)!!}x^{2i+1}.
+\end{equation}
+\item \emph{Condiciones iniciales.} $a_0=y_0$ y $a_1=v_0$, y la solución del problema es $\res{y=y_0\,y_1+v_0\,y_2}$, con radio $R=\infty$.
+\end{pasos}
+\end{ejemplo}
+
+\begin{observacion}[comprobación por integración directa]
+La ecuación es exacta: $y''+x\,y'+y=(y'+x\,y)'$. Integrando una vez con los datos iniciales, $y'+x\,y=v_0$, ecuación lineal de
+primer orden con factor integrante $\e^{x^2/2}$:
+\begin{equation*}
+y(x)=\e^{-x^2/2}\Big(y_0+v_0\int_0^x\e^{t^2/2}\,\dd t\Big).
+\end{equation*}
+Por la unicidad, $y_1=\e^{-x^2/2}$ (confirmando~\eqref{eq:gauss-y}) e $y_2=\e^{-x^2/2}\int_0^x\e^{t^2/2}\dd t$, que es, salvo reescalado, la
+\emph{función de Dawson}: $y_2(x)=\sqrt2\,F(x/\sqrt2)$ con $F(u)=\e^{-u^2}\int_0^u\e^{s^2}\dd s$. El método de series ha reconstruido, sin
+integrar, una gaussiana y una función no elemental.
+\end{observacion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=12.5cm,height=5.6cm,xmin=-5,xmax=5,ymin=-1.1,ymax=1.65,ytick={-1,-0.5,0,0.5,1,1.5},
+  yticklabels={$-1$,$-0{,}5$,$0$,$0{,}5$,$1$,$1{,}5$},xtick={-4,-2,0,2,4},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=-5:5,samples=2] {0};
+\addplot[c0] table[x=x,y=y1] {figuras/datos/t5_dawson.dat};
+\addplot[c4] table[x=x,y=y2] {figuras/datos/t5_dawson.dat};
+\addplot[gold,densely dashed] table[x=x,y=ys] {figuras/datos/t5_dawson.dat};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$y_1=\e^{-x^2/2}$}\quad\leyenda{c4}{$y_2=\e^{-x^2/2}\int_0^x\e^{t^2/2}\dd t$}\quad\leyendad{gold}{$y_1+y_2$ ($y_0=v_0=1$)}}
+\caption{Sistema fundamental del ejemplo~\ref{ej:gauss}: la gaussiana $y_1$ (par) y la función de tipo Dawson $y_2$ (impar, con
+$y_2\sim1/x$ para $\abs x\to\infty$), junto con la solución del problema de valores iniciales con $y_0=v_0=1$.}
+\label{fig:gauss}
+\end{figure}
+
+\subsection{La ecuación de Legendre}\label{sec:legendre-ord}
+
+\begin{consejo}{Truco práctico: no dividir por $P$}
+Si $P$ es un polinomio, suele ser más cómodo sustituir la serie directamente en~\eqref{eq:edo}, sin pasar a la forma
+normal: así se evita desarrollar los cocientes $A/P$ y $B/P$ (¡una teoría para hacer el desarrollo de funciones
+racionales!). Las multiplicaciones por potencias de $x$ sólo desplazan índices: por ejemplo, $x^2y''=\sum_{n\ge0}n(n-1)\,a_nx^n$ y
+$x\,y'=\sum_{n\ge0}n\,a_nx^n$ (los términos añadidos con $n=0,1$ son nulos).
+\end{consejo}
+
+\begin{ejemplo}[Legendre en $x_0=0$]\label{ej:legendre}
+Consideremos
+\begin{equation}\label{eq:legendre}
+(1-x^2)\,y''-2x\,y'+\ell(\ell+1)\,y=0 .
+\end{equation}
+Sustituyendo y agrupando potencias $x^n$ ---el término $-x^2y''$ aporta $-n(n-1)\,a_n$ y $-2x\,y'$ aporta $-2n\,a_n$---,
+\begin{equation*}
+(n+2)(n+1)\,a_{n+2}-\big[n(n+1)-\ell(\ell+1)\big]\,a_n=0,
+\end{equation*}
+y, factorizando $n(n+1)-\ell(\ell+1)=(n-\ell)(n+\ell+1)$,
+\begin{equation}\label{eq:rec-legendre}
+\res{a_{n+2}=\frac{(n-\ell)(n+\ell+1)}{(n+2)(n+1)}\,a_n},\qquad n\ge0 .
+\end{equation}
+El radio de convergencia garantizado es $R=1$, distancia de $0$ a los ceros $x=\pm1$ de $P$. Para una serie que no se corte es
+exactamente $1$: como $a_{n+2}/a_n\to1$, el criterio del cociente aplicado a la serie en $x^2$ da divergencia para $\abs x>1$.
+\end{ejemplo}
+
+\begin{proposicion}[Polinomios de Legendre]\label{prop:legendre}
+Si $\ell\in\N$, la serie de la misma paridad que $\ell$ se trunca: el numerador de~\eqref{eq:rec-legendre} se anula para $n=\ell$, luego
+$a_{\ell+2}=a_{\ell+4}=\cdots=0$, y la solución correspondiente es un polinomio de grado $\ell$. Normalizado por $P_\ell(1)=1$, es el
+\emph{polinomio de Legendre} $P_\ell$:
+\begin{equation*}
+P_0=1,\quad P_1=x,\quad P_2=\tfrac12(3x^2-1),\quad P_3=\tfrac12(5x^3-3x),\quad P_4=\tfrac18(35x^4-30x^2+3).
+\end{equation*}
+La serie de la otra paridad no se corta y tiene radio exactamente $1$.
+\end{proposicion}
+
+\begin{demostracion}
+El truncamiento es inmediato a partir de~\eqref{eq:rec-legendre}. Por ejemplo, para $\ell=4$: $a_2=\frac{(-4)\cdot5}{2}a_0=-10\,a_0$,
+$a_4=\frac{(-2)\cdot7}{12}a_2=\frac{35}{3}a_0$, $a_6=0$; imponiendo $a_0\big(1-10+\frac{35}3\big)=1$ se obtiene $a_0=\frac38$ y la expresión de $P_4$.
+Si la otra serie se cortara, ambas soluciones serían polinomios y estarían acotadas en $[-1,1]$; el ejemplo siguiente
+muestra (para $\ell=1$) que no es así.
+\end{demostracion}
+
+\begin{ejemplo}[Legendre con $\ell=1$: $(1-x^2)\,y''-2x\,y'+2y=0$]\label{ej:legendre1}
+Es el ejemplo de clase. Las funciones $p=A/P$ y $q=B/P$ nos complicarían la vida (habría que desarrollar funciones
+racionales), así que sustituimos directamente:
+\begin{equation*}
+\sum_n\big[n(n-1)\,a_nx^{n-2}-n(n-1)\,a_nx^n-2n\,a_nx^n+2a_nx^n\big]=0 .
+\end{equation*}
+Fijándonos en $x^n$: $(n+2)(n+1)\,a_{n+2}+\big[2-2n-n(n-1)\big]a_n=0$, y como $2-2n-n(n-1)=-(n+2)(n-1)$,
+\begin{equation}\label{eq:rec-leg1}
+a_{n+2}=\frac{n-1}{n+1}\,a_n .
+\end{equation}
+\begin{itemize}
+\item \emph{Serie impar.} $a_3=0\cdot a_1=0$, y con él todos los impares posteriores: la serie impar es finita (un polinomio),
+$y_1=a_1x=a_1P_1(x)$. Así se definen los polinomios de Legendre.
+\item \emph{Serie par.} $a_2=-a_0$, $a_4=\frac13a_2=-\frac13a_0$, $a_6=\frac35a_4=-\frac15a_0$ y, por inducción, $a_{2k}=-a_0/(2k-1)$ para $k\ge1$:
+\begin{equation*}
+y_2=1-\Big[x^2+\frac13x^4+\frac15x^6+\frac17x^8+\cdots\Big].
+\end{equation*}
+«Esta serie me suena»: $\artanh x=x+\frac13x^3+\frac15x^5+\frac17x^7+\cdots$, luego
+\begin{equation}\label{eq:leg1-y2}
+\res{y_2=1-x\artanh x=1-\frac x2\ln\frac{1+x}{1-x}},\qquad\abs x<1 .
+\end{equation}
+\end{itemize}
+La función $y_2$ (que es $-Q_1$, con $Q_1$ la \emph{función de Legendre de segunda especie}) diverge logarítmicamente en $x=\pm1$:
+la cota del teorema~\ref{teo:fuchs} es óptima en este caso. Obsérvese también que la ecuación
+$(1-x^2)\,y''-2x\,y'+\frac34y=0$ del ejemplo de la definición~\ref{def:ordinario} es la de Legendre con $\ell(\ell+1)=\frac34$, es decir,
+$\ell=\frac12\notin\N$: ninguna de sus dos series se corta y ambas tienen radio exactamente $1$.
+\end{ejemplo}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=7.2cm,height=5.8cm,xmin=-1.05,xmax=1.05,ymin=-1.1,ymax=1.15,
+  xtick={-1,-0.5,0,0.5,1},xticklabels={$-1$,$-0{,}5$,$0$,$0{,}5$,$1$},ytick={-1,-0.5,0,0.5,1},yticklabels={$-1$,$-0{,}5$,$0$,$0{,}5$,$1$},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=-1.05:1.05,samples=2] {0};
+\addplot[c0,domain=-1:1,samples=2] {1};
+\addplot[c1,domain=-1:1,samples=2] {x};
+\addplot[c2,domain=-1:1] {0.5*(3*x^2-1)};
+\addplot[c3,domain=-1:1] {0.5*(5*x^3-3*x)};
+\addplot[c5,domain=-1:1] {(35*x^4-30*x^2+3)/8};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\scriptsize\leyenda{c0}{$P_0$}\ \leyenda{c1}{$P_1$}\ \leyenda{c2}{$P_2$}\ \leyenda{c3}{$P_3$}\ \leyenda{c5}{$P_4$}}\\[2pt]
+{\footnotesize\color{muted}(a) Polinomios $P_\ell$ (series truncadas)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=7.2cm,height=5.8cm,xmin=-1.05,xmax=1.05,ymin=-2.6,ymax=1.2,
+  xtick={-1,-0.5,0,0.5,1},xticklabels={$-1$,$-0{,}5$,$0$,$0{,}5$,$1$},ytick={-2,-1,0,1},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=-1.05:1.05,samples=2] {0};
+\addplot[c0,domain=-1:1] {1-x^2};
+\addplot[c2,domain=-1:1] {1-x^2-x^4/3};
+\addplot[c3,domain=-1:1] {1-x^2-x^4/3-x^6/5-x^8/7};
+\addplot[c5,domain=-1:1] {1-x^2-x^4/3-x^6/5-x^8/7-x^10/9-x^12/11-x^14/13-x^16/15};
+\addplot[fg,line width=1.1pt,densely dashed,domain=-0.995:0.995,samples=301] {1-0.5*x*ln((1+x)/(1-x))};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\scriptsize\leyenda{c0}{$S_1$}\ \leyenda{c2}{$S_2$}\ \leyenda{c3}{$S_4$}\ \leyenda{c5}{$S_8$}\ \leyendad{fg}{$y_2$}}\\[2pt]
+{\footnotesize\color{muted}(b) Serie par para $\ell=1$: no se corta}
+\end{minipage}
+\caption{(a) Para $\ell\in\N$ la serie de la paridad de $\ell$ se corta y da el polinomio de Legendre $P_\ell$, regular en todo
+$[-1,1]$ (y, de hecho, en todo $\R$). (b) Para $\ell=1$, la serie par $y_2=1-x\artanh x$ de~\eqref{eq:leg1-y2} y sus sumas parciales
+$S_M=1-\sum_{k=1}^Mx^{2k}/(2k-1)$: la convergencia se degrada al acercarse a $x=\pm1$, donde $y_2$ diverge logarítmicamente.
+El radio $R=1$ del teorema~\ref{teo:fuchs} se alcanza.}
+\label{fig:legendre}
+\end{figure}
+
+\begin{observacion}[origen físico y «cuantización»]
+La ecuación de Legendre aparece al separar variables en la ecuación de Laplace en coordenadas esféricas, con $x=\cos\theta$
+(apartado~\ref{sec:schrodinger}). Los puntos $x=\pm1$ corresponden a los polos $\theta=0,\pi$, donde la solución física debe ser
+finita. Por~\eqref{eq:leg1-y2} y la proposición~\ref{prop:legendre}, eso sólo es posible si una serie se trunca, lo que exige
+$\ell\in\N$: la condición de regularidad cuantiza el parámetro, exactamente como la condición de normalizabilidad cuantiza la
+energía en la ecuación de Hermite del oscilador cuántico (apartado~\ref{sec:hermite}).
+\end{observacion}
+
+\begin{nota}{Nomenclatura de los apuntes}
+En los ejemplos de clase de Legendre con $\ell=1$, el manuscrito llama $y_1=a_1x$ a la serie impar e $y_2$ a la par, al revés
+que el convenio~\eqref{eq:y1y2}; en estas notas se respeta la numeración del manuscrito en el ejemplo~\ref{ej:legendre1}.
+\end{nota}

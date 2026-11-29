@@ -1,0 +1,89 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Tema 5\ \ ·\ \ EDO lineales de segundo orden con coeficientes variables}
+\hypersetup{pdftitle={Tema 5. EDO lineales de segundo orden con coeficientes variables},pdfauthor={Daniel Martín Guerrero}}
+
+% ---------- notación del tema ----------
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\fila{\rule[-2.0ex]{0pt}{5.6ex}}
+\newcommand\leyenda[2]{\textcolor{#1}{\rule[2.2pt]{11pt}{1.1pt}}\ #2}
+\newcommand\leyendad[2]{\textcolor{#1}{\rule[2.2pt]{3.5pt}{1.1pt}\,\rule[2.2pt]{3.5pt}{1.1pt}}\ #2}
+\newcommand\leyendap[2]{\textcolor{#1}{\rule[2.2pt]{1.5pt}{1.1pt}\,\rule[2.2pt]{1.5pt}{1.1pt}\,\rule[2.2pt]{1.5pt}{1.1pt}}\ #2}
+\newcommand\leyendaz[2]{\textcolor{#1}{\rule[0.5pt]{8pt}{5pt}}\ #2}
+\providecommand\senh{\operatorname{senh}}
+\providecommand\artanh{\operatorname{artanh}}
+\newcommand\Ai{\operatorname{Ai}}
+\newcommand\Bi{\operatorname{Bi}}
+\newcommand\dist{\operatorname{dist}}
+\newcommand\Res{\operatorname{Res}}
+\newcommand\pt{\tilde p}
+\newcommand\qt{\tilde q}
+\newcommand\Lop{\mathcal L}
+\pgfplotsset{t5/.style={oscuro,axis lines=left,
+  every axis x label/.style={at={(axis description cs:1.0,0)},anchor=west,xshift=5pt},
+  every axis y label/.style={at={(axis description cs:0,1.0)},anchor=south,yshift=3pt},samples=250}}
+\tikzset{caja5/.style={draw=rulec,fill=boxbg,rounded corners=2pt,inner sep=5pt,align=center,font=\small},
+  nodo5/.style={draw=acc,fill=boxbg,circle,minimum size=7.5mm,inner sep=0pt,font=\small}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.05cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Tema 5}}}\par
+\vspace{1.0cm}
+{\fontsize{27}{33}\selectfont\bfseries EDO lineales de segundo orden\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries con coeficientes variables\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape Funciones analíticas\quad·\quad Puntos ordinarios\quad·\quad Teorema de Fuchs\quad·\quad Frobenius\par
+Entorno del infinito\quad·\quad Ecuaciones clásicas de la Física\quad·\quad Sturm--Liouville\par}
+\vspace{0.4cm}
+\includegraphics[width=0.86\textwidth]{figuras/portada_t5.png}\par
+\vspace{0.3cm}
+{\small$\displaystyle y=\sum_{n\ge0}a_n(x-x_0)^n,\quad R\ge\dist\big(x_0,\{P=0\}\big);\qquad
+y=(x-x_0)^r\sum_{n\ge0}a_n(x-x_0)^n,\quad r(r-1)+\pt_0\,r+\qt_0=0$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Teoría y seminario de problemas}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+\clearpage
+
+\input{tema5/t5_parte1}
+\input{tema5/t5_parte2}
+\input{tema5/t5_parte3}
+
+\end{document}

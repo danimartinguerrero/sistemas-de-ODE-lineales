@@ -1,0 +1,238 @@
+% =====================================================================
+%  TEMA 5 · PARTE III: RESUMEN OPERATIVO Y SEMINARIO
+% =====================================================================
+
+% =====================================================================
+\section{Resumen operativo}\label{sec:resumen}
+% =====================================================================
+
+\begin{metodo}{Cómo resolver una EDO lineal de segundo orden mediante series}
+\begin{enumerate}
+\item \emph{Clasificar el punto $x_0$.} Si $P(x_0)\neq0$: punto ordinario. Si $P(x_0)=0$: calcular $\pt=(x-x_0)A/P$ y $\qt=(x-x_0)^2B/P$; si son
+analíticas, singular regular; si no, singular irregular (el método no funciona). Para $x=\infty$, hacer $z=1/x$ y
+usar~\eqref{eq:ecuacion-inf}.
+\item \emph{Punto ordinario.} Estimar $R\ge\dist\big(x_0,Z(P)\big)$ con los ceros \emph{complejos} de $P$; proponer $y=\sum a_nz^n$, sustituir
+(directamente en~\eqref{eq:edo} si $P$ es un polinomio), desplazar índices, igualar a cero cada potencia y obtener la
+recurrencia; $a_0$, $a_1$ libres; $y_1\leftrightarrow(1,0)$, $y_2\leftrightarrow(0,1)$.
+\item \emph{Punto singular regular.} Ecuación indicial $I(r)=r(r-1)+\pt_0r+\qt_0=0$; recurrencia $I(r+n)\,a_n=-\sum_{k\ge1}[\dots]$;
+empezar por la raíz mayor; analizar la raíz menor según $r_1-r_2$ (algoritmo~\ref{alg:frobenius}).
+\item \emph{Parámetros y truncamiento.} Si la ecuación tiene un parámetro (Hermite, Legendre, Chebyshev, Laguerre), buscar
+para qué valores se anula el numerador de la recurrencia: la serie se trunca en un polinomio, y en los problemas físicos
+esa condición cuantiza el parámetro.
+\end{enumerate}
+\end{metodo}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[caja5,minimum width=6cm] (eq) at (0,0) {$P(x)\,y''+A(x)\,y'+B(x)\,y=0$ y un punto $x_0$};
+\node[caja5,draw=acc] (q1) at (0,-1.35) {¿$P(x_0)\neq0$?};
+\node[caja5,align=left,minimum width=6.4cm,anchor=north] (ord) at (-3.4,-2.35) {\textcolor{acc}{Punto ordinario}\\[2pt]
+1.\ $R\ge\dist(x_0,Z(P))$ (ceros complejos)\\ 2.\ $y=\sum a_nz^n$; derivar término a término\\
+3.\ desplazar índices; producto de Cauchy\\ 4.\ coeficiente de $z^n$ nulo $\Rightarrow$ recurrencia\\ 5.\ $(1,0)\mapsto y_1$, $(0,1)\mapsto y_2$};
+\node[caja5,draw=lav] (q2) at (3.6,-2.75) {¿$\pt,\qt$ analíticas?};
+\node[caja5,align=left,minimum width=5.4cm,anchor=north] (frob) at (3.6,-3.75) {\textcolor{lav}{Singular regular: Frobenius}\\[2pt]
+1.\ $I(r)=0\Rightarrow r_1,r_2$\\ 2.\ recurrencia $I(r+n)\,a_n=\cdots$\\ 3.\ raíz mayor $\Rightarrow y_1$\\
+4.\ raíz menor: $r_1-r_2\notin\Z$, compatible,\\ \phantom{4.\ }o logaritmo $C\,y_1\ln z$};
+\node[caja5,draw=c5,anchor=north] (irr) at (3.6,-7.45) {\textcolor{c5}{Singular irregular}: no hay serie};
+\draw[flecha,muted] (eq) -- (q1);
+\draw[flecha,acc] (q1.west) -| node[pos=0.25,above,font=\scriptsize,fg]{sí} (ord.north);
+\draw[flecha,lav] (q1.east) -| node[pos=0.25,above,font=\scriptsize,fg]{no} (q2.north);
+\draw[flecha,lav] (q2) -- node[right,font=\scriptsize,fg]{sí} (frob);
+\draw[flecha,c5] (q2.east) -- ++(1.6,0) |- node[pos=0.25,right,font=\scriptsize,fg]{no} (irr.east);
+\end{tikzpicture}
+\caption{Diagrama de flujo del método de series en un punto $x_0$.}
+\label{fig:flujo}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Resumen de los ejemplos resueltos.}\label{tab:resumen}
+\renewcommand\arraystretch{1.0}
+\footnotesize\setlength\tabcolsep{4pt}
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+\textcolor{acc}{Ecuación} & \textcolor{acc}{Punto} & \textcolor{acc}{Recurrencia} & \textcolor{acc}{Soluciones}\\
+\midrule
+$y''+y=0$ & ord., $R=\infty$ & $a_{n+2}=-\dfrac{a_n}{(n+2)(n+1)}$ & $\cos x$, $\sen x$\fila\\
+$y''-xy=0$ & ord., $R=\infty$ & $a_{n+2}=\dfrac{a_{n-1}}{(n+2)(n+1)}$ & $\Ai$, $\Bi$\fila\\
+$y''+xy'+y=0$ & ord., $R=\infty$ & $a_{n+2}=-\dfrac{a_n}{n+2}$ & $\e^{-x^2/2}$, tipo Dawson\fila\\
+Legendre & ord., $R=1$ & $a_{n+2}=\dfrac{(n-\ell)(n+\ell+1)}{(n+2)(n+1)}\,a_n$ & $P_\ell$ si $\ell\in\N$\fila\\
+$x^2y''+xy'+(x^3-1)y=0$ & s.\ reg., $r=\pm1$ & $a_n=-\dfrac{a_{n-3}}{(n+r)^2-1}$ & dos series\fila\\
+$x^2y''-x(2-x)y'+(2+x^2)y=0$ & s.\ reg., $r=2,1$ & $a_n=-\dfrac{(n+r-1)a_{n-1}+a_{n-2}}{(n+r-1)(n+r-2)}$ & serie $+$ log.\fila\\
+Hermite & ord., $R=\infty$ & $a_{j+2}=\dfrac{2(j-\alpha)}{(j+2)(j+1)}\,a_j$ & $H_n$ si $\alpha=n$\fila\\
+Bessel & s.\ reg., $q=\pm\alpha$ & $j(j+2q)\,a_j+a_{j-2}=0$ & $J_{\pm\alpha}$ ($\alpha\notin\Z$)\fila\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{nota}{Errores típicos}
+(i) Usar el radio «real» en lugar de la distancia al cero \emph{complejo} de $P$ más próximo.
+(ii) Olvidar el factor $(n-k+1)$ o el subíndice $a_{n-k+1}$ al hacer el producto de Cauchy del término $p\,y'$.
+(iii) No separar los primeros valores de $n$ (o $k$) en los que la recurrencia general no vale: $a_2=0$ en Airy, $a_1$ en Frobenius.
+(iv) En Frobenius, empezar por la raíz menor: es la que puede fallar.
+(v) Dar por buena una tercera constante libre: con dos soluciones independientes, una de las series sobra.
+\end{nota}
+
+\begin{consejo}{Conexión con temas anteriores}
+La ecuación indicial es el polinomio característico de la ecuación de Euler--Cauchy (tema~4), y el wronskiano y la fórmula
+de Abel garantizan la independencia del sistema fundamental. Las ecuaciones completas se resuelven con variación de las
+constantes, y la reducción de orden (tema~4) proporciona la segunda solución logarítmica.
+\end{consejo}
+
+% =====================================================================
+\section{Seminario de problemas}\label{sec:seminario}
+% =====================================================================
+
+\subsection{Seminario 7}
+
+\begin{problema}[Chebyshev]\label{prob:1}
+Encontrar mediante series la solución de la ecuación de Chebyshev $(1-x^2)\,y''-x\,y'+\alpha^2y=0$ con $\alpha=4$ que verifica las
+condiciones iniciales $y(0)=1$, $y'(0)=0$.
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{Clasificación.} En forma normal, $p=-\frac{x}{1-x^2}$ y $q=\frac{16}{1-x^2}$ son analíticas en $x_0=0$ (el denominador vale $1\neq0$): punto
+ordinario, serie de Taylor $y=\sum a_nx^n$, con radio garantizado $R\ge1$.
+\item \emph{Sustitución.} Escribiendo la ecuación como $y''-x^2y''-xy'+16y=0$ y reindexando ($k=n-2$ en la primera suma, $k=n$ en las demás),
+\begin{equation*}
+\sum_{k\ge0}(k+2)(k+1)a_{k+2}x^k-\sum_{k\ge2}k(k-1)a_kx^k-\sum_{k\ge1}k\,a_kx^k+16\sum_{k\ge0}a_kx^k=0 .
+\end{equation*}
+\item \emph{Recurrencia.} $k=0$: $2a_2+16a_0=0\Rightarrow a_2=-8a_0$. $k=1$: $6a_3-a_1+16a_1=0\Rightarrow a_3=-\frac52a_1$. $k\ge2$:
+\begin{equation*}
+(k+2)(k+1)\,a_{k+2}+\big(16-k^2\big)\,a_k=0\quad\Longrightarrow\quad a_{k+2}=\frac{k^2-16}{(k+2)(k+1)}\,a_k
+\end{equation*}
+(que también vale para $k=0,1$).
+\item \emph{Condiciones iniciales.} $a_0=1$, $a_1=0$: todos los impares se anulan. Pares: $a_2=-8$, $a_4=\frac{4-16}{12}a_2=8$, $a_6=\frac{16-16}{30}a_4=0$:
+la serie se trunca en $k=4$.
+\item \emph{Solución.}
+\begin{equation*}
+\res{y(x)=1-8x^2+8x^4}=T_4(x)=\cos(4\arccos x).
+\end{equation*}
+\end{pasos}
+\end{resolucion}
+
+\begin{problema}[Legendre]\label{prob:2}
+Encontrar explícitamente, mediante series, la solución de la ecuación de Legendre $(1-x^2)\,y''-2x\,y'+n(n+1)\,y=0$ para $n=5$ con
+condiciones iniciales $y(0)=0$, $y'(0)=1$.
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{Clasificación.} $p=-\frac{2x}{1-x^2}$ y $q=\frac{30}{1-x^2}$ son analíticas en $0$: punto ordinario.
+\item \emph{Recurrencia.} Con $y''-x^2y''-2xy'+30y=0$ y el mismo reindexado,
+\begin{equation*}
+\begin{gathered}
+k=0:\ a_2=-15a_0;\qquad k=1:\ 6a_3+28a_1=0\Rightarrow a_3=-\tfrac{14}3a_1;\\ a_{k+2}=\frac{k^2+k-30}{(k+2)(k+1)}\,a_k=\frac{(k-5)(k+6)}{(k+2)(k+1)}\,a_k .
+\end{gathered}
+\end{equation*}
+\item \emph{Condiciones iniciales.} $a_0=0$, $a_1=1$: todos los pares se anulan. Impares: $a_3=-\frac{14}3$,
+$a_5=\frac{9+3-30}{20}a_3=-\frac{18}{20}\big(-\frac{14}3\big)=\frac{21}5$, $a_7=\frac{25+5-30}{42}a_5=0$: la serie impar se trunca en $k=5$.
+\item \emph{Solución.}
+\begin{equation*}
+\res{y(x)=x-\frac{14}{3}x^3+\frac{21}{5}x^5}=\frac{8}{15}\,P_5(x),\qquad P_5=\tfrac18\big(63x^5-70x^3+15x\big).
+\end{equation*}
+\end{pasos}
+\end{resolucion}
+
+\begin{observacion}[errata de los apuntes digitales]
+La solución del problema~2 en los apuntes de teoría contiene varios errores: la recurrencia aparece como
+$j(j-1)a_j+(j+1)(j-4)a_{j-2}$, cuando la correcta es $j(j-1)\,a_j=(j-7)(j+4)\,a_{j-2}$ (equivalente a la de arriba con $k=j-2$); y se
+concluye que se trunca la serie \emph{par} con $a_2=3a_0$, cuando para $n=5$ (impar) es la serie \emph{impar} la que se trunca y $a_2=-15a_0$.
+Con las condiciones iniciales del enunciado, $a_0=0$ y la solución es el polinomio impar de arriba.
+\end{observacion}
+
+\subsection{Ejercicios adicionales: Taylor y Frobenius}
+
+\begin{observacion}[ejercicios ya resueltos en la teoría]
+Del documento de ejercicios resueltos mediante series, los ejercicios 1 y 2 son los problemas~\ref{prob:1} y~\ref{prob:2}; el
+ejercicio 3 (punto singular irregular, $x^2y'=y$) es el ejemplo~\ref{ej:irregular}; el ejercicio 4 ($r_1-r_2=2$ sin logaritmo,
+$x^2y''+xy'+(x^3-1)y=0$) es el ejemplo~\ref{ej:frob1}; y el ejercicio 5 (caso logarítmico, $x^2y''-x(2-x)y'+(2+x^2)y=0$) es el
+ejemplo~\ref{ej:frob2}. En el documento de ejercicios, en el caso $r=-1$ del ejercicio 4 aparece $a_6=a_0/720$ en el texto; el valor
+correcto es $a_6=a_0/72$, como en su solución final.
+\end{observacion}
+
+\begin{problema}[Frobenius con $r_1-r_2=1$ sin logaritmo]\label{prob:e6}
+Resolver mediante el método de Frobenius alrededor de $x_0=0$ la ecuación $x^2y''+x\,y'+\big(x^2-\frac14\big)\,y=0$ (Bessel de orden $\frac12$).
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{Clasificación.} En forma normal, $p=\frac1x$ y $q=1-\frac{1}{4x^2}$: $x=0$ es singular. $\pt_0=\lim xp=1$ y $\qt_0=\lim x^2q=-\frac14$ son finitos:
+singular regular.
+\item \emph{Ecuación indicial.} $r(r-1)+r-\frac14=r^2-\frac14=0\Rightarrow r_1=\frac12$, $r_2=-\frac12$, con $r_1-r_2=1\in\Z$.
+\item \emph{Sustitución.} Con $y=\sum a_nx^{n+r}$ y la ecuación desarrollada $x^2y''+xy'+x^2y-\frac14y=0$:
+\begin{equation*}
+\sum_{n\ge0}\Big[(n+r)^2-\tfrac14\Big]a_nx^{n+r}+\sum_{n\ge0}a_nx^{n+r+2}=0 .
+\end{equation*}
+Con $k=n+2$ en la segunda suma y separando $k=0,1$:
+\begin{equation*}
+\Big(r^2-\tfrac14\Big)a_0x^r+\Big[(1+r)^2-\tfrac14\Big]a_1x^{1+r}+\sum_{k\ge2}\Big\{\Big[(k+r)^2-\tfrac14\Big]a_k+a_{k-2}\Big\}x^{k+r}=0 .
+\end{equation*}
+\item \emph{Raíz mayor $r=\frac12$.} $k=1$: $2a_1=0\Rightarrow a_1=0$ (impares nulos). Como $(k+\frac12)^2-\frac14=k(k+1)$, $a_k=-\frac{a_{k-2}}{k(k+1)}$:
+$a_2=-\frac{a_0}{3!}$, $a_4=\frac{a_0}{5!}$, $a_6=-\frac{a_0}{7!}$, luego
+\begin{equation*}
+y_1=a_0\,x^{1/2}\Big(1-\frac{x^2}{3!}+\frac{x^4}{5!}-\cdots\Big)=a_0\,\frac{\sen x}{\sqrt x}.
+\end{equation*}
+\item \emph{Raíz menor $r=-\frac12$.} $k=1$: $\big[(\frac12)^2-\frac14\big]a_1=0\cdot a_1=0$: compatible, $a_1$ queda libre junto con $a_0$. Como
+$(k-\frac12)^2-\frac14=k(k-1)$, $a_k=-\frac{a_{k-2}}{k(k-1)}$: pares $a_2=-\frac{a_0}{2!}$, $a_4=\frac{a_0}{4!}$, \dots; impares $a_3=-\frac{a_1}{3!}$, $a_5=\frac{a_1}{5!}$, \dots. La
+parte en $a_1$ es $x^{-1/2}(x-\frac{x^3}{3!}+\cdots)=\frac{\sen x}{\sqrt x}=y_1$; la parte en $a_0$ es la nueva solución.
+\item \emph{Solución general} ($x>0$):
+\begin{equation*}
+\res{y(x)=C_1\,\frac{\sen x}{\sqrt x}+C_2\,\frac{\cos x}{\sqrt x}}
+\end{equation*}
+Aunque $r_1-r_2=1\in\Z$, la raíz menor no colapsa y no hace falta logaritmo. (Salvo normalización, son $J_{1/2}$ y $J_{-1/2}$.)
+\end{pasos}
+\end{resolucion}
+
+\begin{problema}[Frobenius con $r_1-r_2\notin\Z$]\label{prob:e7}
+Resolver mediante el método de Frobenius alrededor de $x_0=0$ la ecuación $9x^2y''+9x\,y'+(9x^2-1)\,y=0$.
+\end{problema}
+\begin{resolucion}
+\begin{pasos}
+\item \emph{Clasificación.} En forma normal, $p=\frac1x$, $q=1-\frac{1}{9x^2}$; $\pt_0=1$, $\qt_0=-\frac19$: singular regular.
+\item \emph{Ecuación indicial.} $r^2-\frac19=0\Rightarrow r_1=\frac13$, $r_2=-\frac13$, con $r_1-r_2=\frac23\notin\Z$: ambas raíces dan directamente dos soluciones.
+\item \emph{Recurrencia.} Sustituyendo y agrupando, $9(n+r)(n+r-1)+9(n+r)-1=9(n+r)^2-1$, y
+\begin{equation*}
+(9r^2-1)\,a_0x^r+\big[9(1+r)^2-1\big]a_1x^{1+r}+\sum_{k\ge2}\Big\{\big[9(k+r)^2-1\big]a_k+9a_{k-2}\Big\}x^{k+r}=0 .
+\end{equation*}
+Como ni $r=\frac13$ ni $r=-\frac13$ anulan $9(1+r)^2-1$ (vale $15$ y $3$), $a_1=0$ en ambos casos: todos los impares son nulos, y
+$a_k=-\dfrac{9}{9(k+r)^2-1}\,a_{k-2}$.
+\item \emph{Raíz $r=\frac13$.} $9(k+\frac13)^2-1=3k(3k+2)$, luego $a_k=-\frac{3}{k(3k+2)}a_{k-2}$: $a_2=-\frac3{16}a_0$, $a_4=-\frac3{56}a_2=\frac9{896}a_0$.
+\item \emph{Raíz $r=-\frac13$.} $9(k-\frac13)^2-1=3k(3k-2)$, luego $b_k=-\frac{3}{k(3k-2)}b_{k-2}$: $b_2=-\frac38b_0$, $b_4=-\frac3{40}b_2=\frac9{320}b_0$.
+\item \emph{Solución general} ($x>0$):
+\begin{equation*}
+\res{y(x)=C_1\,x^{1/3}\Big(1-\frac3{16}x^2+\frac9{896}x^4-\cdots\Big)+C_2\,x^{-1/3}\Big(1-\frac38x^2+\frac9{320}x^4-\cdots\Big)}
+\end{equation*}
+Dividiendo por $9$ es la ecuación de Bessel de orden $\frac13$: las dos series son, salvo normalización, $J_{1/3}$ y $J_{-1/3}$
+(figura~\ref{fig:bessel13}).
+\end{pasos}
+\end{resolucion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=12cm,height=5.6cm,xmin=0,xmax=12,ymin=-0.55,ymax=1.6,xtick={0,2,4,6,8,10,12},
+  ytick={-0.5,0,0.5,1,1.5},yticklabels={$-0{,}5$,$0$,$0{,}5$,$1$,$1{,}5$},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=0:12,samples=2] {0};
+\addplot[c0] table[x=x,y=Jp] {figuras/datos/t5_bessel13.dat};
+\addplot[c4] table[x=x,y=Jm] {figuras/datos/t5_bessel13.dat};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$J_{1/3}\sim x^{1/3}$}\quad\leyenda{c4}{$J_{-1/3}\sim x^{-1/3}$}}
+\caption{Problema~\ref{prob:e7}: las dos soluciones de Frobenius (normalización estándar). Cerca de $x=0$ se comportan como $x^{\pm1/3}$
+(una se anula, la otra diverge suavemente); lejos del origen oscilan con amplitud $\propto x^{-1/2}$.}
+\label{fig:bessel13}
+\end{figure}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=1pt]
+\item Apuntes de teoría de la asignatura: \emph{Capítulo V. ODE lineales de segundo orden con coeficientes variables}, pp.~163--184.
+\item Apuntes manuscritos de clase, tema 5.
+\item S.~Elaydi. \emph{An Introduction to Difference Equations}. 3.ª ed. Springer, 2005.
+\item L.~V.~Ahlfors. \emph{Complex Analysis}. 3.ª ed. McGraw-Hill, 1979.
+\item E.~A.~Coddington. \emph{An Introduction to Ordinary Differential Equations}. Dover, 1989.
+\item C.~M.~Bender, S.~A.~Orszag. \emph{Advanced Mathematical Methods for Scientists and Engineers}. Springer, 1999.
+\item G.~B.~Arfken, H.~J.~Weber, F.~E.~Harris. \emph{Mathematical Methods for Physicists}. 7.ª ed. Academic Press, 2013.
+\item F.~W.~J.~Olver \emph{et al.} \emph{NIST Handbook of Mathematical Functions}. Cambridge University Press, 2010.
+\end{enumerate}}

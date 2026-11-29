@@ -1,0 +1,797 @@
+% =====================================================================
+%  TEMA 5 · PARTE II: FROBENIUS, INFINITO, ECUACIONES CLÁSICAS, STURM–LIOUVILLE
+% =====================================================================
+
+% =====================================================================
+\section{Puntos singulares regulares: serie de Frobenius}\label{sec:frobenius}
+% =====================================================================
+
+\subsection{Puntos singulares regulares e irregulares}
+
+Si $P(x_0)=0$, la serie entera puede fallar: la solución puede no ser analítica en $x_0$ (piénsese en $y=x^r$ con $r\notin\N$,
+o en $y=\ln x$). Hay que medir \emph{cuán grave} es la singularidad de los coeficientes, y para ello usamos el orden de los
+polos de la sección~\ref{sec:polos}.
+
+\begin{definicion}[Punto singular regular e irregular]\label{def:singular-regular}
+Sea $x_0$ un punto singular de~\eqref{eq:edo}, $P(x_0)=0$. Se dice que $x_0$ es \emph{singular regular} si las funciones
+\begin{equation}\label{eq:pt-qt}
+\pt(x)\defeq(x-x_0)\,\frac{A(x)}{P(x)},\qquad\qt(x)\defeq(x-x_0)^2\,\frac{B(x)}{P(x)}
+\end{equation}
+son analíticas en $x=x_0$, es decir, si $p=A/P$ tiene a lo sumo un polo de orden $1$ y $q=B/P$ a lo sumo uno de orden $2$ (no
+son demasiado severas esas singularidades). Si no son analíticas, el punto es \emph{singular irregular}.
+\end{definicion}
+
+\begin{observacion}[criterio práctico]
+En la práctica basta comprobar que existen y son finitos los límites
+\begin{equation*}
+\pt_0=\lim_{x\to x_0}(x-x_0)\,p(x),\qquad\qt_0=\lim_{x\to x_0}(x-x_0)^2\,q(x),
+\end{equation*}
+cuando $p$ y $q$ son cocientes de funciones analíticas (proposición~\ref{prop:cocientes}): la finitud de los límites
+equivale a que los polos tengan, como mucho, los órdenes $1$ y $2$.
+\end{observacion}
+
+Con $z\defeq x-x_0$, multiplicando~\eqref{eq:edo} por $z^2/P$ la ecuación se escribe
+\begin{equation}\label{eq:frob-forma}
+\res{z^2\,y''+z\,\pt(z)\,y'+\qt(z)\,y=0},\qquad \pt=\sum_{k\ge0}\pt_kz^k,\quad\qt=\sum_{k\ge0}\qt_kz^k .
+\end{equation}
+
+\subsection{La ecuación indicial}
+
+¿Cómo se comporta $y(z)$ cerca de $z=0$? Nos valemos del desarrollo de Taylor: cuando $z\to0$, $\pt(z)\to\pt_0=\pt(0)$ y
+$\qt(z)\to\qt_0=\qt(0)$, constantes, y la ecuación~\eqref{eq:frob-forma} se aproxima por
+\begin{equation}\label{eq:euler-cauchy}
+z^2\,y''+z\,\pt_0\,y'+\qt_0\,y=0,
+\end{equation}
+que es una \emph{ecuación de Euler--Cauchy} (tema~4). Cerca de la singularidad probamos, pues, $y\sim z^r$ (como una potencia):
+\begin{equation*}
+\big[r(r-1)+\pt_0\,r+\qt_0\big]\,z^r=0 .
+\end{equation*}
+
+\begin{definicion}[Ecuación indicial]\label{def:indicial}
+El \emph{polinomio indicial} de~\eqref{eq:frob-forma} en $x_0$ es
+\begin{equation}\label{eq:indicial}
+\res{I(r)\defeq r(r-1)+\pt_0\,r+\qt_0}
+\end{equation}
+y la \emph{ecuación indicial} es $I(r)=0$. Sus raíces $r_1$, $r_2$ (ordenadas con $\Re r_1\ge\Re r_2$) son los \emph{exponentes} de la
+ecuación en $x_0$.
+\end{definicion}
+
+Esto sugiere probar una serie que tenga en cuenta el comportamiento potencial: una parte no analítica, $z^r$, multiplicada
+por una serie (analítica).
+
+\begin{definicion}[Serie de Frobenius]\label{def:frobenius}
+Una \emph{serie de Frobenius} centrada en $x_0$ es
+\begin{equation}\label{eq:serie-frob}
+\res{y=z^r\sum_{n=0}^\infty a_nz^n=\sum_{n=0}^\infty a_nz^{n+r}},\qquad a_0\neq0,
+\end{equation}
+donde el exponente $r$ es un número a determinar (en general no natural, incluso complejo).
+\end{definicion}
+
+\subsection{La relación de recurrencia}
+
+Derivando término a término,
+\begin{equation*}
+y'=\sum_n(n+r)\,a_nz^{n+r-1},\qquad y''=\sum_n(n+r)(n+r-1)\,a_nz^{n+r-2},
+\end{equation*}
+y enchufando en~\eqref{eq:frob-forma}:
+\begin{equation}\label{eq:frob-sust}
+\begin{aligned}
+&z^2\sum_n(n+r)(n+r-1)a_nz^{n+r-2}+z\Big(\sum_k\pt_kz^k\Big)\Big(\sum_{n'}(n'+r)a_{n'}z^{n'+r-1}\Big)\\
+&\qquad+\Big(\sum_k\qt_kz^k\Big)\Big(\sum_{n'}a_{n'}z^{n'+r}\Big)=0 .
+\end{aligned}
+\end{equation}
+Todas las series llevan ya la potencia $z^{n+r}$, y el producto de Cauchy (lema~\ref{lema:cauchy}) da los coeficientes.
+\begin{itemize}
+\item \emph{Potencia más baja, $z^r$ ($n=0$):} $\big[r(r-1)+\pt_0\,r+\qt_0\big]\,a_0=I(r)\,a_0=0$. Como $a_0\neq0$, el valor de $r$ se obtiene
+de la ecuación indicial $I(r)=0$.
+\item \emph{Potencia $z^{n+r}$, $n\ge1$:}
+\begin{equation*}
+(n+r)(n+r-1)\,a_n+\sum_{k=0}^n\pt_k\,(n-k+r)\,a_{n-k}+\sum_{k=0}^n\qt_k\,a_{n-k}=0 .
+\end{equation*}
+Separando el término $k=0$, que se agrupa en $\big[(n+r)(n+r-1)+\pt_0(n+r)+\qt_0\big]a_n=I(r+n)\,a_n$,
+\end{itemize}
+
+\begin{proposicion}[Recurrencia de Frobenius]\label{prop:rec-frob}
+Los coeficientes de la serie de Frobenius~\eqref{eq:serie-frob} cumplen $I(r)\,a_0=0$ y, para $n\ge1$,
+\begin{equation}\label{eq:rec-frob}
+\res{I(r+n)\,a_n=-\sum_{k=1}^n\big[\pt_k\,(n-k+r)+\qt_k\big]\,a_{n-k}}
+\end{equation}
+Mientras $I(r+n)\neq0$, cada $a_n$ queda determinado por los anteriores.
+\end{proposicion}
+
+\begin{nota}{Errata del manuscrito}
+En la primera escritura de~\eqref{eq:rec-frob} el manuscrito pone $a_n=\frac{1}{I(r+n)}\sum_{k=1}^n[\dots]\,a_{n-k}$, sin el signo menos;
+al aplicarla a los ejemplos el signo ya aparece correctamente.
+\end{nota}
+
+Cada raíz $r$ de la ecuación indicial da, en principio, una serie. Como hay dos valores de $r$, se obtienen dos series
+linealmente independientes, $y_1=z^{r_1}\sum a_nz^n$ e $y_2=z^{r_2}\sum b_nz^n$, siempre que $r_1\neq r_2$. El problema aparece cuando
+$I(r+n)$ se anula para algún $n\ge1$: como $I(r_2+N)=0$ si $r_1-r_2=N\in\N$, la serie de la raíz \emph{menor} puede quedar mal
+definida. La serie de la raíz \emph{mayor} nunca tiene ese problema.
+
+\begin{teorema}[Fuchs--Frobenius]\label{teo:frobenius}
+Sea $x_0$ un punto singular regular de~\eqref{eq:edo}, sean $\pt,\qt$ analíticas en $\abs z<R$ y sean $r_1,r_2$ las raíces de la
+ecuación indicial, con $\Re r_1\ge\Re r_2$. Entonces existe una solución
+\begin{equation*}
+y_1=z^{r_1}\sum_{n\ge0}a_nz^n,\qquad a_0=1,
+\end{equation*}
+con la serie convergente al menos en $\abs z<R$, y una segunda solución linealmente independiente de la forma:
+\begin{enumerate}[label=(\alph*)]
+\item si $r_1-r_2\notin\Z$:\quad $y_2=z^{r_2}\sum_{n\ge0}b_nz^n$, $b_0=1$;
+\item si $r_1=r_2$:\quad $y_2=y_1\ln z+z^{r_1}\sum_{n\ge1}b_nz^n$ (siempre aparece el logaritmo);
+\item si $r_1-r_2=N\in\N$:\quad $y_2=C\,y_1\ln z+z^{r_2}\sum_{n\ge0}b_nz^n$, $b_0=1$, donde la constante $C$ (que puede ser nula) se
+fija imponiendo la compatibilidad de la recurrencia.
+\end{enumerate}
+\end{teorema}
+
+\begin{demostracion}[idea]
+La convergencia se prueba con series mayorantes como en el apartado~\ref{sec:dem-fuchs}, usando que $\abs{I(r+n)}\sim n^2$. En el
+caso (a), $I(r_2+n)\neq0$ para todo $n\ge1$ y la recurrencia~\eqref{eq:rec-frob} define todos los $b_n$. En el caso (c), en $n=N$ la
+recurrencia para la raíz menor se reduce a $0\cdot b_N=(\text{miembro derecho})$: si el miembro derecho es nulo la ecuación es
+\emph{compatible}, $b_N$ queda libre y no hace falta logaritmo ($C=0$); si no es nulo, es \emph{incompatible} y hay que añadir el
+término $C\,y_1\ln z$. En el caso (b) sólo hay una serie y la segunda solución se obtiene derivando respecto de $r$ (o por
+reducción de orden, tema~4), lo que produce el logaritmo.
+\end{demostracion}
+
+\begin{algoritmo}[Método de Frobenius en un punto singular regular]\label{alg:frobenius}
+\begin{pasosalg}
+\item Comprobar que $x_0$ es singular regular: $\pt=(x-x_0)A/P$ y $\qt=(x-x_0)^2B/P$ analíticas; leer $\pt_k$, $\qt_k$ (con la delta de
+Kronecker, si son polinomios).
+\item Ecuación indicial $I(r)=r(r-1)+\pt_0r+\qt_0=0$: raíces $r_1$, $r_2$.
+\item Recurrencia~\eqref{eq:rec-frob} (o sustituir directamente la serie y agrupar potencias).
+\item Empezar \emph{siempre} por la raíz mayor $r_1$: da $y_1$.
+\item Raíz menor: si $r_1-r_2\notin\Z$, da $y_2$; si $r_1-r_2=N\in\N$, mirar la ecuación $n=N$: compatible $\Rightarrow$ $y_2$ sin logaritmo;
+incompatible $\Rightarrow$ $y_2=C\,y_1\ln z+z^{r_2}\sum b_nz^n$; si $r_1=r_2$, siempre logaritmo.
+\end{pasosalg}
+\end{algoritmo}
+
+\subsection{Un punto singular irregular: por qué falla el método}
+
+\begin{ejemplo}[$x^2y'=y$]\label{ej:irregular}
+Es una ecuación de primer orden, pero ilustra la dificultad. En forma normal, $y'-\frac1{x^2}y=0$: el coeficiente $-1/x^2$ tiene en
+$0$ un polo de orden $2$, uno más de lo que admite un punto singular regular de primer orden ($x\cdot(-1/x^2)$ no tiene límite
+finito). Es un punto \emph{singular irregular}.
+\begin{pasos}
+\item \emph{Intento con serie de Taylor.} Con $y=\sum a_nx^n$: $\sum_{n\ge1}n\,a_nx^{n+1}-\sum_{n\ge0}a_nx^n=0$. Reindexando,
+\begin{equation*}
+-a_0-a_1x+\sum_{k\ge2}\big[(k-1)\,a_{k-1}-a_k\big]x^k=0\ \Longrightarrow\ a_0=a_1=0,\quad a_k=(k-1)\,a_{k-1},
+\end{equation*}
+de donde $a_k=0$ para todo $k$.
+La serie sólo da la solución trivial.
+\item \emph{Separación de variables.} $\frac{\dd y}{y}=\frac{\dd x}{x^2}\Rightarrow\ln\abs y=-\frac1x+C$, es decir, $\res{y=C\,\e^{-1/x}}$.
+\item \emph{Conclusión.} La solución no trivial tiene en $x=0$ una singularidad esencial (sección~\ref{sec:polos}): no es analítica,
+ni siquiera de la forma $x^r\times$(analítica). Ninguna serie de Taylor ni de Frobenius puede representarla.
+\end{pasos}
+\end{ejemplo}
+
+\subsection{Ejemplos de clase}
+
+\begin{ejemplo}[$x^2y''+x\,y'+(x^3-1)\,y=0$: raíces que difieren en un entero, sin logaritmo]\label{ej:frob1}
+\begin{pasos}
+\item \emph{Clasificación.} $x=0$ es singular ($P=x^2$). Además
+\begin{equation*}
+\pt(x)=x\,\frac{A}{P}=x\,\frac{x}{x^2}=1,\qquad\qt(x)=x^2\,\frac{B}{P}=x^2\,\frac{x^3-1}{x^2}=x^3-1\qquad\text{(ambas analíticas)},
+\end{equation*}
+luego $x=0$ es singular regular. Con la delta de Kronecker: $\pt_m=\delta_{m0}$, $\qt_m=-\delta_{m0}+\delta_{m3}$.
+\item \emph{Ecuación indicial.} $I(r)=r(r-1)+r-1=(r+1)(r-1)=0\Rightarrow r=\pm1$. No son iguales pero se diferencian en un entero
+($r_1-r_2=2$): hay esperanza de compatibilidad. Veamos qué pasa.
+\item \emph{Recurrencia.} En~\eqref{eq:rec-frob} con $I(r+n)=(n+r)^2-1$, sólo sobrevive $\qt_3$ (para $n\ge3$):
+\begin{equation*}
+a_n=-\frac{1}{(n+r)^2-1}\sum_{m=1}^n\big[(n-m+r)\,\delta_{m0}+(-\delta_{m0}+\delta_{m3})\big]a_{n-m}=-\frac{a_{n-3}}{(n+r)^2-1},\qquad n\ge3 .
+\end{equation*}
+Como la diferencia entre las raíces es un entero, hay que ver qué pasa con $n=1$ y $n=2$:
+\begin{itemize}
+\item $n=1$: $I(r+1)\,a_1=-\big[\pt_1r+\qt_1\big]a_0=0$. Para $r=1$: $I(2)=3$, luego $3a_1=0\Rightarrow a_1=0$. Para $r=-1$: $I(0)=-1$, luego $a_1=0$.
+\item $n=2$: $\big[(r+2)^2-1\big]a_2=0$. Para $r=1$: $8a_2=0\Rightarrow a_2=0$. Para $r=-1$: $0\cdot a_2=0$, que se satisface
+trivialmente: $a_2$ \emph{queda libre}.
+\end{itemize}
+\item \emph{Raíz $r=1$.} $a_1=a_2=0$, $a_0$ libre y $a_n=-a_{n-3}/\big(n(n+2)\big)$: $a_3=-\frac1{15}a_0$, $a_4=-\frac1{24}a_1=0$, $a_5=0$,
+$a_6=-\frac{a_3}{48}=\frac1{720}a_0$:
+\begin{equation*}
+\res{y_1(x)=x\Big[1-\frac1{15}x^3+\frac1{720}x^6-\cdots\Big]}
+\end{equation*}
+\item \emph{Raíz $r=-1$.} Llamamos $b_n$ a los coeficientes: $b_1=0$, $b_2$ libre, $b_0$ libre, y $b_n=-b_{n-3}/\big(n(n-2)\big)$:
+$b_3=-\frac13b_0$, $b_4=0$, $b_5=-\frac1{15}b_2$, $b_6=\frac1{72}b_0$, $b_8=\frac1{720}b_2$:
+\begin{equation*}
+y=\frac1x\Big[b_0\Big(1-\frac13x^3+\frac1{72}x^6-\cdots\Big)+b_2\Big(x^2-\frac1{15}x^5+\frac1{720}x^8-\cdots\Big)\Big].
+\end{equation*}
+\item \emph{Conclusión.} Nos quedan tres constantes libres ($a_0$, $b_0$, $b_2$) para una ecuación de segundo orden: habrá series
+linealmente dependientes. En efecto, la parte en $b_2$ es $x\big(1-\frac1{15}x^3+\cdots\big)=y_1$. Tomando $b_2=0$, la segunda solución es
+\begin{equation*}
+\res{y_2(x)=\frac1x\Big[1-\frac13x^3+\frac1{72}x^6-\cdots\Big]}
+\end{equation*}
+y la solución general $y=a_0\,y_1+b_0\,y_2$ es combinación de dos series de Frobenius distintas (figura~\ref{fig:frob1}).
+\end{pasos}
+\end{ejemplo}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=12cm,height=5.6cm,xmin=0,xmax=3.25,ymin=-0.8,ymax=4.2,xtick={0,0.5,1,1.5,2,2.5,3},
+  xticklabels={$0$,$0{,}5$,$1$,$1{,}5$,$2$,$2{,}5$,$3$},ytick={0,1,2,3,4},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=0:3.25,samples=2] {0};
+\addplot[c0] table[x=x,y=y1] {figuras/datos/t5_frob1.dat};
+\addplot[c4] table[x=x,y=y2] {figuras/datos/t5_frob1.dat};
+\addplot[c0,densely dotted,line width=0.6pt,domain=0:1.6,samples=2] {x};
+\addplot[c4,densely dotted,line width=0.6pt,domain=0.24:1.6] {1/x};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$y_1=x(1-\frac{x^3}{15}+\cdots)$}\quad\leyenda{c4}{$y_2=x^{-1}(1-\frac{x^3}{3}+\cdots)$}\quad
+\leyendap{muted}{comportamiento $x^{r}$ cerca de $0$}}
+\caption{Ejemplo~\ref{ej:frob1}. Cerca del punto singular regular $x=0$ cada solución se comporta como la potencia
+$x^{r}$ que fija la ecuación indicial ($r=1$ y $r=-1$, punteado): $y_1$ se anula y $y_2$ diverge. Las series convergen en
+todo $x>0$ (los coeficientes $\pt$, $\qt$ son polinomios).}
+\label{fig:frob1}
+\end{figure}
+
+\begin{ejemplo}[$x^2y''-x(2-x)\,y'+(2+x^2)\,y=0$: caso logarítmico]\label{ej:frob2}
+\begin{pasos}
+\item \emph{Clasificación.} $x=0$ es singular regular:
+\begin{equation*}
+\pt=x\,\frac{x(x-2)}{x^2}=x-2,\ \ \qt=x^2\,\frac{x^2+2}{x^2}=x^2+2;\quad\pt_m=-2\delta_{m0}+\delta_{m1},\quad\qt_m=2\delta_{m0}+\delta_{m2}.
+\end{equation*}
+\item \emph{Ecuación indicial.} $I(r)=r(r-1)-2r+2=(r-1)(r-2)\Rightarrow r_1=2$, $r_2=1$: diferencia entera.
+\item \emph{Raíz mayor $r=2$.} Con $I(n+2)=n(n+1)$ y~\eqref{eq:rec-frob},
+\begin{equation*}
+a_n=-\frac{1}{I(n+r)}\sum_{m=1}^n\Big[(n-m+r)(-2\delta_{m0}+\delta_{m1})+2\delta_{m0}+\delta_{m2}\Big]a_{n-m}=-\frac{(n+1)\,a_{n-1}+a_{n-2}}{n(n+1)} .
+\end{equation*}
+$n=1$: $a_1=-a_0$; $n=2$: $a_2=\frac13a_0$; $a_3=-\frac1{36}a_0$, $a_4=-\frac{7}{720}a_0$. Con $a_0=1$:
+\begin{equation*}
+\res{y_1=x^2\Big[1-x+\frac13x^2-\frac1{36}x^3-\frac7{720}x^4+\cdots\Big]}
+\end{equation*}
+\item \emph{Raíz menor $r=1$.} Ahora $I(n+1)=n(n-1)$ y $a_n=-\dfrac{n\,a_{n-1}+a_{n-2}}{n(n-1)}$. En $n=1$ se hace cero el denominador (hum,
+parece problemático): la ecuación es $n(n-1)\,a_n=-\big[n\,a_{n-1}+a_{n-2}\big]$, es decir, $0=1\cdot a_0\Rightarrow a_0=0$. Pero $I(r)\,a_0=0$ con
+$a_0\neq0$ era la hipótesis de partida: \emph{no hay solución} de este tipo. Si insistimos en $a_0=0$ (con $a_1$ libre), la serie
+empieza en $x^2$,
+\begin{equation*}
+y=x\big(x-x^2+\tfrac13x^3-\tfrac1{36}x^4+\cdots\big)=y_1,
+\end{equation*}
+que no es linealmente independiente: la recurrencia es incompatible.
+\item \emph{Segunda solución.} Para encontrar otra solución en forma de serie de Frobenius probamos
+\begin{equation*}
+\res{y_2=C\,y_1\ln x+x\sum_{n=0}^\infty b_nx^n},\qquad C\neq0,
+\end{equation*}
+donde $C$ se fija imponiendo la compatibilidad.
+\end{pasos}
+\end{ejemplo}
+
+\begin{observacion}[más allá del curso]
+El cálculo explícito de las series logarítmicas queda fuera del alcance de este curso. Como curiosidad, el manuscrito
+señala que esta situación aparece en los agujeros negros: en el estudio de perturbaciones estables cerca del horizonte de
+sucesos, el horizonte es un punto singular regular de las ecuaciones de las perturbaciones.
+\end{observacion}
+
+% =====================================================================
+\section{Soluciones en un entorno del infinito}\label{sec:infinito}
+% =====================================================================
+
+Con frecuencia es necesario conocer el comportamiento de las soluciones para valores grandes de la variable $x$ (en un
+\emph{entorno del infinito}): el comportamiento asintótico de un sistema de cargas, las colas de una función de onda, etc.
+Para traer el $\infty$ al origen se efectúa el cambio de variable
+\begin{equation}\label{eq:cambio-inf}
+x\ \longmapsto\ z=\frac1x .
+\end{equation}
+
+\begin{proposicion}[La ecuación en un entorno del infinito]\label{prop:infinito}
+Con $z=1/x$, la ecuación $y''+p(x)\,y'+q(x)\,y=0$ se transforma en
+\begin{equation}\label{eq:ecuacion-inf}
+\res{\dvn{y}{z}{2}+\Big[\frac2z-\frac{p(1/z)}{z^2}\Big]\dv{y}{z}+\frac{q(1/z)}{z^4}\,y=0}
+\end{equation}
+En consecuencia, $x=\infty$ es un \emph{punto singular regular} si $z=0$ lo es para~\eqref{eq:ecuacion-inf}, es decir, si
+\begin{equation}\label{eq:regular-inf}
+z\Big[\frac2z-\frac{p}{z^2}\Big]=2-\frac pz=2-x\,p(x)\qquad\text{y}\qquad z^2\,\frac{q}{z^4}=\frac{q}{z^2}=x^2q(x)
+\end{equation}
+son analíticas en $z=0$ (desarrollables en potencias de $1/x$ para $x$ grande).
+\end{proposicion}
+
+\begin{demostracion}
+Por la regla de la cadena, $\dv{z}{x}=-\frac1{x^2}=-z^2$, luego
+\begin{equation*}
+y'=\dv{y}{x}=-z^2\dv{y}{z},\qquad y''=\dv{}{x}\Big(-z^2\dv{y}{z}\Big)=-z^2\dv{}{z}\Big(-z^2\dv{y}{z}\Big)=z^4\dvn{y}{z}{2}+2z^3\dv{y}{z}.
+\end{equation*}
+Sustituyendo, $z^4y_{zz}+2z^3y_z-p\,z^2y_z+q\,y=0$, y dividiendo por $z^4$ se obtiene~\eqref{eq:ecuacion-inf}.
+\end{demostracion}
+
+\subsection{La ecuación de Legendre en un entorno del infinito}
+
+\begin{ejemplo}[análisis previo: régimen dominante]
+En $(1-x^2)\,y''-2x\,y'+n(n+1)\,y=0$, para $x$ grande el término $1$ es despreciable frente a $x^2$, y la ecuación se comporta como
+\begin{equation*}
+-x^2y''-2x\,y'+n(n+1)\,y=0,
+\end{equation*}
+que es de Euler--Cauchy. Probando $x^r$: $-r(r-1)-2r+n(n+1)=0$, es decir, $r=n$ o $r=-(n+1)$. La solución en el infinito será de
+la forma
+\begin{equation*}
+y\sim c_1\,x^n+c_2\,x^{-(n+1)},\qquad x\to\infty .
+\end{equation*}
+\end{ejemplo}
+
+Para precisarlo, con $z=1/x$ (y $'\equiv\dd/\dd z$ en lo que sigue) la ecuación de Legendre queda
+\begin{equation}\label{eq:legendre-inf}
+\res{z^2(1-z^2)\,y''-2z^3\,y'-n(n+1)\,y=0}
+\end{equation}
+En $z=0$: $\pt=\frac{-2z^2}{1-z^2}$ y $\qt=\frac{-n(n+1)}{1-z^2}$ son analíticas, luego $x=\infty$ es singular regular.
+
+\begin{desarrollo}{Serie de Frobenius en $z=1/x$}
+\begin{pasos}
+\item \emph{Ansatz.} $y(z)=z^r\sum_ka_kz^k$, con $y'=\sum_k(k+r)a_kz^{k+r-1}$ e $y''=\sum_k(k+r-1)(k+r)a_kz^{k+r-2}$. Sustituyendo,
+\begin{equation*}
+\sum_k\Big[(k+r-1)(k+r)\,a_k\big(z^{k+r}-z^{k+r+2}\big)-2(k+r)\,a_kz^{k+r+2}-n(n+1)\,a_kz^{k+r}\Big]=0 .
+\end{equation*}
+\item \emph{Ecuación indicial} (potencia $z^r$): $I(r)=r(r-1)-n(n+1)=0$, de raíces
+\begin{equation*}
+r_1=n+1,\qquad r_2=-n\qquad(\text{equivale a cambiar el signo de los exponentes de $x$}),
+\end{equation*}
+con $r_1-r_2=2n+1$: si $n\in\N$, una diferencia entera.
+\item \emph{Recurrencia} (potencia $z^{k+r}$): $(k+r-1)(k+r)\,a_k-(k+r-2)(k+r-3)\,a_{k-2}-2(k+r-2)\,a_{k-2}-n(n+1)\,a_k=0$, es decir,
+\begin{equation}\label{eq:rec-leg-inf}
+a_k=\frac{(k+r-2)(k+r-1)}{(k+r)(k+r-1)-n(n+1)}\,a_{k-2},\qquad k\ge2 .
+\end{equation}
+Para $k=1$ (potencia $z^{r+1}$; no vale la recurrencia): $\big[r(r+1)-n(n+1)\big]\,a_1=0$.
+\item \emph{Raíz $r_1=n+1$.} $k=1$: $2(n+1)\,a_1=0\Rightarrow a_1=0$: sólo potencias pares, con
+\begin{equation*}
+\begin{gathered}
+a_k=\frac{(k+n-1)(k+n)}{k(k+2n+1)}\,a_{k-2}:\\ a_2=\frac{(n+1)(n+2)}{2(2n+3)}\,a_0,\qquad a_4=\frac{(n+1)(n+2)(n+3)(n+4)}{8(2n+3)(2n+5)}\,a_0 .
+\end{gathered}
+\end{equation*}
+El denominador no se anula y el numerador tampoco (si se anulase, se truncaría y quedaría un polinomio): la serie no se
+trunca. Son las \emph{funciones de Legendre de segunda especie} $Q_n(x)\sim x^{-(n+1)}$.
+\item \emph{Raíz $r_2=-n$.} Ahora $b_k=\dfrac{(k-n-2)(k-n-1)}{k(k-2n-1)}\,b_{k-2}$. El denominador se anula en $k=2n+1$, pero $2n+1$ es impar y,
+como $b_1=0$ (véase la nota siguiente), la cadena impar es nula hasta $k=2n+1$, donde la ecuación es $0\cdot b_{2n+1}=0$: es
+\emph{compatible}, $b_{2n+1}$ queda libre y genera de nuevo la serie de $r_1$ (pues $z^{-n}z^{2n+1}=z^{n+1}$). Podemos tomarlo nulo. En la
+cadena par, para $n\neq0$,
+\begin{equation*}
+b_2=-\frac{n(n-1)}{2(2n-1)}\,b_0,\qquad b_4=\frac{n(n-1)(n-2)(n-3)}{4\cdot2\,(2n-3)(2n-1)}\,b_0,
+\end{equation*}
+y el numerador se anula en $k=n+2$ (si $n$ es par) o en $k=n+1$ (si $n$ es impar; se alcanza el que es par): la serie se trunca
+y da un polinomio de grado $n$ en $x$, los \emph{polinomios de Legendre} $P_n$.
+\end{pasos}
+\end{desarrollo}
+
+\begin{nota}{Errata del manuscrito}
+Para $r_2=-n$ el manuscrito escribe en $k=1$ «$0\times b_1=0\Rightarrow b_1$ libre». En realidad el coeficiente es $r(r+1)-n(n+1)=-2n\neq0$
+(si $n\ge1$), luego $b_1=0$. La constante libre aparece en $k=2n+1$ y, como dice el propio manuscrito, sólo reproduce la serie
+de $r_1=n+1$, por lo que puede anularse. Las conclusiones no cambian.
+\end{nota}
+
+\begin{ejemplo}[comprobación con $n=0$ y $n=2$]
+Para $n=0$ y $r_1=1$: $a_k=\frac{k-1}{k+1}a_{k-2}$, $a_2=\frac13a_0$, $a_4=\frac15a_0$, luego $y=z+\frac{z^3}3+\frac{z^5}5+\cdots=\artanh z=\frac12\ln\frac{x+1}{x-1}=Q_0(x)$
+para $\abs x>1$. Para $n=2$ y $r_2=-2$: $b_2=-\frac13b_0$, $b_4=0$, luego $y=z^{-2}\big(1-\frac{z^2}3\big)=x^2-\frac13=\frac23P_2(x)$.
+\end{ejemplo}
+
+\begin{observacion}[convergencia]
+Las series en potencias de $1/x$ convergen hasta la singularidad más próxima de la ecuación, que está en $x=\pm1$: convergen
+para $\abs x>1$. Las series truncadas (los polinomios) convergen para todo $x\in\R$ ($\rho=\infty$): \emph{las soluciones tienden a
+comportarse mejor que los coeficientes de la ecuación}; aunque $1-x^2$ se anula en $x=\pm1$, $P_n$ es regular en todo $\R$.
+\end{observacion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[t5,width=12cm,height=6cm,xmin=1,xmax=5.2,ymin=0.008,ymax=40,xtick={1,2,3,4,5},
+  ytick={0.01,0.1,1,10},yticklabels={$10^{-2}$,$10^{-1}$,$1$,$10$},xlabel={$x$}]
+\addplot[c0,domain=1:5.2,samples=2] {1};
+\addplot[c2,domain=1:5.2] {x};
+\addplot[c4,domain=1:5.2] {0.5*(3*x^2-1)};
+\addplot[c0,densely dashed,domain=1.02:5.2,samples=300] {0.5*ln((x+1)/(x-1))};
+\addplot[c2,densely dashed,domain=1.02:5.2,samples=300] {0.5*x*ln((x+1)/(x-1))-1};
+\addplot[c4,densely dashed,domain=1.02:5.2,samples=300] {0.25*(3*x^2-1)*ln((x+1)/(x-1))-1.5*x};
+\end{semilogyaxis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$n=0$}\quad\leyenda{c2}{$n=1$}\quad\leyenda{c4}{$n=2$}\qquad continuas: $P_n\sim x^{n}$\quad discontinuas: $Q_n\sim x^{-(n+1)}$}
+\caption{Comportamiento en el infinito de las soluciones de Legendre (escala logarítmica): las series de la raíz $r_2=-n$ se
+truncan en los polinomios $P_n$, que crecen como $x^n$; las de $r_1=n+1$ no se truncan y dan las funciones $Q_n$, que decaen
+como $x^{-(n+1)}$ y divergen logarítmicamente al acercarse a $x=1$.}
+\label{fig:legendre-inf}
+\end{figure}
+
+% =====================================================================
+\section{Ecuaciones clásicas de la Física}\label{sec:clasicas}
+% =====================================================================
+
+Las ecuaciones de esta sección comparten una misma estructura: una recurrencia de salto dos cuya serie sólo se trunca para
+valores discretos de un parámetro, lo que da lugar a familias de \emph{polinomios ortogonales} y a la \emph{cuantización} de
+magnitudes físicas. Su origen común se explica en la sección~\ref{sec:sl}.
+
+\subsection{Hermite}\label{sec:hermite}
+
+\begin{modelo}{oscilador armónico cuántico}
+La ecuación de Schrödinger independiente del tiempo para el oscilador armónico es
+\begin{equation*}
+\dvn{\psi}{x}{2}+\frac{2m}{\hbar^2}\Big(E-\frac{m\omega^2}{2}x^2\Big)\psi=0 .
+\end{equation*}
+Con los cambios $\psi(x)=\e^{-\bar x^2/2}\,y(\bar x)$, $\bar x=\sqrt{m\omega/\hbar}\,x$, se obtiene la \emph{ecuación de Hermite}
+\begin{equation}\label{eq:hermite}
+\res{y''-2x\,y'+2\alpha\,y=0},\qquad\alpha=\frac{E}{\hbar\omega}-\frac12
+\end{equation}
+(omitimos la barra). La condición física es que $\psi$ sea normalizable: $\int\abs\psi^2\,\dd x<\infty$.
+\end{modelo}
+
+\begin{desarrollo}{Serie entera y truncamiento}
+\begin{pasos}
+\item \emph{Serie.} $x=0$ es ordinario. Con $y=\sum a_jx^j$: $\sum\big[j(j-1)a_jx^{j-2}-2j\,a_jx^j+2\alpha\,a_jx^j\big]=0$, luego
+\begin{equation}\label{eq:rec-hermite}
+(j+2)(j+1)\,a_{j+2}+2(\alpha-j)\,a_j=0\quad\Longrightarrow\quad a_{j+2}=\frac{2(j-\alpha)}{(j+2)(j+1)}\,a_j .
+\end{equation}
+\item \emph{Dos series.} Una serie par generada por $a_0$ y una impar generada por $a_1$:
+\begin{equation*}
+\begin{aligned}
+y_{\text{par}}&=a_0\Big[1-\alpha x^2+\frac{\alpha(\alpha-2)}{6}x^4+\cdots\Big],\\
+y_{\text{impar}}&=a_1\Big[x+\frac{1-\alpha}{3}x^3+\frac{(3-\alpha)(1-\alpha)}{30}x^5+\cdots\Big].
+\end{aligned}
+\end{equation*}
+\item \emph{Comportamiento si no se trunca.} Para $j$ grande, $a_{j+2}/a_j\simeq2/j$, la misma razón que en $\e^{x^2}=\sum x^{2k}/k!$; las series
+no truncadas crecen como $\e^{x^2}$ (o $x\,\e^{x^2}$) y $\psi\sim\e^{x^2/2}$ no es normalizable.
+\item \emph{Truncamiento.} Para soluciones que no diverjan en el infinito hay dos opciones: (a) $a_1=0$ y $a_{2k+2}=0$, es decir,
+$\alpha=2k$: polinomio par de grado $2k$; (b) $a_0=0$ y $a_{2k+3}=0$, es decir, $\alpha=2k+1$: polinomio impar de grado $2k+1$. En
+cualquier caso $\alpha=n\in\N$: si $n$ es par se trunca $y_{\text{par}}$ (que no se anula en el origen); si es impar, $y_{\text{impar}}$.
+\end{pasos}
+\end{desarrollo}
+
+\begin{proposicion}[Polinomios de Hermite y cuantización de la energía]\label{prop:hermite}
+La ecuación~\eqref{eq:hermite} tiene soluciones polinómicas si y sólo si $\alpha=n\in\N$; normalizadas con coeficiente director $2^n$ son
+los \emph{polinomios de Hermite}
+\begin{equation*}
+\begin{gathered}
+H_0=1,\quad H_1=2x,\quad H_2=4x^2-2,\quad H_3=8x^3-12x,\\ H_4=16x^4-48x^2+12,\quad H_5=32x^5-160x^3+120x,
+\end{gathered}
+\end{equation*}
+y la energía del oscilador está cuantizada:
+\begin{equation}\label{eq:energia-osc}
+\res{E_n=\hbar\omega\Big(n+\frac12\Big)},\qquad\psi_n(\bar x)\propto H_n(\bar x)\,\e^{-\bar x^2/2}.
+\end{equation}
+\end{proposicion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=12cm,height=8cm,xmin=-4.8,xmax=4.8,ymin=0,ymax=6.4,xtick={-4,-2,0,2,4},
+  ytick={0.5,1.5,2.5,3.5,4.5,5.5},yticklabels={$\frac12$,$\frac32$,$\frac52$,$\frac72$,$\frac92$,$\frac{11}2$},
+  xlabel={$\xi$},ylabel={$E/\hbar\omega$}]
+\addplot[sky,line width=0.7pt,domain=-3.6:3.6] {x^2/2};
+\foreach \n/\col in {0/c0,1/c1,2/c2,3/c3,4/c4,5/c5}{
+  \pgfmathsetmacro\E{\n+0.5}\pgfmathsetmacro\xc{sqrt(2*\n+1)}
+  \edef\tmp{\noexpand\draw[rulec,line width=0.4pt] (axis cs:-4.8,\E) -- (axis cs:4.8,\E);
+   \noexpand\draw[muted,line width=0.9pt] (axis cs:-\xc,\E) -- (axis cs:\xc,\E);}\tmp}
+\addplot[c0,domain=-4.8:4.8] {0.5+0.42*exp(-x^2/2)};
+\addplot[c1,domain=-4.8:4.8] {1.5+0.42*0.7071*2*x*exp(-x^2/2)};
+\addplot[c2,domain=-4.8:4.8] {2.5+0.42*(4*x^2-2)/sqrt(8)*exp(-x^2/2)};
+\addplot[c3,domain=-4.8:4.8] {3.5+0.42*(8*x^3-12*x)/sqrt(48)*exp(-x^2/2)};
+\addplot[c4,domain=-4.8:4.8] {4.5+0.42*(16*x^4-48*x^2+12)/sqrt(384)*exp(-x^2/2)};
+\addplot[c5,domain=-4.8:4.8] {5.5+0.42*(32*x^5-160*x^3+120*x)/sqrt(3840)*exp(-x^2/2)};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{sky}{$V/\hbar\omega=\xi^2/2$}\quad\leyenda{c0}{$n=0$}\ \leyenda{c1}{$1$}\ \leyenda{c2}{$2$}\ \leyenda{c3}{$3$}\ \leyenda{c4}{$4$}\ \leyenda{c5}{$5$}}
+\caption{Potencial del oscilador y funciones $\psi_n\propto H_n(\xi)\,\e^{-\xi^2/2}$, $n=0,\dots,5$, desplazadas a su nivel $E_n/\hbar\omega=n+\frac12$. El
+segmento gris de cada nivel es la región clásicamente permitida $\abs\xi\le\sqrt{2n+1}$; $\psi_n$ tiene $n$ nodos y paridad $(-1)^n$.}
+\label{fig:hermite}
+\end{figure}
+
+\subsection{Chebyshev}
+
+\begin{ejemplo}[$(1-x^2)\,y''-x\,y'+\alpha^2y=0$]\label{ej:chebyshev}
+Como $x=0$ es ordinario, $y=\sum a_jx^j$ proporciona
+\begin{equation*}
+\sum_j\Big[(j+2)(j+1)\,a_{j+2}-j(j-1)\,a_j-j\,a_j+\alpha^2a_j\Big]x^j=0,
+\end{equation*}
+es decir,
+\begin{equation*}
+\res{(j+2)(j+1)\,a_{j+2}+(\alpha^2-j^2)\,a_j=0}
+\end{equation*}
+de manera que los coeficientes pares son múltiplos de $a_0$ y los impares de $a_1$. Para que haya soluciones truncadas
+(\emph{polinomios de Chebyshev}) $\alpha$ debe ser entero: si $\alpha=2m$ y $a_1=0$, polinomio par de grado $2m$; si $\alpha=2m+1$ y $a_0=0$, polinomio
+impar de grado $2m+1$. Normalizados, $T_n(x)=\cos(n\arccos x)$ (figura~\ref{fig:chebyshev}); el problema~\ref{prob:1} calcula $T_4$.
+\end{ejemplo}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=11cm,height=5.4cm,xmin=-1.05,xmax=1.05,ymin=-1.15,ymax=1.15,
+  xtick={-1,-0.5,0,0.5,1},xticklabels={$-1$,$-0{,}5$,$0$,$0{,}5$,$1$},ytick={-1,0,1},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=-1.05:1.05,samples=2] {0};
+\addplot[c0,domain=-1:1,samples=2] {x};
+\addplot[c2,domain=-1:1] {2*x^2-1};
+\addplot[c3,domain=-1:1] {4*x^3-3*x};
+\addplot[c5,domain=-1:1] {8*x^4-8*x^2+1};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$T_1$}\quad\leyenda{c2}{$T_2$}\quad\leyenda{c3}{$T_3$}\quad\leyenda{c5}{$T_4=8x^4-8x^2+1$}}
+\caption{Polinomios de Chebyshev $T_n(x)=\cos(n\arccos x)$: oscilan entre $-1$ y $1$ en $[-1,1]$ con $n$ ceros, como un coseno
+«deformado».}
+\label{fig:chebyshev}
+\end{figure}
+
+\subsection{Legendre}
+
+La ecuación de Legendre $(1-x^2)\,y''-2x\,y'+n(n+1)\,y=0$ se ha estudiado en $x_0=0$ (apartado~\ref{sec:legendre-ord}) y en el infinito
+(sección~\ref{sec:infinito}). Recordemos el resultado: la recurrencia $(j+1)(j+2)\,a_{j+2}=(j-n)(j+n+1)\,a_j$ da
+$y=a_0\sum c_{2m}x^{2m}+a_1\sum c_{2m+1}x^{2m+1}$, y como para $j=n$ el coeficiente $a_{n+2}$ es cero,
+\begin{itemize}
+\item si $n=2k$ es par se trunca la serie par: $y=a_0\sum_{m=0}^kc_{2m}x^{2m}+a_1\sum_{m\ge0}c_{2m+1}x^{2m+1}$;
+\item si $n=2k+1$ es impar se trunca la serie impar: $y=a_0\sum_{m\ge0}c_{2m}x^{2m}+a_1\sum_{m=0}^kc_{2m+1}x^{2m+1}$.
+\end{itemize}
+El problema~\ref{prob:2} calcula el caso $n=5$.
+
+\subsection{Laguerre}
+
+\begin{modelo}{átomo de hidrógeno (parte radial)}
+Para el átomo de hidrógeno, la parte radial de la ecuación de Schrödinger, con $\psi=x^{l+1}\e^{-x/2}\,y(x)$ y $x$ una variable radial
+adimensional, conduce a la \emph{ecuación de Laguerre}
+\begin{equation}\label{eq:laguerre}
+x\,y''+(2l+2-x)\,y'+(\lambda-l-1)\,y=0,\qquad E=-\frac12\frac{me^4}{\hbar^2\lambda^2},
+\end{equation}
+caso particular de $x\,y''+(\beta-x)\,y'+\alpha\,y=0$ con $\alpha=\lambda-l-1$, $\beta=2l+2$ (véase el apartado~\ref{sec:schrodinger}).
+\end{modelo}
+
+\begin{desarrollo}{Serie de Frobenius y cuantización}
+\begin{pasos}
+\item \emph{Clasificación.} $x=0$ es singular regular: $\pt=2l+2-x$, $\qt=x(\lambda-l-1)$. Con $y=\sum a_jx^{j+q}$,
+\begin{equation*}
+\sum_jx^{j+q-1}\Big[(j+q)(j+q+2l+1)\,a_j-(j+q+l-\lambda)\,a_{j-1}\Big]=0 .
+\end{equation*}
+\item \emph{Ecuación indicial} ($j=0$): $q(q+2l+1)=0$, luego $q=0$ (serie entera) o $q=-2l-1$ (serie de Frobenius).
+\item \emph{$q=0$.} $j(j+2l+1)\,a_j=(j+l-\lambda)\,a_{j-1}$. La serie se trunca si $\lambda=n$ entero ($a_{n-l}=0$): para $\lambda=n$ es un polinomio de
+grado $n-l-1$, $y=\sum_{j=0}^{n-l-1}a_jx^j$, y la energía es
+\begin{equation*}
+\res{E_n=-\frac12\frac{me^4}{\hbar^2n^2}}
+\end{equation*}
+(los niveles de Bohr). No es la solución general: sólo tiene la constante $a_0$.
+\item \emph{$q=-2l-1$.} $j(j-2l-1)\,b_j=(j-l-1-\lambda)\,b_{j-1}$. Para $j\le2l$ se obtiene $b_j=0$, y la serie empieza en $j=2l+1$:
+$y=\sum_{j\ge2l+1}b_jx^{j-2l-1}$, que con $j=k+2l+1$, $b_j=a_k$ vuelve a ser la serie entera. La segunda solución requiere
+series logarítmicas.
+\end{pasos}
+\end{desarrollo}
+
+\subsection{Bessel}
+
+\begin{ejemplo}[$x^2y''+x\,y'+(x^2-\alpha^2)\,y=0$]\label{ej:bessel}
+Aparece al resolver las ecuaciones de Laplace o Helmholtz en coordenadas cilíndricas o esféricas (potenciales
+electrostáticos, propagación de ondas). La constante $\alpha$ es el \emph{orden}. El punto $x=0$ es singular regular ($\pt=1$,
+$\qt=x^2-\alpha^2$). Con $y=\sum a_jx^{j+q}$:
+\begin{equation*}
+\sum_jx^{j+q}\Big[\big(j^2+2qj+q^2-\alpha^2\big)\,a_j+a_{j-2}\Big]=0 .
+\end{equation*}
+\begin{pasos}
+\item \emph{Ecuación indicial} ($j=0$): $q^2=\alpha^2\Rightarrow q=\pm\alpha$.
+\item \emph{Recurrencia} (para ambas raíces): $j(j+2q)\,a_j+a_{j-2}=0$. Con $j=1$: $(1+2q)\,a_1=0\Rightarrow a_1=0$ (salvo si $q=-\frac12$), luego la
+serie es sólo par:
+\begin{equation*}
+4m(m\pm\alpha)\,a_{2m}+a_{2m-2}=0\ \Longrightarrow\ a_{2m}=\frac{(-1)^m}{2^{2m}\,m!\,(m\pm\alpha)\cdots(1\pm\alpha)}\,a_0 .
+\end{equation*}
+\item \emph{Funciones de Bessel.} Se definen (con la normalización de los apuntes)
+\begin{equation*}
+J_{\pm\alpha}(x)=x^{\pm\alpha}\Big[1+\sum_{m\ge1}\frac{(-1)^m}{2^{2m}\,m!\,(m\pm\alpha)\cdots(1\pm\alpha)}\,x^{2m}\Big],
+\end{equation*}
+y, si $\alpha\notin\Z$, la solución general es $\res{y=a_0\,J_\alpha+\hat a_0\,J_{-\alpha}}$.
+\item \emph{Orden entero $\alpha=n$.} El factor $(m-n)$ anula el denominador en $m=n$: los coeficientes $a_{2m}$ con $m<n$ deben anularse
+y la serie se trunca por abajo, $J_{-n}=x^{-n}\sum_{m\ge n}a_{2m}x^{2m}$. Con $p=m-n$ resulta $J_{-n}=x^n\sum_{p\ge0}\hat a_{2p}x^{2p}\propto J_n$: no da una
+segunda solución independiente, que de nuevo requiere un logaritmo (funciones de Neumann $Y_n$).
+\end{pasos}
+\end{ejemplo}
+
+\begin{nota}{Normalización y errata}
+La normalización estándar añade el factor $1/\big(2^{\alpha}\Gamma(\alpha+1)\big)$, con la que $J_{-n}=(-1)^nJ_n$; los apuntes digitales escriben
+$J_{-n}=J_n$, que sólo es cierto salvo un factor (proporcionalidad). Lo esencial ---que $J_{-n}$ no es independiente de $J_n$--- no
+cambia.
+\end{nota}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t5,width=12.5cm,height=5.8cm,xmin=0,xmax=20,ymin=-0.65,ymax=1.15,xtick={0,5,10,15,20},
+  ytick={-0.5,0,0.5,1},yticklabels={$-0{,}5$,$0$,$0{,}5$,$1$},xlabel={$x$}]
+\addplot[rulec,line width=0.4pt,domain=0:20,samples=2] {0};
+\addplot[c0] table[x=x,y=J0] {figuras/datos/t5_bessel.dat};
+\addplot[c2] table[x=x,y=J1] {figuras/datos/t5_bessel.dat};
+\addplot[c4] table[x=x,y=J2] {figuras/datos/t5_bessel.dat};
+\addplot[fg,densely dashed,line width=0.7pt] table[x=x,y=Jh] {figuras/datos/t5_bessel.dat};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c0}{$J_0$}\quad\leyenda{c2}{$J_1$}\quad\leyenda{c4}{$J_2$}\quad\leyendad{fg}{$J_{1/2}=\sqrt{2/\pi x}\,\sen x$}}
+\caption{Funciones de Bessel de primera especie (normalización estándar). Cerca del origen $J_\alpha\sim x^\alpha$, el comportamiento
+que fija la ecuación indicial; para $x$ grande oscilan como $\cos(x-\frac{\alpha\pi}2-\frac\pi4)/\sqrt x$. El caso $\alpha=\frac12$ es elemental
+(ejercicio~\ref{prob:e6}).}
+\label{fig:bessel}
+\end{figure}
+
+\subsection{Hipergeométrica y Heun}
+
+Las ecuaciones anteriores son casos particulares o límites de dos ecuaciones más generales, que sólo enunciamos.
+\begin{itemize}
+\item \emph{Ecuación hipergeométrica} (de Gauss), con tres puntos singulares regulares $x=0,1,\infty$:
+\begin{equation*}
+x(1-x)\,y''+\big[c-(a+b+1)x\big]\,y'-ab\,y=0 .
+\end{equation*}
+En $x=0$ la ecuación indicial es $r(r-1+c)=0$, y la raíz $r=0$ da la \emph{serie hipergeométrica}
+$F(a,b;c;x)=\sum_n\frac{(a)_n(b)_n}{(c)_n\,n!}x^n$, con $(a)_n=a(a+1)\cdots(a+n-1)$. Legendre y Chebyshev son casos particulares
+(tras el cambio $x\mapsto\frac{1-x}{2}$).
+\item \emph{Ecuación de Heun}, con cuatro puntos singulares regulares $x=0,1,a,\infty$:
+\begin{equation*}
+x(x-1)(x-a)\,F''+\big\{(\alpha+\beta+1)x^2-[\alpha+\beta+1+a(\gamma+\delta)-\delta]\,x+a\gamma\big\}\,F'+(\alpha\beta x-q)\,F=0 .
+\end{equation*}
+\end{itemize}
+
+\subsection{Origen físico: separación de variables en la ecuación de Schrödinger}\label{sec:schrodinger}
+
+\begin{observacion}[de dónde salen Legendre y Laguerre]
+La ecuación de Schrödinger tridimensional para un potencial radial, $\nabla^2\psi+\frac{2m}{\hbar^2}\big(E-V(r)\big)\psi=0$, escrita en esféricas y con
+$\psi=R(r)\,Y(\theta,\varphi)$, se separa en una parte angular y una radial con constante de separación $\alpha$.
+\begin{itemize}
+\item \emph{Parte angular.} Con $Y=A(\theta)B(\varphi)$: $B''=-m^2B$, $B=\e^{\iu m\varphi}$, y con $z=\cos\theta$,
+$(1-z^2)A''-2zA'+\alpha A=\frac{m^2}{1-z^2}A$, que para $m=0$ es la ecuación de Legendre. Para que la serie se trunque (solución
+finita en los polos) ha de ser $\alpha=l(l+1)$.
+\item \emph{Parte radial} con $V=-e^2/r$ y $R=\phi/r$: $\phi''+\frac{2m}{\hbar^2}\big(E+\frac{e^2}{r}-\frac{l(l+1)\hbar^2}{2mr^2}\big)\phi=0$. Cerca del origen $\phi\sim r^{l+1}$; en el
+infinito $\phi\sim\e^{-\epsilon r}$, $\epsilon^2=-2mE/\hbar^2$. El cambio $\phi=r^{l+1}\e^{-\epsilon r}y(x)$, $x=2\epsilon r$, conduce a la ecuación de Laguerre~\eqref{eq:laguerre}.
+\end{itemize}
+Las mismas ideas de este tema ---comportamiento cerca de los puntos singulares y truncamiento de la serie--- explican la
+cuantización del momento angular y de la energía. Se estudiarán con detalle en la asignatura de Física Cuántica.
+\end{observacion}
+
+% =====================================================================
+\section{Interludio: el problema de Sturm--Liouville}\label{sec:sl}
+% =====================================================================
+
+\begin{motivacion}{Para qué sirve}
+Este interludio es divulgativo: muestra de dónde salen las ecuaciones clásicas de la Física y por qué todas comparten la
+estructura de un problema de autovalores. Se desarrollará en cursos posteriores (Mecánica, Física Cuántica, Métodos
+Matemáticos), así que aquí sólo recogemos las ideas y resultados principales.
+\end{motivacion}
+
+\subsection{Del principio de acción al operador de Sturm--Liouville}
+
+\begin{recordatorio}[Acción y ecuación de Euler--Lagrange]
+Para un sistema con coordenada $q(t)$ y lagrangiano $L=T-V$, la \emph{acción} $S[q]=\int_{t_1}^{t_2}L(q,\dot q)\,\dd t$ es un funcional (una función de
+funciones). El sistema sigue el camino que hace $S$ estacionaria frente a deformaciones $\delta q$ con extremos fijos, igual que
+un punto extremal de $f(\vec x)$ cumple $\dd f=\frac{\partial f}{\partial x_i}\dd x_i=0$. Integrando por partes,
+\begin{equation*}
+\delta S=\Big[\pd{L}{\dot q}\,\delta q\Big]_{t_1}^{t_2}+\int_{t_1}^{t_2}\Big(\pd Lq-\dv{}{t}\pd{L}{\dot q}\Big)\delta q\,\dd t=0
+\ \Longrightarrow\ \dv{}{t}\pd{L}{\dot q}-\pd Lq=0 .
+\end{equation*}
+Para $L=\frac12m\dot x^2-V(x)$ se obtiene $m\ddot x=-V'(x)$, cuya integral primera es la energía mecánica (tema~3).
+\end{recordatorio}
+
+Si se quieren estudiar \emph{perturbaciones locales} en torno a un equilibrio, hay que construir un lagrangiano \emph{cuadrático}:
+desarrollando $V$ en torno a un mínimo, $L\simeq\frac12m\dot\xi^2-\frac12V''(x_0)\,\xi^2$, cuya ecuación es lineal (un oscilador armónico) y admite el
+principio de superposición. Para un \emph{campo} $\psi(\vec x,t)$ (el desplazamiento de una cuerda o una membrana) se toma
+\begin{equation}\label{eq:accion-campo}
+S[\psi]=\int\dd t\,\dd^3x\,\Big[\underbrace{\tfrac12k\,\dot\psi^2}_{\text{energía cinética}}\ \underbrace{-\,\tfrac12u\,\abs{\nabla\psi}^2-\tfrac12M\,\psi^2}_{-\,\text{energía potencial}}\Big],
+\qquad k>0,\ u>0,\ M\ \text{acotada},
+\end{equation}
+donde $k$ es una densidad de inercia, $u$ una rigidez y $M$ un muelle local. Variando con $\delta\psi=0$ en el contorno,
+\begin{equation}\label{eq:campo}
+-\partial_t\big(k\,\partial_t\psi\big)+\nabla\cdot\big(u\,\nabla\psi\big)-M\,\psi=0 .
+\end{equation}
+
+\begin{proposicion}[Separación de variables]\label{prop:separacion}
+En una dimensión espacial, $x\in[a,b]$, y para un sistema estático ($k$, $u$, $M$ dependen sólo de $x$), el ansatz $\psi=T(t)X(x)$
+en~\eqref{eq:campo} separa la ecuación:
+\begin{equation}\label{eq:separacion}
+\dvn{T}{t}{2}=-\lambda\,T,\qquad\res{\frac{1}{k(x)}\Big[-\dv{}{x}\Big(u(x)\,\dv Xx\Big)+M(x)\,X\Big]=\lambda\,X}
+\end{equation}
+El miembro izquierdo de la segunda ecuación es el \emph{operador de Sturm--Liouville}. Hemos reducido el problema inicial (una
+EDP) a un \emph{problema de autovalores} para una EDO, completado con condiciones de contorno.
+\end{proposicion}
+
+\begin{demostracion}
+Sustituyendo y dividiendo por $k\,X\,T$: $-\frac{1}{T}\frac{\dd^2T}{\dd t^2}+\frac{1}{kX}\big[(uX')'-MX\big]=0$. El primer término sólo depende de $t$ y el
+segundo sólo de $x$; si son iguales (con signo opuesto) para todo $(x,t)$, ambos son una constante $\lambda$.
+\end{demostracion}
+
+Para $\lambda>0$ la ecuación temporal es un oscilador: $T=\e^{\pm\iu\sqrt\lambda\,t}$, y cada autovalor es un \emph{modo normal} de frecuencia
+$\omega=\sqrt\lambda$ con perfil espacial $X(x)$. ($\lambda$ se determina mediante las condiciones de contorno; el manuscrito escribe $T=\e^{\iu\lambda t}$,
+etiquetando el espectro por la frecuencia.)
+
+\begin{ejemplo}[cuerda con extremos fijos]
+Con $k=u=1$, $M=0$ en $[0,\pi]$ y $X(0)=X(\pi)=0$: $-X''=\lambda X$ da $X_n=\sen nx$, $\lambda_n=n^2$, $n=1,2,\dots$ (espectro discreto,
+\emph{cuantizado}). La solución general $\psi=\sum_n(a_n\cos nt+b_n\sen nt)\sen nx$ es una serie de Fourier: las autofunciones del
+operador diferencial son una base del espacio vectorial, que permite el análisis armónico de señales periódicas.
+\end{ejemplo}
+
+\subsection{El operador de Sturm--Liouville y sus propiedades}
+
+\begin{definicion}[Operador de Sturm--Liouville]\label{def:sl}
+Sean $\rho,p\in C^1(a,b)$, $q\in C^0(a,b)$ reales, con $\rho>0$ (\emph{función peso}) y $p>0$. El operador
+\begin{equation}\label{eq:sl}
+\res{\Lop\,y=\frac{1}{\rho(x)}\Big[-\dv{}{x}\Big(p(x)\,\dv yx\Big)+q(x)\,y\Big]}
+\end{equation}
+actúa sobre un dominio $D_\Lop$ de funciones que cumplen ciertas condiciones de contorno; el problema de autovalores es
+$\Lop y=\lambda y$, $y\in D_\Lop\setminus\{0\}$. Comparando con~\eqref{eq:separacion}: $\rho=k$, $p=u$, $q=M$.
+\end{definicion}
+
+\begin{definicion}[Producto escalar y espacio $L^2_\rho$]
+En el espacio de funciones de cuadrado integrable con peso $\rho$ se define
+\begin{equation*}
+(u,v)=\int_a^bu^*(x)\,v(x)\,\rho(x)\,\dd x,\qquad\norm u^2=(u,u)=\int_a^b\abs u^2\rho\,\dd x .
+\end{equation*}
+Dos funciones que se distinguen por algo con norma nula son la misma; con esta identificación, $L^2_\rho(a,b)$ es un espacio de
+Hilbert.
+\end{definicion}
+
+\begin{proposicion}[Identidad de Lagrange y simetría]\label{prop:lagrange}
+Para $u,v\in C^2(a,b)$,
+\begin{equation}\label{eq:lagrange}
+(v,\Lop u)-(\Lop v,u)=\Big[p\,\big(u\,v^{*\prime}-v^*u'\big)\Big]_a^b .
+\end{equation}
+El operador es \emph{simétrico} en $D_\Lop$ si el término de borde se anula para todo $u,v\in D_\Lop$: así ocurre con condiciones
+separadas ($\alpha_cy(c)+\beta_cy'(c)=0$ en $c=a,b$: Dirichlet, Neumann, Robin), periódicas, o singulares ($p(a)=p(b)=0$, o intervalos
+infinitos con decaimiento suficiente).
+\end{proposicion}
+
+\begin{demostracion}
+Como $\rho$, $p$, $q$ son reales, $\rho\big(v^*\Lop u-u(\Lop v)^*\big)=-v^*(pu')'+u(pv^{*\prime})'$ (los términos en $q$ se cancelan), y esta expresión es
+exactamente $\dv{}{x}\big[p\,(uv^{*\prime}-v^*u')\big]$. Integrando en $[a,b]$ se obtiene~\eqref{eq:lagrange}.
+\end{demostracion}
+
+\begin{teorema}[Propiedades espectrales]\label{teo:espectral}
+Sea $\Lop$ simétrico. Entonces:
+\begin{enumerate}[label=(\alph*)]
+\item sus autovalores son reales;
+\item autofunciones de autovalores distintos son ortogonales: $(y_m,y_n)=0$ si $\lambda_m\neq\lambda_n$;
+\item (problema regular) los autovalores forman una sucesión $\lambda_0<\lambda_1<\cdots\to\infty$ y las autofunciones son una base ortogonal
+completa de $L^2_\rho$: $f=\sum_nc_ny_n$, con $c_n=(y_n,f)/\norm{y_n}^2$ y $\norm f^2=\sum_n\abs{c_n}^2\norm{y_n}^2$ (Parseval).
+\end{enumerate}
+\end{teorema}
+
+\begin{demostracion}
+(a) $\lambda\,(y,y)=(y,\Lop y)=(\Lop y,y)=\lambda^*(y,y)$ y $(y,y)>0$, luego $\lambda=\lambda^*$. (b) $(y_m,\Lop y_n)=\lambda_n(y_m,y_n)$ y $(\Lop y_m,y_n)=\lambda_m(y_m,y_n)$; restando,
+$(\lambda_n-\lambda_m)(y_m,y_n)=0$. (c) La completitud se admite; los coeficientes salen de multiplicar escalarmente por $y_m$ y usar (b).
+\end{demostracion}
+
+\begin{observacion}[analogía con $\R^3$]
+Con $\varphi_n=y_n/\norm{y_n}$, la ortonormalidad $(\varphi_n,\varphi_m)=\delta_{nm}$ es la de una base $\hat e_i\cdot\hat e_j=\delta_{ij}$, y el desarrollo
+$f=\sum_n(\varphi_n,f)\,\varphi_n$ es el análogo de $\vec v=\sum_i(\hat e_i\cdot\vec v)\,\hat e_i$. Así se explica que las autofunciones de un operador
+diferencial sirvan de «ejes» en un espacio de funciones.
+\end{observacion}
+
+\subsection{La ecuación de Hermite como problema de Sturm--Liouville}
+
+\begin{proposicion}[Forma autoadjunta]\label{prop:autoadjunta}
+Toda ecuación $y''+P(x)\,y'+Q(x)\,y=0$ puede escribirse como $\frac1\rho(\rho\,y')'+Q\,y=0$, con $\rho=\exp\int P\,\dd x$. Para Hermite, $P=-2x$:
+\begin{equation*}
+\rho=p=\e^{-x^2},\qquad q=0,\qquad\Lop y=-\e^{x^2}\big(\e^{-x^2}y'\big)'=\lambda\,y,\qquad\lambda=2\alpha .
+\end{equation*}
+\end{proposicion}
+
+\begin{demostracion}
+$\frac1\rho(\rho y')'=y''+\frac{\rho'}{\rho}y'$ y $\frac{\rho'}{\rho}=\dv{}{x}\ln\rho=P$. Para Hermite, $-\e^{x^2}(\e^{-x^2}y')'=-y''+2xy'=2\alpha y$.
+\end{demostracion}
+
+\begin{nota}{Convenio de signo}
+El manuscrito toma $p=-\e^{-x^2}$, lo que equivale a $\tilde\Lop=-\Lop$ y $\tilde\lambda=-2\alpha$; aquí se usa $p>0$, como en la
+definición~\ref{def:sl}. En $\R$, el término de borde de~\eqref{eq:lagrange} se anula para funciones de crecimiento polinómico gracias
+a la gaussiana, de modo que $\Lop$ es simétrico en $L^2(\R,\e^{-x^2}\dd x)$: los autovalores son reales y los $H_n$, ortogonales.
+\end{nota}
+
+\begin{teorema}[Rodrigues y ortogonalidad]\label{teo:rodrigues}
+Los polinomios de Hermite están generados por el peso (una gaussiana):
+\begin{equation}\label{eq:rodrigues}
+\res{H_n(x)=(-1)^n\e^{x^2}\dvn{}{x}{n}\e^{-x^2}},\qquad(H_n,H_m)=\int_{-\infty}^{\infty}H_n\,H_m\,\e^{-x^2}\,\dd x=2^n\,n!\,\sqrt\pi\,\delta_{nm}.
+\end{equation}
+\end{teorema}
+
+\begin{demostracion}[idea]
+Con $w=\e^{-x^2}$, $w'+2xw=0$; derivando $n+1$ veces (Leibniz), $w^{(n+2)}+2x\,w^{(n+1)}+2(n+1)\,w^{(n)}=0$, y sustituyendo
+$w^{(n)}=(-1)^n\e^{-x^2}H$ se obtiene $H''-2xH'+2nH=0$, con $H$ polinomio de grado $n$ y director $2^n$. Para la ortogonalidad, se
+sustituye~\eqref{eq:rodrigues} en $(H_m,H_n)$ y se integra $n$ veces por partes (los términos de borde se anulan): queda
+$\int H_m^{(n)}\e^{-x^2}\dd x$, nulo si $m<n$ y igual a $2^nn!\sqrt\pi$ si $m=n$.
+\end{demostracion}
+
+\begin{proposicion}[Operadores escalera]\label{prop:escalera}
+Con $A_-=\dv{}{x}$ y $A_+=-\dv{}{x}+2x$, la ecuación de Hermite se factoriza como $A_+A_-\,y_\alpha=2\alpha\,y_\alpha$, y
+\begin{equation}\label{eq:conmutador}
+[A_-,A_+]\defeq A_-A_+-A_+A_-=2 .
+\end{equation}
+En consecuencia $A_+A_-(A_+y_\alpha)=2(\alpha+1)\,A_+y_\alpha$ y $A_+A_-(A_-y_\alpha)=2(\alpha-1)\,A_-y_\alpha$: $A_+$ \emph{sube} ($\alpha\to\alpha+1$, creación de cuantos de
+energía) y $A_-$ \emph{baja} ($\alpha\to\alpha-1$, destrucción). Además $A_+H_n=H_{n+1}$ y $A_-H_n=2n\,H_{n-1}$.
+\end{proposicion}
+
+\begin{demostracion}
+Para toda $y$: $[A_-,A_+]\,y=\dv{}{x}\big(-y'+2xy\big)-\big(-\dv{}{x}+2x\big)y'=-y''+2y+2xy'+y''-2xy'=2y$; a nivel de generadores, $[A_-,A_+]=2$. Si
+conmutasen, el conmutador sería nulo, como para dos matrices. Entonces
+$A_+A_-(A_+y_\alpha)=A_+(A_-A_+y_\alpha)=A_+\big[(A_+A_-+2)y_\alpha\big]=A_+[2\alpha y_\alpha+2y_\alpha]=2(\alpha+1)A_+y_\alpha$, y análogamente para $A_-$.
+\end{demostracion}
+
+\begin{nota}{Errata del manuscrito}
+En el cálculo del conmutador el manuscrito escribe $-y''-2y+2xy'+y''-2xy'$; el segundo término es $+2y$ (de $\dv{}{x}(2xy)=2y+2xy'$), que es
+lo que da el resultado correcto $[A_-,A_+]\,y=2y$.
+\end{nota}
