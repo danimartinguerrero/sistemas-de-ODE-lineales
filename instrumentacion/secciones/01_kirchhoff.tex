@@ -30,9 +30,208 @@ El condensador almacena $E_C=\tfrac12Cv^2$; como la energía no puede saltar, \e
   \text{(KVL) en cada malla:}\quad & \sum_k v_k=0 .\label{eq:kvl}
 \end{align}
 \end{teorema}
+
+\begin{observacion}[siglas]
+\textbf{KCL} = \emph{Kirchhoff's Current Law} (ley de corrientes o de nudos) y \textbf{KVL} = \emph{Kirchhoff's Voltage Law} (ley de tensiones o de mallas). En castellano suelen llamarse \emph{primera} y \emph{segunda ley de Kirchhoff}, pero en electrónica se usan mucho las siglas inglesas.
+\end{observacion}
+
+En palabras: (KCL) lo que entra en un nudo sale de él; contando las entrantes con signo $+$ y las salientes con $-$, $\sum_k i_k=0$. (KVL) recorriendo un camino cerrado y sumando subidas y bajadas de tensión, el total es cero. Las demostramos en la sección~\ref{sec:fundamento}; la primera necesita la \emph{ecuación de continuidad}.
+
+\subsection{Fundamento físico: continuidad y campo conservativo}\label{sec:fundamento}
+
+En electrostática basta con la densidad de carga $\rho$ (\si{C/m^3}). Cuando las cargas se mueven importa además \emph{cómo fluyen}, y para eso hace falta un campo vectorial nuevo.
+
+\begin{definicion}[Densidad de corriente]
+$\bm J(\bm r,t)$, en \si{A/m^2}, tiene la dirección en que se mueve la carga positiva y módulo igual a la carga que atraviesa por unidad de tiempo una superficie pequeña perpendicular al flujo, dividida por su área. Con portadores de carga $q$, densidad numérica $n$ y velocidad media $\bm v$:
+\begin{equation}
+  \bm J=nq\,\bm v=\rho\,\bm v .
+\end{equation}
+La intensidad que mide el amperímetro es el flujo de $\bm J$ por una sección $S$ del cable:
+\begin{equation}
+  I=\int_S\bm J\cdot\dd\bm A .
+  \label{eq:intensidad}
+\end{equation}
+\end{definicion}
+
+\begin{observacion}[analogía con Gauss]
+Es la misma estructura que $\Phi_E=\int_S\bm E\cdot\dd\bm A$: $\bm J$ hace el papel de $\bm E$ e $I$ el de $\Phi_E$. La diferencia es que aquí el «flujo» es literal: carga que cruza por segundo.
+\end{observacion}
+
+Para pasar del balance de carga de un volumen a una ecuación local hay que meter una derivada temporal dentro de una integral. Conviene ver antes cuándo se puede.
+
+\begin{lema}[Derivación bajo el signo integral: Leibniz y Reynolds]\label{lem:reynolds}
+Sea $\rho(\bm r,t)$ con $\rho$ y $\partial_t\rho$ continuas en $\overline V\times[t_0,t_1]$, $V$ acotado. Si $V$ es fijo,
+\begin{equation}
+  \frac{\dd}{\dd t}\int_V\rho\,\dd V=\int_V\frac{\partial\rho}{\partial t}\,\dd V .
+  \label{eq:leibnizfijo}
+\end{equation}
+Si $V(t)$ se mueve y cada punto de su frontera lleva velocidad $\bm u$ (teorema del transporte de Reynolds),
+\begin{equation}
+  \frac{\dd}{\dd t}\int_{V(t)}\rho\,\dd V=\int_{V(t)}\frac{\partial\rho}{\partial t}\,\dd V+\oint_{\partial V(t)}\rho\,\bm u\cdot\dd\bm A .
+  \label{eq:reynolds}
+\end{equation}
+\end{lema}
 \begin{demostracion}
-KCL es la conservación de la carga en un nudo, que no la acumula. KVL dice que la tensión es una diferencia de potencial: al volver al mismo nudo, $\oint \bm E\cdot\dd\bm\ell=0$ (campo cuasiestático).
+\begin{enumerate}
+  \item \emph{Derivada total frente a parcial.} Fuera de la integral, $Q(t)=\int_V\rho\,\dd V$ solo depende de $t$: derivada total. Dentro, $\rho(\bm r,t)$ depende de $\bm r$ y de $t$, y se deriva con $\bm r$ fija: $\partial_t\rho$. La continuidad de $\partial_t\rho$ permite el intercambio (en general basta $\abs{\partial_t\rho}\le g(\bm r)$ integrable y convergencia dominada).
+  \item \emph{Caso 1D: regla de Leibniz.} Con $f(x,t)$ y extremos móviles,
+  \begin{equation*}
+    \frac{\dd}{\dd t}\int_{a(t)}^{b(t)}f\,\dd x=\int_{a(t)}^{b(t)}\frac{\partial f}{\partial t}\,\dd x+f(b,t)\,b'(t)-f(a,t)\,a'(t).
+  \end{equation*}
+  El área bajo $f$ cambia por dos motivos: la curva cambia de forma con el intervalo quieto ($\int\partial_tf$), y los extremos se mueven. Si $b$ avanza $b'\dd t$ se gana una franja de área $f(b)\,b'\dd t$; si $a$ avanza $a'\dd t$ se pierde $f(a)\,a'\dd t$ (figura~\ref{fig:leibniz}, izquierda).
+  \item \emph{Los extremos son la frontera.} La frontera de $[a,b]$ son dos puntos, con normal exterior $n=-1$ en $a$ y $n=+1$ en $b$, y velocidades $u=a'$, $u=b'$. «Integrar sobre la frontera» es sumar en esos puntos:
+  \begin{equation*}
+    \text{«}\oint_{\partial V}f\,u\,n\text{»}=f(b)\,b'\,(+1)+f(a)\,a'\,(-1)=f(b)\,b'-f(a)\,a' .
+  \end{equation*}
+  El signo $-$ de $a$ no es una regla aparte: sale de la normal exterior, igual que en $\int_a^bF'\,\dd x=F(b)-F(a)$, que es el teorema de la divergencia en 1D.
+  \item \emph{Caso 3D.} Un trozo $\dd A$ de $\partial V$ que se mueve con $\bm u$ barre en $\dd t$ un prisma de base $\dd A$ y altura $\bm u\cdot\bm n\,\dd t$ (solo cuenta el movimiento normal; deslizar a lo largo de la superficie no añade volumen). La carga ganada es $\rho\,(\bm u\cdot\bm n)\,\dd A\,\dd t$ (figura~\ref{fig:leibniz}, derecha). Sumando sobre $\partial V$ y dividiendo por $\dd t$ se obtiene \eqref{eq:reynolds}.
+  \item \emph{Volumen fijo:} $\bm u=\bm0$, el término de frontera se anula y queda \eqref{eq:leibnizfijo}.
+\end{enumerate}
 \end{demostracion}
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}{0.56\linewidth}\centering
+    \begin{tikzpicture}
+      \begin{axis}[oscuro,width=7.6cm,height=4.6cm,xmin=0,xmax=5.6,ymin=0,ymax=2.45,
+          xtick={1,4},xticklabels={$a$,$b$},ytick=\empty,
+          xlabel={$x$},ylabel={$f$},
+          x label style={at={(axis description cs:1.02,0)},anchor=west},
+          y label style={at={(axis description cs:0,1.02)},anchor=south,rotate=-90}]
+        \addplot[draw=none,fill=acc,fill opacity=0.15,domain=1.35:4,samples=60] {1.2+0.35*sin(deg(1.3*x))} \closedcycle;
+        \addplot[draw=none,fill=c5,fill opacity=0.40,domain=1:1.35,samples=20] {1.2+0.35*sin(deg(1.3*x))} \closedcycle;
+        \addplot[draw=none,fill=gold,fill opacity=0.45,domain=4:4.35,samples=20] {1.2+0.35*sin(deg(1.3*x))} \closedcycle;
+        \addplot[acc,domain=0.2:5.3,samples=120] {1.2+0.35*sin(deg(1.3*x))};
+        \node[font=\scriptsize,text=c5,anchor=south] at (axis cs:1.05,1.95) {$-f(a)\,a'\dd t$};
+        \node[font=\scriptsize,text=gold,anchor=south] at (axis cs:4.25,1.95) {$+f(b)\,b'\dd t$};
+        \draw[muted,line width=0.4pt,-{Stealth[length=3pt]}] (axis cs:1,0.25) -- (axis cs:1.35,0.25);
+        \draw[muted,line width=0.4pt,-{Stealth[length=3pt]}] (axis cs:4,0.25) -- (axis cs:4.35,0.25);
+        \node[font=\scriptsize,text=muted] at (axis cs:2.65,0.55) {$\int_a^b f\,\dd x$};
+      \end{axis}
+    \end{tikzpicture}
+  \end{minipage}\hfill
+  \begin{minipage}{0.40\linewidth}\centering
+    \begin{tikzpicture}[scale=0.95]
+      \coordinate (P1) at (0,0); \coordinate (P2) at (1.8,0.3); \coordinate (P3) at (2.2,1.3); \coordinate (P4) at (0.4,1.0);
+      \coordinate (d) at (0.9,0.55);
+      \fill[gold,opacity=0.18] (P1) -- (P2) -- ($(P2)+(d)$) -- ($(P3)+(d)$) -- ($(P4)+(d)$) -- (P4) -- cycle;
+      \draw[acc,line width=0.7pt,fill=acc,fill opacity=0.15] (P1) -- (P2) -- (P3) -- (P4) -- cycle;
+      \draw[gold,line width=0.5pt,dashed] ($(P1)+(d)$) -- ($(P2)+(d)$) -- ($(P3)+(d)$) -- ($(P4)+(d)$) -- cycle;
+      \foreach \P in {P1,P2,P3,P4}{ \draw[gold,line width=0.4pt,dashed] (\P) -- ($(\P)+(d)$); }
+      \draw[fg,line width=0.6pt,-{Stealth[length=4pt]}] (1.1,0.65) -- ++(-0.35,1.15) node[above,font=\small] {$\bm n$};
+      \draw[gold,line width=0.6pt,-{Stealth[length=4pt]}] (2.05,-0.15) -- ++(d) node[right,font=\small] {$\bm u\,\dd t$};
+      \node[font=\small,text=acc,anchor=north] at (0.9,-0.05) {$\dd A$};
+    \end{tikzpicture}
+  \end{minipage}
+  \caption{Izquierda: en 1D, al moverse los extremos se gana la franja dorada $f(b)\,b'\dd t$ y se pierde la roja $f(a)\,a'\dd t$. Derecha: en 3D, el trozo $\dd A$ de la frontera barre un prisma de volumen $(\bm u\cdot\bm n)\,\dd A\,\dd t$.}
+  \label{fig:leibniz}
+\end{figure}
+
+\begin{table}[H]
+  \centering\small
+  \caption{Diccionario entre la regla de Leibniz (1D) y el teorema de Reynolds (3D).}
+  \label{tab:leibniz}
+  \begin{tabular}{@{}l l@{}}
+    \toprule
+    {\color{acc}1D} & {\color{acc}3D}\\
+    \midrule
+    intervalo $[a,b]$ & volumen $V$\\
+    extremos $\{a,b\}$ & superficie $\partial V$\\
+    velocidades $a'$, $b'$ & velocidad $\bm u$ de cada punto de $\partial V$\\
+    normales $-1$, $+1$ & normal exterior $\bm n$\\
+    franja $f(b)\,b'\dd t$ & prisma $\rho\,\bm u\cdot\bm n\,\dd A\,\dd t$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{proposicion}[Ecuación de continuidad]\label{prop:continuidad}
+La conservación de la carga se escribe, en forma integral y local,
+\begin{equation}
+  \frac{\dd}{\dd t}\int_V\rho\,\dd V=-\oint_{\partial V}\bm J\cdot\dd\bm A
+  \qquad\Longleftrightarrow\qquad
+  \res{\nabla\cdot\bm J+\frac{\partial\rho}{\partial t}=0}
+  \label{eq:continuidad}
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+\begin{enumerate}
+  \item \emph{Balance de carga} en un volumen fijo $V$ con normal exterior: $Q(t)=\int_V\rho\,\dd V$ solo cambia por lo que cruza la frontera. Lo que sale por segundo es $\oint_{\partial V}\bm J\cdot\dd\bm A$, luego $\dot Q=-\oint_{\partial V}\bm J\cdot\dd\bm A$. El signo $-$: si sale carga, la de dentro disminuye (como el agua de una bañera: grifo menos desagüe).
+  \item \emph{Lado izquierdo:} $V$ fijo, lema~\ref{lem:reynolds}: $\dot Q=\int_V\partial_t\rho\,\dd V$.
+  \item \emph{Lado derecho:} teorema de la divergencia, $\oint_{\partial V}\bm J\cdot\dd\bm A=\int_V\nabla\cdot\bm J\,\dd V$.
+  \item \emph{Juntando:}
+  \begin{equation*}
+    \int_V\Bigl(\frac{\partial\rho}{\partial t}+\nabla\cdot\bm J\Bigr)\dd V=0\qquad\forall\,V .
+  \end{equation*}
+  Si el integrando (continuo) fuera positivo en un punto, lo sería en una bola a su alrededor y la integral sobre esa bola no se anularía. Luego se anula en todo punto.
+\end{enumerate}
+\end{demostracion}
+
+\begin{fisica}[qué dice punto a punto]
+$\nabla\cdot\bm J$ mide cuánto flujo nace en un punto. Si $\nabla\cdot\bm J>0$, de ese punto sale más carga de la que llega, y $\rho$ tiene que bajar: $\partial_t\rho<0$.
+\end{fisica}
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+    \draw[acc,dashed,line width=0.6pt] (0,0) circle (1.25);
+    \node[font=\small,text=acc] at (1.05,1.2) {$\partial V$};
+    \foreach \ang/\lab/\dir in {160/I_1/in, 215/I_2/in, 20/I_3/out, 320/I_4/out}{
+      \draw[fg,line width=0.6pt] (0,0) -- (\ang:2.3);
+      \ifthenelse{\equal{\dir}{in}}
+        {\draw[gold,line width=0.7pt,-{Stealth[length=5pt]}] (\ang:2.05) -- (\ang:1.55);}
+        {\draw[gold,line width=0.7pt,-{Stealth[length=5pt]}] (\ang:1.55) -- (\ang:2.05);}
+      \node[font=\small,text=gold] at (\ang:2.65) {$\lab$};
+    }
+    \fill[fg] (0,0) circle (2pt);
+    \draw[muted,line width=0.5pt,-{Stealth[length=4pt]}] (90:1.25) -- (90:1.85) node[above,font=\small,text=muted] {$\bm n$};
+  \end{tikzpicture}
+  \caption{Superficie cerrada $\partial V$ alrededor de un nudo: solo la cortan los cables. Con $\partial_t\rho=0$, el flujo neto de $\bm J$ es nulo: $I_3+I_4-I_1-I_2=0$.}
+  \label{fig:nudo}
+\end{figure}
+
+\begin{corolario}[KCL]\label{cor:kcl}
+En régimen estacionario o lentamente variable ($\partial_t\rho=0$ en el nudo),
+\begin{equation}
+  \nabla\cdot\bm J=0\iff\oint_{\partial V}\bm J\cdot\dd\bm A=0\ \ \forall\,\partial V
+  \qquad\Longrightarrow\qquad
+  \sum_{\text{salientes}}I_k-\sum_{\text{entrantes}}I_k=0 .
+\end{equation}
+\end{corolario}
+\begin{demostracion}
+Con $\partial_t\rho=0$, \eqref{eq:continuidad} da $\nabla\cdot\bm J=0$ y, por el teorema de la divergencia, flujo nulo por toda superficie cerrada. Tomamos una esfera pequeña alrededor del nudo (figura~\ref{fig:nudo}): solo la cortan los cables, y por \eqref{eq:intensidad} el flujo por cada uno es $+I_k$ si sale y $-I_k$ si entra. Es la versión discreta de $\nabla\cdot\bm J=0$: las líneas de $\bm J$ son cerradas, como las de $\bm B$, y por eso hace falta un circuito cerrado para que haya corriente.
+\end{demostracion}
+
+\begin{proposicion}[Un conductor no acumula carga]\label{prop:relajacion}
+En un conductor óhmico ($\bm J=\sigma\bm E$) de permitividad $\varepsilon$, toda carga en el interior decae como
+\begin{equation}
+  \rho(\bm r,t)=\rho_0(\bm r)\,\e^{-t/\tau_r},\qquad \tau_r=\frac{\varepsilon}{\sigma}.
+\end{equation}
+\end{proposicion}
+\begin{demostracion}
+Continuidad, Ohm y Gauss ($\nabla\cdot\bm E=\rho/\varepsilon$):
+$\partial_t\rho=-\nabla\cdot\bm J=-\sigma\,\nabla\cdot\bm E=-\dfrac{\sigma}{\varepsilon}\,\rho$, una EDO lineal en $t$ en cada punto, con solución exponencial.
+\end{demostracion}
+
+\begin{ejemplo}[cobre]
+$\sigma\approx\SI{6e7}{S/m}$ y $\varepsilon\approx\varepsilon_0=\SI{8.85e-12}{F/m}$ dan $\tau_r\approx\SI{1.5e-19}{s}$. Para cualquier señal de laboratorio el interior de un conductor es neutro, y la hipótesis $\partial_t\rho=0$ en un nudo es excelente.
+\end{ejemplo}
+
+\begin{proposicion}[KVL]\label{prop:kvl}
+Si el campo es conservativo, $\oint\bm E\cdot\dd\bm\ell=0$, la suma de tensiones a lo largo de una malla es nula.
+\end{proposicion}
+\begin{demostracion}
+La tensión de cada elemento de la malla, entre sus nudos $A_k$ y $A_{k+1}$, es una diferencia de potencial:
+$v_k=V_{A_k}-V_{A_{k+1}}=\int_{A_k}^{A_{k+1}}\bm E\cdot\dd\bm\ell$. Sumando a lo largo de la malla, las integrales se encadenan en un camino cerrado:
+$\sum_kv_k=\oint\bm E\cdot\dd\bm\ell=0$. Equivalentemente, la suma telescópica $\sum_k(V_{A_k}-V_{A_{k+1}})$ se anula al volver al nudo de partida.
+\end{demostracion}
+
+\begin{observacion}[cuándo valen las leyes]
+\begin{itemize}
+  \item \emph{KVL y Faraday.} En realidad $\oint\bm E\cdot\dd\bm\ell=-\dd\Phi_B/\dd t$: KVL es exacta solo si no varía el flujo magnético que atraviesa la malla. En un circuito con bobinas se arregla metiendo esa fem como tensión del elemento, $L\,\dd i/\dd t$, y fuera de la bobina el campo sigue siendo conservativo.
+  \item \emph{KCL y condensadores.} Cada placa acumula carga ($\partial_t\rho\neq0$), así que KCL no se aplica a una placa sola, sino al condensador entero, que entra y sale la misma $i$. En Maxwell, la corriente de desplazamiento $\varepsilon_0\,\partial_t\bm E$ entre placas cierra el balance.
+  \item \emph{Parámetros concentrados.} Ambas exigen que el circuito sea mucho menor que la longitud de onda, $\ell\ll\lambda=c/f$. A \SI{1}{MHz}, $\lambda=\SI{300}{m}$: un montaje de \SI{10}{cm} cumple de sobra. A frecuencias de GHz hay que pasar a líneas de transmisión.
+\end{itemize}
+\end{observacion}
 
 \subsection{Asociaciones, divisores y Thévenin}
 
