@@ -1,0 +1,86 @@
+% ==========================================================
+%  Instrumentación Electrónica · Formulario esencial
+%  compilar con LuaLaTeX
+% ==========================================================
+\documentclass[11pt,a4paper]{extarticle}
+\usepackage{apuntes-oscuro}
+\newgeometry{left=1.6cm,right=1.6cm,top=1.7cm,bottom=1.5cm,headsep=0.5cm}
+
+\newcommand{\Vin}{V_{\mathrm{in}}}
+\newcommand{\Vout}{V_{\mathrm{out}}}
+\newcommand{\wc}{\omega_{-3\,\mathrm{dB}}}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\paralelo}{\Vert}
+\newcommand{\atan}{\operatorname{arctg}}
+\renewcommand{\cabeceradcha}{Instrumentación Electrónica \ \textperiodcentered\ \ Formulario esencial}
+
+\setlength{\columnsep}{0.8cm}
+\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{rulec}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{2pt}
+\newcommand{\bloque}[1]{\par\vspace{7pt}{\color{acc}\scshape #1}\par\nointerlineskip\vspace{1pt}{\color{rulec}\rule{\linewidth}{0.4pt}}\par\vspace{2pt}}
+\newcommand{\resf}[1]{{\fboxsep=4pt\fboxrule=0.5pt\fcolorbox{acc}{boxbg}{$\displaystyle #1$}}}
+\hypersetup{pdftitle={Formulario esencial},pdfauthor={Daniel Martín Guerrero}}
+
+\begin{document}
+
+\titular{Formulario esencial}{Formulario · Instrumentación Electrónica}
+{Lo imprescindible para los ejercicios}
+
+\begin{multicols}{2}\raggedright
+
+\bloque{1 · Impedancias y divisor}
+\[ \resf{Z_R=R,\qquad Z_C=\frac{1}{sC}},\qquad s=\iu\omega \]
+\[ R\paralelo C=\frac{R}{1+sRC} \]
+\[ \resf{V_2=\frac{Z_2}{Z_1+Z_2}\,V} \]
+$\omega\to0$: $C$ abierto. \ $\omega\to\infty$: $C$ cortocircuito.
+
+\bloque{2 · Módulo, fase y decibelios}
+\[ \Bigl|\frac ND\Bigr|=\frac{\abs N}{\abs D},\qquad \arg\frac ND=\arg N-\arg D \]
+$\abs{1+\iu x}=\sqrt{1+x^2}$, \ $\arg(1+\iu x)=\atan x$. \ Signo $-$: $+180^\circ$.
+\[ \abs H_{\mathrm{dB}}=20\log\abs H,\qquad \tfrac1{\sqrt2}\mapsto-3\dB,\quad 10\mapsto20\dB \]
+
+\bloque{3 · Frecuencia de corte}
+\[ \resf{\abs{H(\iu\wc)}^2=\tfrac12\,\abs H_{\max}^2} \]
+Primer orden, $H=\dfrac{K}{1+s/\omega_0}$:
+\[ \abs H=\frac{\abs K}{\sqrt{1+(\omega/\omega_0)^2}},\quad \arg H=\arg K-\atan\frac{\omega}{\omega_0} \]
+\[ \resf{\wc=\omega_0} \]
+$RC$: $\omega_0=1/(RC)$, \ $f_c=\omega_0/2\pi$.
+
+\bloque{4 · Diagrama de Bode}
+Escribir $H$ con cada factor de la forma $(1+s/\omega_k)$.
+\begin{itemize}
+  \item Polo: $-20\dB$/década y $-90^\circ$ desde $\omega_k$.
+  \item Cero: $+20\dB$/década y $+90^\circ$.
+  \item En el corte: $\mp3\dB$ y $\mp45^\circ$.
+\end{itemize}
+
+\columnbreak
+
+\bloque{5 · Amplificador operacional ideal}
+\[ \resf{i_+=i_-=0,\qquad v_+=v_-} \]
+Método: $v_+$ $\to$ $v_-=v_+$ $\to$ KCL en $v_-$ $\to$ despejar $\Vout$.
+\[ \text{Inversor: }\resf{H=-\frac{Z_2}{Z_1}} \]
+\[ \text{No inversor: }\resf{H=1+\frac{Z_2}{Z_1}} \]
+Con resistencias: $-\dfrac{R_2}{R_1}$ \ y \ $1+\dfrac{R_2}{R_1}$.
+
+\bloque{6 · Filtro paso bajo activo (5a)}
+$Z_1=R$, \ $Z_2=R_F\paralelo C$:
+\[ \resf{H=-\frac{R_F}{R}\,\frac{1}{1+sR_FC}},\qquad \resf{f_c=\frac{1}{2\pi R_FC}} \]
+Integrador ($R_F\to\infty$): $H=-\dfrac{1}{sRC}$.
+
+\bloque{7 · Segundo orden (PreLab 2)}
+\[ T(s)=\frac{T_0}{s^2+\frac{\omega_0}{Q}s+\omega_0^2},\qquad T(0)=K=1+\frac{R_A}{R_B} \]
+\[ \resf{\omega_0=\frac{1}{\sqrt{R_1R_2C_1C_2}}} \]
+\[ Q=\frac{\sqrt{R_1R_2C_1C_2}}{(R_1+R_2)C_2-\frac{R_A}{R_B}R_1C_1} \]
+\[ \abs T=\frac{K}{\sqrt{(1-u^2)^2+u^2/Q^2}},\qquad u=\frac{\omega}{\omega_0} \]
+$Q=1/\sqrt2$: sin pico y $\wc=\omega_0$. \ $Q>1/\sqrt2$: pico.
+
+\bloque{8 · Oscilador de Wien}
+\[ \resf{f_0=\frac{1}{2\pi RC},\qquad R_4=2R_3} \]
+
+\end{multicols}
+\end{document}
