@@ -1,0 +1,363 @@
+% ==========================================================
+%  Instrumentación Electrónica · Resumen de ejercicios y métodos
+%  RC · Bode y w_-3dB · AO (PreLab) — compilar con LuaLaTeX
+% ==========================================================
+\documentclass[10pt,a4paper]{article}
+\usepackage{apuntes-oscuro}
+\newgeometry{left=1.9cm,right=1.9cm,top=2.1cm,bottom=2.0cm,headsep=0.6cm}
+
+\newcommand{\vin}{v_{\mathrm{in}}}
+\newcommand{\vout}{v_{\mathrm{out}}}
+\newcommand{\Vin}{V_{\mathrm{in}}}
+\newcommand{\Vout}{V_{\mathrm{out}}}
+\newcommand{\wc}{\omega_{-3\,\mathrm{dB}}}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\paralelo}{\,\Vert\,}
+\newcommand{\atan}{\operatorname{arctg}}
+
+\renewcommand{\cabeceradcha}{Instrumentación Electrónica \ \textperiodcentered\ \ Resumen de ejercicios}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\hypersetup{pdftitle={Circuitos: ejercicios y métodos},pdfauthor={Daniel Martín Guerrero}}
+
+\begin{document}
+
+\titular{Circuitos: ejercicios y métodos}{Resumen · Instrumentación Electrónica}
+{Circuitos $RC$ \ · \ Diagrama de Bode y $\omega_{-3\,\mathrm{dB}}$ \ · \ Amplificador operacional (PreLab)}
+
+% ==========================================================
+\section{Caja de herramientas}
+% ==========================================================
+
+\begin{minipage}[t]{0.49\linewidth}
+\fhl{Impedancias} ($s=\iu\omega$):
+\begin{equation*}
+  Z_R=R,\quad Z_C=\frac{1}{sC},\quad Z_L=sL .
+\end{equation*}
+\fhl{Asociaciones:} serie $Z_1+Z_2$; paralelo $\dfrac{Z_1Z_2}{Z_1+Z_2}$:
+\begin{equation*}
+  R\paralelo\frac1{sC}=\frac{R}{1+sRC},\qquad R+\frac1{sC}=\frac{1+sRC}{sC}.
+\end{equation*}
+\fhl{Divisor} (sin carga en el punto medio): $V_2=\dfrac{Z_2}{Z_1+Z_2}\,V$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\fhl{Módulos y fases:}
+\begin{equation*}
+  \abs{a+\iu b}=\sqrt{a^2+b^2},\qquad \arg(a+\iu b)=\atan\tfrac ba\ (a>0),
+\end{equation*}
+\begin{equation*}
+  \Bigl|\frac{N}{D}\Bigr|=\frac{\abs N}{\abs D},\qquad \arg\frac ND=\arg N-\arg D .
+\end{equation*}
+Un signo $-$ suma $180^\circ$; $\iu\omega$ suma $90^\circ$.\\[3pt]
+\fhl{Decibelios:} $20\log\abs H$. \ $\times10\mapsto20$, $\times2\mapsto6$, $1/\sqrt2\mapsto-3$, $\times100\mapsto40\dB$.
+\end{minipage}
+
+\begin{fisica}[límites que siempre hay que comprobar]
+$\omega\to0$: condensador \emph{abierto}. \ $\omega\to\infty$: condensador \emph{cortocircuito}. \ En el tiempo, $v_C$ es continua: $v_C(0^+)=v_C(0^-)$.
+\end{fisica}
+
+% ==========================================================
+\section{Circuitos \texorpdfstring{$RC$}{RC}}
+% ==========================================================
+
+\subsection{En el tiempo}
+
+\begin{metodo}{Regla de los tres datos}
+Toda magnitud de un circuito con un solo condensador y fuentes constantes cumple
+\begin{equation}
+  x(t)=x(\infty)+\bigl[x(0^+)-x(\infty)\bigr]\e^{-t/\tau},\qquad \tau=R_{\mathrm{Th}}\,C,
+  \qquad t_{1\to2}=\tau\ln\frac{x(\infty)-x_1}{x(\infty)-x_2}.
+  \label{eq:tres}
+\end{equation}
+\begin{enumerate}
+  \item $x(0^+)$: $v_C(0^+)=v_C(0^-)$ (el condensador hace de pila de ese valor; descargado, de cable).
+  \item $x(\infty)$: condensador abierto.
+  \item $\tau$: anular fuentes ($V\to$ cable) y calcular la resistencia que ve $C$.
+\end{enumerate}
+\end{metodo}
+
+\begin{problema}[carga y corriente inicial]
+Condensador cargado a $\SI{3}{V}$; en $t=0$ se conecta a $V=\SI{10}{V}$ a través de $R=\SI{1}{k\ohm}$, con $C=\SI{10}{nF}$. Hallar $v_C(t)$, $i(0^+)$ y el tiempo hasta $v_C=\SI{8}{V}$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item Datos: $v_C(0^+)=\SI{3}{V}$, $v_C(\infty)=\SI{10}{V}$, $\tau=RC=\SI{10}{\mu s}$. Luego $v_C(t)=10-7\,\e^{-t/\tau}$ (V).
+  \item En $0^+$ el condensador es una pila de $\SI{3}{V}$: $i(0^+)=(10-3)/1000=\SI{7}{mA}$.
+  \item Por \eqref{eq:tres}: $t=\tau\ln\dfrac{10-3}{10-8}=\tau\ln3.5=\SI{12.5}{\mu s}$.
+\end{enumerate}
+
+\subsection{En frecuencia}
+
+\begin{metodo}{Función de transferencia, módulo, fase y $\omega_{-3\,\mathrm{dB}}$}
+\begin{enumerate}
+  \item Pasar a $s$ y escribir $H(s)$ por divisor, Thévenin o KCL por nudos.
+  \item \emph{Normalizar}: término independiente $1$ en numerador y denominador, $H=K\dfrac{1+s/\omega_z}{1+s/\omega_p}$, etc.
+  \item $\abs{H(\iu\omega)}$ como cociente de módulos; $\arg H$ como diferencia de argumentos.
+  \item $\wc$: $\abs{H(\iu\wc)}^2=\tfrac12\abs H_{\max}^2$ (elevar al cuadrado evita raíces); quedarse con la raíz positiva.
+  \item Comprobar $\omega\to0$ y $\omega\to\infty$ con el condensador abierto/cortocircuito.
+\end{enumerate}
+\end{metodo}
+
+\begin{problema}[paso bajo y paso alto básicos]
+$R$ en serie y $C$ a tierra (paso bajo); $C$ en serie y $R$ a tierra (paso alto).
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item Divisor: $H_{\mathrm{pb}}=\dfrac{1/(sC)}{R+1/(sC)}=\dfrac1{1+sRC}$, \quad $H_{\mathrm{pa}}=\dfrac{R}{R+1/(sC)}=\dfrac{sRC}{1+sRC}$.
+  \item Con $x=\omega RC$: $\abs{H_{\mathrm{pb}}}=\dfrac1{\sqrt{1+x^2}}$, $\arg=-\atan x$; \quad $\abs{H_{\mathrm{pa}}}=\dfrac{x}{\sqrt{1+x^2}}$, $\arg=90^\circ-\atan x$.
+  \item Máximo $1$ en ambos; $\abs H^2=\tfrac12\iff1+x^2=2$ (pb) o $2x^2=1+x^2$ (pa) $\Rightarrow x=1$:
+  \begin{equation*}
+    \res{\wc=\frac{1}{RC}}\qquad(\text{ahí }-3\dB\text{ y }\mp45^\circ).
+  \end{equation*}
+\end{enumerate}
+
+\begin{minipage}[t]{0.55\linewidth}
+\begin{problema}[examen · $R_1$ -- $R_2\Vert C$]\label{pr:divrc}
+$R_1$ en serie; $R_2$ y $C$ en paralelo a tierra; salida $v_C$. Obtener $H$, $\wc$, $Z_{\mathrm{in}}$ y la respuesta a un escalón $V_0$. Datos: $R_1=R_2=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$.
+\end{problema}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{2pt}\centering
+  \begin{circuitikz}[cto,scale=0.78,transform shape]
+    \draw (0,0) to[sV, l=$\vin$] (0,2.4) to[R, l=$R_1$] (2.4,2.4) to[short,-*] (2.8,2.4);
+    \draw (2.8,2.4) to[R, l_=$R_2$, *-*] (2.8,0);
+    \draw (2.8,2.4) -- (4.1,2.4) to[C, l=$C$] (4.1,0) -- (0,0);
+    \draw (2.8,0) node[ground]{};
+    \node[nv,above] at (2.8,2.45) {$v_C$};
+  \end{circuitikz}
+\end{minipage}
+\resolucion
+\begin{enumerate}
+  \item $Z_p=R_2\paralelo\dfrac1{sC}=\dfrac{R_2}{1+sR_2C}$ \ y divisor: $H=\dfrac{Z_p}{R_1+Z_p}=\dfrac{R_2}{R_1+R_2+sR_1R_2C}$.
+  \item Normalizando (dividir entre $R_1+R_2$):
+  \begin{equation*}
+    \res{H=\frac{K}{1+s\tau},\quad K=\frac{R_2}{R_1+R_2},\quad \tau=(R_1\paralelo R_2)\,C}
+  \end{equation*}
+  \emph{Atajo Thévenin:} $C$ ve $v_{\mathrm{Th}}=K\vin$ y $R_{\mathrm{Th}}=R_1\paralelo R_2$.
+  \item $\abs H=\dfrac{K}{\sqrt{1+\omega^2\tau^2}}$, $\arg H=-\atan\omega\tau$; \ $\wc=\dfrac1\tau=\dfrac{R_1+R_2}{R_1R_2C}$.
+  \item $Z_{\mathrm{in}}=R_1+\dfrac{R_2}{1+sR_2C}$: $R_1+R_2$ en continua, $R_1$ a alta frecuencia.
+  \item Escalón: $v_C(0^+)=0$, $v_C(\infty)=KV_0$ $\Rightarrow v_C=KV_0(1-\e^{-t/\tau})$.
+  \item Números: $K=\tfrac12$ ($-6\dB$), $\tau=\SI{50}{\mu s}$, $\wc=\SI{2e4}{rad/s}$, $f_c=\SI{3.18}{kHz}$. Si la fuente tiene el $+$ abajo: $H\to-H$ (fase $+180^\circ$, mismo módulo).
+\end{enumerate}
+
+\begin{minipage}[t]{0.55\linewidth}
+\begin{problema}[red de retardo: polo y cero]\label{pr:retardo}
+$R_1$ en serie; a tierra, $R_2$ en serie con $C$. Obtener $H$, el Bode asintótico y $\wc$. Datos: $R_1=\SI{9}{k\ohm}$, $R_2=\SI{1}{k\ohm}$, $C=\SI{10}{nF}$.
+\end{problema}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{2pt}\centering
+  \begin{circuitikz}[cto,scale=0.78,transform shape]
+    \draw (0,0) to[sV, l=$\vin$] (0,2.6) to[R, l=$R_1$] (2.6,2.6) to[short,-*] (3.0,2.6);
+    \draw (3.0,2.6) to[R, l=$R_2$] (3.0,1.3) to[C, l=$C$] (3.0,0) -- (0,0);
+    \draw (3.0,2.6) to[short,-o] (4.0,2.6) node[right,nv] {$\vout$};
+    \draw (1.5,0) node[ground]{};
+  \end{circuitikz}
+\end{minipage}
+\resolucion
+\begin{enumerate}
+  \item Divisor: $H=\dfrac{R_2+\frac1{sC}}{R_1+R_2+\frac1{sC}}=\dfrac{1+sR_2C}{1+s(R_1+R_2)C}$ \ (multiplicando por $sC$).
+  \item Forma de Bode: cero en $\omega_z=\dfrac1{R_2C}=\SI{e5}{rad/s}$, polo en $\omega_p=\dfrac1{(R_1+R_2)C}=\SI{e4}{rad/s}$.
+  \item Asíntotas: $0\dB$ hasta $\omega_p$; $-20\dB$/déc. entre $\omega_p$ y $\omega_z$; desde $\omega_z$, meseta en $20\log\frac{R_2}{R_1+R_2}=-20\dB$ ($C$ cortocircuito: divisor $R_1$--$R_2$).
+  \item $\wc$: $\dfrac{1+\omega^2\tau_z^2}{1+\omega^2\tau_p^2}=\dfrac12\Rightarrow\omega^2(\tau_p^2-2\tau_z^2)=1$:
+  \begin{equation*}
+    \res{\wc=\frac{1}{C\sqrt{(R_1+R_2)^2-2R_2^2}}}=\SI{1.01e4}{rad/s}\ (f=\SI{1.61}{kHz}).
+  \end{equation*}
+  Solo existe si la ganancia de alta frecuencia $\frac{R_2}{R_1+R_2}<\frac1{\sqrt2}$; si no, nunca cae $3\dB$.
+\end{enumerate}
+
+% ==========================================================
+\section{Diagrama de Bode}
+% ==========================================================
+
+\begin{minipage}[t]{0.5\linewidth}
+\begin{metodo}{Cómo trazarlo}
+\begin{enumerate}
+  \item Forma de Bode: $H=K(\iu\omega)^n\dfrac{\prod(1+\iu\omega/z_i)}{\prod(1+\iu\omega/p_k)}$.
+  \item Ordenar los cortes $z_i$, $p_k$.
+  \item Baja frecuencia: $K(\iu\omega)^n$, pendiente $20n\dB$/déc.
+  \item Cada polo: $-20\dB$/déc. y $-90^\circ$; cada cero: $+20\dB$/déc. y $+90^\circ$.
+  \item Fase: el cambio va de $\omega_0/10$ a $10\omega_0$, mitad en $\omega_0$. $K<0$: $+180^\circ$.
+  \item Corrección: $\mp3\dB$ en cada polo/cero aislado.
+\end{enumerate}
+\end{metodo}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{6pt}\centering
+  \begin{tikzpicture}
+    \begin{axis}[oscuro,width=7.6cm,height=4.4cm,xmode=log,xmin=0.01,xmax=100,ymin=-42,ymax=6,
+        xtick={0.01,1,100},xticklabels={$10^{-2}$,$1$,$10^{2}$},ytick={-40,-20,0},
+        xlabel={$\omega/\omega_0$},ylabel={dB},
+        x label style={at={(axis description cs:0.5,-0.2)},anchor=north},
+        y label style={at={(axis description cs:0,1.03)},anchor=south,rotate=-90}]
+      \addplot[muted,dashed,line width=0.5pt] coordinates {(0.01,0) (1,0) (100,-40)};
+      \addplot[acc,domain=0.01:100,samples=120] {-10*log10(1+x^2)};
+      \fill[gold] (axis cs:1,-3.01) circle (1.6pt);
+      \node[font=\scriptsize,text=gold,anchor=north east] at (axis cs:0.8,-4.5) {$-3\dB$, $-45^\circ$};
+      \node[font=\scriptsize,text=muted,anchor=south west] at (axis cs:5,-7) {$-20\dB$/déc.};
+    \end{axis}
+  \end{tikzpicture}\\
+  {\footnotesize\color{muted}Un polo: $H=1/(1+s/\omega_0)$.}
+\end{minipage}
+
+\begin{problema}[paso banda]
+Bode de $H(s)=\dfrac{10^5\,s}{(s+10)(s+10^4)}$ y ancho de banda.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item Sacar $10\cdot10^4$: $H=\dfrac{s}{(1+s/10)(1+s/10^4)}$: cero en el origen, polos en $10$ y $10^4\ \mathrm{rad/s}$.
+  \item $\omega<10$: $\abs H\simeq\omega$ ($+20\dB$/déc., $0\dB$ en $\omega=1$). Entre $10$ y $10^4$: $\abs H\simeq\omega/(\omega/10)=10$ ($20\dB$). Por encima: $-20\dB$/déc.
+  \item Fase: $+90^\circ\to0^\circ\to-90^\circ$. Cortes separados tres décadas: $\omega_L\simeq10$, $\omega_H\simeq10^4\ \mathrm{rad/s}$ ($17\dB$).
+\end{enumerate}
+
+\begin{problema}[ganancia en un punto]
+Para $H=-10/(1+\iu f/f_c)$ con $f_c=\SI{1.59}{kHz}$, dar $\abs H$ (dB) y la fase a $\SI{10}{kHz}$.
+\end{problema}
+\resolucion
+$x=f/f_c=6.28$: $\abs H=10/\sqrt{1+6.28^2}=1.57$, es decir $3.93\dB$; $\arg H=180^\circ-\atan6.28=99.0^\circ$. Comprobación asintótica: una década y $0.8$ por encima de $f_c$, $20-20\log6.28=4.0\dB$.
+
+% ==========================================================
+\section{Amplificador operacional (PreLab)}
+% ==========================================================
+
+\begin{metodo}{Los cuatro pasos (AO ideal con realimentación negativa)}
+Reglas: \textbf{(R1)} $i_+=i_-=0$; \ \textbf{(R2)} $v_+=v_-$.
+\begin{enumerate}
+  \item $v_+$ del circuito de la entrada $+$ (sin carga, R1). \quad 2. $v_-=v_+$ (R2).
+  \setcounter{enumi}{2}
+  \item KCL en el nudo inversor con $i_-=0$, usando $Z(s)$ si hay condensadores.
+  \item Despejar $\vout$; comprobar $\abs{\vout}<V_{\mathrm{sat}}$.
+\end{enumerate}
+\end{metodo}
+
+\begin{minipage}[t]{0.49\linewidth}\centering
+  \begin{circuitikz}[cto,scale=0.74,transform shape]
+    \draw (0,0) node[op amp, fill=boxbg] (A) {};
+    \draw (A.-) -- ++(-0.5,0) coordinate (n);
+    \draw ($(n)+(-2.3,0)$) node[left,nv] {$\Vin$} to[generic, l=$Z_1$, o-*] (n) -- (A.-);
+    \draw (A.out) -- ++(0.3,0) coordinate (o);
+    \draw (n) -- ++(0,1.3) coordinate (t) to[generic, l=$Z_2$] (t -| o) -- (o);
+    \draw (o) to[short, *-o] ++(0.5,0) node[right,nv] {$\Vout$};
+    \draw (A.+) -- ++(-0.5,0) -- ++(0,-0.35) node[ground] {};
+  \end{circuitikz}\\
+  {\footnotesize\color{muted}inversor (generalizado)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+  \begin{circuitikz}[cto,scale=0.74,transform shape]
+    \draw (0,0) node[op amp, noinv input up, fill=boxbg] (A) {};
+    \draw (A.+) to[short, -o] ++(-1.4,0) node[left,nv] {$\Vin$};
+    \draw (A.out) -- ++(0.3,0) coordinate (o);
+    \draw (A.-) -- ++(-0.5,0) coordinate (n) -- ++(0,-1.0) coordinate (b);
+    \draw (b) to[generic, l_=$Z_2$, *-] (b -| o) -- (o);
+    \draw (b) to[generic, l_=$Z_1$] ++(0,-1.5) node[ground] {};
+    \draw (o) to[short, *-o] ++(0.5,0) node[right,nv] {$\Vout$};
+  \end{circuitikz}\\
+  {\footnotesize\color{muted}no inversor (generalizado)}
+\end{minipage}
+
+\begin{problema}[inversor y no inversor · PreLab 1--2, sesión 1]
+Ganancias en función de $Z_1$, $Z_2$; diseño con $R_1=\SI{1}{k\ohm}$ para $A_V=-10$ y $A_V=+11$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Inversor.} $v_-=v_+=0$ (tierra virtual) $\Rightarrow I_1=\Vin/Z_1=I_2$ $\Rightarrow\Vout=0-Z_2I_2$:
+  \quad $\res{H=-\dfrac{Z_2}{Z_1}}$, \ $Z_{\mathrm{in}}=Z_1$. Con resistencias: $-R_2/R_1$, $R_2=\SI{10}{k\ohm}$.
+  \item \emph{No inversor.} $v_-=\Vin$ $\Rightarrow I_1=\Vin/Z_1=I_2$ $\Rightarrow\Vout=\Vin+Z_2I_2$:
+  \quad $\res{H=1+\dfrac{Z_2}{Z_1}}$, \ $Z_{\mathrm{in}}\to\infty$. Con resistencias: $R_2=(A_V-1)R_1=\SI{10}{k\ohm}$.
+\end{enumerate}
+
+\begin{problema}[filtro paso bajo activo · PreLab 3, figura 5a]\label{pr:5a}
+Inversor con $Z_1=R$ y $Z_2=R_F\Vert C$. Demostrar que es un paso bajo; ¿influye la frecuencia en la ganancia? Datos: $R=\SI{1}{k\ohm}$, $R_F=\SI{10}{k\ohm}$, $C=\SI{10}{nF}$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item $Z_2=\dfrac{R_F}{1+sR_FC}$ $\Rightarrow$ $\res{H(s)=-\dfrac{R_F}{R}\,\dfrac{1}{1+sR_FC}}$: paso bajo de un polo, $K=-\dfrac{R_F}{R}$, $\tau=R_FC$.
+  \item $\abs{A_V}=\dfrac{R_F/R}{\sqrt{1+(f/f_c)^2}}$, \ $\arg A_V=180^\circ-\atan\dfrac f{f_c}$, \ $\res{f_c=\dfrac1{2\pi R_FC}}$.
+  \item $f\ll f_c$: $\abs{A_V}=R_F/R$ ($C$ abierto). $f\gg f_c$: $\abs{A_V}\simeq\dfrac{1}{2\pi fRC}$ ($C$ cortocircuita $R_F$: integrador, $-20\dB$/déc.). Sí influye. Cruza $0\dB$ en $f_1=\dfrac1{2\pi RC}$.
+  \item Números: $20\dB$, $f_c=\SI{1.59}{kHz}$, $f_1=\SI{15.9}{kHz}$; fase de $180^\circ$ a $90^\circ$ ($135^\circ$ en $f_c$).
+  \item Onda cuadrada de amplitud $V_p$ con $f\gg f_c$: salida triangular, $V_{pp}=\dfrac{V_p}{2fRC}$.
+\end{enumerate}
+
+\begin{problema}[integrador, derivador y paso alto activo]
+Casos particulares del inversor generalizado.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item \emph{Integrador} ($Z_2=C$): $H=-\dfrac1{sRC}\iff\vout=-\dfrac1{RC}\int\vin\,\dd t$. Bode: $-20\dB$/déc., $0\dB$ en $1/(RC)$, fase $+90^\circ$.
+  \item \emph{Derivador} ($Z_1=C$, $Z_2=R$): $H=-sRC\iff\vout=-RC\,\dot v_{\mathrm{in}}$. Bode: $+20\dB$/déc., fase $-90^\circ$.
+  \item \emph{Paso alto} ($Z_1=R+\frac1{sC}$, $Z_2=R_F$): $H=-\dfrac{R_F}{R}\dfrac{sRC}{1+sRC}$, \ $\wc=\dfrac1{RC}$, meseta $R_F/R$ a alta frecuencia.
+\end{enumerate}
+
+\begin{problema}[no inversor con $R_2\Vert C$: la trampa]
+No inversor con $Z_1=R_1$ y $Z_2=R_2\Vert C$. Obtener $H$ y $\wc$.
+\end{problema}
+\resolucion
+\begin{enumerate}
+  \item $H=1+\dfrac{R_2}{R_1(1+s\tau)}$ con $\tau=R_2C$; llamando $K=1+R_2/R_1$:
+  \quad $H=\dfrac{K+s\tau}{1+s\tau}=K\,\dfrac{1+s\tau/K}{1+s\tau}$.
+  \item A alta frecuencia $H\to1$ (\emph{no} a $0$): polo en $1/\tau$ y cero en $K/\tau$.
+  \item $\abs H^2=\dfrac{K^2+\omega^2\tau^2}{1+\omega^2\tau^2}=\dfrac{K^2}2\Rightarrow\omega^2\tau^2(K^2-2)=K^2$:
+  \quad $\res{\wc=\dfrac{K}{\tau\sqrt{K^2-2}}}$ \ (existe si $K>\sqrt2$). Con $K=11$: $\wc=1.008/\tau$.
+\end{enumerate}
+
+\begin{minipage}[t]{0.47\linewidth}
+\begin{problema}[Sallen--Key · PreLab, sesión 2]
+Obtener $T(s)$, $\omega_0$, $Q$, $T(0)$, $\abs T$, $\wc$ y los máximos.
+\end{problema}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}\centering
+  \begin{circuitikz}[cto,scale=0.66,transform shape]
+    \draw (0,0) node[op amp, noinv input up, fill=boxbg] (A) {};
+    \coordinate (vp) at ($(A.+)+(-1.5,0)$);
+    \coordinate (vx) at ($(vp)+(-2.0,0)$);
+    \coordinate (vi) at ($(vx)+(-2.2,0)$);
+    \draw (A.out) -- ++(0.4,0) coordinate (o);
+    \draw (vi) node[left,nv] {$\Vin$} to[R, l=$R_1$, o-*] (vx) to[R, l=$R_2$, -*] (vp) -- (A.+);
+    \draw (vp) to[C, l_=$C_2$] ++(0,-2.0) node[ground] {};
+    \draw (vx) -- ++(0,1.4) coordinate (t) to[C, l=$C_1$] (t -| o) -- (o);
+    \draw (A.-) -- ++(-0.3,0) coordinate (m) -- ++(0,-0.9) coordinate (vm);
+    \draw (vm) to[R, l_=$R_A$, *-] (vm -| o) -- (o);
+    \draw (vm) to[R, l=$R_B$] ++(0,-1.5) node[ground] {};
+    \draw (o) to[short, *-o] ++(0.5,0) node[right,nv] {$\Vout$};
+    \node[font=\small,text=acc,anchor=south east] at ($(vx)+(-0.05,0.05)$) {$V_x$};
+  \end{circuitikz}
+\end{minipage}
+\resolucion
+\begin{enumerate}
+  \item \emph{Nudo $V_-$} (divisor $R_A$--$R_B$) y R2: $V_+=V_-=\Vout/K$, \ $K=1+R_A/R_B$.
+  \item \emph{Nudo $V_+$}: $\dfrac{V_x-V_+}{R_2}=sC_2V_+\Rightarrow V_x=(1+sR_2C_2)\dfrac{\Vout}K$.
+  \item \emph{Nudo $V_x$}: $\dfrac{\Vin-V_x}{R_1}=sC_2V_++sC_1(V_x-\Vout)$. Sustituyendo y agrupando en $s$:
+  \begin{equation*}
+    T(s)=\frac{K}{s^2R_1R_2C_1C_2+s\bigl[(R_1+R_2)C_2+(1-K)R_1C_1\bigr]+1}.
+  \end{equation*}
+  \item Dividir entre $R_1R_2C_1C_2$ e identificar con $\dfrac{T_0}{s^2+\frac{\omega_0}{Q}s+\omega_0^2}$:
+  \begin{equation*}
+    \res{\omega_0=\frac1{\sqrt{R_1R_2C_1C_2}},\ \ T_0=K\omega_0^2,\ \ Q=\frac{\sqrt{R_1R_2C_1C_2}}{(R_1+R_2)C_2-\frac{R_A}{R_B}R_1C_1}}
+  \end{equation*}
+  Componentes iguales: $\omega_0=1/(RC)$, $Q=1/(3-K)$; estable si $K<3$.
+  \item $T(0)=K$. Con $u=\omega/\omega_0$: $\abs T=\dfrac{K}{\sqrt{(1-u^2)^2+u^2/Q^2}}$ ($-40\dB$/déc.; $\abs{T(\iu\omega_0)}=KQ$).
+  \item $\wc$: con $x=u^2$, $x^2-\bigl(2-\frac1{Q^2}\bigr)x-1=0$, raíz positiva:
+  \quad $\wc=\omega_0\sqrt{1-\frac1{2Q^2}+\sqrt{\bigl(1-\frac1{2Q^2}\bigr)^2+1}}$ \ ($=\omega_0$ si $Q=\frac1{\sqrt2}$).
+  \item Máximo: minimizar $D(x)=(1-x)^2+x/Q^2$ $\Rightarrow x_p=1-\frac1{2Q^2}$. Si $Q>\frac1{\sqrt2}$: pico en $\omega_p=\omega_0\sqrt{1-\frac1{2Q^2}}$, $\abs T_{\max}=\dfrac{KQ}{\sqrt{1-1/(4Q^2)}}$. Si $Q\le\frac1{\sqrt2}$: único máximo $K$ en $\omega=0$.
+\end{enumerate}
+
+% ==========================================================
+\Needspace{22\baselineskip}
+\section{Tabla de \texorpdfstring{$\omega_{-3\,\mathrm{dB}}$}{w-3dB}}
+% ==========================================================
+
+\begin{center}\small
+  \renewcommand{\arraystretch}{2.6}
+  \begin{tabular}{@{}l l l@{}}
+    \toprule
+    {\color{acc}Circuito} & {\color{acc}$H(s)$} & {\color{acc}$\omega_{-3\,\mathrm{dB}}$}\\
+    \midrule
+    {\color{sky}$RC$ paso bajo / alto} & $\dfrac1{1+sRC}$, \ $\dfrac{sRC}{1+sRC}$ & $\dfrac1{RC}$\\
+    {\color{sky}$R_1$ -- $R_2\Vert C$} & $\dfrac{R_2/(R_1+R_2)}{1+s(R_1\Vert R_2)C}$ & $\dfrac{R_1+R_2}{R_1R_2C}$\\
+    {\color{sky}Red de retardo} & $\dfrac{1+sR_2C}{1+s(R_1+R_2)C}$ & $\dfrac{1}{C\sqrt{(R_1+R_2)^2-2R_2^2}}$\\
+    {\color{sky}Paso bajo activo (5a)} & $-\dfrac{R_F}{R}\dfrac1{1+sR_FC}$ & $\dfrac1{R_FC}$\\
+    {\color{sky}Paso alto activo} & $-\dfrac{R_F}{R}\dfrac{sRC}{1+sRC}$ & $\dfrac1{RC}$\\
+    {\color{sky}No inversor con $R_2\Vert C$} & $K\dfrac{1+sR_2C/K}{1+sR_2C}$ & $\dfrac{K}{R_2C\sqrt{K^2-2}}$\\
+    {\color{sky}Sallen--Key} & $\dfrac{T_0}{s^2+\frac{\omega_0}Qs+\omega_0^2}$ & $\omega_0\sqrt{1-\frac1{2Q^2}+\sqrt{(1-\frac1{2Q^2})^2+1}}$\\[6pt]
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\end{document}
