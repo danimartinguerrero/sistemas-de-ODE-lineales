@@ -1,0 +1,202 @@
+% ==========================================================
+%  Instrumentación Electrónica · Formulario de circuitos
+%  compilar con LuaLaTeX
+% ==========================================================
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage{apuntes-oscuro}
+\newgeometry{left=1.25cm,right=1.25cm,top=1.5cm,bottom=1.3cm,headsep=0.4cm}
+
+\newcommand{\vin}{v_{\mathrm{in}}}
+\newcommand{\vout}{v_{\mathrm{out}}}
+\newcommand{\Vin}{V_{\mathrm{in}}}
+\newcommand{\Vout}{V_{\mathrm{out}}}
+\newcommand{\Vsat}{V_{\mathrm{sat}}}
+\newcommand{\Vref}{V_{\mathrm{REF}}}
+\newcommand{\Rth}{R_{\mathrm{Th}}}
+\newcommand{\vth}{v_{\mathrm{Th}}}
+\newcommand{\wc}{\omega_{-3\,\mathrm{dB}}}
+\newcommand{\dB}{\,\mathrm{dB}}
+\newcommand{\paralelo}{\Vert}
+\newcommand{\atan}{\operatorname{arctg}}
+\renewcommand{\cabeceradcha}{Instrumentación Electrónica \ \textperiodcentered\ \ Formulario de circuitos}
+
+% bloques compactos
+\setlength{\columnsep}{0.55cm}
+\setlength{\columnseprule}{0.3pt}
+\renewcommand{\columnseprulecolor}{\color{rulec}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.2pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\setlength{\abovedisplayshortskip}{1pt}\setlength{\belowdisplayshortskip}{1pt}
+\setlist{itemsep=0pt,topsep=1pt,leftmargin=1.1em}
+\newcommand{\bloque}[1]{\par\vspace{4pt}{\color{acc}\scshape #1}\par\nointerlineskip\vspace{1pt}{\color{rulec}\rule{\linewidth}{0.4pt}}\par\vspace{1pt}}
+\newcommand{\resf}[1]{{\fboxsep=2.5pt\fboxrule=0.4pt\fcolorbox{acc}{boxbg}{$\displaystyle #1$}}}
+\hypersetup{pdftitle={Formulario de circuitos},pdfauthor={Daniel Martín Guerrero}}
+
+\begin{document}
+
+\titular{Formulario de circuitos}{Formulario · Instrumentación Electrónica}
+{Kirchhoff · Impedancias · RC · Bode y $\omega_{-3\,\mathrm{dB}}$ · Amplificador operacional · Filtros · Osciladores}
+
+\begin{multicols}{3}\raggedright
+\small
+
+% ----------------------------------------------------------
+\bloque{Elementos y Kirchhoff}
+\fh{Convenio pasivo:} $i$ entra por el $+$; $p=vi$ ($>0$ absorbe, $<0$ cede). $p_R=Ri^2\ge0$ (Joule).
+
+\fh{Elementos:} $v=Ri$, \ $q=Cv\Rightarrow i=C\dot v$, \ $v=L\,\dot\imath$.
+$E_C=\tfrac12Cv^2$, \ $E_L=\tfrac12Li^2$.
+
+\fh{KCL:} $\sum i_{\mathrm{entran}}=\sum i_{\mathrm{salen}}$ \ ($\nabla\!\cdot\bm J=0$). \quad \fh{KVL:} $\sum_{\text{malla}}v_k=0$.
+
+\fh{Serie / paralelo:} $R_s=\sum R_k$; \ $\frac1{R_p}=\sum\frac1{R_k}$; \ $R_1\paralelo R_2=\frac{R_1R_2}{R_1+R_2}$.
+
+\fh{Divisores} (sin carga):
+\[ v_2=\frac{Z_2}{Z_1+Z_2}\,v,\qquad i_2=\frac{Z_1}{Z_1+Z_2}\,i . \]
+\fh{Thévenin:} $\vth=v_{\mathrm{abierto}}$; $\Rth$ con fuentes anuladas ($V\to$ cable, $I\to$ abierto); $i_N=\vth/\Rth$.
+
+% ----------------------------------------------------------
+\bloque{Señales y decibelios}
+$y_p=\max\abs y$, \ $y_{pp}=\max y-\min y$, \ $y_m=\frac1T\!\int_0^T\!y$, \ $y_{\mathrm{rms}}=\sqrt{\frac1T\!\int_0^T\!y^2}$.
+
+$y_{\mathrm{rms}}$: senoidal $\frac{y_p}{\sqrt2}$, cuadrada $y_p$, triangular $\frac{y_p}{\sqrt3}$. \ $\omega=2\pi f=\frac{2\pi}{T}$.
+
+$A(\mathrm{dB})=20\log\abs{A_V}$; \ $A_W(\mathrm{dB})=10\log A_W$.
+
+{\footnotesize
+\begin{tabular}{@{}l*{6}{c}@{}}
+  $\abs A$ & $100$ & $10$ & $2$ & $1$ & $\frac1{\sqrt2}$ & $\frac12$\\
+  dB & $40$ & $20$ & $6$ & $0$ & $-3$ & $-6$
+\end{tabular}}
+
+% ----------------------------------------------------------
+\bloque{Impedancias y Laplace}
+$Z_R=R$, \ $Z_C=\dfrac1{sC}=\dfrac1{\iu\omega C}$, \ $Z_L=sL$; \ $s=\iu\omega$ en régimen sinusoidal.
+\[ R\paralelo C=\frac{R}{1+sRC},\qquad R+C=\frac{1+sRC}{sC}. \]
+\fhl{Límites:} $\omega\to0$: $C$ abierto, $L$ cable. $\omega\to\infty$: $C$ cable, $L$ abierto.
+
+$\mathcal L\{\dot f\}=sF-f(0)$, \ $\mathcal L\{\int_0^t f\}=F/s$. \quad $H(s)=\dfrac{\Vout}{\Vin}=\dfrac{N(s)}{D(s)}$.
+
+\fh{Sinusoide:} $\vin=V_p\cos\omega t\Rightarrow\vout=\abs{H(\iu\omega)}V_p\cos(\omega t+\arg H)$.
+
+\fh{Complejos:} $\abs{a+\iu b}=\sqrt{a^2+b^2}$, \ $\arg=\atan\frac ba$ ($a>0$);
+$\bigl|\frac ND\bigr|=\frac{\abs N}{\abs D}$, \ $\arg\frac ND=\arg N-\arg D$. Signo $-$: $+180^\circ$; \ $\iu\omega$: $+90^\circ$; \ $\frac1{\iu\omega}$: $-90^\circ$.
+
+% ----------------------------------------------------------
+\bloque{Primer orden y \texorpdfstring{$\omega_{-3\,\mathrm{dB}}$}{w-3dB}}
+\fh{Paso bajo:} $H=\dfrac{K}{1+s/\omega_0}$, \ $\abs H=\dfrac{\abs K}{\sqrt{1+x^2}}$, \ $\arg H=\arg K-\atan x$.
+
+\fh{Paso alto:} $H=K\dfrac{s/\omega_0}{1+s/\omega_0}$, \ $\abs H=\dfrac{\abs Kx}{\sqrt{1+x^2}}$, \ $\arg=\arg K+90^\circ-\atan x$.
+
+($x=\omega/\omega_0$, $\omega_0=1/\tau$.) \ En $\omega_0$: $-3\dB$, $\mp45^\circ$ \ $\Rightarrow\ \wc=\omega_0$.
+
+\fhg{Receta $\wc$:} $\abs{H(\iu\wc)}^2=\tfrac12\abs H^2_{\max}$; despejar y tomar la raíz positiva.
+
+\begin{itemize}
+  \item \fhl{$RC$ pb / $CR$ pa:} $\wc=\frac1{RC}$.
+  \item \fhl{$R_1$ -- $(R_2\paralelo C)$:} $H=\dfrac{R_2/(R_1+R_2)}{1+s(R_1\paralelo R_2)C}$,\\ $\wc=\dfrac{R_1+R_2}{R_1R_2C}$.
+  \item \fhl{$R_1$ -- $(R_2+C)$:} $H=\dfrac{1+sR_2C}{1+s(R_1+R_2)C}$,\\ $\wc=\dfrac1{C\sqrt{(R_1+R_2)^2-2R_2^2}}$.
+  \item \fhl{No inv., $Z_2=R_2\paralelo C$:} $H=K\dfrac{1+sR_2C/K}{1+sR_2C}$,\\ $\wc=\dfrac{K}{R_2C\sqrt{K^2-2}}$ \ ($K>\sqrt2$).
+\end{itemize}
+
+% ----------------------------------------------------------
+\bloque{Diagrama de Bode}
+\fh{Forma de Bode:} $H=K(\iu\omega)^n\dfrac{\prod(1+\iu\omega/z_i)}{\prod(1+\iu\omega/p_k)}$ \ (cada factor con un $1$).
+
+$\abs H_{\mathrm{dB}}$ y $\arg H$ son \emph{sumas} de los de cada factor.
+\begin{itemize}
+  \item $K$: horizontal $20\log\abs K$; fase $0^\circ$ o $180^\circ$.
+  \item $(\iu\omega)^{\pm1}$: $\pm20\dB$/déc., $0\dB$ en $\omega=1$; fase $\pm90^\circ$.
+  \item Polo: $0\dB\to-20\dB$/déc. desde $p$; $0^\circ\to-90^\circ$ ($\omega\in[\frac p{10},10p]$, $-45^\circ$ en $p$).
+  \item Cero: igual con signo $+$.
+  \item Real $=$ asíntota $\mp3\dB$ en cada corte aislado.
+\end{itemize}
+Década: $\times10$; octava: $\times2$ ($20\dB$/déc. $=6\dB$/oct.).
+
+% ----------------------------------------------------------
+\bloque{Amplificador (cuadripolo)}
+$Z_{\mathrm{in}}=\frac{v_i}{i_i}$, \ $A_V=\frac{v_o}{v_i}$, \ $A_I=\frac{i_o}{i_i}$, \ $A_W=A_VA_I$; $Z_{\mathrm{out}}$: Thévenin de salida.
+\[ \frac{v_o}{v_s}=\frac{R_{\mathrm{in}}}{R_{\mathrm{in}}+R_s}\,A_{vo}\,\frac{R_L}{R_L+R_{\mathrm{out}}} \]
+Ideal: $R_{\mathrm{in}}\gg R_s$, $R_{\mathrm{out}}\ll R_L$.
+
+% ----------------------------------------------------------
+\bloque{AO: modelo y método}
+$\vout=A(v_+-v_-)$, \ $\abs{\vout}\le\Vsat\approx V_{CC}-1\,\mathrm{V}$.
+
+\fhg{Ideal} ($R_{\mathrm{in}}\to\infty$, $R_{\mathrm{out}}\to0$, $A\to\infty$) con realim. negativa:
+\[ \resf{\text{(R1) } i_+=i_-=0\qquad\text{(R2) } v_+=v_-} \]
+\fh{Método:} 1) $v_+$ (sin carga); 2) $v_-=v_+$; 3) KCL en $v_-$ con $i_-=0$ y $Z(s)$; 4) despejar $\vout$, comprobar $\abs{\vout}<\Vsat$.
+
+Realim. positiva o saturación: R2 no vale ($\vout=\pm\Vsat$).
+
+% ----------------------------------------------------------
+\bloque{Configuraciones con AO}
+\begin{itemize}
+  \item \fhl{Inversor:} $A_V=-\frac{R_2}{R_1}$, \ $Z_{\mathrm{in}}=R_1$.
+  \item \fhl{No inversor:} $A_V=1+\frac{R_2}{R_1}$, \ $Z_{\mathrm{in}}\to\infty$. \ \fhl{Seguidor:} $1$.
+  \item \fhl{Sumador:} $\vout=-R_f\sum_k\frac{v_k}{R_k}$.
+  \item \fhl{Diferencial:} $\vout=\frac{R_2}{R_1}(v_2-v_1)$ si $\frac{R_4}{R_3}=\frac{R_2}{R_1}$.
+  \item \fhl{Generalizados:} inv. $H=-\frac{Z_2}{Z_1}$; \ no inv. $H=1+\frac{Z_2}{Z_1}$.
+\end{itemize}
+
+Diferencial general: $\vout=\bigl(1+\frac{R_2}{R_1}\bigr)\frac{R_4}{R_3+R_4}v_2-\frac{R_2}{R_1}v_1$.
+
+% ----------------------------------------------------------
+\bloque{Integrador y filtros activos}
+\fh{Integrador} ($Z_1=R$, $Z_2=C$): $H=-\frac1{sRC}$, \ $\vout=-\frac1{RC}\int\vin\,\dd t$; $-20\dB$/déc., $0\dB$ en $\frac1{RC}$, fase $+90^\circ$.
+
+\fh{Derivador} ($Z_1=C$, $Z_2=R$): $H=-sRC$, \ $\vout=-RC\,\dot v_{\mathrm{in}}$; fase $-90^\circ$.
+
+\fh{Paso bajo (5a)} ($R$; $R_F\paralelo C$):
+\[ \resf{H=-\frac{R_F}{R}\frac{1}{1+sR_FC}},\quad f_c=\frac{1}{2\pi R_FC} \]
+$\abs{A_V}=\frac{R_F/R}{\sqrt{1+(f/f_c)^2}}$, \ $\arg=180^\circ-\atan\frac f{f_c}$; \ $0\dB$ en $f_1=\frac1{2\pi RC}$.
+$f\gg f_c$: integra; cuadrada $V_p\to$ triangular $V_{pp}=\frac{V_p}{2fRC}$.
+
+\fh{Paso alto} ($R+C$; $R_F$): $H=-\frac{R_F}{R}\frac{sRC}{1+sRC}$, \ $\wc=\frac1{RC}$.
+
+\fh{Paso banda} ($R_1+C_1$; $R_2\paralelo C_2$): $H=-\frac{R_2}{R_1}\frac{sR_1C_1}{(1+sR_1C_1)(1+sR_2C_2)}$.
+
+% ----------------------------------------------------------
+\bloque{Segundo orden (Sallen--Key)}
+\[ T(s)=\frac{T_0}{s^2+\frac{\omega_0}{Q}s+\omega_0^2} \]
+Polos $s_\pm=-\frac{\omega_0}{2Q}\pm\omega_0\sqrt{\frac1{4Q^2}-1}$ (estable si $Q>0$).
+$K=1+\frac{R_A}{R_B}=T(0)$, \ $T_0=K\omega_0^2$,
+\[ \omega_0=\frac1{\sqrt{R_1R_2C_1C_2}} \]
+\[ Q=\frac{\sqrt{R_1R_2C_1C_2}}{(R_1+R_2)C_2-\frac{R_A}{R_B}R_1C_1} \]
+Iguales: $\omega_0=\frac1{RC}$, $Q=\frac1{3-K}$, estable si $K<3$; Butterworth ($Q=\frac1{\sqrt2}$): $K=1.586$.
+\[ \abs T=\frac{K}{\sqrt{(1-u^2)^2+u^2/Q^2}},\quad u=\frac\omega{\omega_0} \]
+$\abs{T(\iu\omega_0)}=KQ$.
+\[ \wc=\omega_0\sqrt{1-\tfrac1{2Q^2}+\sqrt{\bigl(1-\tfrac1{2Q^2}\bigr)^2+1}} \]
+Pico si $Q>\frac1{\sqrt2}$: $\omega_p=\omega_0\sqrt{1-\frac1{2Q^2}}$, \ $\abs T_{\max}=\frac{KQ}{\sqrt{1-1/(4Q^2)}}$. Alta frecuencia: $-40\dB$/déc.
+
+% ----------------------------------------------------------
+\bloque{AO real}
+$A(s)=\frac{A_0}{1+s/\omega_b}$; \ $f_t=A_0f_b\approx1\,\mathrm{MHz}$ (GBW).
+\[ f_{3\mathrm{dB}}=\frac{f_t}{1+R_2/R_1},\qquad \abs{A_V}f_{3\mathrm{dB}}\approx f_t \]
+Slew rate: $2\pi fV_p\le\mathrm{SR}$ (741: $0.5\,\mathrm{V/\mu s}$).
+741: $A_0=2\cdot10^5$, $R_{\mathrm{in}}=2\,\mathrm{M\Omega}$, $R_{\mathrm{out}}=75\,\Omega$; patillas $2(-)$, $3(+)$, $6$ salida, $7(+V)$, $4(-V)$.
+
+% ----------------------------------------------------------
+\bloque{Osciladores}
+\fhg{Barkhausen:} $A\beta(\iu\omega_0)=1$ ($\abs{A\beta}=1$, $\arg=0^\circ$).
+
+\fh{Wien} ($R$--$C$ serie; $R\paralelo C$):
+$\beta=\frac{sRC}{s^2R^2C^2+3sRC+1}$, \ $\beta(\iu\omega_0)=\frac13$:
+\[ \resf{f_0=\frac1{2\pi RC},\quad R_4=2R_3\ (A=3)} \]
+EDO: $R^2C^2\ddot v+(3-A)RC\dot v+v=0$.
+
+\fh{Relajación} ($\beta=\frac{R_1}{R_1+R_2}$, umbrales $\pm\beta\Vsat$):
+\[ \resf{T=2RC\ln\frac{1+\beta}{1-\beta}} \]
+Con $R_1=R_2$: $\beta=\frac12$, \ $T=2\ln3\,RC\approx2.2\,RC$.
+
+% ----------------------------------------------------------
+\bloque{Conversor D/A y sensor}
+$\vout=-\frac{2R_f}{R}\Vref D$, \ $D=\sum_{j=1}^N\frac{b_j}{2^j}$;\\ $R_f=\frac R2\Rightarrow\vout=-\Vref D$.
+LSB $=\Vref/2^N$ ($\SI{312.5}{mV}$ con $N=4$, $\SI{5}{V}$); error $\pm\frac{\mathrm{LSB}}2$; fondo $\frac{2^N-1}{2^N}\Vref$.
+
+LM61: $V_o=10\,\frac{\mathrm{mV}}{^\circ\mathrm C}\,T+600\,\mathrm{mV}$.
+
+\end{multicols}
+\end{document}
