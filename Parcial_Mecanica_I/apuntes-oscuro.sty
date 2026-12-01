@@ -1,0 +1,201 @@
+% ==========================================================
+%  apuntes-oscuro.sty — estilo oscuro de los apuntes formalizados
+%  Motor: LuaLaTeX · Fuente: Latin Modern
+%  Opciones: apuntes (por defecto) | resumen | formulario
+% ==========================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apuntes-oscuro}[2026/12/01 Estilo oscuro de apuntes]
+
+\newif\ifao@resumen \ao@resumenfalse
+\newif\ifao@formulario \ao@formulariofalse
+\DeclareOption{apuntes}{}
+\DeclareOption{resumen}{\ao@resumentrue}
+\DeclareOption{formulario}{\ao@formulariotrue}
+\ProcessOptions\relax
+
+% ---------- Paquetes base ----------
+\RequirePackage{fontspec}
+\RequirePackage[spanish,es-nodecimaldot,es-lcroman,es-noshorthands]{babel}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{bm}
+\RequirePackage[final]{microtype}
+\RequirePackage{graphicx}
+\RequirePackage{enumitem}
+\RequirePackage{booktabs,array,tabularx,colortbl}
+\AtBeginDocument{\arrayrulecolor{rulec}}
+\RequirePackage{multicol}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+\RequirePackage{caption}
+\RequirePackage{xcolor}
+\RequirePackage[a4paper,left=2.6cm,right=2.6cm,top=2.7cm,bottom=2.7cm,headsep=14pt]{geometry}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,3d,decorations.markings}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------- Paleta ----------
+\definecolor{bg}{HTML}{000000}
+\definecolor{fg}{HTML}{ECECEC}
+\definecolor{boxbg}{HTML}{0E1014}
+\definecolor{acc}{HTML}{5AA9E6}
+\definecolor{lav}{HTML}{8FA3D6}
+\definecolor{gold}{HTML}{D6B25E}
+\definecolor{muted}{HTML}{9CA0A8}
+\definecolor{rulec}{HTML}{2E3036}
+\definecolor{sky}{HTML}{B7CCE8}
+\definecolor{c0}{HTML}{5AA9E6}
+\definecolor{c1}{HTML}{4FC1C1}
+\definecolor{c2}{HTML}{7CC47F}
+\definecolor{c3}{HTML}{D6B25E}
+\definecolor{c4}{HTML}{E08A4C}
+\definecolor{c5}{HTML}{D9605A}
+
+\pagecolor{bg}
+\color{fg}
+\AtBeginDocument{\pagecolor{bg}\color{fg}}
+
+% ---------- Enlaces ----------
+\RequirePackage[colorlinks=true,linkcolor=acc,citecolor=acc,urlcolor=acc,
+  pdfborder={0 0 0}]{hyperref}
+
+% ---------- Página ----------
+\linespread{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{label=\textbf{\textcolor{acc}{\arabic*.}},leftmargin=1.9em}
+\setlist[itemize]{label=\textcolor{acc}{\scriptsize$\blacksquare$},leftmargin=1.5em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{rulec}\hrule width\headwidth height\headrulewidth}}
+\setlength{\headheight}{14pt}
+\newcommand{\cabeceraizq}{}
+\newcommand{\cabeceradcha}{}
+\fancyhead[LE]{\small\color{muted}\thepage}
+\fancyhead[RE]{\small\scshape\color{muted}\cabeceraizq}
+\fancyhead[LO]{\small\scshape\color{muted}\cabeceradcha}
+\fancyhead[RO]{\small\color{muted}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\small\color{muted}\thepage}}
+
+% ---------- Secciones ----------
+\titleformat{\section}[block]{\Large\bfseries\color{fg}}%
+  {\textcolor{acc}{\thesection}}{0.8em}{}[\vspace{2pt}{\color{rulec}\titlerule[0.6pt]}]
+\titleformat{\subsection}[block]{\large\bfseries\color{fg}}%
+  {\textcolor{acc}{\thesubsection}}{0.8em}{}
+\titleformat{\subsubsection}[runin]{\bfseries\color{fg}}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{4.2ex plus 1ex minus .5ex}{2.2ex}
+\titlespacing*{\subsection}{0pt}{3ex plus .8ex minus .4ex}{1.4ex}
+\titlespacing*{\subsubsection}{0pt}{1.6ex plus .5ex}{0.8em}
+
+% ---------- Índice ----------
+\RequirePackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\color{fg}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-6pt}{\color{rulec}\rule{\linewidth}{0.6pt}}}
+\renewcommand{\cftsecfont}{\bfseries\color{fg}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{acc}}
+\renewcommand{\cftsubsecfont}{\color{fg}}
+\renewcommand{\cftsubsecpagefont}{\color{acc}}
+\renewcommand{\cftsecleader}{\color{rulec}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{rulec}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{7pt}
+\setcounter{tocdepth}{2}
+
+% ---------- Figuras ----------
+\captionsetup{font={small,color=fg},labelfont={sc,color=acc},labelsep=period,
+  margin=1.2em}
+\pgfplotsset{
+  oscuro/.style={
+    axis lines=middle, axis line style={muted,line width=0.5pt,-{Stealth[length=4pt]}},
+    tick style={muted,line width=0.4pt}, tick label style={font=\scriptsize,color=muted},
+    label style={font=\small,color=fg}, every axis label/.append style={color=fg},
+    grid=none, clip=false, enlargelimits=false,
+  },
+}
+
+% ---------- Entornos ----------
+\RequirePackage[most]{tcolorbox}
+\numberwithin{equation}{section}
+\newcounter{ent}[section]
+\renewcommand{\theent}{\thesection.\arabic{ent}}
+
+\tcbset{
+  aobase/.style={enhanced,breakable,sharp corners,
+    colback=boxbg,colupper=fg,boxrule=0.5pt,
+    left=10pt,right=10pt,top=9pt,bottom=7pt,
+    before skip=14pt plus 2pt,after skip=12pt plus 2pt,
+    attach boxed title to top left={yshift*=-\tcboxedtitleheight/2,xshift=10pt},
+    boxed title style={colback=boxbg,sharp corners,boxrule=0.5pt,left=5pt,right=5pt,top=1.5pt,bottom=1.5pt},
+    fonttitle=\normalfont},
+}
+\newcommand{\ao@titulo}[3]{{\scshape #1~\theent}\if\relax\detokenize{#3}\relax\else\ \textit{(#3)}\fi}
+
+\newenvironment{definicion}[1][]{%
+  \refstepcounter{ent}%
+  \begin{tcolorbox}[aobase,colframe=acc,coltitle=acc,
+    boxed title style={colframe=acc},title={\ao@titulo{Definición}{}{#1}}]}%
+  {\end{tcolorbox}}
+\newcommand{\ao@caja}[3]{% nombre, color, nota
+  \begin{tcolorbox}[aobase,colframe=#2,coltitle=#2,fontupper=\itshape,
+    boxed title style={colframe=#2},title={\ao@titulo{#1}{}{#3}}]}
+\newenvironment{proposicion}[1][]{\refstepcounter{ent}\ao@caja{Proposición}{lav}{#1}}{\end{tcolorbox}}
+\newenvironment{lema}[1][]{\refstepcounter{ent}\ao@caja{Lema}{lav}{#1}}{\end{tcolorbox}}
+\newenvironment{corolario}[1][]{\refstepcounter{ent}\ao@caja{Corolario}{lav}{#1}}{\end{tcolorbox}}
+\newenvironment{teorema}[1][]{\refstepcounter{ent}\ao@caja{Teorema}{gold}{#1}}{\end{tcolorbox}}
+
+% Enunciado de examen: caja dorada, cuerpo recto
+\newenvironment{enunciado}[1][]{%
+  \begin{tcolorbox}[aobase,colframe=gold,coltitle=gold,left=12pt,right=12pt,
+    boxed title style={colframe=gold},title={{\scshape Enunciado}\if\relax\detokenize{#1}\relax\else\ \textit{(#1)}\fi}]}%
+  {\end{tcolorbox}}
+
+\newenvironment{demostracion}[1][]{\par\smallskip\noindent
+  \textbf{\textit{Demostración\if\relax\detokenize{#1}\relax\else\ #1\fi.}}\ }%
+  {\hfill\textcolor{muted}{$\square$}\par\medskip}
+\newenvironment{observacion}[1][]{\par\smallskip\refstepcounter{ent}\noindent
+  \textcolor{lav}{\textbf{\textit{Observación~\theent}}}%
+  \if\relax\detokenize{#1}\relax\else\ \textcolor{muted}{(#1)}\fi.\ }{\par\smallskip}
+\newenvironment{ejemplo}[1][]{\par\smallskip\refstepcounter{ent}\noindent
+  \textcolor{acc}{\textbf{\textit{Ejemplo~\theent}}}%
+  \if\relax\detokenize{#1}\relax\else\ \textcolor{muted}{(#1)}\fi.\ }{\par\smallskip}
+\newenvironment{metodo}[1]{%
+  \begin{tcolorbox}[enhanced,breakable,blanker,borderline west={1.2pt}{0pt}{acc},
+    left=12pt,top=3pt,bottom=3pt,before skip=10pt,after skip=10pt,colupper=fg,
+    before upper={\noindent{\scshape\color{acc}#1}\par\smallskip}]}%
+  {\end{tcolorbox}}
+
+% Resultado destacado
+\newcommand{\res}[1]{\tcbhighmath[reset,enhanced,sharp corners,colback=boxbg,colframe=acc,
+  boxrule=0.5pt,left=4pt,right=4pt,top=3pt,bottom=3pt,colupper=fg]{#1}}
+
+% Cabecera de resumen/formulario
+\newcommand{\titular}[3]{%
+  {\centering{\scshape\color{acc}\small #2}\par\vspace{4pt}
+   {\LARGE\bfseries #1}\par\vspace{4pt}
+   {\itshape\color{muted} #3}\par\vspace{6pt}
+   {\color{rulec}\rule{\linewidth}{0.6pt}}\par}\vspace{8pt}}
+\newcommand{\fh}[1]{\textbf{\textcolor{acc}{#1}}\ }
+\newcommand{\fhl}[1]{\textbf{\textcolor{lav}{#1}}\ }
+\newcommand{\fhg}[1]{\textbf{\textcolor{gold}{#1}}\ }
+
+% ---------- Notación ----------
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\dv}[2]{\frac{\dd #1}{\dd #2}}
+\newcommand{\dvn}[3]{\frac{\dd^{#3} #1}{\dd #2^{#3}}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\defeq}{\mathrel{\vcenter{\baselineskip0.5ex\lineskiplimit0pt\hbox{\scriptsize.}\hbox{\scriptsize.}}}=}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\iu}{\mathrm{i}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\endinput
