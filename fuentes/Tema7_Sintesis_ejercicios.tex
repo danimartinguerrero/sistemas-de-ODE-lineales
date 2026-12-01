@@ -1,0 +1,507 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Tema 7\ \ ·\ \ Síntesis para ejercicios}
+\hypersetup{pdftitle={Tema 7. Transformada de Laplace: síntesis para ejercicios},pdfauthor={Daniel Martín Guerrero}}
+
+% ---------- notación (la del tema 7) ----------
+\newcommand\Lap[1]{\mathcal L\big[#1\big]}
+\newcommand\Lapi[1]{\mathcal L^{-1}\big[#1\big]}
+\newcommand\fb{\bar f}
+\newcommand\gb{\bar g}
+\newcommand\yb{\bar y}
+\newcommand\Qb{\bar Q}
+\newcommand\Ub{\bar U}
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\fila{\rule[-2.4ex]{0pt}{6.4ex}}
+\newcommand\filac{\rule[-1.6ex]{0pt}{4.6ex}}
+\newcommand\mat[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand\smat[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand\leyenda[2]{\textcolor{#1}{\rule[2.2pt]{11pt}{1.1pt}}\ #2}
+\newcommand\leyendad[2]{\textcolor{#1}{\rule[2.2pt]{3.5pt}{1.1pt}\,\rule[2.2pt]{3.5pt}{1.1pt}}\ #2}
+\providecommand\senh{\operatorname{senh}}
+\newcommand\fisica[1]{\par\smallskip\noindent{\color{gold}\footnotesize\textsc{Sentido físico.}}\ {\small#1}\par}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.25cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Tema 7\ \ ·\ \ Síntesis para ejercicios}}}\par
+\vspace{1.25cm}
+{\fontsize{27}{33}\selectfont\bfseries Transformada de Laplace\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries recetas, ejemplos y seminario resueltos\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape La idea y el sentido físico\quad·\quad Kit mínimo de tablas\quad·\quad Método general\par
+Siete tipos de ejercicio\quad·\quad Comprobaciones\quad·\quad Formulario\par}
+\vspace{0.45cm}
+\includegraphics[width=0.86\textwidth]{figuras/portada_t7.png}\par
+\vspace{0.35cm}
+{\small$\displaystyle p(D)\,y=f\ \xrightarrow{\ \mathcal L\ }\ p(s)\,\yb=\fb+\text{(datos iniciales)}\ \Longrightarrow\
+\yb=\frac{\fb}{p(s)}+\dots,\qquad y=G*f+\dots,\quad G=\Lapi{\tfrac{1}{p(s)}}$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Síntesis práctica y seminario}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section{La idea y el sentido físico}\label{sec:idea}
+% =====================================================================
+
+\begin{motivacion}{Para qué sirve esta síntesis}
+Reúne lo imprescindible del tema~7 para \emph{resolver ejercicios}: la idea, el kit mínimo de tablas, un método único y
+siete tipos de ejercicio, cada uno con su receta y con los ejemplos de clase y los problemas del seminario resueltos de
+forma esquemática. Las demostraciones y los desarrollos completos están en los apuntes del tema, que citamos como (T7, \dots).
+\end{motivacion}
+
+\begin{definicion}[Transformada de Laplace]
+Para $f$ definida en $t\ge0$, continua a trozos y de orden exponencial ($\abs{f}\le M\e^{\alpha t}$),
+\begin{equation}\label{eq:laplace}
+\res{\fb(s)=\Lap{f(t)}=\int_0^\infty\e^{-st}f(t)\,\dd t},\qquad s>\alpha .
+\end{equation}
+\end{definicion}
+
+\paragraph{La idea en una línea.} Como $\frac{\dd}{\dd t}\e^{st}=s\,\e^{st}$, medir $f$ con el núcleo $\e^{-st}$ convierte \emph{derivar en
+multiplicar por $s$}:
+\begin{equation}\label{eq:derivada}
+\res{\Lap{\dot y}=s\yb-y(0),\qquad\Lap{\ddot y}=s^2\yb-s\,y(0)-\dot y(0)}
+\end{equation}
+Una EDO lineal con coeficientes constantes y datos iniciales se convierte en una ecuación \emph{algebraica} para $\yb(s)$, y
+los datos iniciales entran solos (no hay que ajustar constantes al final).
+
+\paragraph{Sentido físico.} Para un sistema lineal $p(D)\,y=f(t)$ (oscilador, circuito) en reposo inicial,
+\begin{equation}\label{eq:transferencia}
+\yb(s)=\frac{1}{p(s)}\,\fb(s)\qquad\Longleftrightarrow\qquad y(t)=(G*f)(t)=\int_0^tG(t-u)\,f(u)\,\dd u .
+\end{equation}
+$1/p(s)$ es la \emph{función de transferencia} y $G\defeq\Lapi{1/p(s)}$ la \emph{respuesta a un impulso} (la función de Green causal del tema~4): la salida es la superposición de las
+respuestas a los «golpes» $f(u)\,\dd u$ que la fuente da en cada instante anterior. Las \emph{raíces de $p(s)$} ---los polos
+de $\yb$--- son las frecuencias propias del sistema y deciden el comportamiento (figura~\ref{fig:polos}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.25cm]
+\fill[c2,opacity=0.08] (-4.3,-2.5) rectangle (0,2.6);
+\fill[c5,opacity=0.08] (0,-2.5) rectangle (3.6,2.6);
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (-4.4,0) -- (3.8,0) node[right,font=\small,fg]{$\Re s$};
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (0,-2.6) -- (0,2.8) node[above,font=\small,fg]{$\Im s$};
+\node[font=\scriptsize,c2,anchor=south west] at (-4.25,-2.45) {estable: $\Re s<0$};
+\node[font=\scriptsize,c5,anchor=south east] at (3.55,-2.45) {inestable: $\Re s>0$};
+% polo real negativo
+\node[c0,font=\large] at (-3.0,0) {$\times$};
+\node[font=\scriptsize,c0,anchor=north] at (-3.0,-0.18) {$\e^{at}$, $a<0$};
+\begin{scope}[shift={(-3.6,0.35)},x=0.3cm,y=0.75cm]
+\draw[c0,line width=0.8pt,domain=0:4.2,samples=40] plot (\x,{exp(-0.8*\x)});
+\end{scope}
+% par complejo con Re<0
+\node[c3,font=\large] at (-1.4,1.4) {$\times$}; \node[c3,font=\large] at (-1.4,-1.4) {$\times$};
+\node[font=\scriptsize,c3,anchor=north] at (-1.4,1.18) {$\alpha\pm\iu\beta$};
+\begin{scope}[shift={(-2.25,2.05)},x=0.32cm,y=0.32cm]
+\draw[c3,line width=0.8pt,domain=0:5.4,samples=90] plot (\x,{exp(-0.35*\x)*cos(deg(2.4*\x))});
+\end{scope}
+\node[font=\scriptsize,c3,anchor=east] at (-2.35,2.05) {$\e^{\alpha t}\cos\beta t$};
+% eje imaginario
+\node[gold,font=\large] at (0,1.4) {$\times$}; \node[gold,font=\large] at (0,-1.4) {$\times$};
+\node[font=\scriptsize,gold,anchor=west] at (0.15,1.4) {$\pm\iu\omega$: $\cos\omega t$};
+\begin{scope}[shift={(0.45,1.75)},x=0.3cm,y=0.22cm]
+\draw[gold,line width=0.8pt,domain=0:5.4,samples=90] plot (\x,{cos(deg(2.4*\x))});
+\end{scope}
+\node[font=\scriptsize,gold,anchor=west,align=left] at (0.15,-1.4) {doble: $t\sen\omega t$ (resonancia)};
+% polo real positivo
+\node[c5,font=\large] at (2.3,0) {$\times$};
+\node[font=\scriptsize,c5,anchor=north] at (2.3,-0.18) {$\e^{at}$, $a>0$};
+\begin{scope}[shift={(2.35,0.3)},x=0.26cm,y=0.15cm]
+\draw[c5,line width=0.8pt,domain=0:3.8,samples=40] plot (\x,{exp(0.5*\x)-1});
+\end{scope}
+\end{tikzpicture}
+\caption{Mapa de polos de $\yb(s)$ en el plano complejo y comportamiento de la respuesta en el tiempo: un polo real $a$ da
+$\e^{at}$; un par complejo $\alpha\pm\iu\beta$ da oscilaciones $\e^{\alpha t}\cos\beta t$; en el eje imaginario, oscilación permanente, y si
+el polo es doble, resonancia. La parte real del polo más a la derecha marca si la respuesta decae o crece.}
+\label{fig:polos}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Diccionario $t\leftrightarrow s$ y su lectura física.}\label{tab:diccionario}
+\renewcommand\arraystretch{1.0}
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textcolor{acc}{Dominio $t$} & \textcolor{acc}{Dominio $s$} & \textcolor{acc}{Lectura}\\
+\midrule
+derivar, $\dot y$ & multiplicar, $s\yb-y(0)$ & la EDO se vuelve algebraica\filac\\
+integrar, $\int_0^t$ & dividir, $\fb/s$ & acumular\filac\\
+modo propio $\e^{at}$ & polo $\dfrac1{s-a}$ & frecuencia propia\filac\\
+amortiguar, $\e^{at}f$ & desplazar, $\fb(s-a)$ & desplazamiento en frecuencia\filac\\
+retrasar, $H(t-a)f(t-a)$ & multiplicar por $\e^{-as}$ & la señal llega tarde\filac\\
+impulso, $\delta(t-a)$ & $\e^{-as}$ & golpe instantáneo\filac\\
+convolución, $f*g$ & producto, $\fb\,\gb$ & superposición de respuestas\filac\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{El kit mínimo}\label{sec:kit}
+% =====================================================================
+
+\begin{table}[!htbp]
+\centering
+\caption{Transformadas básicas. Basta memorizar 1, 2, 3, 5 y 6: el resto sale de las propiedades.}\label{tab:basicas}
+\renewcommand\arraystretch{1.0}
+\begin{tabular}{@{}r l l l@{}}
+\toprule
+& \textcolor{acc}{$f(t)$} & \textcolor{acc}{$\fb(s)$} & \textcolor{acc}{cómo sale}\\
+\midrule
+1 & $1$ & $\dfrac1s$ & integral directa\fila\\
+2 & $\e^{at}$ & $\dfrac1{s-a}$ & integral directa\fila\\
+3 & $t^n$ & $\dfrac{n!}{s^{n+1}}$ & dualidad sobre la fila 1\fila\\
+5 & $\cos at$ & $\dfrac{s}{s^2+a^2}$ & $\Re\Lap{\e^{\iu at}}$\fila\\
+6 & $\sen at$ & $\dfrac{a}{s^2+a^2}$ & $\Im\Lap{\e^{\iu at}}$\fila\\
+7, 8 & $\cosh at$, $\senh at$ & $\dfrac{s}{s^2-a^2}$, $\dfrac{a}{s^2-a^2}$ & $a\to\iu a$ en 5 y 6\fila\\
+9, 10 & $\e^{at}\cos bt$, $\e^{at}\sen bt$ & $\dfrac{s-a}{(s-a)^2+b^2}$, $\dfrac{b}{(s-a)^2+b^2}$ & desplazamiento sobre 5 y 6\fila\\
+11 & $t^n\e^{at}$ & $\dfrac{n!}{(s-a)^{n+1}}$ & desplazamiento sobre 3\fila\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Propiedades operativas y cuándo usarlas.}\label{tab:propiedades}
+\renewcommand\arraystretch{1.0}
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textcolor{acc}{$f(t)$} & \textcolor{acc}{$\fb(s)$} & \textcolor{acc}{úsala cuando\dots}\\
+\midrule
+$f^{(n)}(t)$ & $s^n\fb-s^{n-1}f(0)-\dots-f^{(n-1)}(0)$ & transformas una EDO\fila\\
+$\e^{at}f(t)$ & $\fb(s-a)$ & ves $(s-a)$ en lugar de $s$\fila\\
+$t^nf(t)$ & $(-1)^n\fb^{(n)}(s)$ & hay potencias de $t$, o $(s^2+a^2)^2$\fila\\
+$H(t-a)\,f(t-a)$ & $\e^{-as}\fb(s)$ & fuente a trozos, o $\e^{-as}$ en $\yb$\fila\\
+$\delta(t-a)$ & $\e^{-as}$ & golpe instantáneo\fila\\
+$(f*g)(t)$ & $\fb(s)\,\gb(s)$ & producto que no se separa, o ec.\ integral\fila\\
+$\displaystyle\int_0^tf$ & $\fb(s)/s$ & factor $1/s$ suelto\fila\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{recordatorio}[fracciones simples para invertir]
+Si $\yb=P/Q$ con $\deg P<\deg Q$:
+\begin{itemize}
+\item factor $(s-a)$: $\dfrac{A}{s-a}\to A\,\e^{at}$, con $A=\big[(s-a)\yb\big]_{s=a}$ (\emph{regla de tapar});
+\item factor $(s-a)^k$: $\sum_j\dfrac{A_j}{(s-a)^j}\to\e^{at}\sum_jA_j\dfrac{t^{j-1}}{(j-1)!}$;
+\item factor irreducible $(s-\alpha)^2+\beta^2$ (\emph{completar el cuadrado}):
+\begin{equation*}
+\frac{B(s-\alpha)+C}{(s-\alpha)^2+\beta^2}\ \to\ \e^{\alpha t}\Big(B\cos\beta t+\frac C\beta\sen\beta t\Big).
+\end{equation*}
+\end{itemize}
+\end{recordatorio}
+
+% =====================================================================
+\section{El método general}\label{sec:metodo}
+% =====================================================================
+
+\begin{algoritmo}[problema de valores iniciales con Laplace]\label{alg:pvi}
+\begin{pasosalg}
+\item \emph{Escribir la fuente} con $H$ (si es a trozos) o con $\delta$ (si es un impulso): $f=f_1$ en $[0,a)$ y $f_2$ después
+$\Rightarrow f=f_1+(f_2-f_1)\,H(t-a)$.
+\item \emph{Transformar} con~\eqref{eq:derivada}: los datos $y(0)$, $\dot y(0)$ entran aquí.
+\item \emph{Despejar} $\yb(s)=\dfrac{\text{fuente}+\text{datos}}{p(s)}$.
+\item \emph{Separar} los términos con $\e^{-as}$ y descomponer el resto en fracciones simples.
+\item \emph{Invertir} término a término (tablas~\ref{tab:basicas} y~\ref{tab:propiedades}); cada $\e^{-as}$ retrasa \emph{toda} la función:
+$H(t-a)\,g(t-a)$.
+\item \emph{Comprobar} $y(0)$, $\dot y(0)$ (sección~\ref{sec:comprobar}).
+\end{pasosalg}
+\end{algoritmo}
+
+\begin{table}[!htbp]
+\centering
+\caption{Qué hacer según lo que aparece al invertir.}\label{tab:decision}
+\renewcommand\arraystretch{1.0}
+\small
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textcolor{acc}{Si en $\yb(s)$ ves\dots} & \textcolor{acc}{haz\dots}\\
+\midrule
+raíces reales distintas en el denominador & fracciones simples + regla de tapar\filac\\
+$s^2+bs+c$ sin raíces reales & completar el cuadrado $\to$ filas 9 y 10\filac\\
+$(s-a)^k$ & fila 11, o desplazamiento sobre $t^{k-1}$\filac\\
+$\e^{-as}\,F(s)$ & invertir $F\to g$ y retrasar: $H(t-a)\,g(t-a)$\filac\\
+$(s^2+a^2)^2$ en el denominador & dualidad ($\Lap{t\sen at}=\frac{2as}{(s^2+a^2)^2}$) o convolución\filac\\
+producto de dos transformadas conocidas & convolución $f*g$\filac\\
+una incógnita dentro de $\int_0^tk(t-u)f(u)\,\dd u$ & transformar, despejar $\fb$, invertir\filac\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Tipos de ejercicio}\label{sec:tipos}
+% =====================================================================
+
+En cada tipo: la receta, los ejercicios resueltos (ejemplos de clase y seminario) y su sentido físico. Las resoluciones
+completas están en (T7, sección~10).
+
+\subsection{Tipo A: transformadas directas}
+
+\begin{consejo}{Receta}
+Reducir a filas de la tabla con linealidad, constantes multiplicativas, fórmulas trigonométricas y desplazamiento. Sólo
+integrar~\eqref{eq:laplace} si nada de eso funciona.
+\end{consejo}
+
+\begin{enunciado}[seminario, problema 1]
+Calcular $\Lap{\e^{-t-1/2}}$ y $\Lap{\cos(at+b)}$.
+\end{enunciado}
+\begin{pasos}
+\item $\e^{-t-1/2}=\e^{-1/2}\cdot\e^{-t}$: constante por la fila 2,\quad $\res{\Lap{\e^{-t-1/2}}=\dfrac{\e^{-1/2}}{s+1}}$
+\item $\cos(at+b)=\cos b\cos at-\sen b\sen at$; filas 5 y 6:\quad $\res{\Lap{\cos(at+b)}=\dfrac{s\cos b-a\sen b}{s^2+a^2}}$
+\end{pasos}
+\fisica{un desfase $b$ en la señal sólo cambia el numerador; el denominador $s^2+a^2$ (la frecuencia) no se toca.}
+
+\subsection{Tipo B: transformadas inversas}
+
+\begin{consejo}{Receta}
+Fracciones simples y completar cuadrados (tabla~\ref{tab:decision}). Si hay $\e^{-as}$, separarlo antes. Si hay un producto
+incómodo o $(s^2+a^2)^2$, convolución o dualidad.
+\end{consejo}
+
+\begin{enunciado}[seminario, problema 1]
+Invertir $\dfrac{s-2}{s^2-2}$ y $\dfrac{3}{s^2+4s+9}$.
+\end{enunciado}
+\begin{pasos}
+\item Con $a=\sqrt2$: $\dfrac{s-2}{s^2-2}=\dfrac{s}{s^2-a^2}-\sqrt2\,\dfrac{a}{s^2-a^2}$; filas 7 y 8:\quad $\res{\cosh\sqrt2\,t-\sqrt2\,\senh\sqrt2\,t}$
+\item Completar el cuadrado: $s^2+4s+9=(s+2)^2+5$; fila 10 con $a=-2$, $b=\sqrt5$:\quad $\res{\dfrac{3}{\sqrt5}\,\e^{-2t}\sen\sqrt5\,t}$
+\end{pasos}
+
+\begin{enunciado}[clase y seminario, problema 2]
+Invertir $\dfrac{s}{(s^2+1)^2}$ y $\dfrac{1-\e^{-\pi s/2}}{1+s^2}$.
+\end{enunciado}
+\begin{pasos}
+\item \emph{Convolución:} $\dfrac{s}{(s^2+1)^2}=\dfrac{s}{s^2+1}\cdot\dfrac{1}{s^2+1}\to\cos*\sen$, y
+\begin{equation*}
+\Lapi{\frac{s}{(s^2+1)^2}}=\int_0^t\sen(t-u)\cos u\,\dd u=\res{\frac{t\sen t}{2}}
+\end{equation*}
+\emph{Atajo por dualidad:} $\Lap{t\sen t}=-\frac{\dd}{\dd s}\frac{1}{s^2+1}=\frac{2s}{(s^2+1)^2}$, y basta dividir entre $2$.
+\item \emph{Separar $\e^{-as}$:} $\Lapi{\frac{1}{1+s^2}}=\sen t$, y el término con $\e^{-\pi s/2}$ es ese mismo seno retrasado,
+$H(t-\frac\pi2)\sen(t-\frac\pi2)=-H(t-\frac\pi2)\cos t$. Restando,
+\begin{equation*}
+\Lapi{\frac{1-\e^{-\pi s/2}}{1+s^2}}=\res{\sen t+H\big(t-\tfrac\pi2\big)\cos t}
+\end{equation*}
+\end{pasos}
+\fisica{$t\sen t$ es la firma de la \emph{resonancia}: polo doble en $\pm\iu$, amplitud que crece linealmente. En el segundo, en
+$t=\pi/2$ se enciende una segunda señal ($\cos t$) y la amplitud pasa de $1$ a $\sqrt2$, sin salto porque $\cos\frac\pi2=0$.}
+
+\subsection{Tipo C: problemas de valor inicial homogéneos}
+
+\begin{enunciado}[clase y seminario, problema 3]
+Resolver $\ddot y-4y=0$ y $\ddot y+4y=0$ con $y(0)=1$, $\dot y(0)=2$.
+\end{enunciado}
+\begin{pasos}
+\item $\ddot y-4y=0$: $s^2\yb-s-2-4\yb=0\Rightarrow\yb=\dfrac{s+2}{(s+2)(s-2)}=\dfrac{1}{s-2}$:\quad $\res{y=\e^{2t}}$
+\item $\ddot y+4y=0$: $\yb=\dfrac{s+2}{s^2+4}=\dfrac{s}{s^2+4}+\dfrac{2}{s^2+4}$:\quad $\res{y=\cos2t+\sen2t}$
+\end{pasos}
+\fisica{en el primero los datos iniciales cancelan justo el modo $\e^{-2t}$ (el polo $s=-2$ desaparece) y sólo sobrevive el que
+crece; en el segundo, los polos $\pm2\iu$ dan un oscilador libre de frecuencia $2$.}
+
+\subsection{Tipo D: fuentes discontinuas, impulsos y forzamientos}
+
+\begin{consejo}{Receta}
+Escribir la fuente con $H$ o $\delta$ \emph{antes} de transformar; tras invertir, dar la solución por tramos y comprobar que
+$y$ es continua (y $\dot y$ también, salvo con $\delta$).
+\end{consejo}
+
+\begin{enunciado}[clase y seminario, problema 4a: pulso rectangular]
+$\ddot y+y=f(t)$, $y(0)=\dot y(0)=0$, con $f=1$ en $0\le t<1$ y $f=0$ si $t\ge1$.
+\end{enunciado}
+\begin{pasos}
+\item $f=H(t)-H(t-1)\ \Rightarrow\ (s^2+1)\,\yb=\dfrac{1-\e^{-s}}{s}$, luego $\yb=\dfrac{1-\e^{-s}}{s(s^2+1)}$.
+\item $\dfrac{1}{s(s^2+1)}=\dfrac1s-\dfrac{s}{s^2+1}\to1-\cos t$ (o por convolución, $1*\sen t$).
+\item Retrasando el término con $\e^{-s}$:
+\begin{equation*}
+\res{y=1-\cos t-H(t-1)\big[1-\cos(t-1)\big]}=\begin{cases}1-\cos t,&0\le t<1,\\ \cos(t-1)-\cos t,&t\ge1.\end{cases}
+\end{equation*}
+\end{pasos}
+\fisica{mientras empuja la fuerza, el oscilador se desplaza ($1-\cos t$); después oscila libremente con amplitud constante
+$2\abs{\sen\frac12}\approx0{,}96$. La posición y la velocidad son continuas aunque la fuerza salte. (Con $m$ y $\omega$, el
+prefactor es $f_0/(m\omega^2)$.)}
+
+\begin{enunciado}[clase y seminario, problema 4b: impulso]
+$\ddot y+2\dot y+y=\delta(t-1)$, $y(0)=2$, $\dot y(0)=3$.
+\end{enunciado}
+\begin{pasos}
+\item $(s^2\yb-2s-3)+2(s\yb-2)+\yb=\e^{-s}$, y usando $2s+7=2(s+1)+5$,
+\begin{equation*}
+\yb=\frac{2s+7+\e^{-s}}{(s+1)^2}=\frac{2}{s+1}+\frac{5}{(s+1)^2}+\frac{\e^{-s}}{(s+1)^2}.
+\end{equation*}
+\item Filas 2 y 11 y retraso:\quad $\res{y=2\e^{-t}+5t\e^{-t}+(t-1)\,\e^{-(t-1)}H(t-1)}$
+\end{pasos}
+\fisica{el golpe $\delta$ en $t=1$ no mueve la posición pero hace \emph{saltar la velocidad} en una unidad; desde ahí se suma la
+respuesta al impulso $G(t-1)=(t-1)\e^{-(t-1)}$ del oscilador crítico (polo doble $s=-1$).}
+
+\begin{enunciado}[seminario, problema 4c]
+$\ddot y-y=t\,\e^{2t}$, $y(0)=0$, $\dot y(0)=1$.
+\end{enunciado}
+\begin{pasos}
+\item $(s^2-1)\,\yb-1=\dfrac{1}{(s-2)^2}\ \Rightarrow\ \yb=\dfrac{1}{(s-2)^2(s^2-1)}+\dfrac{1}{s^2-1}$.
+\item Primer término por convolución ($\senh t*t\e^{2t}$) o por fracciones simples:
+\begin{equation*}
+\frac{1}{(s-2)^2(s-1)(s+1)}=\frac{1/2}{s-1}-\frac{1/18}{s+1}-\frac{4/9}{s-2}+\frac{1/3}{(s-2)^2}.
+\end{equation*}
+\item Sumando $\senh t=\frac12\e^t-\frac12\e^{-t}$:\quad $\res{y=\e^{t}-\frac59\,\e^{-t}+\Big(\frac t3-\frac49\Big)\e^{2t}}$
+\end{pasos}
+\fisica{la fuente $t\e^{2t}$ no coincide con ningún modo propio ($\pm1$), así que la respuesta forzada tiene la misma forma que
+la fuente, $(\frac t3-\frac49)\e^{2t}$; el resto son los modos libres que ajustan los datos.}
+
+\begin{nota}{Erratas de los apuntes digitales en este tipo}
+En el pulso, el prefactor correcto es $f_0/(m\omega^2)$ (no $f_0/(m\omega^4)$); en el problema 4c, $\e^t-\frac59\e^{-t}$ (no $\frac59\e^t-\e^{-t}$,
+que no cumple $y(0)=0$).
+\end{nota}
+
+\subsection{Tipo E: circuitos eléctricos}
+
+\begin{consejo}{Receta}
+$L\ddot Q+R\dot Q+Q/C=U(t)$, con $I=\dot Q$. Dividir por $L$, transformar y despejar
+$\Qb=\dfrac{\Ub+LQ(0)\,s+LI(0)+RQ(0)}{Ls^2+Rs+1/C}$: el denominador es el polinomio característico del circuito.
+\end{consejo}
+
+\begin{enunciado}[seminario, problema 5]
+$L=10^3$\,H, $R=6000\,\Omega$, $C=\frac19\cdot10^{-3}$\,F descargado, $U=250\cos t$\,V, $I(0)=0$. Hallar $Q(t)$ e $I(t)$.
+\end{enunciado}
+\begin{pasos}
+\item $\ddot Q+6\dot Q+9Q=\frac14\cos t\ \Rightarrow\ \Qb=\dfrac{s}{4(s^2+1)(s+3)^2}=\dfrac1{200}\Big[\dfrac{4s+3}{s^2+1}-\dfrac{4}{s+3}-\dfrac{15}{(s+3)^2}\Big]$.
+\item Invirtiendo, y derivando para la corriente:
+\begin{equation*}
+\begin{gathered}
+\res{Q=\tfrac1{200}\big(4\cos t+3\sen t-4\e^{-3t}-15t\,\e^{-3t}\big)}\\
+I=\dot Q=\tfrac1{200}\big(3\cos t-4\sen t-3\e^{-3t}+45t\,\e^{-3t}\big).
+\end{gathered}
+\end{equation*}
+\end{pasos}
+\fisica{dos tipos de polos, dos tipos de respuesta: los de la fuente ($\pm\iu$) dan el \emph{régimen estacionario}
+$\frac1{40}\cos(t-\varphi)$, $\tan\varphi=\frac34$; los del circuito (doble en $-3$, amortiguamiento crítico) dan el \emph{transitorio},
+que se extingue en $\sim1$\,s.}
+
+\subsection{Tipo F: ecuaciones integrales de convolución}
+
+\begin{consejo}{Receta}
+Reconocer $\int_0^tk(t-u)\,f(u)\,\dd u=(k*f)(t)$, transformar ($\Lap{k*f}=\bar k\,\fb$), despejar $\fb$ e invertir.
+\end{consejo}
+
+\begin{enunciado}[seminario, problema 6]
+(a) $\sen t-t=\displaystyle\int_0^t(t-u)^2f(u)\,\dd u$;\quad (b) $f(t)=1+\displaystyle\int_0^tf(u)\cos(t-u)\,\dd u$.
+\end{enunciado}
+\begin{pasos}
+\item (a) $k=t^2\Rightarrow\bar k=\frac2{s^3}$: $\dfrac1{s^2+1}-\dfrac1{s^2}=\dfrac2{s^3}\fb\Rightarrow\fb=-\dfrac12\dfrac{s}{s^2+1}$:\quad $\res{f=-\tfrac12\cos t}$
+\item (b) $k=\cos t$:
+\begin{equation*}
+\fb=\frac1s+\fb\,\frac{s}{s^2+1}\ \Rightarrow\ \fb=\frac{s^2+1}{s(s^2-s+1)}=\frac1s+\frac{1}{(s-\frac12)^2+\frac34}
+\ \Rightarrow\ \res{f=1+\tfrac{2}{\sqrt3}\,\e^{t/2}\sen\tfrac{\sqrt3}2t}
+\end{equation*}
+\end{pasos}
+\fisica{una ecuación de convolución describe un sistema con \emph{memoria}: el estado en $t$ depende de toda la historia
+anterior pesada por el núcleo $k$. Laplace la convierte en una ecuación algebraica.}
+
+\subsection{Tipo G: sistemas lineales (puente con el tema 6)}
+
+\begin{consejo}{Receta}
+$\dot{\bm y}=A\bm y$, $\bm y(0)=\bm y_0\ \Rightarrow\ \bar{\bm y}=(sI-A)^{-1}\bm y_0$, luego $\res{\e^{At}=\Lapi{(sI-A)^{-1}}}$, entrada a entrada.
+\end{consejo}
+
+\begin{enunciado}[ejemplo de los apuntes]
+Calcular $\e^{At}$ para $A=\smat{-3&-4\\1&1}$.
+\end{enunciado}
+\begin{pasos}
+\item $\det(sI-A)=(s+1)^2$ y $(sI-A)^{-1}=\dfrac{1}{(s+1)^2}\smat{s-1&-4\\1&s+3}$.
+\item $\frac{s-1}{(s+1)^2}=\frac1{s+1}-\frac2{(s+1)^2}$, $\frac{s+3}{(s+1)^2}=\frac1{s+1}+\frac2{(s+1)^2}$:\quad
+$\res{\e^{At}=\e^{-t}\mat{1-2t&-4t\\t&1+2t}}$
+\end{pasos}
+\fisica{los polos de $(sI-A)^{-1}$ son los autovalores de $A$; el polo doble $s=-1$ es el bloque de Jordan del tema~6, y de ahí
+el factor $t\,\e^{-t}$.}
+
+% =====================================================================
+\section{Comprobaciones y errores típicos}\label{sec:comprobar}
+% =====================================================================
+
+\begin{metodo}{Comprobar antes de entregar}
+\begin{enumerate}
+\item \emph{Datos iniciales:} evaluar $y(0)$ y $\dot y(0)$ en la solución.
+\item \emph{Teorema del valor inicial} (complemento): $\lim_{s\to\infty}s\,\yb(s)=y(0^+)$. Por ejemplo, en el tipo C,
+$s\cdot\frac{1}{s-2}\to1=y(0)$.
+\item \emph{Teorema del valor final} (complemento): $\lim_{t\to\infty}y(t)=\lim_{s\to0}s\,\yb(s)$, \emph{sólo} si todos los polos de $s\,\yb$ están en
+$\Re s<0$. En el circuito no se aplica (polos $\pm\iu$: la carga no tiende a un valor fijo, oscila).
+\item \emph{Continuidad:} con fuentes a trozos, $y$ y $\dot y$ continuas en los saltos; con $\delta$, $\dot y$ salta en la intensidad
+del impulso (dividida por el coeficiente de $\ddot y$).
+\item \emph{Física:} transitorio que decae si los polos del sistema están a la izquierda; régimen estacionario con la
+frecuencia de la fuente.
+\end{enumerate}
+\end{metodo}
+
+\begin{nota}{Errores típicos}
+(i) Olvidar los datos iniciales (o el signo de $s\,y(0)$) al transformar $\dot y$, $\ddot y$.
+(ii) Invertir un producto como producto de inversas: $\Lapi{\fb\gb}=f*g\neq fg$.
+(iii) En $\e^{-as}F(s)$, retrasar sólo la $H$ y no la función: es $H(t-a)\,g(t-a)$, no $H(t-a)\,g(t)$.
+(iv) Confundir desplazamiento en $s$ ($\e^{at}f\leftrightarrow\fb(s-a)$) con retraso en $t$ ($H(t-a)f(t-a)\leftrightarrow\e^{-as}\fb$).
+(v) No completar el cuadrado: $\frac{1}{s^2+4s+9}$ no está en la tabla hasta escribir $(s+2)^2+5$.
+(vi) Escribir la fuente a trozos sin $H$: $f=1$ en $[0,1)$ es $H(t)-H(t-1)$, no $1-H(t)$.
+\end{nota}
+
+% =====================================================================
+\section{Formulario}\label{sec:formulario}
+% =====================================================================
+
+\begin{desarrollo}{Todo el tema en una caja}
+\begin{equation*}
+\begin{gathered}
+\Lap{f}=\int_0^\infty\e^{-st}f\,\dd t,\qquad\Lap{\textstyle\int_0^tf}=\frac{\fb}s,\\[4pt]
+\Lap{\dot y}=s\yb-y(0),\qquad\Lap{\ddot y}=s^2\yb-sy(0)-\dot y(0),\\[4pt]
+\Lap{1}=\frac1s,\qquad\Lap{\e^{at}}=\frac1{s-a},\qquad\Lap{t^n}=\frac{n!}{s^{n+1}},\\[4pt]
+\Lap{\cos at}=\frac{s}{s^2+a^2},\qquad\Lap{\sen at}=\frac{a}{s^2+a^2},\\[4pt]
+\Lap{\e^{at}f}=\fb(s-a),\qquad\Lap{t^nf}=(-1)^n\fb^{(n)},\\[4pt]
+\Lap{H(t-a)f(t-a)}=\e^{-as}\fb,\qquad\Lap{\delta(t-a)}=\e^{-as},\\[4pt]
+\Lap{f*g}=\fb\,\gb,\qquad(f*g)(t)=\int_0^tf(t-u)\,g(u)\,\dd u,\\[4pt]
+G=\Lapi{\frac1{p(s)}}\ \ (y=G*f),\qquad\e^{At}=\Lapi{(sI-A)^{-1}} .
+\end{gathered}
+\end{equation*}
+\end{desarrollo}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=1pt]
+\item D.~Martín Guerrero. \emph{Tema 7. Transformada de Laplace} (apuntes formalizados de la asignatura), 2026.
+\item Apuntes de teoría de la asignatura: \emph{Capítulo VII. Transformada de Laplace}, pp.~221--244.
+\item K.~F.~Riley, M.~P.~Hobson, S.~J.~Bence. \emph{Mathematical Methods for Physics and Engineering}. Cambridge University Press, 2008, cap.~13.
+\end{enumerate}}
+
+\end{document}
