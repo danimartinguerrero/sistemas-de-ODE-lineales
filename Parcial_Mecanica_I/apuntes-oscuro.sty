@@ -149,8 +149,10 @@
 
 % Enunciado de examen: caja dorada, cuerpo recto
 \newenvironment{enunciado}[1][]{%
-  \begin{tcolorbox}[aobase,colframe=gold,coltitle=gold,left=12pt,right=12pt,
-    boxed title style={colframe=gold},title={{\scshape Enunciado}\if\relax\detokenize{#1}\relax\else\ \textit{(#1)}\fi}]}%
+  \begin{tcolorbox}[enhanced,unbreakable,sharp corners,colback=boxbg,colupper=fg,
+    colframe=gold,boxrule=0.8pt,left=12pt,right=12pt,top=9pt,bottom=9pt,
+    before skip=12pt,after skip=14pt]
+  {\scshape\color{gold}Enunciado}\if\relax\detokenize{#1}\relax\else\ {\color{muted}\textit{(#1)}}\fi\par\vspace{4pt}}%
   {\end{tcolorbox}}
 
 \newenvironment{demostracion}[1][]{\par\smallskip\noindent

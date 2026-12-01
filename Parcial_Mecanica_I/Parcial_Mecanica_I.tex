@@ -1,5 +1,6 @@
 % ==========================================================
-%  Mecánica I · Examen parcial (50 min)
+%  Mecánica I · Examen parcial (50 min) — resolución
+%  Versión sintética: solo desarrollos simbólicos paso a paso
 %  Partícula sobre un cono: centro de masas, triedro de Frenet
 %  y choque perfectamente inelástico
 %  Compilar con LuaLaTeX (dos pasadas)
@@ -44,92 +45,32 @@
 \hypersetup{pdftitle={Mecánica I · Parcial · Partícula sobre un cono},
   pdfauthor={Daniel Martín Guerrero}}
 
+\counterwithout{equation}{section}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\newcommand{\paso}[1]{\textit{#1}}
+\newcommand{\resultado}{\par\smallskip\noindent{\scshape\color{acc}Resultado.}\ }
+
 \begin{document}
 
 % ==========================================================
-%  PORTADA
+%  CABECERA
 % ==========================================================
-\begin{titlepage}
-\thispagestyle{empty}
-\centering
-\vspace*{-1.2cm}
-\includegraphics[height=1.25cm]{figuras/logo_usal_blanco.png}\par
-\vspace{0.9cm}
-{\color{muted}\rule{\linewidth}{0.4pt}}\par\vspace{0.55cm}
-{\small\color{muted}\textls[180]{\textsc{Facultad de Ciencias\quad·\quad Grado en Física}}}\par
-\vspace{1.25cm}
-{\color{acc}\textls[200]{\textsc{Mecánica I}}}\par\vspace{0.3cm}
-{\small\color{muted}\textls[200]{\textsc{Examen parcial\quad·\quad 50 min}}}\par
-\vspace{1.0cm}
-{\fontsize{24}{31}\selectfont\bfseries Partícula sobre un cono\par}
-\vspace{0.25cm}
-{\Large\color{fg} centro de masas, triedro de Frenet\\[2pt] y choque perfectamente inelástico\par}
-\vspace{0.6cm}
-{\color{muted}\rule{3cm}{0.4pt}}\par\vspace{0.5cm}
-{\small\itshape\color{muted} Espiral cónica\enspace·\enspace Centro de masas\enspace·\enspace
-Triedro intrínseco\\ Coeficiente de restitución\enspace·\enspace Tiro parabólico tras el choque\par}
-\vspace{0.4cm}
-% --- figura de portada ---
-\begin{tikzpicture}
-\begin{axis}[cono3d, width=12.5cm, view={-135}{22}]
-  % generatrices del cono, gradiente
-  \foreach \k [evaluate=\k as \ang using {2*pi*\k/36}] in {0,...,35}{
-    \pgfmathtruncatemacro{\cc}{mod(\k,6)}
-    \edef\tmp{\noexpand\addplot3[draw=c\cc, line width=0.35pt, opacity=0.45, domain=0:1.32, samples=2]
-      ({x*cos(\ang)},{x*sin(\ang)},{x});}\tmp
-  }
-  \addplot3[draw=muted, line width=0.4pt, opacity=0.6, domain=0:2*pi, samples=90]
-    ({1.32*cos(x)},{1.32*sin(x)},{1.32});
-  % halo + espiral
-  \addplot3[draw=white, line width=4pt, opacity=0.10, domain=-2*pi:0, samples=200]
-    ({exp(x)*cos(x)},{exp(x)*sin(x)},{exp(x)});
-  \addplot3[draw=white, line width=1.4pt, domain=-2*pi:0, samples=200]
-    ({exp(x)*cos(x)},{exp(x)*sin(x)},{exp(x)});
-  % parábola tras el choque
-  \addplot3[draw=gold, line width=1.2pt, domain=0:2.775, samples=80]
-    ({1+x/3},{x/3},{1+x/3-x^2/4});
-  % punto del choque
-  \addplot3[only marks, mark=*, mark size=4.2pt, color=white, opacity=0.18] coordinates {(1,0,1)};
-  \addplot3[only marks, mark=*, mark size=2.1pt, color=white] coordinates {(1,0,1)};
-\end{axis}
-\end{tikzpicture}\par
-\vspace{0.35cm}
-{\color{fg}$\displaystyle
-\vr(t)=R\,\e^{u}\big(\cu\,\ii+\su\,\jj+\kk\big),\quad u=\omega(t-t_0)
-\qquad\Longrightarrow\qquad
-\vdesp=\frac{R\omega}{3}\,(1,1,1)$}\par
-\vfill
-{\color{muted}\rule{\linewidth}{0.4pt}}\par\vspace{0.35cm}
-{\small
-\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}c@{\extracolsep{\fill}}r@{}}
-  {\color{acc}\textls[180]{\textsc{Autor}}} &
-  {\color{acc}\textls[180]{\textsc{Asignatura}}} &
-  {\color{acc}\textls[180]{\textsc{Apuntes formalizados}}}\\[3pt]
-  Daniel Martín Guerrero & Mecánica I (100810) & {\color{muted}Salamanca, curso 2026/2027}\\
-  & {\color{muted}Parcial resuelto y comentado} &
-\end{tabular*}}
-\end{titlepage}
+\thispagestyle{plain}
+\begin{center}
+\includegraphics[height=1.05cm]{figuras/logo_usal_blanco.png}\par\vspace{0.45cm}
+{\color{rulec}\rule{\linewidth}{0.6pt}}\par\vspace{0.3cm}
+{\small\color{muted}\textls[160]{\textsc{Facultad de Ciencias\quad·\quad Grado en Física}}}\par\vspace{0.35cm}
+{\color{acc}\textls[180]{\textsc{Mecánica I\quad·\quad Examen parcial\quad·\quad 50 min}}}\par\vspace{0.3cm}
+{\LARGE\bfseries Partícula sobre un cono}\par\vspace{0.15cm}
+{\itshape\color{muted} Resolución}\par\vspace{0.25cm}
+{\small Daniel Martín Guerrero\quad{\color{muted}·\quad Salamanca, curso 2026/2027}}\par\vspace{0.3cm}
+{\color{rulec}\rule{\linewidth}{0.6pt}}
+\end{center}
 
 % ==========================================================
-%  ÍNDICE
+%  ENUNCIADO
 % ==========================================================
-\setcounter{page}{2}
-{\hypersetup{linkcolor=fg}\tableofcontents}
-\vspace{1.2cm}
-\begin{metodo}{Hoja de ruta}
-Todo el problema descansa en tres cálculos encadenados:
-\begin{enumerate}
-  \item derivar dos veces $\vr(t)$ y obtener $\vv$, $\va$ (sección~\ref{sec:planteamiento});
-  \item aplicar las definiciones de centro de masas y de triedro intrínseco (secciones~\ref{sec:cm} y~\ref{sec:frenet});
-  \item conservar el momento lineal en el choque y resolver $\ddot{\vr}=\vg$ (sección~\ref{sec:choque}).
-\end{enumerate}
-\end{metodo}
-\clearpage
-
-% ==========================================================
-\section{Enunciado y datos}\label{sec:enunciado}
-% ==========================================================
-
 \begin{enunciado}[Problema 1 · tiempo: 50 min]
 Una partícula de masa $m$ asciende por la superficie de un cono $x^2+y^2=z^2$, con $z>0$, siguiendo el movimiento
 \[
@@ -144,37 +85,21 @@ donde $R>0$ y $\omega>0$ son constantes. En $t=t_0$ alcanza el punto $\vP=R\,\ii
 \end{enumerate}
 \end{enunciado}
 
-\subsection{Datos e incógnitas}
-
 \begin{center}
-\renewcommand{\arraystretch}{1.35}
-\begin{tabularx}{\linewidth}{@{}>{\color{muted}}l >{\centering\arraybackslash}p{3.2cm} X@{}}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\color{muted}}l l @{\qquad} >{\color{muted}}l l@{}}
 \toprule
- & \textcolor{acc}{\textbf{Símbolo}} & \textcolor{acc}{\textbf{Valor / significado}}\\
-\midrule
-Superficie        & $\mathcal{C}$         & cono $x^2+y^2=z^2$, \ $z>0$ (vértice en el origen, semiángulo $\pi/4$)\\
-Partícula 1       & $m_1=m$               & se mueve según $\vr_1(t)=\vr(t)$ para $t\le t_0$\\
-Partícula 2       & $m_2=2m$              & en reposo en $\vP$ hasta el choque: $\vr_2=\vP$, \ $\vv_2=\bm 0$\\
-Constantes        & $R,\ \omega$          & $R>0$ (longitud), \ $\omega>0$ (inverso de tiempo)\\
-Choque            & $t_0,\ \vP$           & instante $t_0$, \ punto $\vP=R\,\ii+R\,\kk=R\,(1,0,1)$\\
-Tipo de choque    & $e=0$                 & frontal y perfectamente inelástico\\
-Fuerzas           & $\vg=-g\,\kk$         & solo tras el choque; antes, ninguna adicional\\
-\midrule
-\textcolor{gold}{a)} & $\RCM,\ \VCM$      & para $t\le t_0$\\
-\textcolor{gold}{b)} & $\ut,\ \un,\ \ub$  & en $t=t_0$\\
-\textcolor{gold}{c)} & $\ddot{\vr}_1,\ \ddot{\vr}_2$ & ecuaciones de movimiento y su solución para $t\ge t_0$\\
+Partícula 1 & $m_1=m$, \ $\vr_1(t)=\vr(t)$ ($t\le t_0$) & Choque & $t=t_0$, \ $\vP=R\,(1,0,1)$\\
+Partícula 2 & $m_2=2m$, \ $\vr_2=\vP$, \ $\vv_2=\bm0$ & Restitución & $e=0$ (frontal)\\
+Constantes & $R>0$, \ $\omega>0$ & Tras el choque & $\vg=-g\,\kk$\\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{center}
 
-\begin{observacion}[notación]
-Vectores en negrita; versores con gorro: $\ii,\jj,\kk$ cartesianos y $\ut,\un,\ub$ intrínsecos. Escribimos a menudo $(a,b,c)\equiv a\,\ii+b\,\jj+c\,\kk$.
-\end{observacion}
-
-\begin{figure}[ht]
+\begin{figure}[!hb]
 \centering
 \begin{tikzpicture}
-\begin{axis}[cono3d, width=10.5cm,
+\begin{axis}[cono3d, width=8.6cm,
   xmin=-1.4,xmax=1.8,ymin=-1.4,ymax=1.4,zmin=0,zmax=1.5]
   % ejes
   \addplot3[draw=muted, line width=0.5pt, -{Stealth[length=4pt]}] coordinates {(0,0,0) (1.85,0,0)};
@@ -209,303 +134,155 @@ Vectores en negrita; versores con gorro: $\ii,\jj,\kk$ cartesianos y $\ut,\un,\u
   \node[anchor=east, font=\small, xshift=-3pt] at (axis cs:1,0,1) {$\vP$};
 \end{axis}
 \end{tikzpicture}
-\caption{Cono $x^2+y^2=z^2$. En \textcolor{acc}{azul}, la trayectoria $\vr(t)$, $t\le t_0$, que sale del vértice $O$ y llega a $\vP$; la circunferencia discontinua es $z=R$. En \textcolor{gold}{dorado}, la parábola común de ambas bolas tras el choque (valores ilustrativos $g=R\omega^2/2$).}
-\label{fig:cono}
+\caption{Cono $x^2+y^2=z^2$. \textcolor{acc}{Azul}: $\vr(t)$, $t\le t_0$, del vértice $O$ a $\vP$; discontinua, $z=R$. \textcolor{gold}{Dorado}: trayectoria común tras el choque (ilustrativo, $g=R\omega^2/2$).}
 \end{figure}
 
 % ==========================================================
-\section{Planteamiento: la trayectoria}\label{sec:planteamiento}
+\needspace{14\baselineskip}
+\section*{Cinemática previa}
 % ==========================================================
 
-Antes de atacar los apartados calculamos todo lo que vamos a reutilizar: un parámetro cómodo, la comprobación de que la curva está sobre el cono, y $\vv$, $\va$.
+Los tres apartados usan $\vv$ y $\va$; los calculamos una vez.
 
-\subsection{El parámetro \texorpdfstring{$u$}{u}}
-
-\begin{definicion}[Fase adimensional]
-\begin{equation}\label{eq:u}
-u\defeq\omega\,(t-t_0),\qquad \dv{u}{t}=\omega>0,\qquad t\le t_0\iff u\le 0 .
-\end{equation}
-Por la regla de la cadena, $\dfrac{\dd}{\dd t}=\omega\,\dfrac{\dd}{\dd u}$, y la trayectoria del enunciado se escribe
-\begin{equation}\label{eq:r}
-\vr(u)=R\,\e^{u}\,\big(\cu\,\ii+\su\,\jj+\kk\big),\qquad u\le 0 .
-\end{equation}
-\end{definicion}
-
-\subsection{La curva está sobre el cono}
-
-\begin{proposicion}[Espiral cónica]\label{prop:cono}
-La curva \eqref{eq:r} está contenida en el cono $x^2+y^2=z^2$, $z>0$; en cilíndricas es
-\begin{equation}\label{eq:cil}
-\rho=R\,\e^{u},\qquad \varphi=u,\qquad z=R\,\e^{u}
-\quad\Longrightarrow\quad \rho=z=R\,\e^{\varphi},
-\end{equation}
-sale del vértice ($\vr\to\bm 0$ cuando $u\to-\infty$) y pasa por $\vP$ en $u=0$.
-\end{proposicion}
-
-\begin{demostracion}
 \begin{enumerate}
-  \item \textit{Componentes:} $x=R\e^u\cu$, \ $y=R\e^u\su$, \ $z=R\e^u$.
-  \item \textit{Ecuación del cono:}
-  \[
-  x^2+y^2=R^2\e^{2u}\big(\cos^2u+\sin^2u\big)=R^2\e^{2u}=z^2,\qquad z=R\e^u>0 .
-  \]
-  \item \textit{Cilíndricas:} $\rho=\sqrt{x^2+y^2}=R\e^u$ y $(x,y)=\rho\,(\cu,\su)\Rightarrow\varphi=u$.
-  \item \textit{Extremos:} $\abs{\vr}=\sqrt2\,R\e^u\xrightarrow[u\to-\infty]{}0$; \ $\vr(0)=R\,(\cos0,\sin0,1)=R\,(1,0,1)=\vP$.
-\end{enumerate}
-\end{demostracion}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}
-\begin{axis}[oscuro, width=7.2cm, axis equal image, trig format plots=rad,
-  xmin=-0.75,xmax=1.6,ymin=-1.15,ymax=1.15,
-  xtick=\empty, ytick=\empty,
-  xlabel={$x$}, ylabel={$y$},
-  xlabel style={at={(axis description cs:1,0.5)}, anchor=west},
-  ylabel style={at={(axis description cs:0.3191,1)}, anchor=south}]
-  \addplot[draw=muted, line width=0.4pt, dashed, domain=0:2*pi, samples=120]
-    ({cos(x)},{sin(x)});
-  \addplot[draw=acc, line width=1pt, domain=-2*pi:0, samples=200]
-    ({exp(x)*cos(x)},{exp(x)*sin(x)});
-  \addplot[draw=acc, line width=1pt, -{Stealth[length=5pt]}, domain=-1.25:-1.2, samples=3]
-    ({exp(x)*cos(x)},{exp(x)*sin(x)});
-  % ángulo radial-velocidad en P
-  \draw[fg, line width=0.6pt, -{Stealth[length=4.5pt]}] (axis cs:1,0) -- (axis cs:1.42,0.42);
-  \addplot[draw=muted, line width=0.45pt, domain=0:pi/4, samples=20] ({1+0.2*cos(x)},{0.2*sin(x)});
-  \node[font=\scriptsize, color=fg, anchor=west] at (axis cs:1.24,0.11) {$\pi/4$};
-  \node[font=\scriptsize, color=fg, anchor=south east] at (axis cs:1.40,0.43) {$\vv_{xy}$};
-  \addplot[only marks, mark=*, mark size=2.2pt, color=gold] coordinates {(1,0)};
-  \node[font=\small, anchor=south east] at (axis cs:0.97,0.03) {$\vP_{xy}$};
-  \node[font=\scriptsize, color=muted, anchor=north east] at (axis cs:-0.70,-0.72) {$\rho=R$};
-\end{axis}
-\end{tikzpicture}
-\caption{Proyección sobre $z=0$: espiral logarítmica $\rho=R\,\e^{\varphi}$, $\varphi\le0$. Como $\dd\rho/\dd\varphi=\rho$, la velocidad horizontal forma $\pi/4$ con la dirección radial.}
-\label{fig:planta}
-\end{figure}
-
-\subsection{Velocidad y aceleración}
-
-\begin{lema}[Cinemática de la partícula 1]\label{lem:cin}
-Sean $\vw(u)\defeq(\cu-\su)\,\ii+(\su+\cu)\,\jj+\kk$ y $\vw'(u)=\dd\vw/\dd u$. Entonces, para $u\le0$,
-\begin{align}
-\vv(u)&=R\omega\,\e^{u}\,\vw(u)=R\omega\,\e^{u}\big[(\cu-\su)\,\ii+(\su+\cu)\,\jj+\kk\big],\label{eq:v}\\
-\abs{\vv(u)}&=\sqrt3\,R\omega\,\e^{u},\label{eq:modv}\\
-\va(u)&=R\omega^2\,\e^{u}\big[-2\su\,\ii+2\cu\,\jj+\kk\big].\label{eq:a}
-\end{align}
-En el choque ($u=0$): \ $\vv_0\defeq\vv(t_0)=R\omega\,(1,1,1)$, \ $\abs{\vv_0}=\sqrt3\,R\omega$, \ $\va_0\defeq\va(t_0)=R\omega^2\,(0,2,1)$.
-\end{lema}
-
-\begin{demostracion}
-\begin{enumerate}
-  \item \textit{Regla de la cadena:} $\vv=\dv{\vr}{t}=\omega\,\dv{\vr}{u}$.
-  \item \textit{Derivada del producto} en \eqref{eq:r}:
-  \begin{multline*}
-  \dv{\vr}{u}=R\e^u(\cu,\su,1)+R\e^u(-\su,\cu,0)\\=R\e^u\,(\cu-\su,\ \su+\cu,\ 1)\equiv R\e^u\,\vw ,
-  \end{multline*}
-  luego $\vv=R\omega\e^u\vw$, que es \eqref{eq:v}.
-  \item \textit{Módulo.} Los productos cruzados se cancelan:
-  \[
-  \abs{\vw}^2=(\cu-\su)^2+(\su+\cu)^2+1=\underbrace{2\cos^2u+2\sin^2u}_{=\,2}+1=3,
-  \]
-  luego $\abs{\vv}=R\omega\e^u\abs{\vw}=\sqrt3\,R\omega\e^u$.
-  \item \textit{Aceleración:} $\va=\omega\,\dv{\vv}{u}=R\omega^2\e^u\,(\vw+\vw')$, con
-  \[
-  \vw'=(-\su-\cu,\ \cu-\su,\ 0)
-  \quad\Longrightarrow\quad
-  \vw+\vw'=(-2\su,\ 2\cu,\ 1),
-  \]
-  que es \eqref{eq:a}.
-  \item \textit{En $u=0$:} $\vw(0)=(1,1,1)$, \ $\vw(0)+\vw'(0)=(0,2,1)$.
-\end{enumerate}
-\end{demostracion}
-
-\begin{observacion}[$\vv_0$ es tangente al cono]\label{obs:tangente}
-Con $f\defeq x^2+y^2-z^2$, la normal al cono en $\vP$ es $\nabla f(\vP)=(2R,0,-2R)\propto(1,0,-1)$ y
+\item \paso{Cambio de variable.}
 \[
-\nabla f(\vP)\cdot\vv_0=2R\cdot R\omega\,(1+0-1)=0 .
+u\defeq\omega\,(t-t_0)\le0,\qquad \dv{u}{t}=\omega
+\;\Longrightarrow\;
+\frac{\dd}{\dd t}=\omega\,\frac{\dd}{\dd u},\qquad
+\vr(u)=R\,\e^{u}\,(\cu,\ \su,\ 1).
 \]
-La bola 1 llega rozando la superficie, sin empujarla: en el choque el cono no ejerce ninguna percusión.
-\end{observacion}
+Abreviamos $c\equiv\cu$, $s\equiv\su$.
 
-\begin{observacion}[ángulos constantes]
-$\ut\cdot\kk=1/\sqrt3$ para todo $u$, y con la generatriz $\ue_g=(\cu,\su,1)/\sqrt2$ resulta $\vw\cdot\ue_g=2/\sqrt2$, es decir, $\cos\alpha=\sqrt{2/3}$: la curva corta todas las generatrices bajo el mismo ángulo, $\alpha\approx35.3^\circ$.
-\end{observacion}
-
-% ==========================================================
-\section{Apartado a): centro de masas antes del choque}\label{sec:cm}
-% ==========================================================
-
-\begin{definicion}[Centro de masas]
-Para un sistema de partículas de masas $m_i$ y posiciones $\vr_i(t)$, con $M\defeq\sum_i m_i$,
-\begin{equation}\label{eq:defcm}
-\RCM\defeq\frac{\sum_i m_i\,\vr_i}{\sum_i m_i},
+\item \paso{La curva está sobre el cono y llega a $\vP$.}
+\[
+x^2+y^2=R^2\e^{2u}\,(c^2+s^2)=R^2\e^{2u}=z^2,\quad z=R\e^u>0;
 \qquad
-\VCM\defeq\dv{\RCM}{t}=\frac{\sum_i m_i\,\vv_i}{\sum_i m_i}.
-\end{equation}
-\end{definicion}
+\vr(0)=R\,(1,0,1)=\vP .
+\]
 
-\begin{proposicion}[Centro de masas para $t\le t_0$]\label{prop:cm}
-Con $u=\omega(t-t_0)\le0$,
+\item \paso{Velocidad} (derivada del producto):
 \begin{align}
-\RCM(t)&=\frac{R}{3}\Big[\e^{u}\big(\cu\,\ii+\su\,\jj+\kk\big)+2\,(\ii+\kk)\Big],\label{eq:Rcm}\\
-\VCM(t)&=\frac{R\omega\,\e^{u}}{3}\Big[(\cu-\su)\,\ii+(\su+\cu)\,\jj+\kk\Big].\label{eq:Vcm}
+\vv=\omega\,\dv{\vr}{u}
+&=R\omega\big[\e^u(c,\,s,\,1)+\e^u(-s,\,c,\,0)\big]\notag\\
+&=R\omega\,\e^u\,(c-s,\ s+c,\ 1)\eqqcolon R\omega\,\e^u\,\vw(u).\label{eq:v}
 \end{align}
-\end{proposicion}
 
-\begin{demostracion}
-\begin{enumerate}
-  \item \textit{Datos.} $m_1=m$, $\vr_1=\vr(t)$; \ $m_2=2m$, $\vr_2=\vP$ (fijo), $\vv_2=\bm0$; \ $M=3m$.
-  \item \textit{Posición.} Sustituyendo en \eqref{eq:defcm}:
-  \[
-  \RCM=\frac{m\,\vr_1+2m\,\vP}{3m}=\frac13\,\vr_1(t)+\frac23\,\vP .
-  \]
-  \item \textit{Explícito.} Con \eqref{eq:r} y $\vP=R(\ii+\kk)$:
-  \[
-  \RCM=\frac13\,R\e^u(\cu,\su,1)+\frac23\,R(1,0,1)=\frac R3\Big[\e^u(\cu,\su,1)+2(1,0,1)\Big],
-  \]
-  que es \eqref{eq:Rcm}.
-  \item \textit{Velocidad.} Como $\vv_2=\bm0$,
-  \[
-  \VCM=\frac{m\,\vv_1+2m\cdot\bm0}{3m}=\frac13\,\vv_1(t)
-  \overset{\eqref{eq:v}}{=}\frac{R\omega\e^u}{3}\,(\cu-\su,\ \su+\cu,\ 1).
-  \]
-  Es lo mismo que derivar \eqref{eq:Rcm}: $\dd\vP/\dd t=\bm0$ y $\dd\vr_1/\dd t=\vv_1$.
-\end{enumerate}
-\end{demostracion}
-
-En componentes,
-\begin{equation}\label{eq:cmcomp}
-\res{\begin{aligned}
-\RCM&=\frac R3\,\big(\e^u\cu+2,\ \ \e^u\su,\ \ \e^u+2\big)\\[2pt]
-\VCM&=\frac{R\omega\e^u}{3}\,\big(\cu-\su,\ \ \su+\cu,\ \ 1\big)
-\end{aligned}}
+\item \paso{Módulo} (los productos cruzados se cancelan):
+\begin{equation}\label{eq:modv}
+\abs{\vw}^2=(c^2-2cs+s^2)+(s^2+2cs+c^2)+1=3
+\;\Longrightarrow\;
+\abs{\vv}=\sqrt3\,R\omega\,\e^u .
 \end{equation}
 
-\begin{ejemplo}[comprobaciones]
-\begin{itemize}
-  \item $u=0$: \ $\RCM(t_0)=\tfrac R3\big[(1,0,1)+2(1,0,1)\big]=R(1,0,1)=\vP$ (ambas bolas están en $\vP$), \ $\VCM(t_0)=\tfrac{R\omega}{3}(1,1,1)$.
-  \item $u\to-\infty$: \ $\RCM\to\tfrac23\vP$ y $\VCM\to\bm0$ (la bola 1 está en el vértice, en reposo).
-  \item $\abs{\VCM}=\tfrac1{\sqrt3}R\omega\e^u=\tfrac13\abs{\vv_1}$.
-\end{itemize}
-\end{ejemplo}
+\item \paso{Aceleración}, con $\vw'=(-s-c,\ c-s,\ 0)$:
+\begin{equation}\label{eq:a}
+\va=\omega\,\dv{\vv}{u}=R\omega^2\,\e^u\,(\vw+\vw')=R\omega^2\,\e^u\,(-2s,\ 2c,\ 1).
+\end{equation}
 
-\begin{observacion}[interpretación geométrica]
-$\RCM-\vP=\tfrac13\,(\vr_1-\vP)$: el centro de masas recorre la imagen de la espiral por la homotecia de centro $\vP$ y razón $1/3$.
-\end{observacion}
+\item \paso{En el choque} ($u=0$: $c=1$, $s=0$):
+\begin{equation}\label{eq:t0}
+\vv_0=R\omega\,(1,1,1),\qquad \abs{\vv_0}=\sqrt3\,R\omega,\qquad \va_0=R\omega^2\,(0,2,1).
+\end{equation}
+\end{enumerate}
 
 % ==========================================================
-\section{Apartado b): triedro de Frenet en el choque}\label{sec:frenet}
+\needspace{10\baselineskip}
+\section*{a) Centro de masas antes del choque}
 % ==========================================================
 
-\begin{definicion}[Triedro intrínseco]
-Para una trayectoria con $\vv\neq\bm0$ y $\dd\ut/\dd t\neq\bm0$,
+\begin{enumerate}
+\item \paso{Definición}, con $M=m+2m=3m$:
+\[
+\RCM=\frac{\sum_i m_i\,\vr_i}{\sum_i m_i},\qquad
+\VCM=\dv{\RCM}{t}=\frac{\sum_i m_i\,\vv_i}{\sum_i m_i}.
+\]
+
+\item \paso{Posición.} Con $\vr_2=\vP$ fijo:
+\begin{align*}
+\RCM&=\frac{m\,\vr_1+2m\,\vP}{3m}=\frac13\,\vr_1+\frac23\,\vP
+=\frac13\,R\e^u(c,\,s,\,1)+\frac23\,R\,(1,0,1)\\
+&=\frac R3\Big[\e^u\big(\cu\,\ii+\su\,\jj+\kk\big)+2\,(\ii+\kk)\Big].
+\end{align*}
+
+\item \paso{Velocidad.} Con $\vv_2=\bm0$ y \eqref{eq:v}:
+\[
+\VCM=\frac{m\,\vv_1+2m\cdot\bm0}{3m}=\frac13\,\vv_1
+=\frac{R\omega\,\e^u}{3}\Big[(\cu-\su)\,\ii+(\su+\cu)\,\jj+\kk\Big].
+\]
+\end{enumerate}
+
+\resultado Para $t\le t_0$, \ $u=\omega(t-t_0)$:
+\begin{equation}\label{eq:cm}
+\begin{aligned}
+\RCM(t)&=\frac R3\,\big(\e^u\cu+2,\ \ \e^u\su,\ \ \e^u+2\big),\\[2pt]
+\VCM(t)&=\frac{R\omega\,\e^u}{3}\,\big(\cu-\su,\ \ \su+\cu,\ \ 1\big).
+\end{aligned}
+\end{equation}
+Comprobación en $u=0$: \ $\RCM(t_0)=\tfrac R3(3,0,3)=\vP$ \ y \ $\VCM(t_0)=\tfrac{R\omega}{3}(1,1,1)$.
+
+% ==========================================================
+\needspace{10\baselineskip}
+\section*{b) Triedro de Frenet en el choque}
+% ==========================================================
+
+\begin{enumerate}
+\item \paso{Tangente.} Por \eqref{eq:v} y \eqref{eq:modv}, el factor $R\omega\e^u$ se cancela:
+\[
+\ut=\frac{\vv}{\abs{\vv}}=\frac{R\omega\e^u\,\vw}{\sqrt3\,R\omega\e^u}=\frac{\vw}{\sqrt3}
+=\frac{1}{\sqrt3}\,(c-s,\ s+c,\ 1).
+\]
+
+\item \paso{Derivamos respecto de $u$.} Como $\dd\ut/\dd t=\omega\,\dd\ut/\dd u$ y $\omega>0$, el factor se cancela al normalizar:
+\[
+\un=\frac{\dd\ut/\dd t}{\abs{\dd\ut/\dd t}}=\frac{\dd\ut/\dd u}{\abs{\dd\ut/\dd u}},\qquad
+\dv{\ut}{u}=\frac{\vw'}{\sqrt3}=\frac{1}{\sqrt3}\,\big(-(s+c),\ c-s,\ 0\big).
+\]
+
+\item \paso{Módulo:}
+\[
+\left\lvert\dv{\ut}{u}\right\rvert=\frac{1}{\sqrt3}\sqrt{(s+c)^2+(c-s)^2}=\frac{\sqrt2}{\sqrt3}=\sqrt{\frac23}.
+\]
+
+\item \paso{Normal:}
+\[
+\un=\sqrt{\frac32}\cdot\frac{1}{\sqrt3}\,\big(-(s+c),\ c-s,\ 0\big)=\frac{1}{\sqrt2}\,\big(-(s+c),\ c-s,\ 0\big).
+\]
+
+\item \paso{Binormal}, desarrollando por la primera fila:
+\begin{align*}
+\ub=\ut\times\un
+&=\frac{1}{\sqrt6}
+\begin{vmatrix}\ii&\jj&\kk\\ c-s& s+c& 1\\ -(s+c)& c-s& 0\end{vmatrix}\\
+&=\frac{1}{\sqrt6}\Big[\big(0-(c-s)\big)\,\ii-\big(0+(s+c)\big)\,\jj+\big((c-s)^2+(s+c)^2\big)\,\kk\Big]\\
+&=\frac{1}{\sqrt6}\,\big(s-c,\ -(s+c),\ 2\big).
+\end{align*}
+
+\item \paso{En el choque} ($c=1$, $s=0$).
+\end{enumerate}
+
+\needspace{5\baselineskip}
+\resultado
 \begin{equation}\label{eq:frenet}
-\ut\defeq\frac{\vv}{\abs{\vv}},\qquad
-\un\defeq\frac{\dd\ut/\dd t}{\abs{\dd\ut/\dd t}},\qquad
-\ub\defeq\ut\times\un .
+\ut=\frac{(1,1,1)}{\sqrt3},\qquad
+\un=\frac{(-1,1,0)}{\sqrt2},\qquad
+\ub=\frac{(-1,-1,2)}{\sqrt6}.
 \end{equation}
-\end{definicion}
 
-\begin{observacion}[derivar respecto de $u$]
-$\dd\ut/\dd t=\omega\,\dd\ut/\dd u$ con $\omega>0$: el factor positivo se cancela al normalizar, así que $\un=\dfrac{\dd\ut/\dd u}{\abs{\dd\ut/\dd u}}$.
-\end{observacion}
-
-\begin{proposicion}[Triedro a lo largo de la curva]\label{prop:frenet}
-Para todo $u\le0$,
-\begin{align}
-\ut(u)&=\frac{1}{\sqrt3}\Big[(\cu-\su)\,\ii+(\su+\cu)\,\jj+\kk\Big],\label{eq:tau}\\
-\un(u)&=\frac{1}{\sqrt2}\Big[-(\su+\cu)\,\ii+(\cu-\su)\,\jj\Big],\label{eq:n}\\
-\ub(u)&=\frac{1}{\sqrt6}\Big[(\su-\cu)\,\ii-(\su+\cu)\,\jj+2\,\kk\Big].\label{eq:b}
-\end{align}
-\end{proposicion}
-
-\begin{demostracion}
-\begin{enumerate}
-  \item \textit{Tangente.} Por \eqref{eq:v} y \eqref{eq:modv}, el factor $R\omega\e^u$ se cancela:
-  \[
-  \ut=\frac{\vv}{\abs{\vv}}=\frac{R\omega\e^u\,\vw}{\sqrt3\,R\omega\e^u}=\frac{\vw}{\sqrt3},
-  \]
-  que es \eqref{eq:tau}. Solo depende de $u$ a través de senos y cosenos.
-  \item \textit{Derivada de la tangente:}
-  \[
-  \dv{\ut}{u}=\frac{\vw'}{\sqrt3}=\frac1{\sqrt3}\Big[-(\su+\cu)\,\ii+(\cu-\su)\,\jj\Big].
-  \]
-  \item \textit{Su módulo:}
-  \[
-  \abs{\dv{\ut}{u}}=\frac1{\sqrt3}\sqrt{(\su+\cu)^2+(\cu-\su)^2}=\frac{\sqrt2}{\sqrt3}=\sqrt{\frac23}.
-  \]
-  \item \textit{Normal.} Dividiendo:
-  \[
-  \un=\frac{\dd\ut/\dd u}{\abs{\dd\ut/\dd u}}=\frac{\sqrt3}{\sqrt2}\cdot\frac1{\sqrt3}\Big[-(\su+\cu)\,\ii+(\cu-\su)\,\jj\Big],
-  \]
-  que es \eqref{eq:n}.
-  \item \textit{Binormal.} Con $c\defeq\cu$, $s\defeq\su$ y el prefactor $\tfrac1{\sqrt3}\cdot\tfrac1{\sqrt2}=\tfrac1{\sqrt6}$:
-  \[
-  \ut\times\un=\frac1{\sqrt6}
-  \begin{vmatrix}\ii&\jj&\kk\\ c-s& s+c& 1\\ -(s+c)& c-s& 0\end{vmatrix}.
-  \]
-  Desarrollando por la primera fila:
-  \begin{align*}
-  \ii&:\ (s+c)\cdot0-1\cdot(c-s)=s-c,\\
-  \jj&:\ -\big[(c-s)\cdot0-1\cdot\big(-(s+c)\big)\big]=-(s+c),\\
-  \kk&:\ (c-s)(c-s)-(s+c)\big(-(s+c)\big)=(c-s)^2+(s+c)^2=2,
-  \end{align*}
-  que es \eqref{eq:b}.
-\end{enumerate}
-\end{demostracion}
-
-\begin{corolario}[Triedro en el choque]\label{cor:frenet0}
-En $t=t_0$ ($u=0$, $\cos0=1$, $\sin0=0$):
-\begin{equation}\label{eq:frenet0}
-\res{\;\ut=\frac{(1,1,1)}{\sqrt3},\qquad \un=\frac{(-1,1,0)}{\sqrt2},\qquad \ub=\frac{(-1,-1,2)}{\sqrt6}\;}
-\end{equation}
-\end{corolario}
-
-\begin{demostracion}
-Sustituimos $c=1$, $s=0$ en \eqref{eq:tau}–\eqref{eq:b}:
-$\ut=\tfrac1{\sqrt3}(1,1,1)$, \ $\un=\tfrac1{\sqrt2}(-1,1,0)$, \ $\ub=\tfrac1{\sqrt6}(0-1,\,-(0+1),\,2)$.
-\end{demostracion}
-
-\begin{ejemplo}[base ortonormal y directa]
+\paso{Comprobaciones.} Ortogonalidad:
 \[
 \ut\cdot\un=\tfrac{-1+1+0}{\sqrt6}=0,\qquad
 \ut\cdot\ub=\tfrac{-1-1+2}{\sqrt{18}}=0,\qquad
-\un\cdot\ub=\tfrac{1-1+0}{\sqrt{12}}=0,
+\un\cdot\ub=\tfrac{1-1+0}{\sqrt{12}}=0.
+\]
+Independientemente, con \eqref{eq:t0}:
+\[
+\vv_0\times\va_0=R^2\omega^3\,(1\cdot1-1\cdot2,\ \ 1\cdot0-1\cdot1,\ \ 1\cdot2-1\cdot0)=R^2\omega^3\,(-1,-1,2)\;\propto\;\ub,
 \]
 \[
-\abs{\ut}^2=\tfrac{3}{3},\qquad \abs{\un}^2=\tfrac22,\qquad \abs{\ub}^2=\tfrac{1+1+4}{6},\qquad
-\ut\times\un=\ub\ \text{(por construcción)}.
-\]
-\end{ejemplo}
-
-\begin{proposicion}[Comprobación independiente: $\ub\propto\vv\times\va$]\label{prop:check}
-En el choque,
-\[
-\ub=\frac{\vv_0\times\va_0}{\abs{\vv_0\times\va_0}},\qquad
-\kappa=\frac{\abs{\vv_0\times\va_0}}{\abs{\vv_0}^3}=\frac{\sqrt2}{3R},\qquad
+\kappa=\frac{\abs{\vv_0\times\va_0}}{\abs{\vv_0}^3}=\frac{\sqrt6\,R^2\omega^3}{3\sqrt3\,R^3\omega^3}=\frac{\sqrt2}{3R},\qquad
 \va_0=\underbrace{\sqrt3\,R\omega^2}_{a_\tau}\,\ut+\underbrace{\sqrt2\,R\omega^2}_{a_n}\,\un .
 \]
-\end{proposicion}
-
-\begin{demostracion}
-\begin{enumerate}
-  \item \textit{Producto vectorial.} Con el lema~\ref{lem:cin}:
-  \[
-  \vv_0\times\va_0=R^2\omega^3\,(1,1,1)\times(0,2,1)=R^2\omega^3\,(1\cdot1-1\cdot2,\ 1\cdot0-1\cdot1,\ 1\cdot2-1\cdot0)=R^2\omega^3\,(-1,-1,2).
-  \]
-  Su módulo es $\sqrt6\,R^2\omega^3$, y al normalizar recuperamos $\ub$ de \eqref{eq:frenet0}.
-  \item \textit{Curvatura:} $\kappa=\dfrac{\sqrt6\,R^2\omega^3}{(\sqrt3\,R\omega)^3}=\dfrac{\sqrt6}{3\sqrt3\,R}=\dfrac{\sqrt2}{3R}$, \ radio $\varrho=1/\kappa=\tfrac{3R}{\sqrt2}$.
-  \item \textit{Componentes intrínsecas:}
-  \[
-  \begin{aligned}
-  a_\tau&=\va_0\cdot\ut=\frac{R\omega^2(0+2+1)}{\sqrt3}=\sqrt3\,R\omega^2=\dv{\abs{\vv}}{t}\Big|_{t_0},\\
-  a_n&=\va_0\cdot\un=\frac{R\omega^2(0+2+0)}{\sqrt2}=\sqrt2\,R\omega^2=\frac{3R^2\omega^2}{3R/\sqrt2}=\frac{\abs{\vv_0}^2}{\varrho},
-  \end{aligned}
-  \]
-  y $\va_0\cdot\ub=R\omega^2(0-2+2)/\sqrt6=0$.
-  \item \textit{Reconstrucción:} $\sqrt3R\omega^2\,\ut+\sqrt2R\omega^2\,\un=R\omega^2\big[(1,1,1)+(-1,1,0)\big]=R\omega^2(0,2,1)=\va_0$.
-\end{enumerate}
-\end{demostracion}
 
 \begin{figure}[ht]
 \centering
@@ -539,93 +316,79 @@ En el choque,
   \node[font=\scriptsize, color=muted, anchor=south]      at (axis cs:0.3380,-0.8060,0.6060) {$z$};
 \end{axis}
 \end{tikzpicture}
-\caption{Triedro intrínseco en $\vP$ sobre la trayectoria (\textcolor{sky}{gris azulado}) y el cono (generatrices y $z=R$): \textcolor{acc}{$\ut\propto(1,1,1)$}, \textcolor{lav}{$\un\propto(-1,1,0)$} (horizontal) y \textcolor{gold}{$\ub\propto(-1,-1,2)$}. Curvatura $\kappa=\sqrt2/(3R)$.}
-\label{fig:frenet}
+\caption{Triedro en $\vP$: \textcolor{acc}{$\ut$}, \textcolor{lav}{$\un$} (horizontal) y \textcolor{gold}{$\ub$}, sobre la trayectoria (\textcolor{sky}{gris azulado}) y el cono.}
 \end{figure}
 
-\begin{observacion}
-$\un$ no tiene componente $z$ en ningún punto de la curva: la normal principal es siempre horizontal.
-\end{observacion}
-
 % ==========================================================
-\section{Apartado c): choque y dinámica posterior}\label{sec:choque}
+\needspace{10\baselineskip}
+\section*{c) Choque y dinámica posterior}
 % ==========================================================
 
-\subsection{El choque}
+\subsection*{El choque}
 
-\begin{definicion}[Choque frontal y coeficiente de restitución]
-Sea $\ue$ la dirección de la línea de choque. El choque es \emph{frontal} si las velocidades incidentes son paralelas a $\ue$; aquí $\ue=\ut(t_0)=\vv_0/\abs{\vv_0}$. Con velocidades $\vv_i$ antes y $\vv_i'$ después,
-\begin{equation}\label{eq:e}
-e\defeq-\frac{(\vv_2'-\vv_1')\cdot\ue}{(\vv_2-\vv_1)\cdot\ue},\qquad 0\le e\le1 .
-\end{equation}
-\end{definicion}
-
-\begin{lema}[Conservación del momento lineal en el choque]\label{lem:p}
-Durante el choque, de duración $\delta t\to0$, $\;m\,\vv_0+2m\cdot\bm0=m\,\vv_1'+2m\,\vv_2'$.
-\end{lema}
-
-\begin{demostracion}
 \begin{enumerate}
-  \item \textit{Impulso total:} $\Delta\bm p=\int_{t_0}^{t_0+\delta t}\bm F_{\mathrm{ext}}\,\dd t$; las fuerzas internas se anulan dos a dos (tercera ley).
-  \item \textit{Fuerzas externas finitas.} La gravedad y la reacción del cono son acotadas, $\abs{\bm F_{\mathrm{ext}}}\le F_{\max}$, luego $\abs{\Delta\bm p}\le F_{\max}\,\delta t\to0$.
-  \item \textit{Sin percusión del cono:} por la observación~\ref{obs:tangente}, $\vv_0$ es tangente al cono y el choque no presiona la superficie. Por tanto $\bm p$ antes $=\bm p$ después.
+\item \paso{Se conserva el momento lineal.} Durante el choque ($\delta t\to0$) la gravedad y la reacción del cono son finitas, luego $\abs{\Delta\bm p}\le F_{\max}\,\delta t\to0$. Además $\vv_0$ es tangente al cono, así que este no da percusión:
+\[
+\nabla(x^2+y^2-z^2)\big|_{\vP}\cdot\vv_0=(2R,\,0,\,-2R)\cdot R\omega\,(1,1,1)=0 .
+\]
+Por tanto, \ $m\,\vv_0+2m\cdot\bm0=m\,\vv_1'+2m\,\vv_2'$.
+
+\item \paso{Choque frontal.} La percusión interna va según $\ue=\ut(t_0)\parallel\vv_0$:
+\[
+m\,\vv_1'=m\,\vv_0-J\,\ue,\qquad 2m\,\vv_2'=J\,\ue
+\;\Longrightarrow\;\vv_1',\ \vv_2'\parallel\ue .
+\]
+
+\item \paso{Restitución nula:}
+\[
+e=-\frac{(\vv_2'-\vv_1')\cdot\ue}{(\vv_2-\vv_1)\cdot\ue}=0
+\;\Longrightarrow\;(\vv_2'-\vv_1')\cdot\ue=0
+\;\overset{\text{paso 2}}{\Longrightarrow}\;\vv_1'=\vv_2'\eqqcolon\vdesp .
+\]
+
+\item \paso{Velocidad común:}
+\[
+m\,\vv_0=3m\,\vdesp\;\Longrightarrow\;
+\vdesp=\frac{\vv_0}{3}\overset{\eqref{eq:t0}}{=}\frac{R\omega}{3}\,(1,1,1)=\VCM(t_0).
+\]
+
+\item \paso{Energía disipada:}
+\[
+\Delta T=\tfrac12(3m)\abs{\vdesp}^2-\tfrac12\,m\abs{\vv_0}^2
+=\tfrac12\,mR^2\omega^2-\tfrac32\,mR^2\omega^2=-mR^2\omega^2 .
+\]
 \end{enumerate}
-\end{demostracion}
 
-\begin{proposicion}[Velocidad común tras el choque]\label{prop:vdesp}
-Ambas bolas salen con la misma velocidad
-\begin{equation}\label{eq:vdesp}
-\res{\;\vv_1'=\vv_2'=\vdesp=\frac{R\omega}{3}\,(1,1,1)=\frac{R\omega}{3}\,(\ii+\jj+\kk)\;}
-\end{equation}
-\end{proposicion}
+\subsection*{Ecuaciones dinámicas para $t\ge t_0$}
 
-\begin{demostracion}
+Fuera del cono, sobre cada bola solo actúa su peso. Con $\Dt\defeq t-t_0\ge0$:
+
 \begin{enumerate}
-  \item \textit{Dirección.} En un choque frontal sin rozamiento la percusión interna es $\vJ=J\,\ue$: la bola 2 recibe $+\vJ$ y la 1, $-\vJ$,
-  \[
-  m\,\vv_1'=m\,\vv_0-J\,\ue,\qquad 2m\,\vv_2'=J\,\ue .
-  \]
-  Como $\vv_0\parallel\ue$, ambas velocidades finales son paralelas a $\ue$.
-  \item \textit{$e=0$.} Por \eqref{eq:e}, $(\vv_2'-\vv_1')\cdot\ue=0$; con el paso 1, $\vv_1'=\vv_2'\eqqcolon\vdesp$: salen juntas.
-  \item \textit{Momento lineal} (lema~\ref{lem:p}):
-  \[
-  m\,\vv_0=3m\,\vdesp\quad\Longrightarrow\quad\vdesp=\frac{\vv_0}{3}\overset{\eqref{eq:v}}{=}\frac{R\omega}{3}\,(1,1,1).
-  \]
-  \item \textit{Percusión:} $\vJ=2m\,\vdesp=\tfrac23\,m\,\vv_0=\tfrac23\,mR\omega\,(1,1,1)$.
-\end{enumerate}
-\end{demostracion}
-
-\begin{observacion}[continuidad de $\VCM$]
-$\vdesp=\VCM(t_0)$ de \eqref{eq:cmcomp}: el centro de masas no nota el choque, que solo involucra fuerzas internas.
-\end{observacion}
-
-\begin{observacion}[energía disipada]
-\[
-T_{\mathrm{antes}}=\tfrac12\,m\,\abs{\vv_0}^2=\tfrac32\,mR^2\omega^2,\qquad
-T_{\mathrm{después}}=\tfrac12\,(3m)\,\abs{\vdesp}^2=\tfrac12\,mR^2\omega^2,
-\]
-\[
-\Delta T=-mR^2\omega^2,\qquad \frac{\abs{\Delta T}}{T_{\mathrm{antes}}}=\frac23=\frac{m_2}{m_1+m_2}.
-\]
-\end{observacion}
-
-\subsection{Ecuaciones dinámicas tras el choque}
-
-Para $t>t_0$ la expresión del enunciado ya no vale: las bolas dejan el cono y sobre cada una actúa solo su peso.
-
-\begin{definicion}[Problema de valor inicial para $t\ge t_0$]
-Con $\vg=-g\,\kk$,
-\begin{equation}\label{eq:pvi}
-m\,\ddot{\vr}_1=m\,\vg,\qquad 2m\,\ddot{\vr}_2=2m\,\vg,
-\qquad
+\item \paso{Ecuaciones y condiciones iniciales:}
+\begin{equation}\label{eq:din}
+m\,\ddot{\vr}_1=m\,\vg,\qquad 2m\,\ddot{\vr}_2=2m\,\vg,\qquad
 \vr_i(t_0)=\vP,\quad \dot{\vr}_i(t_0)=\vdesp\quad(i=1,2).
 \end{equation}
-\end{definicion}
 
-\begin{figure}[t]
+\item \paso{Primera integración:} \ $\ddot{\vr}_i=\vg\;\Longrightarrow\;\dot{\vr}_i(t)=\vdesp+\vg\,\Dt$.
+
+\item \paso{Segunda integración:} \ $\vr_i(t)=\vP+\vdesp\,\Dt+\tfrac12\,\vg\,\Dt^2$.
+
+\item \paso{Unicidad.} Misma EDO y mismos datos iniciales, luego $\vr_1\equiv\vr_2$: salen juntas.
+\end{enumerate}
+
+\resultado
+\begin{equation}\label{eq:rpost}
+\vr_1(t)=\vr_2(t)=\vP+\frac{R\omega}{3}\,\Dt\,(\ii+\jj+\kk)-\frac12\,g\,\Dt^2\,\kk,
+\end{equation}
+\[
+x=R+\frac{R\omega}{3}\Dt,\qquad y=\frac{R\omega}{3}\Dt,\qquad z=R+\frac{R\omega}{3}\Dt-\frac12\,g\Dt^2 .
+\]
+
+\begin{figure}[!ht]
 \centering
 \begin{tikzpicture}
-\begin{axis}[oscuro, width=10cm, height=6.6cm,
+\begin{axis}[oscuro, width=9cm, height=5.4cm,
   xmin=0,xmax=1.42,ymin=0,ymax=1.32,
   axis lines=left,
   xtick={0.3143}, xticklabels={$\ell^\ast$},
@@ -650,89 +413,31 @@ m\,\ddot{\vr}_1=m\,\vg,\qquad 2m\,\ddot{\vr}_2=2m\,\vg,
   \node[font=\small, anchor=north west] at (axis cs:0.015,0.985) {$\vP$};
 \end{axis}
 \end{tikzpicture}
-\caption{Corte por el plano $x-y=R$: $\ell=\sqrt2\,y$ es la distancia horizontal a $\vP$ en la dirección $(\ii+\jj)/\sqrt2$. La velocidad de salida forma $\arctan(1/\sqrt2)\approx35.3^\circ$ con la horizontal (valores ilustrativos $g=R\omega^2/2$).}
-\label{fig:parabola}
+\caption{Corte por el plano $x-y=R$; $\ell=\sqrt2\,y$ es la distancia horizontal a $\vP$ (ilustrativo, $g=R\omega^2/2$).}
 \end{figure}
 
-\begin{teorema}[Movimiento tras el choque]\label{teo:parabola}
-Con $\Dt\defeq t-t_0\ge0$, ambas bolas siguen la misma trayectoria
-\begin{equation}\label{eq:rpost}
-\res{\;\vr_1(t)=\vr_2(t)=\vP+\frac{R\omega}{3}\,\Dt\,(\ii+\jj+\kk)-\frac12\,g\,\Dt^2\,\kk\;}
-\end{equation}
-es decir,
-\begin{equation}\label{eq:comp}
-x=R+\frac{R\omega}{3}\Dt,\qquad y=\frac{R\omega}{3}\Dt,\qquad z=R+\frac{R\omega}{3}\Dt-\frac12 g\Dt^2 .
-\end{equation}
-\end{teorema}
-
-\begin{demostracion}
-\begin{enumerate}
-  \item \textit{Simplificando masas} en \eqref{eq:pvi}: $\ddot{\vr}_1=\ddot{\vr}_2=\vg$, constante.
-  \item \textit{Primera integración} entre $t_0$ y $t$:
-  \[
-  \dot{\vr}_i(t)=\dot{\vr}_i(t_0)+\int_{t_0}^{t}\vg\,\dd t'=\vdesp+\vg\,\Dt .
-  \]
-  \item \textit{Segunda integración:}
-  \[
-  \vr_i(t)=\vr_i(t_0)+\int_{t_0}^{t}\big(\vdesp+\vg\,(t'-t_0)\big)\dd t'=\vP+\vdesp\,\Dt+\tfrac12\,\vg\,\Dt^2 .
-  \]
-  \item \textit{Unicidad.} Las dos bolas resuelven la misma EDO con los mismos datos iniciales, luego $\vr_1\equiv\vr_2$ para $t\ge t_0$. Sustituyendo $\vdesp$ de \eqref{eq:vdesp} y $\vg=-g\kk$ se obtiene \eqref{eq:rpost}.
-\end{enumerate}
-\end{demostracion}
-
-\begin{corolario}[Geometría de la trayectoria]
-La trayectoria es una parábola contenida en el plano vertical $x-y=R$. Su altura máxima se alcanza en $\Dt^\ast=\dfrac{R\omega}{3g}$ y vale
+\paso{Trayectoria.} De las componentes, $x-y=R$: es una parábola en ese plano vertical. Eliminando $\Dt=3y/(R\omega)$ y anulando $\dot z$:
 \[
-z_{\max}=R+\frac{R^2\omega^2}{18\,g}.
+z=R+y-\frac{9g}{2R^2\omega^2}\,y^2,\qquad
+\dot z=\frac{R\omega}{3}-g\Dt=0\;\Longrightarrow\;\Dt^\ast=\frac{R\omega}{3g},\quad z_{\max}=R+\frac{R^2\omega^2}{18\,g}.
 \]
-\end{corolario}
-
-\begin{demostracion}
-\begin{enumerate}
-  \item \textit{Plano:} de \eqref{eq:comp}, $x-y=R$ para todo $\Dt$, y este plano contiene a $\kk$.
-  \item \textit{Ecuación de la curva.} Eliminando $\Dt=3y/(R\omega)$:
-  \[
-  z=R+y-\frac{9g}{2R^2\omega^2}\,y^2,
-  \]
-  una parábola de eje vertical.
-  \item \textit{Vértice:} $\dot z=\tfrac{R\omega}{3}-g\Dt=0\Rightarrow\Dt^\ast=\tfrac{R\omega}{3g}$, \ y
-  $z(\Dt^\ast)=R+\tfrac{R^2\omega^2}{9g}-\tfrac{R^2\omega^2}{18g}=R+\tfrac{R^2\omega^2}{18g}$.
-\end{enumerate}
-\end{demostracion}
 
 
 
-\begin{observacion}[centro de masas]
-Sumando las ecuaciones \eqref{eq:pvi}: $3m\,\ddot{\bm R}_{\mathrm{CM}}=3m\,\vg$, con $\RCM(t_0)=\vP$ y $\VCM(t_0)=\vdesp$; como las bolas van juntas, $\RCM(t)=\vr_1(t)=\vr_2(t)$. No hace falta fuerza de contacto entre ellas: ambas tienen ya la misma aceleración $\vg$.
-\end{observacion}
-
-\begin{observacion}[sobre la solución oficial]
-En la resolución del parcial, el problema de valor inicial de c) solo recoge $\vr_i(t_0)=\vP$. Una EDO de segundo orden necesita también $\dot{\vr}_i(t_0)=\vdesp$; es precisamente la que aporta el término $\tfrac{R\omega}3\Dt\,(1,1,1)$ de \eqref{eq:rpost}.
-\end{observacion}
+\paso{Nota sobre la solución oficial.} Allí el problema de valor inicial solo recoge $\vr_i(t_0)=\vP$; hace falta también $\dot{\vr}_i(t_0)=\vdesp$, que es lo que aporta el término lineal en $\Dt$ de \eqref{eq:rpost}.
 
 % ==========================================================
-\section{Resumen de resultados}\label{sec:resumen}
+\needspace{10\baselineskip}
+\section*{Resultados}
 % ==========================================================
 
 \begin{center}
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.3}
 \begin{tabularx}{\linewidth}{@{}>{\color{gold}\bfseries}l >{\raggedright\arraybackslash}X@{}}
 \toprule
- & \textcolor{acc}{\textbf{Resultado}} \qquad {\color{muted}\small$u=\omega(t-t_0)\le0$, \ $\Dt=t-t_0\ge0$}\\
-\midrule
-\textcolor{muted}{Cinemática} &
-$\vv=R\omega\e^u\,(\cu-\su,\ \su+\cu,\ 1)$, \quad $\abs{\vv}=\sqrt3\,R\omega\e^u$\newline
-$\va=R\omega^2\e^u\,(-2\su,\ 2\cu,\ 1)$\\[4pt]
-a) &
-$\RCM=\tfrac R3\big[\e^u(\cu,\ \su,\ 1)+2\,(1,0,1)\big]$\newline
-$\VCM=\tfrac{R\omega\e^u}3\,(\cu-\su,\ \su+\cu,\ 1)$\\[4pt]
-b) &
-$\ut=\tfrac{1}{\sqrt3}(1,1,1)$, \quad $\un=\tfrac{1}{\sqrt2}(-1,1,0)$, \quad $\ub=\tfrac{1}{\sqrt6}(-1,-1,2)$\newline
-$\kappa=\tfrac{\sqrt2}{3R}$, \quad $a_\tau=\sqrt3\,R\omega^2$, \quad $a_n=\sqrt2\,R\omega^2$\\[4pt]
-c) &
-$\vdesp=\tfrac{R\omega}3\,(1,1,1)$, \quad $\Delta T=-mR^2\omega^2$\newline
-$m\,\ddot{\vr}_1=m\,\vg$, \quad $2m\,\ddot{\vr}_2=2m\,\vg$, \quad $\vg=-g\,\kk$\newline
-$\vr_1=\vr_2=\vP+\tfrac{R\omega}{3}\,\Dt\,(1,1,1)-\tfrac12\,g\,\Dt^2\,\kk$\\
+a) & $\RCM=\tfrac R3\big[\e^u(\cu,\ \su,\ 1)+2\,(1,0,1)\big]$, \quad $\VCM=\tfrac{R\omega\e^u}3\,(\cu-\su,\ \su+\cu,\ 1)$\\
+b) & $\ut=\tfrac{1}{\sqrt3}(1,1,1)$, \quad $\un=\tfrac{1}{\sqrt2}(-1,1,0)$, \quad $\ub=\tfrac{1}{\sqrt6}(-1,-1,2)$\\
+c) & $\vdesp=\tfrac{R\omega}3(1,1,1)$; \quad $\ddot{\vr}_1=\ddot{\vr}_2=-g\,\kk$; \quad $\vr_{1,2}=\vP+\tfrac{R\omega}{3}\Dt\,(1,1,1)-\tfrac12g\Dt^2\,\kk$\\
 \bottomrule
 \end{tabularx}
 \end{center}
