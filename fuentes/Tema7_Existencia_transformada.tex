@@ -1,0 +1,392 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Tema 7\ \ ·\ \ Existencia de la transformada de Laplace}
+\hypersetup{pdftitle={Tema 7. Existencia de la transformada de Laplace},pdfauthor={Daniel Martín Guerrero}}
+
+\newcommand\Lap[1]{\mathcal L\big[#1\big]}
+\newcommand\fb{\bar f}
+\newcommand\yb{\bar y}
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\leyenda[2]{\textcolor{#1}{\rule[2.2pt]{11pt}{1.1pt}}\ #2}
+\newcommand\leyendad[2]{\textcolor{#1}{\rule[2.2pt]{3.5pt}{1.1pt}\,\rule[2.2pt]{3.5pt}{1.1pt}}\ #2}
+\pgfplotsset{t7/.style={oscuro,axis lines=left,
+  every axis x label/.style={at={(axis description cs:1.0,0)},anchor=west,xshift=5pt},
+  every axis y label/.style={at={(axis description cs:0,1.0)},anchor=south,yshift=3pt},samples=250}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.25cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Tema 7\ \ ·\ \ Complemento}}}\par
+\vspace{1.25cm}
+{\fontsize{27}{33}\selectfont\bfseries Existencia de la transformada\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries de Laplace, demostración detallada\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape Continuidad a trozos\quad·\quad Orden exponencial\quad·\quad Teorema de Weierstrass\par
+Integral propia e impropia\quad·\quad Criterio de comparación\quad·\quad Límite $s\to\infty$\par}
+\vspace{0.45cm}
+\includegraphics[width=0.86\textwidth]{figuras/portada_t7.png}\par
+\vspace{0.35cm}
+{\small$\displaystyle \abs{f(t)}\le M\e^{\alpha t}\ (t\ge T)\quad\Longrightarrow\quad
+\abs{\fb(s)}\le\frac{K}{s}+\frac{M\,\e^{-(s-\alpha)T}}{s-\alpha}\ \xrightarrow[s\to\infty]{}\ 0\qquad(s>\alpha)$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Complemento al tema 7}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section{El enunciado}\label{sec:enunciado}
+% =====================================================================
+
+\begin{motivacion}{Qué se demuestra aquí}
+La transformada $\fb(s)=\int_0^\infty\e^{-st}f(t)\,\dd t$ es una integral impropia, y nada garantiza de entrada que exista. Este
+complemento demuestra con todo detalle la proposición de existencia del tema~7: bajo dos hipótesis razonables sobre $f$,
+la integral converge para $s$ grande y además $\fb(s)\to0$ cuando $s\to\infty$. Cada desigualdad se justifica paso a paso.
+\end{motivacion}
+
+\begin{definicion}[Continuidad a trozos]\label{def:trozos}
+$f$ es \emph{continua a trozos en $[0,\infty)$} si en cada intervalo acotado $[0,T]$ existe una partición finita
+$0=t_0<t_1<\dots<t_N=T$ tal que
+\begin{enumerate}[label=(\roman*)]
+\item $f$ es continua en cada subintervalo abierto $(t_{i-1},t_i)$;
+\item en los extremos existen y son \emph{finitos} los límites laterales $f(t_{i-1}^+)$ y $f(t_i^-)$ (saltos finitos).
+\end{enumerate}
+\end{definicion}
+
+\begin{definicion}[Orden exponencial]\label{def:orden}
+$f$ es \emph{de orden exponencial $\alpha$} si existen constantes $M>0$ y $T\ge0$ tales que
+\begin{equation}\label{eq:orden}
+\abs{f(t)}\le M\,\e^{\alpha t}\qquad\text{para todo }t\ge T,
+\end{equation}
+es decir, a partir de cierto instante $f$ crece como mucho como una exponencial.
+\end{definicion}
+
+\begin{teorema}[Existencia de la transformada de Laplace]\label{teo:existencia}
+Si $f$ es continua a trozos en $[0,\infty)$ y de orden exponencial $\alpha$, entonces:
+\begin{enumerate}[label=(\alph*)]
+\item la integral $\fb(s)=\displaystyle\int_0^\infty\e^{-st}f(t)\,\dd t$ converge (absolutamente) para todo $s>\alpha$;
+\item $\fb(s)\to0$ cuando $s\to\infty$.
+\end{enumerate}
+\end{teorema}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=12.4cm,height=5.8cm,xmin=0,xmax=6.3,ymin=-0.3,ymax=4.6,
+  xtick={0,1.5},xticklabels={$0$,$T$},ytick={0},xlabel={$t$}]
+\fill[acc,opacity=0.07] (axis cs:0,-0.3) rectangle (axis cs:1.5,4.6);
+\fill[gold,opacity=0.06] (axis cs:1.5,-0.3) rectangle (axis cs:6.3,4.6);
+\addplot[rulec,line width=0.4pt,samples=2,domain=0:6.3] {0};
+\addplot[muted,dashed,domain=1.5:6.3] {1.08*exp(0.2*x)};
+\addplot[c4,domain=0:6.3,samples=400] {0.5*exp(0.2*x)*(1.1+sin(deg(3*x)))+(x<0.8?1.2:0)};
+\addplot[c0,line width=1.1pt,domain=0:6.3,samples=400] {exp(-0.9*x)*(0.5*exp(0.2*x)*(1.1+sin(deg(3*x)))+(x<0.8?1.2:0))};
+\draw[muted,dashed,line width=0.4pt] (axis cs:1.5,-0.3) -- (axis cs:1.5,4.6);
+\node[font=\scriptsize,acc,anchor=north] at (axis cs:0.75,4.5) {trozo $[0,T]$};
+\node[font=\scriptsize,gold,anchor=north] at (axis cs:3.9,4.5) {cola $[T,\infty)$};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c4}{$\abs{f(t)}$ (con un salto finito)}\quad\leyendad{muted}{$M\e^{\alpha t}$}\quad\leyenda{c0}{$\e^{-st}\abs{f(t)}$ con $s>\alpha$}}
+\caption{La estrategia. En $[0,T]$, $f$ puede saltar pero está acotada; en $[T,\infty)$ crece como mucho como $M\e^{\alpha t}$. Si
+$s>\alpha$, el núcleo $\e^{-st}$ gana a ese crecimiento y el integrando $\e^{-st}f$ decae: su área es finita.}
+\label{fig:estrategia}
+\end{figure}
+
+\paragraph{La idea.} La integral impropia sólo puede fallar por dos motivos: que el integrando no esté acotado en algún
+punto, o que la cola hacia $\infty$ no decaiga lo bastante. Por eso cortamos en el instante $T$ de~\eqref{eq:orden}:
+\begin{equation}\label{eq:corte}
+\fb(s)=\underbrace{\int_0^T\e^{-st}f(t)\,\dd t}_{I_1(s):\ \text{trozo acotado}}+\underbrace{\int_T^\infty\e^{-st}f(t)\,\dd t}_{I_2(s):\ \text{cola}}
+\end{equation}
+y estudiamos cada término por separado: en $I_1$ se usa la continuidad a trozos; en $I_2$, el orden exponencial.
+
+% =====================================================================
+\section{Una función continua a trozos está acotada en \texorpdfstring{$[0,T]$}{[0,T]}}\label{sec:acotada}
+% =====================================================================
+
+\begin{lema}[Acotación]\label{lema:acotada}
+Si $f$ es continua a trozos, para cada $T>0$ existe $K>0$ tal que $\abs{f(t)}\le K$ para todo $t\in[0,T]$.
+\end{lema}
+
+\begin{demostracion}
+La herramienta es el \emph{teorema de Weierstrass}: una función continua en un intervalo cerrado y acotado está acotada.
+\begin{pasos}
+\item \emph{Partición.} Por la definición~\ref{def:trozos}, $[0,T]$ se divide en un número finito $N$ de subintervalos
+$[t_{i-1},t_i]$ en cuyo interior $f$ es continua y cuyos límites laterales en los extremos son finitos.
+\item \emph{Cada trozo está acotado.} En $[t_{i-1},t_i]$ definimos
+\begin{equation*}
+g_i(t)=\begin{cases}f(t_{i-1}^+),&t=t_{i-1},\\ f(t),&t_{i-1}<t<t_i,\\ f(t_i^-),&t=t_i.\end{cases}
+\end{equation*}
+$g_i$ es continua en el intervalo \emph{cerrado} $[t_{i-1},t_i]$: en el interior coincide con $f$, y en los extremos toma el valor
+del límite lateral, que existe y es finito. Por Weierstrass, existe $K_i$ con $\abs{g_i}\le K_i$, luego $\abs{f(t)}\le K_i$ en $(t_{i-1},t_i)$.
+\item \emph{Juntamos los trozos.} Tomamos
+\begin{equation*}
+K=\max\big\{K_1,\dots,K_N,\ \abs{f(t_0)},\dots,\abs{f(t_N)}\big\},
+\end{equation*}
+máximo de un número \emph{finito} de números, luego finito. Incluye los valores de $f$ en los puntos de salto, así que
+$\abs{f(t)}\le K$ en todo $[0,T]$.
+\end{pasos}
+\end{demostracion}
+
+\begin{observacion}[cada hipótesis es necesaria]
+\begin{itemize}
+\item \emph{Saltos finitos.} $f(t)=1/t$ en $(0,1]$, $f(0)=0$, es continua salvo en $0$ y no está acotada: el límite lateral en $0^+$
+es infinito, así que no es un salto finito.
+\item \emph{Número finito de trozos.} $f=n$ en $\big[1-\frac1n,1-\frac1{n+1}\big)$, $n=1,2,\dots$: cada trozo es constante y cada salto mide $1$,
+pero hay infinitos trozos en $[0,1)$ y $f$ no está acotada.
+\item \emph{Intervalo acotado.} En $[0,\infty)$ una función continua puede no estar acotada ($f=t$): por eso el lema sólo vale en
+$[0,T]$, y la cola necesita otra hipótesis (el orden exponencial).
+\end{itemize}
+\end{observacion}
+
+% =====================================================================
+\section{El trozo \texorpdfstring{$[0,T]$}{[0,T]}}\label{sec:trozo}
+% =====================================================================
+
+Sea $s\ge0$ y $K$ la cota del lema~\ref{lema:acotada}. Hay que distinguir dos preguntas: \emph{¿existe $I_1(s)$?} y \emph{¿cómo
+depende de $s$?} Cada una se responde con una cota distinta.
+
+\subsection{Existencia: una integral propia}
+
+\begin{proposicion}\label{prop:I1-existe}
+$I_1(s)=\int_0^T\e^{-st}f(t)\,\dd t$ existe para todo $s\ge0$.
+\end{proposicion}
+
+\begin{demostracion}
+Para $t\in[0,T]$ y $s\ge0$ es $-st\le0$, luego $0<\e^{-st}\le1$, y
+\begin{equation}\label{eq:cota-burda}
+\abs{\e^{-st}f(t)}=\e^{-st}\,\abs{f(t)}\le1\cdot K=K .
+\end{equation}
+Una integral es impropia si el intervalo es infinito o si el integrando no está acotado. Aquí no ocurre ninguna de las dos
+cosas: el intervalo $[0,T]$ es acotado y el integrando está acotado por $K$ y es continuo a trozos (producto de la
+exponencial, continua, y de $f$). Una función acotada con un número finito de discontinuidades en un intervalo cerrado y
+acotado es integrable de Riemann: $I_1(s)$ es una integral \emph{propia} y existe.
+\end{demostracion}
+
+\subsection{Dependencia de \texorpdfstring{$s$}{s}: la cota \texorpdfstring{$K/s$}{K/s}}
+
+La cota~\eqref{eq:cota-burda} da $\abs{I_1}\le\int_0^TK\,\dd t=KT$, que es finita pero \emph{no depende de $s$}: al cambiar $\e^{-st}$ por $1$ se
+ha tirado justo la información que hace pequeña la integral. Para estudiar $s\to\infty$ conservamos la exponencial.
+
+\begin{proposicion}\label{prop:I1-cota}
+Para todo $s>0$,
+\begin{equation}\label{eq:I1}
+\res{\abs{I_1(s)}\le K\,\frac{1-\e^{-sT}}{s}\le\frac{K}{s}}
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+\begin{pasos}
+\item \emph{Valor absoluto dentro de la integral} (desigualdad triangular para integrales):
+\begin{equation*}
+\Big|\int_0^T\e^{-st}f(t)\,\dd t\Big|\le\int_0^T\abs{\e^{-st}f(t)}\,\dd t .
+\end{equation*}
+\item \emph{Separar los factores:} $\abs{\e^{-st}f(t)}=\e^{-st}\abs{f(t)}$, pues la exponencial real es positiva.
+\item \emph{Acotar sólo $f$:} como $\abs{f(t)}\le K$ y $\e^{-st}>0$, es $\e^{-st}\abs{f(t)}\le K\,\e^{-st}$ en cada punto; integrar respeta las
+desigualdades y la constante sale fuera:
+\begin{equation*}
+\int_0^T\e^{-st}\abs{f(t)}\,\dd t\le K\int_0^T\e^{-st}\,\dd t .
+\end{equation*}
+\item \emph{Calcular la integral.} Una primitiva de $\e^{-st}$ respecto de $t$ es $-\frac1s\e^{-st}$ (al derivarla, $-\frac1s\cdot(-s)\e^{-st}=\e^{-st}$):
+\begin{equation*}
+\int_0^T\e^{-st}\,\dd t=\Big[-\frac1s\,\e^{-st}\Big]_0^T=-\frac1s\,\e^{-sT}+\frac1s\,\e^{0}=\frac{1-\e^{-sT}}{s}.
+\end{equation*}
+\item \emph{Quitar el término $\e^{-sT}$.} Como $s>0$ y $T\ge0$, $0<\e^{-sT}\le1$, luego $1-\e^{-sT}\le1$; dividiendo por $s>0$ (no cambia el
+sentido de la desigualdad), $\frac{1-\e^{-sT}}{s}\le\frac1s$.
+\end{pasos}
+Encadenando:
+\begin{equation*}
+\Big|\int_0^T\e^{-st}f\,\dd t\Big|\ \overset{1}{\le}\ \int_0^T\e^{-st}\abs f\,\dd t\ \overset{3}{\le}\ K\int_0^T\e^{-st}\,\dd t\ \overset{4}{=}\ K\,\frac{1-\e^{-sT}}{s}\ \overset{5}{\le}\ \frac Ks .
+\end{equation*}
+\end{demostracion}
+
+\begin{table}[!htbp]
+\centering
+\caption{Las dos cotas del trozo $[0,T]$ y para qué sirve cada una.}\label{tab:cotas}
+\renewcommand\arraystretch{1.0}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textcolor{acc}{Cota del integrando} & \textcolor{acc}{Cota de $\abs{I_1}$} & \textcolor{acc}{Sirve para}\\
+\midrule
+$\abs{\e^{-st}f}\le K$ \ (se cambia $\e^{-st}$ por $1$) & $KT$ & ver que $I_1$ \emph{existe}\rule[-1.4ex]{0pt}{4.2ex}\\
+$\abs{\e^{-st}f}\le K\e^{-st}$ \ (se conserva la exponencial) & $K/s$ & ver que $I_1\to0$ si $s\to\infty$\rule[-1.4ex]{0pt}{4.2ex}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{observacion}[interpretación]
+$\int_0^T\e^{-st}\,\dd t\approx1/s$ es el área bajo el núcleo: cuanto mayor es $s$, más estrecha es la exponencial y menos área deja
+para que $f$ contribuya. La cota $K/s$ no depende de $T$ ni de la forma de $f$, sólo de su tamaño $K$.
+\end{observacion}
+
+% =====================================================================
+\section{La cola \texorpdfstring{$[T,\infty)$}{[T,∞)}}\label{sec:cola}
+% =====================================================================
+
+\subsection{La integral de la cota}
+
+\begin{lema}\label{lema:integral}
+Para $s>\alpha$,
+\begin{equation}\label{eq:integral-cota}
+\res{\int_T^\infty M\,\e^{-(s-\alpha)t}\,\dd t=\frac{M\,\e^{-(s-\alpha)T}}{s-\alpha}}
+\end{equation}
+y la integral diverge si $s\le\alpha$.
+\end{lema}
+
+\begin{demostracion}
+\begin{pasos}
+\item \emph{Notación.} Llamamos $k\defeq s-\alpha$; la integral es $M\int_T^\infty\e^{-kt}\,\dd t$.
+\item \emph{Primitiva.} Como $\frac{\dd}{\dd t}\e^{-kt}=-k\,\e^{-kt}$, para $k\neq0$: $\displaystyle\int\e^{-kt}\,\dd t=-\frac1k\,\e^{-kt}$.
+\item \emph{Extremo finito.} La integral es impropia: se integra hasta $R>T$ y después se toma el límite.
+\begin{equation*}
+\int_T^R\e^{-kt}\,\dd t=\Big[-\frac1k\,\e^{-kt}\Big]_T^R=-\frac1k\,\e^{-kR}+\frac1k\,\e^{-kT}=\frac{\e^{-kT}-\e^{-kR}}{k}.
+\end{equation*}
+\item \emph{Límite $R\to\infty$.} Si $k>0$, $\e^{-kR}\to0$, luego $\displaystyle\int_T^\infty\e^{-kt}\,\dd t=\frac{\e^{-kT}}{k}$.
+\item \emph{Deshacer el cambio} y multiplicar por $M$: se obtiene~\eqref{eq:integral-cota}.
+\end{pasos}
+\emph{Si $s\le\alpha$:} con $k=0$ el integrando vale $M$ y $\int_T^RM\,\dd t=M(R-T)\to\infty$; con $k<0$, $\e^{-kR}=\e^{\abs kR}\to\infty$. En ambos
+casos la integral diverge.
+\end{demostracion}
+
+\subsection{Convergencia de la cola: criterio de comparación}
+
+\begin{proposicion}\label{prop:I2}
+Si $s>\alpha$, la integral $I_2(s)=\int_T^\infty\e^{-st}f(t)\,\dd t$ converge absolutamente, y
+\begin{equation}\label{eq:I2}
+\res{\abs{I_2(s)}\le\frac{M\,\e^{-(s-\alpha)T}}{s-\alpha}\le\frac{M}{s-\alpha}}
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+\begin{pasos}
+\item \emph{Cota del integrando.} Para $t\ge T$, por~\eqref{eq:orden},
+\begin{equation*}
+\abs{\e^{-st}f(t)}=\e^{-st}\abs{f(t)}\le\e^{-st}\,M\e^{\alpha t}=M\,\e^{-(s-\alpha)t}.
+\end{equation*}
+\item \emph{Comparación.} El integrando, en valor absoluto, está acotado por una función cuya integral en $[T,\infty)$ es finita
+(lema~\ref{lema:integral}). Por el criterio de comparación para integrales impropias, $\int_T^\infty\abs{\e^{-st}f}\,\dd t$ converge, y una
+integral absolutamente convergente es convergente.
+\item \emph{Cota.} Con la desigualdad triangular y el lema~\ref{lema:integral}:
+\begin{equation*}
+\abs{I_2(s)}\le\int_T^\infty\abs{\e^{-st}f(t)}\,\dd t\le\int_T^\infty M\,\e^{-(s-\alpha)t}\,\dd t=\frac{M\,\e^{-(s-\alpha)T}}{s-\alpha}.
+\end{equation*}
+\item \emph{Simplificación.} Como $s>\alpha$ y $T\ge0$, $\e^{-(s-\alpha)T}\le1$, de donde la última desigualdad de~\eqref{eq:I2}.
+\end{pasos}
+\end{demostracion}
+
+\begin{observacion}[por qué hace falta $s>\alpha$]
+$\e^{-st}f$ se comporta en el infinito como $\e^{-st}\e^{\alpha t}=\e^{-(s-\alpha)t}$. Sólo si $s>\alpha$ el núcleo «gana» al crecimiento de $f$ y el
+integrando decae; si $s\le\alpha$ la cola puede no tener área finita (figura~\ref{fig:umbral}).
+\end{observacion}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t7,width=12.4cm,height=5.4cm,xmin=0,xmax=6.3,ymin=0,ymax=2.6,
+  xtick={0,2,4,6},ytick={0,1,2},xlabel={$t$},ylabel={$\e^{-st}\e^{\alpha t}$}]
+\addplot[c5,domain=0:6.3] {exp(0.15*x)};
+\addplot[gold,domain=0:6.3,samples=2] {1};
+\addplot[c2,domain=0:6.3] {exp(-0.4*x)};
+\addplot[c0,domain=0:6.3] {exp(-1.2*x)};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\leyenda{c5}{$s<\alpha$: crece}\quad\leyenda{gold}{$s=\alpha$: constante}\quad\leyenda{c2}{$s>\alpha$}\quad\leyenda{c0}{$s\gg\alpha$}\qquad(área finita sólo si $s>\alpha$)}
+\caption{El umbral $s=\alpha$. El comportamiento del integrando en el infinito es el de $\e^{-(s-\alpha)t}$: crece, se mantiene o decae
+según el signo de $s-\alpha$, y su área en $[T,\infty)$ es $M\e^{-(s-\alpha)T}/(s-\alpha)$ cuando $s>\alpha$.}
+\label{fig:umbral}
+\end{figure}
+
+% =====================================================================
+\section{Conclusión}\label{sec:conclusion}
+% =====================================================================
+
+\begin{demostracion}[del teorema~\ref{teo:existencia}]
+\begin{pasos}
+\item \emph{(a) Convergencia.} Sea $s>\alpha$ (y $s>0$). Por~\eqref{eq:corte}, $\fb(s)=I_1(s)+I_2(s)$: $I_1$ existe por la
+proposición~\ref{prop:I1-existe} e $I_2$ converge (absolutamente) por la proposición~\ref{prop:I2}. Luego $\fb(s)$ existe.
+\item \emph{(b) Límite.} Por la desigualdad triangular, \eqref{eq:I1} y~\eqref{eq:I2},
+\begin{equation}\label{eq:final}
+\res{\abs{\fb(s)}\le\abs{I_1(s)}+\abs{I_2(s)}\le\frac{K}{s}+\frac{M\,\e^{-(s-\alpha)T}}{s-\alpha}\le\frac Ks+\frac{M}{s-\alpha}}
+\end{equation}
+Los dos sumandos tienden a $0$ cuando $s\to\infty$ (con $K$, $M$, $T$, $\alpha$ fijos). Por tanto $\fb(s)\to0$.
+\end{pasos}
+\end{demostracion}
+
+\begin{observacion}[sobre la notación de los apuntes]
+La expresión $\abs{\fb(s)}\lesssim1/(s-\alpha)\to0$ del tema~7 resume~\eqref{eq:final}: $\abs{\fb(s)}$ está acotado por constantes divididas por $s$ o
+$s-\alpha$. Allí sólo se escribe la cota de la cola, pero el trozo $[0,T]$ también tiende a $0$ (proposición~\ref{prop:I1-cota}).
+\end{observacion}
+
+% =====================================================================
+\section{Ejemplos y consecuencias}\label{sec:ejemplos}
+% =====================================================================
+
+\begin{ejemplo}[funciones de orden exponencial]
+\begin{itemize}
+\item $f=\e^{2t}$: orden $\alpha=2$ (con $M=1$, $T=0$). $\fb=\frac1{s-2}$ existe para $s>2$ y tiende a $0$.
+\item $f=\sen t$, $\cos t$: $\abs f\le1=\e^{0\cdot t}$, orden $\alpha=0$; existen para $s>0$.
+\item $f=t^n$: como $t^n\e^{-\varepsilon t}\to0$ para todo $\varepsilon>0$, es $t^n\le M_\varepsilon\e^{\varepsilon t}$; orden $\alpha=\varepsilon$ arbitrario, existe para $s>0$.
+\item $f=H(t-a)$, con un salto finito: continua a trozos y acotada, existe para $s>0$ ($\fb=\e^{-as}/s$).
+\end{itemize}
+\end{ejemplo}
+
+\begin{ejemplo}[funciones sin transformada]
+\begin{itemize}
+\item $f=\e^{t^2}$: $\e^{t^2}\e^{-st}=\e^{t(t-s)}\to\infty$ para cualquier $s$; no es de orden exponencial y la integral diverge.
+\item $f=1/t$: el salto en $0$ no es finito y $\int_0^1\e^{-st}\,\frac{\dd t}{t}$ diverge (cerca de $0$ se comporta como $\int\frac{\dd t}{t}$).
+\end{itemize}
+Las hipótesis del teorema son \emph{suficientes}, no necesarias: $t^{-1/2}$ no es continua a trozos en $0$ y, sin embargo,
+$\Lap{t^{-1/2}}=\sqrt{\pi/s}$ existe (fila 4 de la tabla del tema~7, $p=-\frac12$).
+\end{ejemplo}
+
+\begin{consejo}{Consecuencia práctica al invertir}
+Si una función de $s$ \emph{no} tiende a $0$ cuando $s\to\infty$ ---por ejemplo $1$, $s$ o $\frac{s^2}{s^2+1}$---, no es la transformada de
+ninguna $f$ continua a trozos de orden exponencial. Al despejar $\yb(s)$ en un problema, debe ser un cociente con
+$\deg(\text{numerador})<\deg(\text{denominador})$ (salvo factores $\e^{-as}$); si no lo es, hay un error de cálculo. La excepción
+es la delta de Dirac, $\Lap{\delta}=1$, que no es una función.
+\end{consejo}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=1pt]
+\item D.~Martín Guerrero. \emph{Tema 7. Transformada de Laplace} (apuntes formalizados de la asignatura), 2026, proposición~1.3.
+\item Apuntes de teoría de la asignatura: \emph{Capítulo VII. Transformada de Laplace}.
+\item W.~E.~Boyce, R.~C.~DiPrima. \emph{Elementary Differential Equations and Boundary Value Problems}. 11.ª ed. Wiley, 2017, §6.1.
+\end{enumerate}}
+
+\end{document}
