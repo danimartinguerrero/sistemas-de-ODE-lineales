@@ -1,0 +1,901 @@
+% !TEX program = lualatex
+\documentclass[aspectratio=169,10pt]{beamer}
+\geometry{paperwidth=20cm,paperheight=11.25cm}
+\usepackage{diapositivas-oscuro}
+\graphicspath{{figuras/}}
+\hypersetup{pdftitle={Solitones: ondas con comportamientos sorprendentes},pdfauthor={P. G. Estévez}}
+
+\title{Solitones}
+\author[P. G. Estévez]{P. G. Estévez}
+
+% mapa de color con ejes: {archivo}{xmin}{xmax}{ymin}{ymax}{ancho}{alto}{xlabel}{ylabel}
+\newcommand\mapaxy[9]{%
+\begin{tikzpicture}\begin{axis}[mapa,width=#6,height=#7,scale only axis,xmin=#2,xmax=#3,ymin=#4,ymax=#5,xlabel={#8},ylabel={#9}]
+\addplot graphics[xmin=#2,xmax=#3,ymin=#4,ymax=#5]{#1};
+\end{axis}\end{tikzpicture}}
+\newcommand\panel[2]{\begin{minipage}[t]{#1}\centering #2\end{minipage}}
+\newcommand\tit[1]{{\scriptsize\color{muted}#1}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=east,inner sep=0pt] at ([xshift=-6pt,yshift=4pt]current page.east) {\includegraphics[width=10.4cm]{portada_solitones.png}};
+  \node[anchor=north west,text width=8.4cm] at ([xshift=26pt,yshift=-26pt]current page.north west) {%
+    {\color{muted}\scriptsize\textls[220]{\textsc{Área de Física Teórica}}\par\vspace{2pt}\textls[220]{\textsc{Universidad de Salamanca}}}\par\vspace{1.0cm}
+    {\color{acc}\small\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par\vspace{0.35cm}
+    {\fontsize{40}{44}\selectfont\bfseries Solitones\par}\vspace{0.12cm}
+    {\Large ondas con comportamientos\\ sorprendentes\par}\vspace{0.35cm}
+    {\color{acc}\rule{2.4cm}{0.8pt}}\par\vspace{0.3cm}
+    {\color{sky}\footnotesize\itshape Korteweg--de Vries\ ·\ Camassa--Holm\ ·\ Schrödinger no lineal\\ Integrabilidad y Painlevé\ ·\ Kadomtsev--Petviashvili\ ·\ Lumps\par}};
+  \node[anchor=south west,text width=9cm] at ([xshift=26pt,yshift=18pt]current page.south west) {%
+    {\color{acc}\tiny\textls[200]{\textsc{Presentación}}}\par\vspace{1pt}
+    {\small P. G. Estévez}\par\vspace{1pt}
+    {\color{muted}\tiny Seminario de clase (marzo de 2017)\ ·\ edición formalizada, curso 2026/2027}};
+  \node[anchor=south east,font=\tiny,muted,align=right] at ([xshift=-14pt,yshift=8pt]current page.south east)
+    {Cuatro lumps de la ecuación KP-BII (solución exacta)};
+\end{tikzpicture}
+\end{frame}}
+
+% =====================================================================
+%  ÍNDICE
+% =====================================================================
+\begin{frame}{Contenido}
+\vspace{4pt}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{enumerate}\setlength\itemsep{7pt}
+\item[\textcolor{acc}{\textbf{0}}] \textbf{Ondas lineales y no lineales}\\ {\scriptsize\color{muted}superposición, disipación, dispersión, ruptura}
+\item[\textcolor{acc}{\textbf{1}}] \textbf{Solitones en una dimensión}\\ {\scriptsize\color{muted}KdV, picones de Camassa--Holm, olas gigantes}
+\item[\textcolor{acc}{\textbf{2}}] \textbf{Integrabilidad}\\ {\scriptsize\color{muted}propiedad de Painlevé y modelos aplicados}
+\item[\textcolor{acc}{\textbf{3}}] \textbf{Solitones en el plano}\\ {\scriptsize\color{muted}solitones de línea y lumps de KP}
+\item[\textcolor{acc}{\textbf{4}}] \textbf{Lumps en la hidrólisis del ATP}\\ {\scriptsize\color{muted}un modelo de 2016}
+\end{enumerate}
+\column{0.44\textwidth}
+\begin{idea}{Hilo conductor}
+Un \emph{solitón} es una onda localizada que se propaga sin deformarse y que \emph{sobrevive a las colisiones}: tras
+chocar con otra recupera su forma y su velocidad, y sólo queda un desfase. Es el resultado de un equilibrio exacto entre
+\textcolor{gold}{no linealidad} (que empina la onda) y \textcolor{acc}{dispersión} (que la ensancha).
+\end{idea}
+\begin{nota}{Esta edición}
+Gráficas recalculadas a partir de las soluciones exactas; las fórmulas se han comprobado y las erratas se indican al
+final.
+\end{nota}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\section*{Ondas}\addtocounter{section}{-1}
+% =====================================================================
+
+\begin{frame}{Ondas lineales: superposición}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}{Principio de superposición}
+\small La solución se construye superponiendo modos de Fourier $\e^{\iu(kx-\omega t)}$ con \textcolor{gold}{amplitud arbitraria}: la
+relación de dispersión $\omega(k)$ decide la evolución.
+\end{caja}
+\begin{caja}{Ecuación de ondas $\;u_{tt}-c^2u_{xx}=0$}
+\small $\e^{\iu k(x-ct)}\ \Longrightarrow$\ todos los modos van a la misma velocidad: \textcolor{gold}{interferencias}.
+\end{caja}
+\begin{caja}{Ondas disipativas $\;u_t-u_{xx}=0$}
+\small $\e^{\iu kx-k^2t}\ \Longrightarrow$\ cada modo decae: \textcolor{gold}{disipación}.
+\end{caja}
+\begin{caja}{Ondas dispersivas $\;u_t+u_{xxx}=0$}
+\small $\e^{\iu k(x+k^2t)}\ \Longrightarrow$\ cada modo viaja a su velocidad $-k^2$: \textcolor{gold}{dispersión}.
+\end{caja}
+\column{0.47\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=6.6cm,height=4.6cm,xmin=-12,xmax=6,ymin=-0.45,ymax=1.08,xtick={-10,-5,0,5},ytick={0,0.5,1},
+  yticklabels={$0$,$0{,}5$,$1$},xlabel={$x$},ylabel={$u$}]
+\addplot[rulec,line width=0.4pt,samples=2,domain=-12:6] {0};
+\addplot[muted,densely dashed] table[x=x,y=u0] {datos/dispersiva.dat};
+\addplot[c0] table[x=x,y=u05] {datos/dispersiva.dat};
+\addplot[c4] table[x=x,y=u2] {datos/dispersiva.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\tiny\leyendad{muted}{$t=0$}\quad\leyenda{c0}{$t=0{,}5$}\quad\leyenda{c4}{$t=2$}}\\[3pt]
+{\scriptsize\color{muted}Un pulso gaussiano en $u_t+u_{xxx}=0$: cada modo viaja a su velocidad, el pulso se abre en un tren
+oscilante y su amplitud decae.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Ondas no lineales: deformación}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\begin{caja}{Ecuación $\;u_t+u\,u_x=0$}
+\small La solución es implícita, $\;u=F(x-u\,t)$: cada punto del perfil viaja con velocidad igual a su altura.
+\end{caja}
+\begin{itemize}\small
+\item Las crestas adelantan a los valles $\Longrightarrow$ \textcolor{gold}{deformación}: el frente se empina.
+\item En $t^*=1/\max(-F')$ la pendiente se hace infinita (\emph{ruptura}); después la solución deja de ser univaluada.
+\item Para $F=\e^{-x^2/2}$, $\;t^*=\sqrt{\e}\approx1{,}65$.
+\end{itemize}
+\begin{idea}{Lo que hará un solitón}
+La dispersión ($u_{xxx}$) ensancha y la no linealidad ($uu_x$) empina. En KdV ambos efectos se compensan exactamente.
+\end{idea}
+\column{0.5\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=6.8cm,height=5.0cm,xmin=-4,xmax=6,ymin=-0.05,ymax=1.15,xtick={-4,-2,0,2,4,6},ytick={0,0.5,1},
+  yticklabels={$0$,$0{,}5$,$1$},xlabel={$x$},ylabel={$u$}]
+\addplot[rulec,line width=0.4pt,samples=2,domain=-4:6] {0};
+\addplot[muted,densely dashed] table[x=x0,y=u0] {datos/burgers.dat};
+\addplot[c0] table[x=x1,y=u1] {datos/burgers.dat};
+\addplot[c3] table[x=x2,y=u2] {datos/burgers.dat};
+\addplot[c5] table[x=x3,y=u3] {datos/burgers.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\tiny\leyendad{muted}{$t=0$}\quad\leyenda{c0}{$t=1$}\quad\leyenda{c3}{$t=t^*$}\quad\leyenda{c5}{$t=3$}}\\[3pt]
+{\scriptsize\color{muted}Perfiles exactos $x=\xi+F(\xi)\,t$, $u=F(\xi)$. En $t=3$ la curva se ha volcado: la solución clásica ya no existe.}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\fondo{kdv2_xt.png}\lema{La amplitud y la velocidad dependen del número de ondas}
+\section{Solitones en una dimensión}
+% =====================================================================
+
+\begin{frame}{La ecuación de Korteweg--de Vries}
+\begin{columns}[T]
+\column{0.53\textwidth}
+\begin{caja}{Ecuación de KdV}
+\vspace{-2pt}
+\[u_t+12\,u\,u_x+u_{xxx}=0,\qquad u=\Big(\frac{\tau_x}{\tau}\Big)_{\!x}=(\ln\tau)_{xx}\]
+\vspace{-12pt}
+\end{caja}
+\begin{caja}[gold]{Un solitón}
+\vspace{-2pt}
+\[\tau=1+\e^{2k(x-4k^2t)}\quad\Longrightarrow\quad\res{u=\frac{k^2}{\cosh^2\!\big[k(x-4k^2t)\big]}}\]
+\vspace{-12pt}
+\end{caja}
+\begin{itemize}\small
+\item Amplitud $k^2$, velocidad $4k^2$, anchura $\sim1/k$.
+\item \textcolor{gold}{Los solitones altos son más rápidos y más estrechos}: amplitud y velocidad dependen del número de ondas $k$.
+\end{itemize}
+\column{0.44\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=6.2cm,height=4.6cm,xmin=-5,xmax=5,ymin=0,ymax=1.12,xtick={-4,-2,0,2,4},ytick={0,0.5,1},
+  yticklabels={$0$,$0{,}5$,$1$},xlabel={$x-4k^2t$},ylabel={$u$},samples=300]
+\addplot[c0,domain=-5:5] {0.36/cosh(0.6*x)^2};
+\addplot[c2,domain=-5:5] {0.64/cosh(0.8*x)^2};
+\addplot[c4,domain=-5:5] {1/cosh(x)^2};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\tiny\leyenda{c0}{$k=0{,}6$}\quad\leyenda{c2}{$k=0{,}8$}\quad\leyenda{c4}{$k=1$}}\\[3pt]
+{\scriptsize\color{muted}Perfil en el sistema que se mueve con el solitón. La forma no cambia con el tiempo.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Dos solitones: la colisión}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}{Solución de dos solitones}
+\vspace{-4pt}
+\begin{gather*}\tau=1+\e^{\theta_1}+\e^{\theta_2}+\Big(\frac{k_1-k_2}{k_1+k_2}\Big)^{2}\e^{\theta_1+\theta_2},\\ \theta_i=2k_i(x-4k_i^2t)\end{gather*}
+\vspace{-10pt}
+\end{caja}
+\begin{itemize}\small
+\item Para $t\to\pm\infty$, $u$ se separa en dos solitones $k_i^2\sech^2[\dots]$ que \textcolor{gold}{conservan forma y velocidad}.
+\item La interacción sólo produce un \emph{desfase}: el rápido sale adelantado y el lento retrasado,
+\[\Delta_i=\frac{1}{k_i}\,\ln\frac{k_1+k_2}{\abs{k_1-k_2}}\]
+que depende de los números de onda.
+\end{itemize}
+\column{0.47\textwidth}\centering
+\mapaxy{kdv2_xt.png}{-16}{16}{-3}{3}{5.6cm}{4.2cm}{$x$}{$t$}\\[2pt]
+{\scriptsize\color{muted}$u(x,t)$ con $k_1=1$, $k_2=0{,}6$. Las trayectorias son rectas que se quiebran en el choque: ése es el desfase.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{La colisión vista en el tiempo}
+\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=12.6cm,height=4.6cm,xmin=-16,xmax=16,ymin=0,ymax=1.12,xtick={-15,-10,-5,0,5,10,15},ytick={0,0.5,1},
+  yticklabels={$0$,$0{,}5$,$1$},xlabel={$x$},ylabel={$u$}]
+\addplot[c0] table[x=x,y=tm2] {datos/kdv2_perfiles.dat};
+\addplot[c1] table[x=x,y=tm05] {datos/kdv2_perfiles.dat};
+\addplot[fg,line width=1.1pt] table[x=x,y=t0] {datos/kdv2_perfiles.dat};
+\addplot[c3] table[x=x,y=t05] {datos/kdv2_perfiles.dat};
+\addplot[c5] table[x=x,y=t2] {datos/kdv2_perfiles.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\tiny\leyenda{c0}{$t=-2$}\quad\leyenda{c1}{$t=-0{,}5$}\quad\leyenda{fg}{$t=0$}\quad\leyenda{c3}{$t=0{,}5$}\quad\leyenda{c5}{$t=2$}}\\[4pt]
+\begin{nota}{Lectura}
+El solitón alto ($k_1=1$, velocidad $4$) alcanza al bajo ($k_2=0{,}6$, velocidad $1{,}44$). Durante el choque la
+altura total \emph{no} es la suma: la interacción es no lineal. Después ambos emergen intactos; con estos valores
+$\Delta_1=\ln4\approx1{,}39$ y $\Delta_2=\ln4/0{,}6\approx2{,}31$.
+\end{nota}
+\end{frame}
+
+\begin{frame}{Par de Lax de KdV}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{caja}{Par de Lax de $\;u_t+u_{xxx}+12\,u\,u_x=0$}
+\vspace{-2pt}
+\begin{align*}
+\psi_{xx}&=(\lambda-2u)\,\psi,\\
+\psi_t&=-4\psi_{xxx}-12\,u\,\psi_x-6\,u_x\,\psi .
+\end{align*}
+\vspace{-14pt}
+\end{caja}
+\begin{idea}{Compatibilidad}
+Derivando la primera ecuación respecto de $t$ y la segunda dos veces respecto de $x$, las dos expresiones de
+$\psi_{xxt}$ coinciden \emph{si y sólo si} $u$ cumple KdV:
+\[(\psi_{xx})_t-(\psi_t)_{xx}=2\,\big(u_t+12uu_x+u_{xxx}\big)\,\psi .\]
+\end{idea}
+\column{0.45\textwidth}
+\begin{itemize}\small
+\item La primera ecuación es un \emph{problema espectral} de Schrödinger con potencial $2u$.
+\item Si $u$ evoluciona según KdV, el espectro $\lambda$ \textcolor{gold}{no cambia}: la evolución es \emph{isoespectral}.
+\item Cada autovalor discreto $\lambda=k^2$ es un solitón: así se explica que sobrevivan a las colisiones.
+\item Ésta es la base del \emph{método de la transformada espectral inversa}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Picones: la ecuación de Camassa--Holm}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{caja}{Ecuación de Camassa--Holm}
+\vspace{-2pt}
+\[u_t-u_{xxt}+3\,u\,u_x=2\,u_x\,u_{xx}+u\,u_{xxx}\]
+\vspace{-12pt}
+\end{caja}
+\begin{caja}[gold]{Solución con $n$ picones}
+\vspace{-2pt}
+\begin{gather*}
+u=\sum_{i=1}^np_i(t)\,\e^{-\abs{x-x_i(t)}},\qquad H=\frac12\sum_{i,j=1}^np_i\,p_j\,\e^{-\abs{x_i-x_j}},\\
+\dot x_i=\frac{\partial H}{\partial p_i},\qquad\dot p_i=-\frac{\partial H}{\partial x_i}\quad\text{(ecuaciones de Hamilton)}.
+\end{gather*}
+\vspace{-12pt}
+\end{caja}
+{\small Cada picón tiene un pico anguloso ($u_x$ salta) y viaja con velocidad igual a su altura.}
+\column{0.45\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=6.4cm,height=4.4cm,xmin=-10,xmax=30,ymin=0,ymax=2.25,xtick={-10,0,10,20,30},ytick={0,1,2},
+  xlabel={$x$},ylabel={$u$}]
+\addplot[c0] table[x=x,y=a] {datos/picones_perfiles.dat};
+\addplot[c2] table[x=x,y=b] {datos/picones_perfiles.dat};
+\addplot[c4] table[x=x,y=c] {datos/picones_perfiles.dat};
+\addplot[c0,densely dotted,line width=0.5pt] table[x=x,y=a1] {datos/picones_perfiles.dat};
+\addplot[c0,densely dotted,line width=0.5pt] table[x=x,y=a2] {datos/picones_perfiles.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\tiny\leyenda{c0}{$t=0$}\quad\leyenda{c2}{$t=5$}\quad\leyenda{c4}{$t=12$}\quad(punteado: cada picón por separado)}\\[3pt]
+{\scriptsize\color{muted}Dos picones ($p_1=2$, $p_2=1$): el alto alcanza al bajo y lo adelanta.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Picones: dinámica y par de Lax}
+\begin{columns}[T]
+\column{0.47\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=6.0cm,height=4.6cm,xmin=0,xmax=16,ymin=-7,ymax=34,xtick={0,4,8,12,16},ytick={0,10,20,30},
+  xlabel={$t$},ylabel={$x_i(t)$}]
+\addplot[c4] table[x=t,y=x1] {datos/picones_traj.dat};
+\addplot[c0] table[x=t,y=x2] {datos/picones_traj.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+{\tiny\leyenda{c4}{$x_1$ (inicialmente $p_1=2$)}\quad\leyenda{c0}{$x_2$ ($p_2=1$)}}\\[3pt]
+{\scriptsize\color{muted}Trayectorias de las ecuaciones de Hamilton; $H$ se conserva ($\approx2{,}505$). Los picones intercambian
+sus momentos al acercarse y no llegan a cruzarse.}
+\column{0.5\textwidth}
+\begin{caja}{Par de Lax de Camassa--Holm}
+\vspace{-2pt}
+\begin{align*}
+\psi_{xx}&=\Big(\frac14+\lambda\,(u-u_{xx})\Big)\psi,\\
+\psi_t&=\Big(\frac{1}{2\lambda}-u\Big)\psi_x+\frac{u_x}{2}\,\psi .
+\end{align*}
+\vspace{-14pt}
+\end{caja}
+\begin{idea}{Comprobación}
+La condición de compatibilidad es $\lambda$ multiplicado por la ecuación de Camassa--Holm: el par reproduce exactamente
+la ecuación.
+\end{idea}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Olas gigantes: la ecuación de Schrödinger no lineal}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{caja}{Ecuación de Schrödinger no lineal (focalizante)}
+\vspace{-2pt}
+\[\iu\,u_t+u_{xx}+2\,\abs{u}^2u=0\]
+\vspace{-12pt}
+\end{caja}
+\begin{caja}{Par de Lax}
+\vspace{-2pt}
+\begin{gather*}
+\begin{pmatrix}\psi_1\\\psi_2\end{pmatrix}_{\!x}=\begin{pmatrix}-\iu\lambda&\iu u\\ \iu u^*&\iu\lambda\end{pmatrix}\begin{pmatrix}\psi_1\\\psi_2\end{pmatrix},\\
+\begin{pmatrix}\psi_1\\\psi_2\end{pmatrix}_{\!t}=\begin{pmatrix}\iu\abs{u}^2-2\iu\lambda^2&2\iu\lambda u-u_x\\ 2\iu\lambda u^*+u^*_x&-\iu\abs{u}^2+2\iu\lambda^2\end{pmatrix}\begin{pmatrix}\psi_1\\\psi_2\end{pmatrix}
+\end{gather*}
+\vspace{-12pt}
+\end{caja}
+\column{0.45\textwidth}
+\begin{itemize}\small
+\item Describe la envolvente de paquetes de ondas en fibras ópticas, aguas profundas y condensados.
+\item Con el signo $+2\abs u^2u$ (focalizante) una onda plana es \emph{inestable}: pequeñas perturbaciones crecen y
+concentran la energía.
+\item Así aparecen las \textcolor{gold}{olas gigantes} (\emph{rogue waves}): «surgen de la nada y desaparecen sin dejar rastro».
+\end{itemize}
+\begin{nota}{Signo}
+La presentación original escribe $-2(uu^*)u$ (desenfocante), que no tiene olas gigantes; véanse las notas finales.
+\end{nota}
+\end{columns}
+\end{frame}
+
+\begin{frame}{El solitón de Peregrine}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{caja}[gold]{Solución racional}
+\vspace{-2pt}
+\[u=\e^{2\iu t}\Big[1-\frac{4\,(1+4\iu t)}{1+4x^2+16t^2}\Big]\]
+\vspace{-10pt}
+\end{caja}
+\begin{itemize}\small
+\item Sobre un fondo $\abs u=1$, en $x=t=0$ se alcanza $\abs u=3$: la intensidad $\abs u^2$ es \textcolor{gold}{nueve veces} la del fondo.
+\item Está localizada en $x$ \emph{y} en $t$: aparece y se desvanece.
+\item Es el prototipo matemático de ola gigante.
+\end{itemize}
+\column{0.55\textwidth}\centering
+\mapaxy{peregrine_xt.png}{-4}{4}{-1.2}{1.2}{6.2cm}{3.4cm}{$x$}{$t$}\\[2pt]
+\begin{tikzpicture}
+\begin{axis}[osc,width=6.9cm,height=2.7cm,scale only axis=false,xmin=-4,xmax=4,ymin=0,ymax=9.5,xtick={-4,-2,0,2,4},ytick={0,9},
+  xlabel={$x$},ylabel={$\abs{u}^2$},samples=300]
+\addplot[c4,domain=-4:4] {((1+4*x^2-4)^2)/(1+4*x^2)^2};
+\addplot[muted,densely dashed,domain=-4:4,samples=2] {1};
+\end{axis}
+\end{tikzpicture}\\[-2pt]
+{\scriptsize\color{muted}Arriba: $\abs{u(x,t)}^2$. Abajo: el corte $t=0$ frente al fondo $\abs u^2=1$ (discontinuo).}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Observación experimental de olas gigantes ópticas}
+\begin{columns}[T]
+\column{0.44\textwidth}
+\begin{caja}{Nature Communications 7, 13136 (2016)}
+\small P.~Suret, R.~El~Koussaifi, A.~Tikan, C.~Evain, S.~Randoux, C.~Szwaj y S.~Bielawski,
+\emph{Single-shot observation of optical rogue waves in integrable turbulence using time microscopy}.
+\end{caja}
+\begin{itemize}\small
+\item Luz incoherente se propaga por $0{,}5$\,km de fibra óptica, un sistema descrito por la NLS.
+\item Un «microscopio temporal» registra la potencia con resolución de $250$\,fs en un solo disparo.
+\item Al aumentar la potencia emergen picos aislados mucho más altos que la media: estructuras de tipo Peregrine.
+\end{itemize}
+\column{0.53\textwidth}\centering
+\marco[\linewidth]{originales/nature_fig1.png}\\[2pt]
+{\scriptsize\color{muted}Figura 1 del artículo: montaje (a) y registros de potencia (b--e) para potencias crecientes.}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\fondo{peregrine_xt.png}\lema{Singularidades móviles, recurrencias y modelos}
+\section{Integrabilidad}
+% =====================================================================
+
+\begin{frame}{La propiedad de Painlevé}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\begin{caja}{Singularidades fijas y móviles}
+\small Las de una EDO lineal están en los coeficientes (fijas); las de una no lineal dependen de las condiciones
+iniciales (móviles):
+\vspace{-4pt}
+\begin{align*}
+(x-c)\,y_x=b\,y&\ \Longrightarrow\ y=k_0\,(x-c)^b\quad\text{(fija)},\\
+b\,y\,y_{xx}+(1-b)\,y_x^2=0&\ \Longrightarrow\ y=k_0\,(x-x_0)^b\quad\text{(móvil)}.
+\end{align*}
+\vspace{-14pt}
+\end{caja}
+\begin{caja}[gold]{Expansión de Laurent generalizada}
+\vspace{-2pt}
+\[u(z_1,\dots,z_n)=\sum_{j=0}^{\infty}a_j(z_1,\dots,z_n)\,\big[\phi(z_1,\dots,z_n)\big]^{\,j-\alpha}\]
+\vspace{-12pt}
+\end{caja}
+\column{0.45\textwidth}
+\begin{caja}[lav]{Test de Painlevé}
+\small Una EDP tiene la propiedad de Painlevé si su solución admite la expansión anterior en torno a la variedad singular
+$\phi=0$, con
+\begin{itemize}\small
+\item $\alpha$ \textcolor{gold}{entero positivo} (polo, sin ramificaciones);
+\item una regla de recurrencia para los coeficientes $a_j$;
+\item $\phi$ y $N-1$ coeficientes $a_j$ \textcolor{gold}{arbitrarios} ($N$ = orden).
+\end{itemize}
+\end{caja}
+\begin{idea}{Por qué importa}
+Pasar el test es un indicador fuerte de integrabilidad: las ecuaciones con solitones (KdV, NLS, KP) lo pasan.
+\end{idea}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Modelo de FitzHugh--Nagumo}
+\begin{columns}[T]
+\column{0.53\textwidth}
+\begin{itemize}\small
+\item Hodgkin y Huxley propusieron el primer modelo cuantitativo de la propagación del potencial de acción a lo largo del
+\textcolor{gold}{axón gigante del calamar}; sus ideas se han extendido a una gran variedad de células excitables.
+\item El modelo reducido de FitzHugh--Nagumo para el potencial $u$ es
+\[\res{u_t=u_{xx}-u\,(u-1)(u-a)}\]
+\item Si se buscan ondas viajeras $u=u(x-ct)$, la reducción sólo es integrable (pasa el test de Painlevé) para
+\[c=a-2,\qquad c=1-2a,\qquad c=0 .\]
+\end{itemize}
+\column{0.44\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=6.0cm,height=4.2cm,xmin=-10,xmax=10,ymin=-0.05,ymax=1.12,xtick={-10,-5,0,5,10},ytick={0,0.5,1},
+  yticklabels={$0$,$0{,}5$,$1$},xlabel={$x-ct$},ylabel={$u$}]
+\addplot[c3] table[x=z,y=u] {datos/nagumo.dat};
+\addplot[muted,densely dashed,samples=2,domain=-10:10] {1};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\scriptsize\color{muted}Frente exacto $u=\big(1+\e^{(x-ct)/\sqrt2}\big)^{-1}$, con $c=(1-2a)/\sqrt2$: conecta el estado excitado
+$u=1$ con el de reposo $u=0$.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Modelo de Black--Scholes}
+\vspace{-2pt}
+{\scriptsize\color{muted}Contribución de Fabio Galán Prado}\par\vspace{2pt}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}{Ecuación de Black--Scholes}
+\vspace{0pt}
+\[u_t+\frac{\sigma^2x^2}{2}\,u_{xx}+r\,x\,u_x-r\,u=0\]
+\vspace{-12pt}
+\end{caja}
+\begin{itemize}\scriptsize
+\item Propuesta en 1973 por F.~Black y M.~Scholes para estimar la evolución del precio $u(x,t)$ de una \emph{opción de compra}
+sobre un activo de precio $x$ en el mercado de futuros.
+\item Fue la base de las estrategias de bancos y \emph{hedge funds}; Merton y Scholes recibieron el Nobel de Economía en 1997
+(Black había fallecido en 1995).
+\item Su fondo, Long Term Capital Management, \textcolor{gold}{perdió 4600 millones de dólares en 1998}.
+\end{itemize}
+\column{0.47\textwidth}
+\begin{itemize}\scriptsize
+\item \textbf{Activo} $x$: bien con valor determinado. \textbf{Opción}: derecho, no obligación, a comprar («call») o vender
+(«put») a un precio fijado.
+\item \textbf{Volatilidad} $\sigma$: desviación estándar del precio del activo. \textbf{Tasa libre de riesgo} $r$: rendimiento sin riesgo
+de impago (p.\,ej. bonos del Tesoro).
+\end{itemize}
+\centering
+\begin{tikzpicture}
+\begin{axis}[osc,width=5.6cm,height=3.2cm,xmin=0,xmax=2.2,ymin=0,ymax=1.25,xtick={0,1,2},xticklabels={$0$,$K$,$2K$},ytick={0,0.5,1},
+  yticklabels={$0$,$0{,}5K$,$K$},xlabel={$x$},ylabel={$u$}]
+\addplot[muted,densely dashed] table[x=S,y=c0] {datos/black_scholes.dat};
+\addplot[c0] table[x=S,y=c025] {datos/black_scholes.dat};
+\addplot[c2] table[x=S,y=c1] {datos/black_scholes.dat};
+\addplot[c4] table[x=S,y=c3] {datos/black_scholes.dat};
+\end{axis}
+\end{tikzpicture}\\[0pt]
+{\tiny\leyendad{muted}{vencimiento}\ \leyenda{c0}{$0{,}25$\,años}\ \leyenda{c2}{$1$}\ \leyenda{c4}{$3$}\quad($\sigma=0{,}3$, $r=0{,}05$)}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Epidemias en poblaciones con movilidad espacial}
+\vspace{-2pt}
+{\scriptsize\color{muted}Contribución de Ana Mulas Alonso}\par\vspace{2pt}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{caja}{Modelo SIR con difusión}
+\vspace{-2pt}
+\begin{align*}
+\partial_tS&=B-d\,S-\beta\,S\,I+D_S\,S_{xx},\\
+\partial_tI&=\beta\,S\,I-(d+\gamma)\,I-r\,I+D_I\,I_{xx},\\
+\partial_tR&=r\,I-d\,R+D_R\,R_{xx}.
+\end{align*}
+\vspace{-14pt}
+\end{caja}
+{\scriptsize $S,I,R(t,x)$: susceptibles, infectados y recuperados en la posición $x$; $B$: nacimientos; $d$: tasa de
+mortalidad; $\gamma$: mortalidad extra por la enfermedad; $\beta$: tasa de contagio; $r$: tasa de recuperación; $D_{S,I,R}$:
+coeficientes de difusión de cada clase. Las poblaciones totales son $S(t)=\int_\Omega S(t,x)\,\dd x$, etc.}
+\column{0.42\textwidth}\centering
+\mapaxy{sir_xt.png}{-50}{50}{0}{60}{4.9cm}{3.6cm}{$x$}{$t$}\\[2pt]
+{\scriptsize\color{muted}Infectados $I(x,t)$ a partir de un foco en $x=0$ (con $B=d=\gamma=0$, $\beta=1$, $r=0{,}3$, $D=1$): la epidemia avanza como
+un \emph{frente} de velocidad $2\sqrt{D(\beta-r)}\approx1{,}67$.}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\fondo{kp_x.png}\lema{Solitones de línea y lumps}
+\section{Solitones en el plano}
+% =====================================================================
+
+\begin{frame}{Solitones de línea: Kadomtsev--Petviashvili}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}{Ecuación KP}
+\vspace{-2pt}
+\[\big(u_t+12\,u\,u_x+u_{xxx}\big)_x+3\,u_{yy}=0\]
+\vspace{-12pt}
+\end{caja}
+\begin{caja}[gold]{Solitón de línea}
+\vspace{-2pt}
+\[u=\frac{k^2}{\cosh^2\!\big[k\,(x+k\,y-7k^2t)\big]}\]
+\vspace{-12pt}
+\end{caja}
+{\small Es el solitón de KdV extendido en una dirección: una cresta recta e infinita en el plano.}\\[1pt]
+\mapaxy{kp_linea.png}{-20}{20}{-20}{20}{2.5cm}{2.5cm}{$x$}{$y$}
+\column{0.47\textwidth}\centering
+\marco[\linewidth]{originales/mar.png}\\[2pt]
+{\scriptsize\color{muted}Solitones en la superficie del mar: dos ondas de línea que se cruzan, como en la solución de dos solitones de KP
+(diapositiva siguiente).}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Interacción de solitones de línea}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}{Dos solitones de línea}
+\vspace{-4pt}
+\begin{gather*}\tau=1+\e^{\theta_1}+\e^{\theta_2}+A_{12}\,\e^{\theta_1+\theta_2},\qquad u=(\ln\tau)_{xx},\\
+\theta_i=2k_i\big(x+p_iy-(4k_i^2+3p_i^2)\,t\big),\\ A_{12}=\frac{4(k_1-k_2)^2-(p_1-p_2)^2}{4(k_1+k_2)^2-(p_1-p_2)^2}\end{gather*}
+\vspace{-10pt}
+\end{caja}
+\begin{itemize}\small
+\item Con $k_1=k_2=0{,}5$ y $p_{1,2}=\pm1{,}2$ las dos crestas forman una \textbf{X}.
+\item En el cruce la altura supera la suma de las dos (aquí $\approx0{,}64$ frente a $2\times0{,}25$), y las ramas salen
+desplazadas: el desfase de KdV, ahora en el plano.
+\end{itemize}
+\column{0.47\textwidth}\centering
+\mapaxy{kp_x.png}{-20}{20}{-20}{20}{4.8cm}{4.8cm}{$x$}{$y$}\\[2pt]
+{\scriptsize\color{muted}$u(x,y,0)$ para la solución de dos solitones de línea.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{La ecuación KP-BII y su par de Lax}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}{Ecuación KP-BII (forma potencial)}
+\vspace{-2pt}
+\[\big(u_{xt}+u_{xxxy}+8\,u_x\,u_{xy}+4\,u_{xx}\,u_y\big)_x-u_{yyy}=0\]
+\vspace{-12pt}
+\end{caja}
+\begin{itemize}\small
+\item Se representa el campo $q=u_x$. Sus soluciones racionales, localizadas en todas las direcciones del plano, son los
+\textcolor{gold}{lumps}.
+\item Su par de Lax no es real: hay que tomarlo junto con su complejo conjugado.
+\end{itemize}
+\column{0.47\textwidth}
+\begin{caja}[lav]{Par de Lax}
+\vspace{-2pt}
+\begin{align*}
+\psi^{[0]}_{xx}&=-\iu\,\psi^{[0]}_y-2u^{[0]}_x\psi^{[0]},\\
+\psi^{[0]}_t&=2\iu\,\psi^{[0]}_{yy}-4u^{[0]}_y\psi^{[0]}_x+\big(2u^{[0]}_{xy}+2\iu\,\omega^{[0]}_y\big)\psi^{[0]},
+\end{align*}
+{\small junto con su \textcolor{gold}{complejo conjugado}}
+\begin{align*}
+\chi^{[0]}_{xx}&=\iu\,\chi^{[0]}_y-2u^{[0]}_x\chi^{[0]},\\
+\chi^{[0]}_t&=-2\iu\,\chi^{[0]}_{yy}-4u^{[0]}_y\chi^{[0]}_x+\big(2u^{[0]}_{xy}-2\iu\,\omega^{[0]}_y\big)\chi^{[0]}.
+\end{align*}
+\vspace{-12pt}
+\end{caja}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lump $(0,0)$}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}[gold]{Lump fundamental, $k=a_0+\iu b_0$}
+\vspace{-2pt}
+\begin{gather*}
+\tau=X_1^2+Y_1^2+\frac{1}{4a_0^2},\qquad u=(\ln\tau)_x,\\
+X_1=x-2b_0\,y+8b_0\,(3a_0^2-b_0^2)\,t,\\
+Y_1=2a_0\,\big(y+4\,(3b_0^2-a_0^2)\,t\big).
+\end{gather*}
+\vspace{-12pt}
+\end{caja}
+\begin{itemize}\small
+\item Racional y regular ($\tau\ge1/(4a_0^2)>0$): un pico que decae como $1/r^2$ en todas direcciones.
+\item Viaja sin deformarse con velocidad fijada por $k$: es el «solitón» del plano.
+\end{itemize}
+\column{0.47\textwidth}\centering
+\includegraphics[width=0.7\linewidth]{lump00_3d.png}\\[2pt]
+\mapaxy{lump00_1.png}{-7}{7}{-7}{7}{2.3cm}{2.3cm}{$x$}{$Y$}\\[2pt]
+{\scriptsize\color{muted}$q=(\ln\tau)_{xx}$ con $a_0=\frac12$, $b_0=0$, en el sistema\\ comóvil $Y=y-t$ (salvo traslaciones).}
+\end{columns}
+\end{frame}
+
+% ---------------- lumps de orden superior: tres instantes en una fila ----------------
+\newcommand\tresmapas[4][2.7cm]{% [ancho]{nombre}{R}{etiqueta vertical}
+\begin{tikzpicture}
+\begin{axis}[mapa,name=m0,width=#1,height=#1,scale only axis,xmin=-#3,xmax=#3,ymin=-#3,ymax=#3,
+  xlabel={$x$},ylabel={#4},title={\scriptsize\color{muted}$t=-15$},title style={yshift=-4pt}]
+\addplot graphics[xmin=-#3,xmax=#3,ymin=-#3,ymax=#3]{lump#2_0.png};
+\end{axis}
+\begin{axis}[mapa,name=m1,at={(m0.south east)},anchor=south west,xshift=8pt,width=#1,height=#1,scale only axis,
+  xmin=-#3,xmax=#3,ymin=-#3,ymax=#3,yticklabels={},xlabel={$x$},title={\scriptsize\color{muted}$t=0$},title style={yshift=-4pt}]
+\addplot graphics[xmin=-#3,xmax=#3,ymin=-#3,ymax=#3]{lump#2_1.png};
+\end{axis}
+\begin{axis}[mapa,at={(m1.south east)},anchor=south west,xshift=8pt,width=#1,height=#1,scale only axis,
+  xmin=-#3,xmax=#3,ymin=-#3,ymax=#3,yticklabels={},xlabel={$x$},title={\scriptsize\color{muted}$t=15$},title style={yshift=-4pt}]
+\addplot graphics[xmin=-#3,xmax=#3,ymin=-#3,ymax=#3]{lump#2_2.png};
+\end{axis}
+\end{tikzpicture}}
+\newcommand\piemapas{{\scriptsize\color{muted}$q=(\ln\tau)_{xx}$ en el sistema comóvil $Y=y-t$, con $a_0=\frac12$, $b_0=0$.}}
+
+\begin{frame}{Lump $(1,0)$: dispersión anómala}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\begin{caja}[gold]{Función $\tau$}
+\vspace{-2pt}
+{\small\begin{align*}
+\tau={}&\Big(\frac{X_1^2-Y_1^2}{2}\Big)^2+\Big(\frac{2a_0X_1Y_1+Y_1-16a_0^3t}{2a_0}\Big)^2\\
+&+\Big(\frac{X_1-\frac1{2a_0}}{2a_0}\Big)^2+\Big(\frac{Y_1}{2a_0}\Big)^2+\frac{1}{16a_0^4}
+\end{align*}}
+\vspace{-12pt}
+\end{caja}
+\begin{caja}{Asintótica ($b_0=0$)}
+\small\raggedright Dos lumps en $(X_1,Y_1)\simeq\pm2a_0\sqrt{2\abs t}\,(1,\sgn t)$: se acercan desde direcciones opuestas, se funden en $t=0$ y
+salen \textcolor{gold}{a $90^\circ$}, separándose como $\sqrt{\abs t}$ (velocidad $\propto\abs t^{-1/2}$).
+\end{caja}
+\column{0.56\textwidth}\centering\vspace{10pt}
+\tresmapas[2.3cm]{10}{18}{$Y$}\\[4pt]\piemapas
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lump $(2,0)$: tres lumps}
+\begin{columns}[T]
+\column{0.38\textwidth}
+\begin{caja}{Asintótica ($b_0=0$)}
+\small Uno de los lumps queda en reposo en el sistema comóvil; los otros dos se mueven como
+\[(X_1,Y_1)\simeq\pm2a_0\sqrt{6\abs t}\,(1,\mp\sgn t),\]
+se funden en $t=0$ y vuelven a separarse a $90^\circ$.
+\end{caja}
+{\scriptsize\color{muted}Se omiten las traslaciones constantes de cada lump.}
+\column{0.6\textwidth}\centering\vspace{10pt}
+\tresmapas{20}{20}{$Y$}\\[4pt]\piemapas
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lump $(3,0)$: cuatro lumps}
+\begin{columns}[T]
+\column{0.38\textwidth}
+\begin{caja}{Asintótica ($b_0=0$)}
+\small Cuatro lumps alineados, en dos pares a distancias
+\[2a_0\sqrt{(6\pm\sqrt{24})\,\abs t}\]
+del centro: los exteriores se alejan más deprisa que los interiores.
+\end{caja}
+{\scriptsize\color{muted}Se omiten las traslaciones constantes de cada lump.}
+\column{0.6\textwidth}\centering\vspace{10pt}
+\tresmapas{30}{22}{$Y$}\\[4pt]\piemapas
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lump $(1,1)$: escala $\abs t^{1/3}$}
+\begin{columns}[T]
+\column{0.38\textwidth}
+\begin{caja}{Asintótica ($b_0=0$)}
+\small Tres lumps en un triángulo equilátero que se invierte al pasar por $t=0$; con $\rho=(3a_0t)^{1/3}$, sus vértices son
+\[(0,\,2\rho),\qquad(\pm\sqrt3\,\rho,\,-\rho),\]
+y la velocidad decae como $\abs t^{-2/3}$.
+\end{caja}
+\column{0.6\textwidth}\centering\vspace{10pt}
+\tresmapas{11}{16}{$Y$}\\[4pt]\piemapas
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lump $(2,1)$: cuatro lumps}
+\begin{columns}[T]
+\column{0.38\textwidth}
+\begin{caja}{Asintótica ($b_0=0$)}
+\small Dos pares de lumps a distancias
+\[2a_0\sqrt{(\sqrt8\pm2)\,\abs t}\]
+del centro. A diferencia de $(3,0)$, no están alineados: el par interior y el exterior salen en direcciones distintas.
+\end{caja}
+\column{0.6\textwidth}\centering\vspace{10pt}
+\tresmapas{21}{22}{$Y$}\\[4pt]\piemapas
+\end{columns}
+\end{frame}
+
+\begin{frame}{Interacción de dos lumps $(0,0)$}
+\begin{columns}[T]
+\column{0.36\textwidth}
+\begin{itemize}\small
+\item Dos lumps fundamentales con $k_{1,2}=\frac12\pm\frac{\iu}{4}$: velocidades distintas.
+\item Se acercan, se superponen formando un pico más alto (aquí $q\approx4{,}1$ frente a $2$) y se separan \textcolor{gold}{sin
+desfase}: a diferencia de los solitones de línea, la colisión no deja huella.
+\item Su $\tau$ es un determinante de Gram $2\times2$.
+\end{itemize}
+\column{0.62\textwidth}\centering\vspace{10pt}
+\tresmapas{dos}{28}{$y$}\\[4pt]
+{\scriptsize\color{muted}$q=(\ln\tau)_{xx}$ en el sistema fijo.}
+\end{columns}
+\end{frame}
+
+% =====================================================================
+\fondo{lumpdos_1.png}\lema{Un modelo de 2016: solitones en proteínas}
+\section{Lumps en la hidrólisis del ATP}
+% =====================================================================
+
+\begin{frame}{La hidrólisis del ATP}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{itemize}\small
+\item La \textbf{hidrólisis del ATP} libera la energía química almacenada en los enlaces fosfoanhídrido de alta energía del
+\emph{trifosfato de adenosina} (ATP), por ejemplo en los músculos, en forma de trabajo mecánico.
+\item El producto es el difosfato de adenosina (ADP) y un fosfato inorgánico (P$_\mathrm i$); el ADP puede hidrolizarse
+de nuevo a monofosfato (AMP).
+\item Es el último eslabón entre la energía obtenida de los alimentos o de la luz y el trabajo útil: contracción
+muscular, gradientes electroquímicos, biosíntesis.
+\end{itemize}
+\column{0.47\textwidth}\centering
+\includegraphics[width=0.62\linewidth]{originales/atp.png}\\[2pt]
+{\scriptsize\color{muted}Molécula de ATP.}\\[4pt]
+\marco[0.74\linewidth]{originales/image42.png}\\[1pt]
+{\scriptsize\color{muted}Hélice $\alpha$ y sus puentes de hidrógeno (C. Ophardt, 2003).}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lump solitons in a higher-order nonlinear equation in $2+1$ dimensions}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{caja}{Physical Review E 93, 062219 (2016)}
+\small P.~G.~Estévez, E.~Díaz, F.~Domínguez-Adame, J.~M.~Cerveró y E.~Diez.\\[2pt]
+Se propone un sistema integrable que generaliza la NLS a $2+1$ dimensiones; se obtiene su par de Lax por el método de la
+variedad singular y se construyen soluciones de uno, dos y tres lumps.
+\end{caja}
+\column{0.49\textwidth}
+\begin{itemize}\small
+\item La NLS cúbica con dispersión de orden superior aparece en sistemas moleculares, óptica no lineal y fluidos.
+\item La energía liberada en la hidrólisis del ATP se transporta mediante vibraciones amida-I a lo largo de los puentes
+de hidrógeno de las \textbf{hélices $\alpha$} (modelo de Davydov).
+\item Con interacciones cuadrupolares se llega a una NLS con dispersión de cuarto orden: la ecuación de
+\emph{Lakshmanan--Porsezian--Daniel}. El modelo de 2016 es una extensión integrable a dos dimensiones.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{El modelo (2016)}
+\begin{columns}[T]
+\column{0.68\textwidth}
+\begin{caja}{Sistema de ecuaciones}
+\vspace{-8pt}
+\begin{align*}
+&\iu u_t+u_{xy}+2um_y+\iu\textcolor{gold}{\alpha}\,(u_{xxx}-6uwu_x)\\
+&\quad+\textcolor{gold}{\gamma}\,\big(u_{xxxx}-8uwu_{xx}-2u^2w_{xx}-4uu_xw_x-6wu_x^2+6u^3w^2\big)=0,\\[3pt]
+-&\iu w_t+w_{xy}+2wm_y-\iu\textcolor{gold}{\alpha}\,(w_{xxx}-6uww_x)\\
+&\quad+\textcolor{gold}{\gamma}\,\big(w_{xxxx}-8uww_{xx}-2w^2u_{xx}-4wu_xw_x-6uw_x^2+6u^2w^3\big)=0,\\[3pt]
+&m_x+uw=0 .
+\end{align*}
+\vspace{-14pt}
+\end{caja}
+\column{0.29\textwidth}
+\begin{itemize}\small
+\item $w=u^*$ da la reducción física.
+\item $\alpha$: dispersión de tercer orden; $\gamma$: de cuarto orden.
+\item Con $\alpha=\gamma=0$ se recupera una NLS en $2+1$ dimensiones.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Par de Lax no isoespectral}
+\begin{columns}[T]
+\column{0.66\textwidth}
+\begin{caja}{La variedad singular se linealiza}
+\vspace{-8pt}
+\begin{align*}
+&\psi_{1,x}+u^{[0]}\varphi_1+\iu\lambda_1\psi_1=0,\\
+&\psi_{1,t}=2\lambda_1\psi_{1,y}+\lambda_{1,y}\psi_1+\iu\big(m^{[0]}_y\psi_1-u^{[0]}_y\varphi_1\big)\\
+&\qquad+(\alpha-2\lambda_1\gamma)\,F\big[\psi_1,\varphi_1,\lambda_1,u^{[0]},w^{[0]}\big]+\iu\gamma\,G\big[\psi_1,\varphi_1,u^{[0]},w^{[0]}\big],\\
+&\varphi_{1,x}+w^{[0]}\psi_1-\iu\lambda_1\varphi_1=0,\\
+&\varphi_{1,t}=2\lambda_1\varphi_{1,y}+\lambda_{1,y}\varphi_1-\iu\big(m^{[0]}_y\varphi_1-w^{[0]}_y\psi_1\big)\\
+&\qquad+(\alpha-2\lambda_1\gamma)\,F\big[\varphi_1,\psi_1,\lambda_1,w^{[0]},u^{[0]}\big]-\iu\gamma\,G\big[\varphi_1,\psi_1,w^{[0]},u^{[0]}\big],
+\end{align*}
+\vspace{-14pt}
+{\scriptsize\begin{align*}
+F[\psi,\varphi,\lambda,u,w]&=3(uw+\lambda^2)\psi_x-\psi_{xxx}-3u_x\varphi_x,\\
+G[\psi,\varphi,u,w]&=\big(3u^2w^2+u_xw_x-uw_{xx}-wu_{xx}\big)\psi+\big(6uwu_x-u_{xxx}\big)\varphi .
+\end{align*}}
+\vspace{-12pt}
+\end{caja}
+\column{0.31\textwidth}
+\begin{caja}[gold]{Espectro no isoespectral}
+\vspace{-2pt}
+\[\lambda_t-2\lambda\lambda_y=0\]
+\vspace{-12pt}
+\end{caja}
+{\small A diferencia de KdV, el parámetro espectral \emph{evoluciona}: cumple una ecuación de Hopf, y eso permite lumps
+cuya forma cambia durante la propagación.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Resultados: lumps del modelo}
+\centering
+\marco[0.31\linewidth]{originales/image48.png}\hfill
+\marco[0.31\linewidth]{originales/image54.png}\hfill
+\marco[0.31\linewidth]{originales/image56.png}\\[4pt]
+{\scriptsize\color{muted}Soluciones de dos lumps del modelo (figuras del trabajo original): pareja de lumps (izquierda), transición
+entre una onda de línea y un lump (centro) y onda de línea curvada (derecha).}
+\end{frame}
+
+\newcommand\tira[1]{%
+\marco[0.188\linewidth]{originales/anim_#10.png}\hfill\marco[0.188\linewidth]{originales/anim_#11.png}\hfill
+\marco[0.188\linewidth]{originales/anim_#12.png}\hfill\marco[0.188\linewidth]{originales/anim_#13.png}\hfill
+\marco[0.188\linewidth]{originales/anim_#14.png}}
+
+\begin{frame}{Resultados: evolución temporal (I)}
+\centering
+\tira{a}\\[1pt]{\scriptsize\color{muted}Dos lumps que se aproximan, se funden y se separan en otra dirección.}\\[4pt]
+\tira{b}\\[1pt]{\scriptsize\color{muted}Un lump que aparece, cruza el origen y desaparece.}
+\end{frame}
+
+\begin{frame}{Resultados: evolución temporal (II)}
+\centering
+\tira{c}\\[1pt]{\scriptsize\color{muted}Un lump que se estira en una onda de línea curvada y vuelve a concentrarse.}\\[4pt]
+\tira{d}\\[1pt]{\scriptsize\color{muted}Dos lumps que se unen en una onda de línea y se vuelven a separar.}
+\end{frame}
+
+\begin{frame}{Resultados: evolución temporal (III)}
+\centering
+\tira{e}\\[1pt]{\scriptsize\color{muted}Lump que emite y reabsorbe dos ondas en direcciones cruzadas.}\\[4pt]
+\tira{f}\\[1pt]{\scriptsize\color{muted}Dos lumps que atraviesan una onda de línea.}
+\end{frame}
+
+\begin{frame}{Trabajo de Paz Albares Vicente}
+\centering
+\marco[0.235\linewidth]{originales/image50.png}\hfill
+\marco[0.235\linewidth]{originales/image51.png}\hfill
+\marco[0.235\linewidth]{originales/image59.png}\hfill
+\marco[0.235\linewidth]{originales/image60.png}\\[3pt]
+{\scriptsize\color{muted}Soluciones para $t<0$ y $t>0$ y dos vistas tridimensionales de una interacción lump--onda de línea.}\\[5pt]
+\begin{minipage}{0.2\linewidth}\centering\marco[\linewidth]{originales/image53.png}\end{minipage}\hspace{8pt}%
+\begin{minipage}{0.55\linewidth}\small
+El parámetro espectral $\lambda(y,t)$, solución de $\lambda_t-2\lambda\lambda_y=0$, no es constante: sus distintas ramas
+(izquierda) determinan la trayectoria curvada de los lumps.
+\end{minipage}
+\end{frame}
+
+% =====================================================================
+%  NOTAS FINALES
+% =====================================================================
+\section*{Notas}
+\begin{frame}{Notas a esta edición}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{caja}[gold]{Erratas corregidas}
+\scriptsize
+\begin{itemize}
+\item \textbf{Picones:} el hamiltoniano es $H=\frac12\sum p_ip_j\e^{-\abs{x_i-x_j}}$; con el factor $\sgn(x_j-x_i)$ del original la suma es
+antisimétrica y se anula.
+\item \textbf{NLS:} las olas gigantes (Peregrine) son de la NLS focalizante $\iu u_t+u_{xx}+2\abs u^2u=0$; el original escribe
+$-2(uu^*)u$, y en el par de Lax la entrada $(2,1)$ es $+\iu u^*$.
+\item \textbf{Solitón de línea:} $u=k^2\sech^2[k(x+ky-7k^2t)]$ (el original pone $4k^2t$, que no es solución) y falta «$=0$» en la
+ecuación.
+\item \textbf{KP-BII:} con las fórmulas de los lumps, el primer término es $u_{xt}$ (no $4u_{xt}$).
+\item \textbf{Asintóticas:} $(1,0)$ va como $2a_0\sqrt{2\abs t}$; en $(1,1)$ el lump superior está en $2(3a_0t)^{1/3}$; en $(2,1)$ el factor es
+$2a_0$ y no $a_0$.
+\end{itemize}
+\end{caja}
+\column{0.47\textwidth}
+\begin{caja}{Cómo se han hecho las gráficas}
+\scriptsize
+\begin{itemize}
+\item Soluciones exactas, comprobadas simbólicamente: KdV, KP, Peregrine, lumps ($\tau$ como determinantes de Gram), frente de
+Nagumo, Black--Scholes.
+\item Numéricas: dispersión lineal (FFT), picones (ecuaciones de Hamilton; $H$ se conserva a $10^{-15}$), SIR
+(diferencias finitas).
+\item Los pares de Lax de KdV, Camassa--Holm y NLS se han comprobado por compatibilidad.
+\item Las figuras del modelo de 2016 y la fotografía del mar son las de la presentación original.
+\end{itemize}
+\end{caja}
+\begin{nota}{Valores de la reducción de Nagumo}
+Los valores $c=a-2,\ 1-2a,\ 0$ se reproducen tal como aparecen en el original.
+\end{nota}
+\end{columns}
+\end{frame}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}[plain,noframenumbering]
+\begin{tikzpicture}[remember picture,overlay]
+  \node at (current page.center) {\includegraphics[width=\paperwidth]{kdv2_xt.png}};
+  \fill[bg,opacity=0.62] (current page.south west) rectangle (current page.north east);
+  \node[align=center] at (current page.center) {%
+    {\fontsize{30}{36}\selectfont\bfseries Gracias}\\[8pt]
+    {\color{acc}\rule{2.4cm}{0.8pt}}\\[8pt]
+    {\color{sky}\small\itshape Solitones: ondas con comportamientos sorprendentes}\\[3pt]
+    {\color{muted}\scriptsize P. G. Estévez\ ·\ Área de Física Teórica\ ·\ Universidad de Salamanca}};
+\end{tikzpicture}
+\end{frame}}
+
+\end{document}
