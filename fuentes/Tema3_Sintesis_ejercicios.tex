@@ -1,0 +1,420 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Tema 3\ \ ·\ \ Síntesis para ejercicios}
+\hypersetup{pdftitle={Tema 3. EDO de orden superior e integrales primeras: síntesis para ejercicios},pdfauthor={Daniel Martín Guerrero}}
+
+% ---------- notación (la del tema 3) ----------
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\vz{\vec z}
+\newcommand\vf{\vec f}
+\newcommand\filac{\rule[-1.6ex]{0pt}{4.8ex}}
+\newcommand\clave[1]{\par\smallskip\noindent{\color{acc}\footnotesize\textsc{Clave.}}\ {\small#1}\par\smallskip}
+\newcommand\fisica[1]{\par\smallskip\noindent{\color{gold}\footnotesize\textsc{Sentido físico.}}\ {\small#1}\par}
+\newcommand\geom[1]{\par\smallskip\noindent{\color{gold}\footnotesize\textsc{Geometría.}}\ {\small#1}\par}
+\newcommand\compr[1]{\par\smallskip\noindent{\color{lav}\footnotesize\textsc{Comprobación.}}\ {\small#1}\par}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.05cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Tema 3\ \ ·\ \ Síntesis para ejercicios}}}\par
+\vspace{1.0cm}
+{\fontsize{27}{33}\selectfont\bfseries EDO de orden superior\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries e integrales primeras: seminario resuelto\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape Teoría esencial\quad·\quad Cambios que reducen el orden\quad·\quad Sistema característico\par
+Algoritmo de decisión\quad·\quad Seminarios 4 y 5\quad·\quad Ejercicios propuestos\par}
+\vspace{0.35cm}
+\includegraphics[width=7.0cm]{figuras/portada_t3.png}\par
+\vspace{0.25cm}
+{\small$\displaystyle y'=p(x)\ \ \text{o}\ \ y'=p(y),\ \ y''=p\,\dv{p}{y};\qquad
+\dd x=\frac{\dd z_1}{z_2}=\cdots=\frac{\dd z_n}{f(x;\vz)}\ \Rightarrow\ I(x;\vz)=\text{cte}$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Síntesis práctica y seminario}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section{La teoría en dos ideas}\label{sec:teoria}
+% =====================================================================
+
+\begin{motivacion}{Para qué sirve esta síntesis}
+Reúne lo imprescindible del tema~3 para \emph{resolver ejercicios}: dos ideas teóricas, un catálogo de cambios de
+variable, un algoritmo de decisión y los nueve problemas de los seminarios 4 y 5 resueltos de forma esquemática, cada
+uno con su clave. Las demostraciones y los desarrollos completos están en los apuntes del tema, que citamos como (T3).
+\end{motivacion}
+
+\begin{definicion}[EDO de orden $n$ y solución general]
+Una EDO de orden $n$ es $f\big(x;y,y',\dots,y^{(n)}\big)=0$, o, en forma normal, $y^{(n)}=F\big(x;y,\dots,y^{(n-1)}\big)$. Su solución
+general es una familia $y=\varphi(x;c_1,\dots,c_n)$ con \emph{tantas constantes esenciales como el orden}. En particular,
+\begin{equation}\label{eq:reiterada}
+y^{(n)}=F(x)\quad\Longrightarrow\quad y=\underbrace{\int\!\!\cdots\!\!\int}_{n}F\,\dd x\cdots\dd x+C_1x^{n-1}+\cdots+C_{n-1}x+C_n .
+\end{equation}
+\end{definicion}
+
+\paragraph{Idea 1: reducir el orden.} Casi ninguna EDO de orden $n$ se resuelve directamente; el objetivo es encontrar un
+cambio de variable que la convierta en una de orden $n-1$ y repetir hasta llegar a una EDO de primer orden del tema~1.
+Cada vez que se deshace un cambio se integra una vez más y aparece una constante nueva.
+
+\paragraph{Idea 2: integrales primeras.} Despejando las constantes de la solución general se obtienen $n$ funciones
+$c_i=I_i(x;y,\dots,y^{(n-1)})$ que \emph{se conservan} a lo largo de cada solución.
+
+\begin{definicion}[Integral primera]
+$I(x;\vz)$ es una integral primera del sistema $\vz\,'=\vf(x;\vz)$ si es constante sobre cada solución, es decir, si
+\begin{equation}\label{eq:condicion}
+\res{\dv{I}{x}=\pd{I}{x}+\sum_{k=1}^n\pd{I}{z_k}\,f_k(x;\vz)=0}
+\end{equation}
+Cada integral primera independiente rebaja en una unidad la dimensión del problema.
+\end{definicion}
+
+\begin{proposicion}[EDO $\leftrightarrow$ sistema y sistema característico]
+Con $\vz=(y,y',\dots,y^{(n-1)})\T$, la EDO $y^{(n)}=f(x;\vz)$ es el sistema $z_1'=z_2,\ \dots,\ z_n'=f(x;\vz)$, que se escribe en forma
+simétrica como el \emph{sistema característico}
+\begin{equation}\label{eq:caracteristico}
+\res{\dd x=\frac{\dd z_1}{z_2}=\frac{\dd z_2}{z_3}=\cdots=\frac{\dd z_n}{f(x;\vz)}}
+\end{equation}
+Cada igualdad entre dos fracciones que pueda integrarse da una integral primera.
+\end{proposicion}
+
+\begin{lema}[Propiedad de las proporciones]\label{lema:prop}
+Si $\dfrac{p}{q}=\dfrac{a}{b}$, entonces ambas valen $\dfrac{\lambda p+\mu a}{\lambda q+\mu b}$ para cualesquiera $\lambda,\mu$. Si se eligen los
+\emph{multiplicadores} de modo que $\lambda q+\mu b=0$, necesariamente $\lambda p+\mu a=0$: \textcolor{gold}{el numerador es una diferencial
+que se anula}, es decir, una integral primera.
+\end{lema}
+
+\begin{observacion}[sentido físico]
+En Mecánica ($n=2$, $z_1=x$, $z_2=\dot x$) las integrales primeras son las \emph{constantes del movimiento}: la energía, la
+fase, la velocidad inicial\dots{} Dependen de $x$ y $\dot x$ (nunca de $\ddot x$) y pueden depender del tiempo, como la fase
+$I_2=t-\frac1\omega\arctan\frac{\omega x}{\dot x}$ del oscilador.
+\end{observacion}
+
+% =====================================================================
+\section{El kit de cambios de variable}\label{sec:kit}
+% =====================================================================
+
+\begin{table}[!htbp]
+\centering
+\caption{Los cuatro casos que reducen el orden (T3, sección~2).}\label{tab:cambios}
+\renewcommand\arraystretch{1.0}
+\small
+\begin{tabular}{@{}>{\raggedright}p{3.6cm} >{\raggedright}p{4.0cm} l@{}}
+\toprule
+\textcolor{acc}{Si la ecuación\dots} & \textcolor{acc}{cambio} & \textcolor{acc}{derivadas}\tabularnewline
+\midrule
+no contiene $y$ & $p(x)=y'$ & $y''=p'$, $y'''=p''$\filac\tabularnewline
+no contiene $x$ (autónoma) & $p(y)=y'$, variable independiente $y$ & $y''=p\,\dot p$, \ $y'''=p\,(p\ddot p+\dot p^{\,2})$\filac\tabularnewline
+es homogénea en $(y,y',\dots)$ & $z(x)=y'/y$ & $y''=(z'+z^2)\,y$, \ $y'''=(z''+3zz'+z^3)\,y$\filac\tabularnewline
+es $y^{(n)}=F(x)$ & ninguno & integrar $n$ veces, ecuación~\eqref{eq:reiterada}\filac\tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{nota}{Las dos primas}
+En las autónomas hay dos derivadas en juego: $'=\frac{\dd}{\dd x}$ y $\dot{\ }=\frac{\dd}{\dd y}$. La ecuación reducida para $p(y)$ \emph{no}
+contiene $x$. La regla de la cadena da $y''=\frac{\dd p}{\dd x}=\frac{\dd p}{\dd y}\frac{\dd y}{\dd x}=p\,\dot p$.
+\end{nota}
+
+\begin{table}[!htbp]
+\centering
+\caption{Repaso del tema~1: cómo terminar la ecuación reducida.}\label{tab:primer}
+\renewcommand\arraystretch{1.0}
+\small
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textcolor{acc}{Tipo} & \textcolor{acc}{forma} & \textcolor{acc}{método}\\
+\midrule
+separable & $p'=g(x)\,h(p)$ & $\int\frac{\dd p}{h(p)}=\int g\,\dd x$\filac\\
+lineal & $p'+a(x)\,p=b(x)$ & homogénea + variación de la constante\filac\\
+Bernoulli & $p'+a\,p=b\,p^m$ & $w=p^{1-m}$ la hace lineal\filac\\
+Clairaut & $p=x\,p'+\phi(p')$ & general $p=cx+\phi(c)$; singular: envolvente\filac\\
+exacta / factor integrante & $M\,\dd x+N\,\dd p=0$ & $\partial_pM=\partial_xN$, o multiplicar por $\nu$\filac\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{teorema}[Envolventes en orden superior]\label{teo:envolvente}
+Si la ecuación reducida (en $p$) tiene solución singular, ésta se obtiene como \emph{envolvente de la familia en $p$} y
+\emph{después} se integra. La envolvente de la familia de las $y$ en general \textcolor{gold}{no} es solución: «la integral de la
+envolvente no es la envolvente de la integral». Siempre hay que comprobarla en la ecuación original.
+\end{teorema}
+
+\begin{consejo}{Ejemplo de clase en una línea}
+$xy''+(y'')^2-y'=0$: con $p=y'$ es Clairaut, $p=xp'+(p')^2$; general $p=c_1x+c_1^2\Rightarrow y=c_1\frac{x^2}2+c_1^2x+c_2$; singular
+$p=-\frac{x^2}4\Rightarrow y=-\frac{x^3}{12}+c_2$ (sí es solución), mientras que la envolvente de las $y$, $-\frac{x^3}{16}$, no lo es.
+\end{consejo}
+
+% =====================================================================
+\section{Algoritmo de decisión}\label{sec:algoritmo}
+% =====================================================================
+
+\begin{algoritmo}[resolver una EDO de orden superior o hallar integrales primeras]\label{alg:general}
+\begin{pasosalg}
+\item \emph{¿Qué falta?} Sin $y$: $p(x)=y'$. Sin $x$: $p(y)=y'$. Todos los términos del mismo grado en $(y,y',\dots)$:
+$z=y'/y$ (tabla~\ref{tab:cambios}).
+\item \emph{Clasificar la reducida} con la tabla~\ref{tab:primer} y resolverla.
+\item \emph{Si es Clairaut o tiene solución singular:} envolvente en $p$, integrar, comprobar.
+\item \emph{Deshacer el cambio} integrando una vez más (nueva constante).
+\item \emph{Condiciones iniciales:} imponerlas al final; si la ecuación es cuadrática en la derivada más alta puede haber
+dos soluciones.
+\item \emph{Si piden integrales primeras:} escribir el sistema característico~\eqref{eq:caracteristico} y buscar combinaciones
+integrables (tabla~\ref{tab:ip}).
+\item \emph{Comprobar} cada integral primera con~\eqref{eq:condicion} y no olvidar las soluciones perdidas al dividir.
+\end{pasosalg}
+\end{algoritmo}
+
+\begin{table}[!htbp]
+\centering
+\caption{Cómo encontrar integrales primeras en un sistema característico.}\label{tab:ip}
+\renewcommand\arraystretch{1.0}
+\small
+\begin{tabular}{@{}>{\raggedright}p{6.0cm} >{\raggedright\arraybackslash}p{8.0cm}@{}}
+\toprule
+\textcolor{acc}{Si en el sistema ves\dots} & \textcolor{acc}{haz\dots}\tabularnewline
+\midrule
+dos fracciones con sólo dos variables & integrarlas directamente (separable)\filac\\
+denominadores que suman algo sencillo & sumar numeradores y denominadores\filac\\
+denominadores que pueden anularse combinados & multiplicadores $(\lambda,\mu,\nu)$ con $\sum\lambda_iq_i=0$ $\Rightarrow$ $\sum\lambda_i\dd z_i=0$\filac\\
+denominadores de la forma $x(\dots)$, $y(\dots)$ & dividir por $x$, $y$, $z$: aparece $\dd\ln(xyz)$\filac\\
+una unoforma homogénea en el grado & $z_2=u\,z_1$ (o $z_2=g\,z_1^{a}$) y separar variables\filac\\
+una unoforma lineal en $z_2^2$ & factor integrante $\nu(z_1)$\filac\\
+una integral primera ya conocida & usarla para eliminar una variable en otra fracción\filac\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{nota}{Errores típicos}
+(i) Confundir $p'=\frac{\dd p}{\dd x}$ con $\dot p=\frac{\dd p}{\dd y}$.
+(ii) Calcular la envolvente de las $y$ en lugar de la de las $p$.
+(iii) Olvidar la constante de la última integración (debe haber tantas como el orden).
+(iv) Perder soluciones al dividir: $y=\text{cte}$ (al dividir por $p$) o $y\equiv0$ (al dividir por $y$).
+(v) Creer que una integral primera no puede depender de $x$ o de $t$.
+\end{nota}
+
+% =====================================================================
+\section{Seminario resuelto}\label{sec:seminario}
+% =====================================================================
+
+\begin{observacion}[cómo leer las soluciones]
+Cada problema empieza por su \textcolor{acc}{clave} ---lo que hay que ver para saber qué cambio hacer---, sigue con los pasos
+mínimos y termina con el resultado y una comprobación o interpretación. Los problemas 1 y 2 se resuelven por los dos
+caminos (reducción de orden e integrales primeras) para que se vea que llevan al mismo sitio.
+\end{observacion}
+
+\subsection{Reducción de orden (problemas 1--4)}
+
+\begin{enunciado}[seminario, problema 1]
+Resolver $yy''-y'(1+y')=0$.
+\end{enunciado}
+\clave{no aparece $x$ $\Rightarrow$ $y'=p(y)$, $y''=p\dot p$.}
+\begin{pasos}
+\item Reducida: $yp\dot p-p(1+p)=0$. Para $p\neq0$ es separable: $\dfrac{\dd p}{1+p}=\dfrac{\dd y}{y}\Rightarrow\dfrac{1+p}{y}=c_1$.
+\item Queda la lineal $y'-c_1y=-1$: particular $1/c_1$, homogénea $c_2\e^{c_1x}$:\quad $\res{y=\dfrac{1}{c_1}+c_2\,\e^{c_1x}}$
+\item \emph{Por integrales primeras:} $\dd x=\dfrac{\dd z_1}{z_2}=\dfrac{z_1\dd z_2}{z_2(1+z_2)}$ da $I_1=\dfrac{1+y'}{y}$ e, introduciéndola en la primera
+fracción, $I_2=y'\,\e^{-I_1x}$: la misma familia con $c_1=I_1$, $c_2=I_2/I_1$.
+\end{pasos}
+\compr{las soluciones constantes ($p=0$), perdidas al dividir, están incluidas con $c_2=0$.}
+
+\begin{enunciado}[seminario, problema 2]
+Resolver $y'-\dfrac{y''}{2}=xy''$.
+\end{enunciado}
+\clave{no aparece $y$ $\Rightarrow$ $y'=p(x)$.}
+\begin{pasos}
+\item Reducida: $p'\big(x+\frac12\big)=p$, separable: $p=c_1\big(x+\frac12\big)$.
+\item Integrando:\quad $\res{y=\dfrac{c_1}{2}\big(x^2+x\big)+c_2}$
+\item \emph{Por integrales primeras:} $\dd x=\dfrac{\dd z_1}{z_2}=\dfrac{(x+\frac12)\dd z_2}{z_2}$ da $I_1=\dfrac{y'}{x+\frac12}$ e $I_2=y-\dfrac{x(x+1)}{2x+1}\,y'$.
+\end{pasos}
+\compr{$y''=c_1$ y $y'=c_1(x+\frac12)$, luego $y'=y''(x+\frac12)$, que es la ecuación.}
+
+\begin{enunciado}[seminario, problema 3]
+Resolver $yy''+y'^2-(y')^3\ln y=0$.
+\end{enunciado}
+\clave{no aparece $x$ $\Rightarrow$ $y'=p(y)$; la reducida es de Bernoulli y se lineal\-iza con $p=1/z$.}
+\begin{pasos}
+\item Reducida (dividiendo por $p$): $y\dot p+p-p^2\ln y=0$.
+\item Con $p=1/z$: $y\dot z-z+\ln y=0$, lineal. Homogénea $z_h=ky$; variación de la constante: $\dot k=-\dfrac{\ln y}{y^2}$.
+\item Por partes: $k=\dfrac{\ln y+1}{y}+c_1$, luego $z=\ln y+1+c_1y=\dfrac{1}{y'}$.
+\item Separando, $(\ln y+1+c_1y)\,\dd y=\dd x$:\quad $\res{y\ln y+\dfrac{c_1}{2}y^2=x+c_2}$
+\end{pasos}
+\compr{también son solución las constantes $y=\text{cte}>0$ (perdidas al dividir por $p$). Errata de los apuntes digitales: el
+cambio es $p=1/z$, no $y=1/z$.}
+
+\begin{enunciado}[seminario, problema 4]
+Hallar la solución de $yy'y''=(y')^3-(y'')^2$ que pasa por $(0,0)$ con tangente $y=x$.
+\end{enunciado}
+\clave{no aparece $x$, y la reducida resulta ser de \emph{Clairaut} en $p(y)$.}
+\begin{pasos}
+\item Con $y''=p\dot p$ y dividiendo por $p^2$: $\dot p^{\,2}=p-y\dot p$, es decir $p=y\dot p+\dot p^{\,2}$ (Clairaut).
+\item General: $p=C_1y+C_1^2$; separando, $y=\dfrac{C_2}{C_1}\e^{C_1x}-C_1$.
+\item $y(0)=0\Rightarrow C_2=C_1^2$; tangente en el origen $y=C_1^2x$, luego $C_1^2=1$:
+\begin{equation*}
+\res{y=\e^{x}-1\qquad\text{e}\qquad y=1-\e^{-x}}
+\end{equation*}
+\item Singular: envolvente $C_1=-y/2\Rightarrow y'=-y^2/4\Rightarrow y=\dfrac{4}{x+c}$, que no pasa por el origen.
+\end{pasos}
+\geom{\emph{dos} soluciones con el mismo punto y la misma pendiente: la ecuación es cuadrática en $y''$, y en el origen
+tienen $y''(0)=\pm1$. No contradice la unicidad, porque en el espacio $(x,y,y')$ no se cortan; difieren en $y''$.}
+
+\subsection{Sistemas simétricos (problemas 5--6)}
+
+\begin{enunciado}[seminario, problema 5]
+Hallar las integrales primeras de $\dfrac{\dd x}{y(x+y)+az}=\dfrac{\dd y}{x(x+y)-az}=\dfrac{\dd z}{z(x+y)}$.
+\end{enunciado}
+\clave{las dos primeras fracciones suman $(x+y)^2$; los multiplicadores $(x,-y,-a)$ anulan el denominador.}
+\begin{pasos}
+\item Sumando las dos primeras: $\dfrac{\dd(x+y)}{(x+y)^2}=\dfrac{\dd z}{z(x+y)}\Rightarrow\dfrac{\dd z}{z}=\dfrac{\dd(x+y)}{x+y}$:\quad $\res{I_1=\dfrac{z}{x+y}}$
+\item Con $(x,-y,-a)$ el denominador combinado es $xy(x+y)+axz-xy(x+y)+ayz-az(x+y)=0$, luego $x\dd x-y\dd y-a\dd z=0$:\quad
+$\res{I_2=x^2-y^2-2az}$
+\end{pasos}
+\geom{cada curva solución es la intersección del plano $z=I_1(x+y)$ con la cuádrica $x^2-y^2-2az=I_2$; su proyección en el plano
+$xy$ es la hipérbola $(x-aI_1)^2-(y+aI_1)^2=I_2$.}
+\compr{con la condición~\eqref{eq:condicion}, por ejemplo para $I_2$: $2x\big(y(x+y)+az\big)-2y\big(x(x+y)-az\big)-2a\,z(x+y)=0$.}
+
+\begin{enunciado}[seminario, problema 6]
+Hallar las integrales primeras de $\dfrac{\dd x}{x(y-z)}=\dfrac{\dd y}{y(z-x)}=\dfrac{\dd z}{z(x-y)}$.
+\end{enunciado}
+\clave{la suma de denominadores se anula; al dividir cada fracción por $x$, $y$, $z$ también.}
+\begin{pasos}
+\item Multiplicadores $(1,1,1)$: denominador $0$, luego $\dd x+\dd y+\dd z=0$:\quad $\res{I_1=x+y+z}$
+\item Multiplicadores $(\frac1x,\frac1y,\frac1z)$: denominador $(y-z)+(z-x)+(x-y)=0$, luego $\dd\ln(xyz)=0$:\quad $\res{I_2=xyz}$
+\end{pasos}
+\geom{la curva solución es la intersección del plano $x+y+z=I_1$ con la superficie $xyz=I_2$: para $I_1=3$ y $0<I_2<1$, curvas
+cerradas alrededor de $(1,1,1)$ (es la portada).}
+
+\subsection{Integrales primeras en Mecánica (problemas 7--9)}
+
+\begin{enunciado}[seminario, problema 7]
+Hallar integrales primeras de (a)~$\ddot y=\dfrac{\dot y^2}{y}+f(y)$, (b)~$\ddot y=\dfrac{\dot y^2}{2y}+f(y)$, (c)~$\ddot y=\dfrac{\dot y^2}{2y}+\dfrac{\dot y^2}{y-1}+f(y)$.
+\end{enunciado}
+\clave{(a) y (b) son $\ddot y=a\frac{\dot y^2}{y}+f(y)$ con $a=1,\frac12$; la unoforma es homogénea en el grado ($z_2=g\,z_1^a$) o, con
+$\dot y=p(y)$, de Bernoulli en $p$ (lineal en $p^2$).}
+\begin{pasos}
+\item (a, b) Sistema: $z_2\dd z_2-\big(a\frac{z_2^2}{z_1}+f\big)\dd z_1=0$. Con $z_2=g\,z_1^a$ los términos cuadráticos se cancelan: $g\,\dd g=f\,z_1^{-2a}\,\dd z_1$:
+\begin{equation*}
+\res{I=\frac{\dot y^2}{2y^{2a}}-\int f(y)\,y^{-2a}\,\dd y}\qquad(a=1\ \text{o}\ \tfrac12).
+\end{equation*}
+\item (c) Con $\dot y=p(y)$ y $w=p^2$: $\dfrac{\dd w}{\dd y}-\Big(\dfrac1y+\dfrac2{y-1}\Big)w=2f$, lineal, con factor integrante $\nu=\dfrac{1}{y(y-1)^2}$:
+\begin{equation*}
+\res{I=\frac{\dot y^2}{2y(y-1)^2}-\int\frac{f(y)}{y(y-1)^2}\,\dd y}
+\end{equation*}
+\end{pasos}
+\fisica{las tres tienen la estructura «energía cinética generalizada $-$ potencial»; con $f\equiv0$ sólo queda el primer
+término. Es la energía con una masa que depende de la posición.}
+
+\begin{enunciado}[seminario, problema 8]
+Hallar las integrales primeras del oscilador amortiguado crítico ($k=b^2/4m$).
+\end{enunciado}
+\clave{crítico significa raíz doble: $\ddot x+2\omega\dot x+\omega^2x=0$. La unoforma es homogénea: $z_2=z\,z_1$.}
+\begin{pasos}
+\item Sistema: $\dd t=\dfrac{\dd z_1}{z_2}=-\dfrac{\dd z_2}{2\omega z_2+\omega^2z_1}$.
+\item De las dos últimas, con $z_2=zz_1$: $\dfrac{\dd z_1}{z_1}+\dfrac{\dd z}{z+\omega}-\dfrac{\omega\,\dd z}{(z+\omega)^2}=0$:\quad $\res{I_1=(\dot x+\omega x)\,\e^{\frac{\omega x}{\dot x+\omega x}}}$
+\item De la primera, $\dd t=\dfrac{\dd z_1}{zz_1}=-\dfrac{\dd z}{(z+\omega)^2}$:\quad $\res{I_2=t-\dfrac{x}{\dot x+\omega x}}$
+\item Despejando:\quad $\res{x=I_1\,(t-I_2)\,\e^{-\omega(t-I_2)}}$, que es $(c_1+c_2t)\e^{-\omega t}$, la raíz doble del tema~4.
+\end{pasos}
+\fisica{$I_2$ depende explícitamente de $t$ y fija el instante característico de la trayectoria; $I_1$ mide su «tamaño».
+Ninguna de las dos es la energía, que no se conserva porque hay rozamiento.}
+
+\begin{enunciado}[seminario, problema 9]
+Sistema característico e integrales primeras de una partícula que cae con rozamiento proporcional a la velocidad.
+\end{enunciado}
+\clave{la única velocidad construible con los parámetros es $c=mg/b$; escribir todo en función de $1+\dot x/c$.}
+\begin{pasos}
+\item Ecuación $m\ddot x+mg+b\dot x=0$ ($x$ = altura) y sistema $\dd t=\dfrac{\dd z_1}{z_2}=-\dfrac{\dd z_2}{g(1+z_2/c)}$.
+\item Primera y última fracciones:
+\begin{equation*}
+\res{I_1=t+\frac cg\ln\Big(1+\frac{\dot x}{c}\Big)}\quad\Longrightarrow\quad\dot x=c\Big[\Big(1+\frac{v_0}c\Big)\e^{-gt/c}-1\Big]\ \xrightarrow[t\to\infty]{}\ -c .
+\end{equation*}
+\item Dos últimas, escribiendo $z_2=c(1+\frac{z_2}c)-c$ y multiplicando por $mg$:
+\begin{equation*}
+\res{I_2=mgx+mc^2\Big[\frac{\dot x}{c}-\ln\Big(1+\frac{\dot x}{c}\Big)\Big]}
+\end{equation*}
+\end{pasos}
+\fisica{$I_1$ codifica la velocidad inicial; la velocidad tiende a la \emph{terminal} $-c$ en un tiempo $\sim c/g$. $I_2$ es una
+«energía» que, al desarrollar el logaritmo ($c\to\infty$, sin rozamiento), se reduce a $mgx+\frac12m\dot x^2$: la energía mecánica de
+la caída libre.}
+
+% =====================================================================
+\section{Ejercicios propuestos}\label{sec:propuestos}
+% =====================================================================
+
+\begin{observacion}[para practicar]
+Soluciones comprobadas por sustitución. Intenta primero identificar la \emph{clave} con el algoritmo~\ref{alg:general}.
+\end{observacion}
+
+\begin{enumerate}
+\item $y''=1+y'^2$. \hfill {\small\color{muted}Clave: no aparecen ni $x$ ni $y$; $p=y'$, separable.}\\
+{\small Solución: $y=-\ln\abs{\cos(x+c_1)}+c_2$.}
+\item $yy''=y'^2$. \hfill {\small\color{muted}Clave: homogénea en el grado (o autónoma); $z=y'/y$ da $z'=0$.}\\
+{\small Solución: $y=c_2\,\e^{c_1x}$.}
+\item $xy''=y'+x^2$. \hfill {\small\color{muted}Clave: falta $y$; lineal en $p$, $(p/x)'=1$.}\\
+{\small Solución: $y=\frac{x^3}{3}+c_1\frac{x^2}{2}+c_2$.}
+\item $yy''+y'^2=0$. \hfill {\small\color{muted}Clave: es una derivada exacta, $(yy')'=0$.}\\
+{\small Solución: $y^2=c_1x+c_2$.}
+\item $y''=2yy'$. \hfill {\small\color{muted}Clave: falta $x$; integrando una vez, $y'=y^2+k^2$.}\\
+{\small Solución (con constante positiva): $y=k\tan\big(k(x+c_2)\big)$.}
+\item $\dfrac{\dd x}{y-z}=\dfrac{\dd y}{z-x}=\dfrac{\dd z}{x-y}$. \hfill {\small\color{muted}Clave: multiplicadores $(1,1,1)$ y $(x,y,z)$.}\\
+{\small Solución: $I_1=x+y+z$, $I_2=x^2+y^2+z^2$; las curvas son circunferencias (plano $\cap$ esfera).}
+\end{enumerate}
+
+% =====================================================================
+\section{Formulario}\label{sec:formulario}
+% =====================================================================
+
+\begin{desarrollo}{Todo el tema en una caja}
+\begin{equation*}
+\begin{gathered}
+y^{(n)}=F(x):\ \ \text{integrar $n$ veces}\ \ (+\,C_1x^{n-1}+\dots+C_n)\\[3pt]
+\text{sin }y:\ p(x)=y'\qquad\text{sin }x:\ p(y)=y',\ \ y''=p\,\dot p,\ \ y'''=p(p\ddot p+\dot p^{\,2})\\[3pt]
+\text{homogénea en el grado}:\ z=\frac{y'}{y},\ \ y''=(z'+z^2)y,\ \ y'''=(z''+3zz'+z^3)y\\[3pt]
+\text{envolvente: en la ecuación en }p,\ \text{después integrar y comprobar}\\[3pt]
+\dd x=\frac{\dd z_1}{z_2}=\cdots=\frac{\dd z_n}{f},\qquad\pd{I}{x}+\sum_k\pd{I}{z_k}f_k=0\\[3pt]
+\frac pq=\frac ab=\frac{\lambda p+\mu a}{\lambda q+\mu b};\qquad\lambda q+\mu b=0\ \Rightarrow\ \lambda p+\mu a=0\\[3pt]
+\text{oscilador: }I_1=\tfrac12(\dot x^2+\omega^2x^2),\qquad I_2=t-\tfrac1\omega\arctan\tfrac{\omega x}{\dot x}
+\end{gathered}
+\end{equation*}
+\end{desarrollo}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=1pt]
+\item D.~Martín Guerrero. \emph{Tema 3. EDO de orden superior e integrales primeras} (apuntes formalizados de la asignatura), 2026.
+\item Apuntes de teoría de la asignatura: \emph{Capítulo III. Ecuaciones diferenciales ordinarias de orden superior}, pp.~109--132.
+\end{enumerate}}
+
+\end{document}
