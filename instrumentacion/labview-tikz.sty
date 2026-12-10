@@ -1,0 +1,422 @@
+% ==========================================================
+%  labview-tikz.sty — iconos y diagramas al estilo LabVIEW
+% ==========================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{labview-tikz}[2026/12/10 Iconos LabVIEW en TikZ]
+\RequirePackage{tikz}
+\usetikzlibrary{shapes.geometric,shapes.misc,decorations.pathmorphing,calc,positioning,fit,backgrounds,arrows.meta}
+
+% ---------------- Colores (versión oscura, tonos de LabVIEW) ----------------
+\definecolor{lvO}{HTML}{EE8C3A}      % DBL
+\definecolor{lvOd}{HTML}{C9732E}
+\definecolor{lvB}{HTML}{5E90F0}      % enteros
+\definecolor{lvG}{HTML}{4CBF5E}      % booleano
+\definecolor{lvGl}{HTML}{7FE08A}
+\definecolor{lvP}{HTML}{E46BC0}      % cadena
+\definecolor{lvT}{HTML}{3CBDB8}      % path / refnum
+\definecolor{lvD}{HTML}{8EA2E6}      % dato dinámico
+\definecolor{lvE}{HTML}{D9BC45}      % cluster de error
+\definecolor{lvCl}{HTML}{C88A4E}     % cluster
+\definecolor{lvFn}{HTML}{1E1D17}     % fondo de funciones
+\definecolor{lvFnB}{HTML}{B9A675}    % borde de funciones
+\definecolor{lvEx}{HTML}{122033}     % Express VI
+\definecolor{lvExB}{HTML}{5AA9E6}
+\definecolor{lvLoop}{HTML}{7D838E}
+\definecolor{lvCanvas}{HTML}{0E1014}
+\definecolor{lvPanel}{HTML}{131519}
+\definecolor{lvGrid}{HTML}{1C1F24}
+\definecolor{lvWin}{HTML}{181B20}
+\definecolor{lvLbl}{HTML}{ECECEC}
+\definecolor{lvNote}{HTML}{2B2718}
+\definecolor{lvRed}{HTML}{E0605A}
+\definecolor{lvInk}{HTML}{E4E4E4}    % trazo de los glifos
+\definecolor{lvPaper}{HTML}{1A1D23}  % relleno claro de los glifos
+\definecolor{lvMute}{HTML}{8B9099}
+\definecolor{lvCtl}{HTML}{0A0B0E}    % caja de control del panel
+\definecolor{lvInd}{HTML}{20232A}    % caja de indicador del panel
+
+% ---------------- Estilo de lienzo ----------------
+\tikzset{lvpic/.style={color=lvInk, text=lvInk, font=\sffamily}}
+
+% ---------------- Cables ----------------
+\tikzset{
+  w/dbl/.style={draw=lvO, line width=1.1pt},
+  w/a1/.style={draw=lvO, line width=2.2pt},
+  w/a2/.style={draw=lvO, line width=0.8pt, double=lvCanvas, double distance=1.1pt},
+  w/int/.style={draw=lvB, line width=1.1pt},
+  w/ia1/.style={draw=lvB, line width=2.2pt},
+  w/bool/.style={draw=lvG, line width=1.1pt, dash pattern=on 1.1pt off 1.1pt},
+  w/ba1/.style={draw=lvG, line width=2.4pt, dash pattern=on 1.2pt off 0.6pt},
+  w/str/.style={draw=lvP, line width=0.9pt},
+  w/strw/.style={draw=lvP, line width=0.9pt, decorate, decoration={zigzag, segment length=2.2pt, amplitude=0.55pt}},
+  w/sa1/.style={draw=lvP, line width=2.2pt, dash pattern=on 1.4pt off 0.7pt},
+  w/dyn/.style={draw=lvD, line width=2.3pt, postaction={draw=lvCanvas, line width=0.7pt, dash pattern=on 1.4pt off 1.4pt}},
+  w/err/.style={draw=lvE, line width=2.6pt, postaction={draw=lvCanvas, line width=1.0pt, dash pattern=on 1.3pt off 1.3pt}},
+  w/ref/.style={draw=lvT, line width=1.0pt},
+  w/path/.style={draw=lvT, line width=0.9pt, dash pattern=on 2.6pt off 0.9pt},
+  w/pathw/.style={draw=lvT, line width=0.9pt, decorate, decoration={zigzag, segment length=2.4pt, amplitude=0.5pt}},
+  w/clu/.style={draw=lvCl, line width=2.2pt, postaction={draw=lvCanvas, line width=0.6pt}},
+  w/broken/.style={draw=lvMute, line width=0.8pt, dash pattern=on 2.5pt off 1.5pt},
+  junc/.style={circle, fill=#1, inner sep=0pt, minimum size=3.2pt},
+}
+
+% ---------------- Terminales ----------------
+% control: borde grueso, triángulo a la derecha; indicador: borde doble, triángulo a la izquierda
+\tikzset{
+  lvbase/.style={rectangle, font=\sffamily\bfseries\fontsize{5.6}{6}\selectfont, inner sep=0pt,
+    minimum width=8.6mm, minimum height=4.0mm, fill=lvPaper},
+  ctrl/.style={lvbase, draw=#1, line width=1.35pt, text=#1,
+    path picture={\fill[#1] ($(path picture bounding box.east)+(-0.03,0)$) -- ++(-0.12,0.075) -- ++(0,-0.15) -- cycle;}},
+  ind/.style={lvbase, draw=#1, line width=0.45pt, double=lvCanvas, double distance=0.75pt, text=#1,
+    path picture={\fill[#1] ($(path picture bounding box.west)+(0.05,0)$) -- ++(0.12,0.075) -- ++(0,-0.15) -- cycle;}},
+  const/.style={rectangle, draw=#1, line width=0.9pt, fill=lvPaper, text=#1,
+    font=\sffamily\fontsize{6.4}{7}\selectfont, inner xsep=2pt, inner ysep=1.2pt, minimum height=4.0mm},
+  bconst/.style={rectangle, draw=lvG, line width=0.9pt, fill=lvG, text=lvCanvas,
+    font=\sffamily\bfseries\fontsize{6}{7}\selectfont, inner sep=0pt, minimum size=3.6mm},
+  enumc/.style={rectangle, draw=lvB, line width=0.9pt, fill=lvPaper, text=lvB,
+    font=\sffamily\fontsize{6}{7}\selectfont, inner xsep=2pt, minimum height=4mm},
+  lbl/.style={font=\sffamily\bfseries\fontsize{6.3}{7}\selectfont, text=lvLbl, inner sep=1pt},
+  note/.style={rectangle, draw=lvInk, line width=0.4pt, fill=lvNote, font=\sffamily\fontsize{6}{7}\selectfont,
+    text=lvInk, inner sep=1.6pt, align=left},
+  % terminales de estructuras
+  iterm/.style={rectangle, draw=lvB, line width=0.9pt, fill=lvPaper, text=lvB,
+    font=\sffamily\bfseries\fontsize{7}{7}\selectfont, minimum size=3.9mm, inner sep=0pt},
+  nterm/.style={iterm},
+  % funciones
+  fnbox/.style={rectangle, draw=lvFnB, line width=0.45pt, fill=lvFn, minimum size=#1, inner sep=0pt},
+  fnbox/.default=7mm,
+  tri/.style={isosceles triangle, isosceles triangle apex angle=64, draw=lvFnB, line width=0.45pt, fill=lvFn,
+    text=lvInk, font=\sffamily\bfseries\fontsize{6.5}{7}\selectfont, minimum width=6.2mm, minimum height=5.5mm,
+    inner sep=0pt},
+  subvi/.style={rectangle, draw=lvInk, line width=0.6pt, fill=lvPaper, minimum size=#1, inner sep=0pt},
+  subvi/.default=7.5mm,
+}
+
+% ---------------- Glifos (dentro de un nodo de 7 mm) ----------------
+% #1 = centro
+\newcommand{\gMetronome}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[lvInk, line width=0.45pt, fill=lvPaper] (-0.17,-0.24) -- (0.17,-0.24) -- (0.09,0.24) -- (-0.09,0.24) -- cycle;
+    \draw[lvInk, line width=0.6pt] (0,-0.17) -- (0.13,0.2);
+    \fill[lvInk] (0.07,0.03) circle (0.03);
+    \draw[lvInk, line width=0.4pt] (-0.12,-0.17) -- (0.12,-0.17);
+  \end{scope}}
+\newcommand{\gWatch}[1]{%
+  \begin{scope}[shift={#1}]
+    \fill[lvInk] (-0.07,0.17) rectangle (0.07,0.27); \fill[lvInk] (-0.07,-0.17) rectangle (0.07,-0.27);
+    \draw[lvInk, line width=0.5pt, fill=lvPaper] (0,0) circle (0.17);
+    \draw[lvInk, line width=0.5pt] (0,0) -- (0,0.11) (0,0) -- (0.08,-0.03);
+  \end{scope}}
+\newcommand{\gDice}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[lvInk, line width=0.4pt, fill=lvPaper] (-0.22,-0.05) rectangle (0.02,0.19);
+    \fill (-0.16,0.13) circle (0.022) (-0.04,0.01) circle (0.022) (-0.1,0.07) circle (0.022);
+    \draw[lvInk, line width=0.4pt, fill=lvPaper] (-0.05,-0.24) rectangle (0.2,0.0);
+    \fill (0.01,-0.06) circle (0.022) (0.14,-0.06) circle (0.022) (0.01,-0.18) circle (0.022) (0.14,-0.18) circle (0.022);
+  \end{scope}}
+\newcommand{\gDoc}[1]{% hoja básica
+  \draw[lvInk, line width=0.45pt, fill=lvPaper] ($#1+(-0.13,-0.2)$) -- ++(0,0.4) -- ++(0.17,0) -- ++(0.09,-0.09) -- ++(0,-0.31) -- cycle;
+  \draw[lvInk, line width=0.35pt] ($#1+(0.04,0.2)$) -- ++(0,-0.09) -- ++(0.09,0);}
+\newcommand{\gOpen}[1]{\gDoc{#1}%
+  \begin{scope}[shift={#1}]\foreach \a in {0,45,...,315}{\draw[lvInk,line width=0.35pt] (-0.15,0.17) -- ++(\a:0.07);}\end{scope}}
+\newcommand{\gClose}[1]{\gDoc{#1}%
+  \begin{scope}[shift={#1}]\draw[lvInk,line width=0.6pt] (0.08,0.12) -- (0.2,0.24) (0.08,0.24) -- (0.2,0.12);\end{scope}}
+\newcommand{\gWrite}[1]{\gDoc{#1}%
+  \begin{scope}[shift={#1}]\node[font=\sffamily\fontsize{4}{4}\selectfont] at (-0.01,-0.08) {abc};
+  \draw[lvInk, line width=0.4pt, fill=lvO!60] (0.04,-0.02) -- (0.2,0.18) -- (0.24,0.14) -- (0.08,-0.06) -- cycle;\end{scope}}
+\newcommand{\gRead}[1]{\gDoc{#1}%
+  \begin{scope}[shift={#1}]\node[font=\sffamily\fontsize{4}{4}\selectfont] at (-0.01,-0.08) {abc};
+  \draw[lvInk, line width=0.4pt] (0.0,0.08) circle (0.045) (0.12,0.08) circle (0.045) (0.045,0.08) -- (0.075,0.08);\end{scope}}
+\newcommand{\gSheet}[1]{% hoja de cálculo (Write/Read Delimited Spreadsheet)
+  \begin{scope}[shift={#1}]
+    \draw[lvInk, line width=0.4pt, fill=lvPaper] (-0.2,-0.08) rectangle (0.08,0.2);
+    \foreach \t in {-0.01,0.06,0.13}{\draw[lvInk,line width=0.25pt] (-0.2,\t) -- (0.08,\t);}
+    \foreach \t in {-0.11,-0.02}{\draw[lvInk,line width=0.25pt] (\t,-0.08) -- (\t,0.2);}
+    \node[font=\sffamily\fontsize{3.6}{4}\selectfont, text=lvP] at (-0.02,-0.18) {1$\to$2$\to$};
+  \end{scope}}
+\newcommand{\gBuildArray}[1]{%
+  \begin{scope}[shift={#1}]
+    \foreach \t in {0.15,0.0,-0.15}{\draw[lvInk,line width=0.35pt,fill=lvPaper] (-0.2,\t-0.04) rectangle (-0.11,\t+0.04);
+      \draw[lvInk,line width=0.3pt,-{Stealth[length=1.4pt]}] (-0.1,\t) -- (-0.02,\t);}
+    \draw[lvInk,line width=0.4pt,fill=lvPaper] (0.0,-0.22) rectangle (0.18,0.22);
+    \foreach \t in {-0.11,0.0,0.11}{\draw[lvInk,line width=0.3pt] (0.0,\t) -- (0.18,\t);}
+  \end{scope}}
+\newcommand{\gBundle}[1]{%
+  \begin{scope}[shift={#1}]
+    \foreach \t in {0.12,0.0,-0.12}{\draw[lvInk,line width=0.35pt,fill=lvPaper] (-0.18,\t-0.045) rectangle (-0.06,\t+0.045);}
+    \draw[lvInk, line width=0.5pt, -{Stealth[length=2pt]}] (-0.04,0) -- (0.12,0);
+    \draw[lvInk,line width=0.6pt] (0.14,-0.16) -- (0.14,0.16);
+  \end{scope}}
+\newcommand{\gUnbundle}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.6pt] (-0.14,-0.16) -- (-0.14,0.16);
+    \draw[lvInk, line width=0.5pt, -{Stealth[length=2pt]}] (-0.12,0) -- (0.04,0);
+    \foreach \t in {0.12,0.0,-0.12}{\draw[lvInk,line width=0.35pt,fill=lvPaper] (0.06,\t-0.045) rectangle (0.18,\t+0.045);}
+  \end{scope}}
+\newcommand{\gConcat}[1]{%
+  \begin{scope}[shift={#1}]
+    \foreach \t in {0.12,0.0,-0.12}{\draw[lvInk,line width=0.3pt,fill=lvPaper] (-0.2,\t-0.04) rectangle (-0.08,\t+0.04);
+      \draw[lvInk,line width=0.3pt,-{Stealth[length=1.3pt]}] (-0.07,\t) -- (0.0,\t);}
+    \draw[lvInk,line width=0.35pt,fill=lvPaper] (0.02,-0.07) rectangle (0.22,0.07);
+    \node[font=\sffamily\fontsize{3.3}{3}\selectfont] at (0.12,0) {abc};
+  \end{scope}}
+\newcommand{\gNumStr}[1]{% Number To Fractional String
+  \begin{scope}[shift={#1}]
+    \node[font=\sffamily\bfseries\fontsize{4.5}{4}\selectfont] at (-0.12,0.13) {\#};
+    \node[font=\sffamily\bfseries\fontsize{4}{4}\selectfont] at (-0.0,0.14) {F};
+    \draw[lvInk,line width=0.35pt] (-0.06,-0.02) rectangle (0.2,-0.17);
+    \node[font=\sffamily\fontsize{3.4}{3}\selectfont] at (0.07,-0.095) {n.nn};
+    \draw[lvInk,line width=0.3pt] (-0.2,-0.04) -- (-0.1,-0.04) (-0.2,-0.14) -- (-0.1,-0.14);
+  \end{scope}}
+\newcommand{\gRamp}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.35pt,fill=lvPaper] (-0.2,-0.18) rectangle (0.2,0.18);
+    \fill[lvInk] (-0.16,-0.14) -- (0.16,-0.14) -- (0.16,0.12) -- cycle;
+  \end{scope}}
+\newcommand{\gXY}[1]{% Build XY Graph
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.35pt,fill=lvB!25] (-0.2,-0.17) rectangle (0.2,0.17);
+    \draw[lvInk,line width=0.3pt] (-0.15,-0.12) -- (-0.15,0.13) (-0.15,-0.12) -- (0.16,-0.12);
+    \draw[lvRed,line width=0.45pt] (-0.13,-0.1) .. controls (0,0.15) and (0.05,-0.05) .. (0.15,0.1);
+  \end{scope}}
+\newcommand{\gErrH}[1]{% Simple Error Handler
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.45pt,fill=lvPaper] (0,0.03) ellipse (0.21 and 0.16);
+    \draw[lvInk,line width=0.45pt,fill=lvPaper] (-0.08,-0.11) -- (-0.14,-0.23) -- (0.0,-0.12);
+    \node[font=\sffamily\bfseries\fontsize{3.6}{3}\selectfont] at (0,0.08) {Error};
+    \node[font=\sffamily\bfseries\fontsize{4}{3}\selectfont] at (0,-0.04) {?!};
+  \end{scope}}
+\newcommand{\gSelect}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.4pt] (-0.12,0.08) -- (-0.02,0.08) -- (0.08,0);
+    \draw[lvInk,line width=0.4pt] (-0.12,-0.08) -- (-0.04,-0.08);
+    \draw[lvInk,line width=0.4pt] (0.08,0) -- (0.14,0);
+  \end{scope}}
+\newcommand{\gSine}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.35pt,fill=lvPaper] (-0.2,-0.17) rectangle (0.2,0.17);
+    \draw[lvB,line width=0.5pt,domain=-0.17:0.17,samples=30,smooth] plot (\x,{0.1*sin(\x*1050)});
+  \end{scope}}
+\newcommand{\gDAQ}[1]{% icono DAQ Assistant
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.4pt,fill=lvPaper] (-0.2,-0.2) rectangle (0.2,0.2);
+    \draw[lvGl,line width=0.5pt,domain=-0.16:0.08,samples=25,smooth] plot (\x,{0.07+0.08*sin(\x*1500)});
+    \draw[lvInk,line width=0.35pt,fill=lvG!45!black] (-0.02,-0.17) rectangle (0.17,-0.04);
+    \foreach \t in {0.01,0.05,0.09,0.13}{\draw[lvInk,line width=0.25pt] (\t,-0.17) -- (\t,-0.21);}
+  \end{scope}}
+\newcommand{\gChart}[1]{% terminal de gráfico
+  \begin{scope}[shift={#1}]
+    \draw[lvInk,line width=0.35pt,fill=lvMute] (-0.17,-0.12) rectangle (0.17,0.12);
+    \draw[lvGl,line width=0.45pt] (-0.14,-0.05) -- (-0.08,0.06) -- (-0.02,-0.04) -- (0.04,0.07) -- (0.1,-0.02) -- (0.14,0.04);
+  \end{scope}}
+
+% ---------------- Elementos compuestos ----------------
+% \lvfn{nombre}{(x,y)}{glifo}[tamaño]
+\newcommand{\lvfn}[4][7mm]{\node[fnbox=#1] (#2) at #3 {}; #4{(#2.center)}}
+\newcommand{\lvsub}[4][7.5mm]{\node[subvi=#1] (#2) at #3 {}; #4{(#2.center)}}
+
+% Express VI: \lvexpress{nombre}{(x,y) esquina sup. izq.}{título}{glifo}{filas separadas por ,}
+\newcommand{\lvexpress}[5]{%
+  \begin{scope}[shift={#2}]
+    \coordinate (#1-nw) at (0,0);
+    \draw[lvExB, line width=0.7pt, fill=lvEx] (0,0) rectangle (1.75,-1.05);
+    #4{(0.875,-0.32)}
+    \node[font=\sffamily\bfseries\fontsize{5.6}{6}\selectfont, align=center] at (0.875,-0.78) {#3};
+    \foreach \t [count=\k] in {#5}{
+      \draw[lvExB, line width=0.5pt, fill=lvPaper] (0,-1.05-0.27*\k+0.27) rectangle (1.75,-1.05-0.27*\k);
+      \node[font=\sffamily\fontsize{5.4}{6}\selectfont, text=lvExB] at (0.875,-1.05-0.27*\k+0.135) {\t};
+      \coordinate (#1-o\k) at (1.75,-1.05-0.27*\k+0.135);
+      \coordinate (#1-i\k) at (0,-1.05-0.27*\k+0.135);
+      \fill[lvInk] (1.7,-1.05-0.27*\k+0.135) -- ++(-0.06,0.04) -- ++(0,-0.08) -- cycle;
+    }
+    \foreach \t in {-0.15,-0.32,-0.49}{\fill[lvExB] (0.03,\t) -- ++(0.07,0.035) -- ++(0,-0.07) -- cycle;
+      \fill[lvExB] (1.72,\t) -- ++(-0.07,0.035) -- ++(0,-0.07) -- cycle;}
+    \coordinate (#1-errin) at (0,-0.15);
+    \coordinate (#1-errout) at (1.75,-0.15);
+    \coordinate (#1-stop) at (1.75,-0.49);
+  \end{scope}}
+
+% Shift register: \lvsr{nombre}{(x,y)}{color}{left|right}
+\newcommand{\lvsr}[4]{%
+  \node[rectangle, draw=#3, line width=0.6pt, fill=lvPaper, minimum width=2.8mm, minimum height=3.4mm, inner sep=0pt] (#1) at #2 {};
+  \ifx l#4 \fill[#3] ($(#1.center)+(-0.08,0.05)$) -- ++(0.16,0) -- ++(-0.08,-0.11) -- cycle;
+  \else \fill[#3] ($(#1.center)+(-0.08,-0.05)$) -- ++(0.16,0) -- ++(-0.08,0.11) -- cycle; \fi}
+% Túnel normal y autoindexado
+\newcommand{\lvtun}[3]{\node[rectangle, fill=#3, draw=#3!70!lvInk, line width=0.3pt, minimum size=2.4mm, inner sep=0pt] (#1) at #2 {};}
+\newcommand{\lvtunidx}[3]{\node[rectangle, fill=lvPaper, draw=#3, line width=0.6pt, minimum size=2.6mm, inner sep=0pt] (#1) at #2 {};
+  \draw[#3, line width=0.5pt] ($(#1.center)+(-0.04,0.07)$) -- ++(-0.03,0) -- ++(0,-0.14) -- ++(0.03,0)
+                              ($(#1.center)+(0.04,0.07)$) -- ++(0.03,0) -- ++(0,-0.14) -- ++(-0.03,0);}
+
+% While: \lvwhile{(x1,y1)}{(x2,y2)}{prefijo}
+\newcommand{\lvwhile}[3]{%
+  \draw[lvLoop, line width=3.6pt, line join=miter] #1 rectangle #2;
+  \path #1 coordinate (#3-sw); \path #2 coordinate (#3-ne);
+  \node[iterm, anchor=south west] (#3-i) at ($(#3-sw)+(0.12,0.12)$) {i};
+  \node[rectangle, draw=lvG, line width=0.8pt, fill=lvPaper, minimum size=3.9mm, inner sep=0pt, anchor=south east] (#3-stop) at ($(#3-sw -| #3-ne)+(-0.12,0.12)$) {};
+  \draw[lvRed, line width=0.5pt, fill=lvRed] (#3-stop.center) circle (0.07);
+  \draw[lvRed!60!lvInk, line width=0.4pt] (#3-stop.center) circle (0.12);}
+% While con terminal de condición en una posición dada: \lvwhilec{(sw)}{(ne)}{prefijo}{(x,y)}
+\newcommand{\lvwhilec}[4]{%
+  \draw[lvLoop, line width=3.6pt, line join=miter] #1 rectangle #2;
+  \path #1 coordinate (#3-sw); \path #2 coordinate (#3-ne);
+  \node[iterm, anchor=south west] (#3-i) at ($(#3-sw)+(0.12,0.12)$) {i};
+  \node[rectangle, draw=lvG, line width=0.8pt, fill=lvPaper, minimum size=3.9mm, inner sep=0pt] (#3-stop) at #4 {};
+  \draw[lvRed, line width=0.5pt, fill=lvRed] (#3-stop.center) circle (0.07);
+  \draw[lvRed!60!lvInk, line width=0.4pt] (#3-stop.center) circle (0.12);}
+% For: \lvfor{(x1,y1)}{(x2,y2)}{prefijo}
+\newcommand{\lvfor}[3]{%
+  \path #1 coordinate (#3-sw); \path #2 coordinate (#3-ne);
+  \draw[lvInk, line width=0.4pt, fill=lvPaper] ($(#3-sw)+(0.1,-0.1)$) rectangle ($(#3-ne)+(0.1,-0.1)$);
+  \draw[lvInk, line width=0.4pt, fill=lvPaper] ($(#3-sw)+(0.05,-0.05)$) rectangle ($(#3-ne)+(0.05,-0.05)$);
+  \draw[lvInk, line width=0.7pt, fill=lvPaper] #1 rectangle #2;
+  \draw[lvInk, line width=0.4pt] ($(#3-sw -| #3-ne)+(-0.22,0)$) -- ++(0.22,0.22);
+  \node[nterm, anchor=north west] (#3-N) at ($(#3-sw |- #3-ne)+(0.08,-0.08)$) {N};
+  \node[iterm, anchor=south west] (#3-i) at ($(#3-sw)+(0.08,0.08)$) {i};}
+% Case: \lvcase{(x1,y1)}{(x2,y2)}{prefijo}{etiqueta}
+\newcommand{\lvcase}[4]{%
+  \path #1 coordinate (#3-sw); \path #2 coordinate (#3-ne);
+  \draw[lvMute, line width=3.4pt] #1 rectangle #2;
+  \draw[lvCanvas, line width=1.6pt, dash pattern=on 1.2pt off 1.2pt] #1 rectangle #2;
+  \draw[lvMute!70, line width=0.35pt] ($(#3-sw)+(0.06,0.06)$) rectangle ($(#3-ne)+(-0.06,-0.06)$);
+  \node[rectangle, draw=lvInk, line width=0.45pt, fill=lvPaper, font=\sffamily\fontsize{6}{7}\selectfont, inner xsep=3pt, inner ysep=1pt]
+    (#3-lab) at ($(#3-sw |- #3-ne)!0.5!(#3-ne)$) {$\blacktriangleleft$\,#4\,$\blacktriangledown\blacktriangleright$};
+  \node[rectangle, draw=lvG, line width=0.7pt, fill=lvPaper, font=\sffamily\bfseries\fontsize{5.5}{6}\selectfont, text=lvG,
+    minimum size=3.2mm, inner sep=0pt] (#3-sel) at ($(#3-sw)!0.5!(#3-sw |- #3-ne)$) {?};}
+
+% Ventanas de LabVIEW
+% \lvwin{(x1,y1)}{(x2,y2)}{título}{bd|fp}
+\newcommand{\lvwin}[4]{%
+  \path #1 coordinate (win-sw); \path #2 coordinate (win-ne);
+  \ifx b#4 \fill[lvCanvas] #1 rectangle #2;
+  \else
+    \fill[lvPanel] #1 rectangle #2;
+    \begin{scope}
+      \clip #1 rectangle #2;
+      \draw[lvGrid, line width=0.25pt, step=0.25] #1 grid #2;
+    \end{scope}
+  \fi
+  \fill[lvWin] ($(win-sw |- win-ne)$) rectangle ($(win-ne)+(0,0.46)$);
+  \draw[rulec!80!white, line width=0.45pt, rounded corners=1.5pt] #1 rectangle ($(win-ne)+(0,0.46)$);
+  \draw[rulec, line width=0.35pt] (win-sw |- win-ne) -- (win-ne);
+  \foreach \cc [count=\k] in {lvMute!70,lvMute!70,lvMute!70}{\fill[\cc] ($(win-sw |- win-ne)+(0.12+0.2*\k,0.23)$) circle (0.06);}
+  \node[font=\sffamily\fontsize{6.2}{7}\selectfont, text=lvMute] at ($($(win-sw |- win-ne)!0.5!(win-ne)$)+(0,0.23)$) {#3};
+}
+
+
+% ---------------- Más elementos ----------------
+\newcommand{\gNone}[1]{}
+\newcommand{\gTxt}[2]{\node[font=\sffamily\bfseries\fontsize{5.4}{6}\selectfont, align=center, inner sep=0pt] at #1 {#2};}
+% Puerta OR / AND: \lvgate{nombre}{(x,y)}{símbolo}
+\newcommand{\lvgate}[3]{%
+  \begin{scope}[shift={#2}]
+    \draw[lvFnB, line width=0.45pt, fill=lvFn] (-0.28,0.2) .. controls (-0.12,0.1) and (-0.12,-0.1) .. (-0.28,-0.2)
+       .. controls (0.0,-0.2) and (0.15,-0.12) .. (0.3,0) .. controls (0.15,0.12) and (0.0,0.2) .. (-0.28,0.2) -- cycle;
+    \node[font=\sffamily\bfseries\fontsize{6}{6}\selectfont] at (0.0,0) {#3};
+    \coordinate (#1-a) at (-0.2,0.1); \coordinate (#1-b) at (-0.2,-0.1); \coordinate (#1-o) at (0.3,0);
+  \end{scope}}
+% Unbundle/Bundle by Name: \lvbyname{nombre}{(x,y) esquina sup. izq.}{campos}{colores}{u|b}
+\newcommand{\lvbyname}[5]{%
+  \begin{scope}[shift={#2}]
+    \foreach \f/\cc [count=\k] in {#3}{
+      \draw[lvFnB, line width=0.4pt, fill=lvPaper] (0.12,-0.27*\k+0.27) rectangle (1.35,-0.27*\k);
+      \node[font=\sffamily\fontsize{5.4}{6}\selectfont, text=\cc] at (0.735,-0.27*\k+0.135) {\f};
+      \coordinate (#1-f\k) at (1.35,-0.27*\k+0.135);
+      \coordinate (#1-g\k) at (0.12,-0.27*\k+0.135);
+      \xdef\lvnf{\k}
+    }
+    \draw[lvFnB, line width=0.4pt, fill=lvFn] (0,0) rectangle (0.12,-0.27*\lvnf);
+    \coordinate (#1-c) at (0,-0.135*\lvnf);
+    \coordinate (#1-cr) at (1.35,-0.135*\lvnf);
+  \end{scope}}
+% Compound Arithmetic: \lvcompound{nombre}{(x,y) centro}{n}{op}
+\newcommand{\lvcompound}[4]{%
+  \begin{scope}[shift={#2}]
+    \pgfmathsetmacro{\hh}{0.13*#3+0.06}
+    \draw[lvFnB, line width=0.45pt, fill=lvFn] (-0.17,-\hh) rectangle (0.17,\hh);
+    \foreach \k in {1,...,#3}{\pgfmathsetmacro{\yy}{\hh-0.13-0.26*(\k-1)}
+      \draw[lvFnB, line width=0.3pt, fill=lvPaper] (-0.17,\yy-0.09) rectangle (-0.05,\yy+0.09);
+      \coordinate (#1-i\k) at (-0.17,\yy);}
+    \node[font=\sffamily\bfseries\fontsize{6}{6}\selectfont] at (0.07,0) {#4};
+    \coordinate (#1-o) at (0.17,0);
+  \end{scope}}
+% Barra de herramientas
+\newcommand{\tbbox}[2]{\draw[lvMute, line width=0.35pt, fill=lvPaper, rounded corners=1pt] ($#1+(-0.2,-0.2)$) rectangle ($#1+(0.2,0.2)$); #2}
+\newcommand{\tbRun}[1]{\tbbox{#1}{\draw[lvInk, line width=0.5pt, fill=lvPaper] ($#1+(-0.12,-0.05)$) -- ++(0.12,0) -- ++(0,-0.06) -- ++(0.12,0.11) -- ++(-0.12,0.11) -- ++(0,-0.06) -- ++(-0.12,0) -- cycle;}}
+\newcommand{\tbRunning}[1]{\tbbox{#1}{\fill[lvInk] ($#1+(-0.12,-0.05)$) -- ++(0.12,0) -- ++(0,-0.06) -- ++(0.12,0.11) -- ++(-0.12,0.11) -- ++(0,-0.06) -- ++(-0.12,0) -- cycle;
+  \foreach \t in {-0.06,0,0.06}{\draw[lvInk,line width=0.3pt] ($#1+(-0.17,\t)$) -- ++(0.04,0);}}}
+\newcommand{\tbBroken}[1]{\tbbox{#1}{\draw[lvMute, line width=0.5pt, fill=lvMute] ($#1+(-0.12,-0.05)$) -- ++(0.12,0) -- ++(0,-0.06) -- ++(0.12,0.11) -- ++(-0.12,0.11) -- ++(0,-0.06) -- ++(-0.12,0) -- cycle;
+  \draw[lvCanvas, line width=0.9pt] ($#1+(-0.02,0.13)$) -- ++(0.06,-0.1) -- ++(-0.05,-0.05) -- ++(0.05,-0.08);}}
+\newcommand{\tbCont}[1]{\tbbox{#1}{\draw[lvInk, line width=0.5pt, -{Stealth[length=2.2pt]}] ($#1+(0.12,0.02)$) arc (0:200:0.12);
+  \draw[lvInk, line width=0.5pt, -{Stealth[length=2.2pt]}] ($#1+(-0.12,-0.02)$) arc (180:380:0.12);}}
+\newcommand{\tbAbort}[1]{\tbbox{#1}{\shade[inner color=lvRed!40, outer color=lvRed!90!lvInk] #1 circle (0.13); \draw[lvMute,line width=0.3pt] #1 circle (0.13);}}
+\newcommand{\tbPause}[1]{\tbbox{#1}{\fill[lvInk] ($#1+(-0.09,-0.11)$) rectangle ++(0.06,0.22); \fill[lvInk] ($#1+(0.03,-0.11)$) rectangle ++(0.06,0.22);}}
+\newcommand{\tbBulb}[1]{\tbbox{#1}{\draw[lvInk, line width=0.45pt, fill=yellow!40] ($#1+(0,0.03)$) circle (0.09); \fill[lvMute] ($#1+(-0.045,-0.13)$) rectangle ++(0.09,0.07);}}
+\newcommand{\tbRetain}[1]{\tbbox{#1}{\draw[lvInk, line width=0.4pt, fill=lvPaper] ($#1+(-0.14,0.0)$) rectangle ++(0.12,0.12); \draw[lvO, line width=0.8pt] ($#1+(-0.02,0.06)$) -- ++(0.15,0);
+  \fill[lvG] ($#1+(0.05,-0.08)$) circle (0.04);}}
+\newcommand{\tbStep}[1]{\tbbox{#1}{\draw[lvInk, line width=0.45pt] ($#1+(-0.13,0.08)$) -- ++(0,-0.16) -- ++(0.14,0); \draw[lvInk, line width=0.45pt, -{Stealth[length=2pt]}] ($#1+(-0.13,0.08)$) -- ++(0.1,0); \draw[lvInk,line width=0.4pt,fill=lvPaper] ($#1+(0.03,-0.05)$) rectangle ++(0.1,0.1);}}
+\newcommand{\tbClean}[1]{\tbbox{#1}{\fill[yellow!80!lvInk] ($#1+(-0.14,-0.02)$) -- ++(0.12,0.06) -- ++(0,-0.12) -- cycle; \draw[lvMute, line width=0.8pt] ($#1+(0.0,-0.1)$) -- ++(0.13,0.2); \fill[lvO!70!lvInk] ($#1+(0.0,-0.13)$) rectangle ++(0.08,0.05);}}
+% Panel: indicador de texto y array 1D
+\newcommand{\fpstring}[4]{% \fpstring{(x,y)}{ancho}{etiqueta}{texto}
+  \begin{scope}[shift={#1}]
+    \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, anchor=south west, inner sep=0pt] at (0,0.32) {#3};
+    \draw[rulec!70!white, line width=0.4pt, fill=lvInd] (0,0) rectangle (#2,0.28);
+    \node[font=\sffamily\fontsize{5.8}{7}\selectfont, anchor=west, inner sep=1pt] at (0.04,0.14) {#4};
+  \end{scope}}
+\newcommand{\fparray}[4]{% \fparray{(x,y) arriba}{etiqueta}{índice}{valores}
+  \begin{scope}[shift={#1}]
+    \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, anchor=south west, inner sep=0pt] at (0.42,0.05) {#2};
+    \draw[rulec!70!white, line width=0.4pt, fill=lvInd] (0,-0.28) rectangle (0.36,0);
+    \node[font=\sffamily\fontsize{5.6}{7}\selectfont] at (0.18,-0.14) {#3};
+    \foreach \v [count=\k] in {#4}{
+      \draw[rulec!70!white, line width=0.4pt, fill=lvInd] (0.42,-0.3*\k+0.3-0.02) rectangle (1.25,-0.3*\k+0.02);
+      \node[font=\sffamily\fontsize{5.6}{7}\selectfont, anchor=west, inner sep=1pt] at (0.44,-0.3*\k+0.15) {\v};}
+  \end{scope}}
+
+% ---------------- Panel frontal ----------------
+\newcommand{\fpnumctrl}[4][1.3]{% \fpnumctrl[ancho]{(x,y)}{etiqueta}{valor}
+  \begin{scope}[shift={#2}]
+    \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, anchor=south west, inner sep=0pt] at (0,0.32) {#3};
+    \draw[rulec!70!white, line width=0.4pt, fill=lvInd] (0,0) rectangle (0.2,0.28);
+    \fill[lvMute] (0.05,0.17) -- (0.15,0.17) -- (0.1,0.24) -- cycle;
+    \fill[lvMute] (0.05,0.11) -- (0.15,0.11) -- (0.1,0.04) -- cycle;
+    \draw[rulec!70!white, line width=0.4pt, fill=lvCtl] (0.24,0) rectangle (#1,0.28);
+    \node[font=\sffamily\fontsize{6}{7}\selectfont, anchor=west, inner sep=1pt] at (0.26,0.14) {#4};
+  \end{scope}}
+\newcommand{\fpnumind}[4][1.3]{%
+  \begin{scope}[shift={#2}]
+    \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, anchor=south west, inner sep=0pt] at (0,0.32) {#3};
+    \draw[rulec!70!white, line width=0.4pt, fill=lvInd] (0,0) rectangle (#1,0.28);
+    \node[font=\sffamily\fontsize{6}{7}\selectfont, anchor=west, inner sep=1pt] at (0.04,0.14) {#4};
+  \end{scope}}
+\newcommand{\fpled}[3]{% \fpled{(x,y)}{etiqueta}{on|off}
+  \begin{scope}[shift={#1}]
+    \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, anchor=south, inner sep=0pt] at (0,0.22) {#2};
+    \ifx o#3 \shade[inner color=lvGl!60!white, outer color=lvG] (0,0) circle (0.17);
+    \else \shade[inner color=lvG!35!black, outer color=lvG!12!black] (0,0) circle (0.17); \fi
+    \draw[rulec!70!white, line width=0.4pt] (0,0) circle (0.17);
+  \end{scope}}
+\newcommand{\fpstop}[1]{%
+  \begin{scope}[shift={#1}]
+    \draw[rulec!70!white, line width=0.5pt, fill=lvInd, rounded corners=1.5pt] (0,0) rectangle (1.0,0.38);
+    \fill[lvRed] (0.12,0.11) rectangle (0.28,0.27);
+    \node[font=\sffamily\fontsize{6}{7}\selectfont] at (0.62,0.19) {Stop};
+  \end{scope}}
+\newcommand{\fptoggle}[2]{%
+  \begin{scope}[shift={#1}]
+    \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, anchor=south, inner sep=0pt] at (0,0.32) {#2};
+    \draw[rulec!70!white, line width=0.4pt, fill=lvInd, rounded corners=4pt] (-0.28,0) rectangle (0.28,0.28);
+    \shade[left color=lvInk, right color=lvMute] (0.0,0.14) circle (0.11);
+    \draw[lvMute, line width=0.3pt] (0.0,0.14) circle (0.11);
+  \end{scope}}
+% gráfico: \fpchart{(x,y)}{ancho}{alto}{título}{código de curvas en coords unitarias}
+\newcommand{\fpchart}[5]{%
+  \begin{scope}[shift={#1}]
+    \draw[rulec!70!white, line width=0.4pt, fill=lvInd] (0,0) rectangle (#2,#3);
+    \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, anchor=north west, inner sep=1.5pt] at (0,#3) {#4};
+    \draw[rulec!70!white, line width=0.3pt, fill=lvCtl] (0.35,0.25) rectangle ({#2-0.1},{#3-0.28});
+    \begin{scope}[shift={(0.35,0.25)}, x={({#2-0.45},0)}, y={(0,{#3-0.53})}]
+      \clip (0,0) rectangle (1,1);
+      \foreach \g in {0.25,0.5,0.75}{\draw[rulec, line width=0.2pt] (\g,0) -- (\g,1) (0,\g) -- (1,\g);}
+      #5
+    \end{scope}
+  \end{scope}}

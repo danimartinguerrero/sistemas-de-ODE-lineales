@@ -1,754 +1,1345 @@
 % ==========================================================
-%  Instrumentación Electrónica · LabVIEW para el examen
-%  compilar con LuaLaTeX
+%  Instrumentación Electrónica · Instrumentación virtual con LabVIEW
+%  Apuntes formalizados · compilar con LuaLaTeX
 % ==========================================================
 \documentclass[10pt,a4paper]{article}
 \usepackage{apuntes-oscuro}
-\newgeometry{left=1.8cm,right=1.8cm,top=2.0cm,bottom=1.9cm,headsep=0.6cm}
-\usetikzlibrary{shapes.geometric,shapes.misc,fit,backgrounds}
-\usepackage{fontawesome5}
+\usepackage{labview-tikz}
+\newgeometry{left=2.0cm,right=2.0cm,top=2.2cm,bottom=2.0cm,headsep=0.7cm}
 
 \renewcommand{\cabeceradcha}{Instrumentación Electrónica \ \textperiodcentered\ \ LabVIEW}
 \setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
-\setlist{itemsep=1pt,topsep=2pt}
-\hypersetup{pdftitle={LabVIEW para el examen},pdfauthor={Daniel Martín Guerrero}}
-
-% ---------- Colores de los tipos de dato (adaptados a fondo oscuro) ----------
-\definecolor{tdbl}{HTML}{E8893A}   % numérico real
-\definecolor{tint}{HTML}{5A8BEA}   % entero
-\definecolor{tbool}{HTML}{4CB85C}  % booleano
-\definecolor{tstr}{HTML}{E066B5}   % cadena
-\definecolor{tdyn}{HTML}{7F95D6}   % dato dinámico
-\definecolor{terr}{HTML}{E2C541}   % cluster de error
-\definecolor{tref}{HTML}{3BB3B3}   % refnum de archivo
-\definecolor{lvfn}{HTML}{3A3526}   % fondo de funciones
-\definecolor{lvexp}{HTML}{16263D}  % fondo de Express VI
-\definecolor{lvloop}{HTML}{7D828C} % borde de estructuras
-
-% ---------- Estilos TikZ tipo LabVIEW ----------
-\tikzset{
-  lv/.style={font=\scriptsize, text=fg},
-  % cables
-  wdbl/.style={draw=tdbl, line width=0.9pt},
-  warr/.style={draw=tdbl, line width=0.55pt, double=bg, double distance=1.1pt},
-  wint/.style={draw=tint, line width=0.9pt},
-  wbool/.style={draw=tbool, line width=0.9pt, dash pattern=on 1.6pt off 1.1pt},
-  wbarr/.style={draw=tbool, line width=0.5pt, double=bg, double distance=1.0pt},
-  wstr/.style={draw=tstr, line width=0.9pt},
-  wdyn/.style={draw=tdyn, line width=0.55pt, double=bg, double distance=1.1pt, dash pattern=on 2pt off 1pt},
-  werr/.style={draw=terr, line width=2pt, postaction={draw=bg, line width=0.7pt, dash pattern=on 2pt off 2pt}},
-  wref/.style={draw=tref, line width=0.9pt},
-  % terminales
-  ctrl/.style={rectangle, draw=#1, line width=1.3pt, fill=boxbg, text=#1, font=\tiny\bfseries,
-    minimum width=7.5mm, minimum height=3.8mm, inner sep=1pt},
-  ind/.style={rectangle, draw=#1, line width=0.5pt, double=#1, double distance=0.6pt, fill=boxbg, text=#1,
-    font=\tiny\bfseries, minimum width=7.5mm, minimum height=3.8mm, inner sep=1pt},
-  const/.style={rectangle, draw=#1, line width=0.6pt, fill=boxbg, text=#1, font=\tiny\bfseries,
-    minimum height=3.6mm, inner sep=1.5pt},
-  % funciones
-  fn/.style={rectangle, draw=gold, line width=0.5pt, fill=lvfn, text=fg, font=\tiny,
-    minimum width=7mm, minimum height=5mm, inner sep=1.5pt, align=center},
-  tri/.style={isosceles triangle, isosceles triangle apex angle=60, draw=gold, line width=0.5pt, fill=lvfn,
-    text=fg, font=\tiny, minimum size=6mm, inner sep=0pt},
-  express/.style={rectangle, rounded corners=1.5pt, draw=acc, line width=0.7pt, fill=lvexp, text=fg,
-    font=\tiny\bfseries, minimum width=13mm, minimum height=9mm, align=center, inner sep=2pt},
-  subvi/.style={rectangle, draw=fg, line width=0.6pt, fill=boxbg, text=fg, font=\tiny,
-    minimum width=8mm, minimum height=8mm, align=center, inner sep=1pt},
-  % estructuras
-  loopframe/.style={draw=lvloop, line width=2.6pt, rounded corners=1pt},
-  iterm/.style={rectangle, draw=tint, line width=0.6pt, fill=boxbg, text=tint, font=\tiny\bfseries,
-    minimum size=3.6mm, inner sep=0pt},
-  stopterm/.style={circle, draw=c5, line width=0.8pt, fill=boxbg, minimum size=3.6mm, inner sep=0pt},
-  sr/.style={rectangle, draw=tdbl, line width=0.6pt, fill=boxbg, text=tdbl, font=\tiny,
-    minimum width=3.4mm, minimum height=3.4mm, inner sep=0pt},
-  tunnel/.style={rectangle, draw=#1, line width=0.6pt, fill=#1, minimum size=2.6mm, inner sep=0pt},
-  ann/.style={font=\scriptsize, text=muted, align=left},
-  num/.style={circle, fill=gold, text=bg, font=\tiny\bfseries, minimum size=3.6mm, inner sep=0pt},
-  flow/.style={rectangle, rounded corners=2pt, draw=#1, line width=0.6pt, fill=boxbg, text=fg,
-    font=\scriptsize, align=center, minimum height=8mm, inner sep=3pt},
-}
-\newcommand{\ttag}[2]{{\color{#1}\bfseries #2}}   % etiqueta de color en texto
-\newcommand{\menu}[1]{{\color{sky}\textsf{#1}}}    % ruta de menú
+\setlist{itemsep=1.5pt,topsep=3pt}
+\hypersetup{pdftitle={LabVIEW · Instrumentación virtual},pdfauthor={Daniel Martín Guerrero}}
+\newcommand{\menu}[1]{{\color{sky}\textsf{#1}}}
+\newcommand{\fn}[1]{\textsf{\textbf{#1}}}
+\newcommand{\ttc}[2]{{\color{#1}\bfseries\textsf{#2}}}
+\renewcommand{\arraystretch}{1.25}
 
 \begin{document}
 
-\titular{LabVIEW para el examen}{Resumen · Instrumentación Electrónica · Instrumentación virtual}
-{Estructuras \ · \ Tiempo \ · \ DAQ \ · \ Conversión de datos \ · \ Gráficos \ · \ Guardado \ · \ Las cuatro prácticas}
+% ==========================================================
+%  PORTADA
+% ==========================================================
+\begin{titlepage}
+\newgeometry{left=2.2cm,right=2.2cm,top=1.8cm,bottom=1.6cm}
+\pagecolor{bg}\color{fg}\centering
+\includegraphics[height=1.1cm]{logo-usal-blanco.png}\par
+\vspace{0.8cm}{\color{muted}\rule{\linewidth}{0.4pt}}\par\vspace{0.6cm}
+{\addfontfeature{LetterSpace=14}\scshape\color{muted} Facultad de Ciencias \quad·\quad Grado en Física}\par
+\vspace{1.0cm}
+{\addfontfeature{LetterSpace=14}\large\scshape\color{acc} Instrumentación Electrónica}\par\vspace{0.2cm}
+{\addfontfeature{LetterSpace=14}\scshape\color{muted} Instrumentación virtual}\par
+\vspace{0.9cm}
+{\fontsize{30}{36}\selectfont\bfseries LabVIEW\par}
+\vspace{0.25cm}
+{\Large\color{fg!85} del panel frontal al archivo de datos\par}
+\vspace{0.6cm}{\color{acc}\rule{3.2cm}{0.6pt}}\par\vspace{0.6cm}
+{\itshape\color{muted}\small
+Flujo de datos \ · \ Tipos y cables \ · \ While, For y Case \ · \ Registros de desplazamiento \ · \ Tiempo\\[2pt]
+Matrices y clusters \ · \ Gráficos \ · \ Texto \ · \ Archivos \ · \ DAQ \ · \ Sub-VIs \ · \ Prácticas y ejercicios\par}
+\vspace{0.8cm}
+\begin{tikzpicture}[lvpic]
+  % ventana del panel frontal (detrás)
+  \lvwin{(0,1.4)}{(7.6,6.0)}{Medio\_Temperatura.vi Front Panel}{f}
+  \fpstop{(0.35,5.0)}
+  \fpnumctrl{(0.35,4.0)}{Tmax (°C)}{30}
+  \fpled{(0.9,3.15)}{Temp>Tmax}{o}
+  \fpnumind{(0.35,1.9)}{Máximo}{30.6865}
+  \fpchart{(2.1,1.65)}{5.3}{4.1}{Temperatura}{%
+    \draw[lvB, line width=0.6pt] plot[smooth] coordinates {(0,0.2) (0.1,0.22) (0.2,0.19) (0.3,0.23) (0.4,0.21) (0.5,0.3) (0.58,0.55) (0.66,0.78) (0.74,0.85) (0.82,0.83) (0.9,0.8) (1,0.78)};
+    \draw[lvRed, line width=0.6pt] plot[smooth] coordinates {(0,0.2) (0.1,0.21) (0.2,0.2) (0.3,0.21) (0.4,0.21) (0.5,0.27) (0.58,0.48) (0.66,0.72) (0.74,0.82) (0.82,0.83) (0.9,0.81) (1,0.79)};}
+  % ventana del diagrama de bloques (delante)
+  \lvwin{(5.6,0)}{(13.8,4.3)}{Medio\_Temperatura.vi Block Diagram}{b}
+  \lvwhile{(6.2,0.35)}{(13.4,3.85)}{CW}
+  \node[const=lvB] (c200) at (7.4,3.35) {200}; \lvfn[6mm]{wt}{(8.15,3.35)}{\gMetronome}
+  \draw[w/int] (c200) -- (wt);
+  \lvsub[6.5mm]{t0}{(5.95,2.2)}{\gNone}
+  \lvsr{s1}{(6.2,2.35)}{lvO}{l} \lvsr{s2}{(6.2,1.95)}{lvO}{l} \lvsr{s3}{(13.4,2.35)}{lvO}{r}
+  \lvsub[6.5mm]{t}{(7.6,2.55)}{\gNone}
+  \draw[lvRed, line width=0.9pt] (7.55,2.4) -- (7.55,2.72); \fill[lvRed] (7.55,2.36) circle (0.05);
+  \lvcompound{ca}{(9.0,2.15)}{3}{+}
+  \draw[w/dbl] (t.east) -- (8.4,2.55) coordinate (jt) |- (ca-i1);
+  \draw[w/dbl] (s1.east) -- (8.2,2.35) |- (ca-i2);
+  \draw[w/dbl] (s2.east) -- (8.0,1.95) |- (ca-i3);
+  \draw[w/dbl] (jt) -- (8.4,3.0) -- (12.8,3.0) |- (s3.west);
+  \node[tri] (dv) at (10.1,2.05) {$\div$}; \node[const=lvB] (k3) at (9.6,1.3) {3};
+  \draw[w/dbl] (ca-o) -- ($(dv.west)+(0,0.08)$);
+  \draw[w/int] (k3.east) -| ($(dv.west)+(-0.15,-0.1)$) -- ($(dv.west)+(0,-0.1)$);
+  \lvfn[6mm]{bu}{(11.2,2.15)}{\gBundle}
+  \draw[w/dbl] (dv.east) -- ($(bu.west)+(0,-0.08)$);
+  \draw[w/dbl] (8.4,2.55) -- ++(0,0) ; \draw[w/dbl] (10.65,3.0) |- ($(bu.west)+(0,0.12)$);
+  \node[subvi=6mm] (ch) at (12.35,2.15) {}; \gChart{(ch.center)}
+  \draw[w/clu] (bu.east) -- (ch.west);
+  \node[ctrl=lvG] (st) at (11.9,0.75) {TF}; \draw[w/bool] (st) -- (CW-stop);
+\end{tikzpicture}\par
+\vspace{0.4cm}
+{\small\color{muted} Un nodo se ejecuta cuando le llegan \emph{todos} sus datos: el orden lo deciden los cables, no la posición.\par}
+\vfill
+{\color{muted}\rule{\linewidth}{0.4pt}}\par\vspace{0.3cm}
+{\small
+\begin{minipage}[t]{0.32\linewidth}\raggedright
+{\addfontfeature{LetterSpace=12}\scshape\color{acc}Autor}\\[2pt] Daniel Martín Guerrero
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\centering
+{\addfontfeature{LetterSpace=12}\scshape\color{acc}Asignatura}\\[2pt] Instrumentación Electrónica\\ {\color{muted}Teoría, prácticas y ejercicios}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}\raggedleft
+{\addfontfeature{LetterSpace=12}\scshape\color{acc}Apuntes formalizados}\\[2pt] Salamanca, curso 2026/2027
+\end{minipage}\par}
+\restoregeometry
+\end{titlepage}
+
+\tableofcontents
+\vspace{1em}
+\begin{fisica}[cómo leer estas notas]
+Cada figura imita una ventana de LabVIEW: lienzo liso para el \emph{diagrama de bloques}, cuadriculado para el \emph{panel frontal}, todo en versión oscura. Los colores de cables y terminales son los del programa, porque en el examen te dan un diagrama y hay que leerlo de un vistazo. Las secciones 1--11 resumen la teoría (temas 1--4); la 12 repasa las cuatro prácticas; la 13 resuelve los ejercicios extra y la 14 reúne los trucos de examen.
+\end{fisica}
 
 % ==========================================================
-\section{Qué es un VI}
+\newpage
+\section{El instrumento virtual}
 % ==========================================================
 
-Un programa de LabVIEW es un \emph{instrumento virtual} (VI) con dos ventanas, enlazadas: lo que pones en una aparece en la otra.
+Un programa de LabVIEW es un \emph{instrumento virtual} (VI) con tres partes:
+\begin{itemize}
+  \item \textbf{Panel frontal} (PF): la interfaz. \emph{Controles} = entradas del usuario (botones, numéricos, texto); \emph{indicadores} = salidas del VI (números, LEDs, gráficos).
+  \item \textbf{Diagrama de bloques} (DB): el código. Cada control o indicador tiene aquí su \emph{terminal}, unido por cables a funciones, constantes, estructuras y sub-VIs.
+  \item \textbf{Icono y panel de conectores}: lo que permite usar el VI dentro de otro, como una función (sección~\ref{sec:subvi}).
+\end{itemize}
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[lv]
-  % Panel frontal
-  \draw[rulec, fill=boxbg, rounded corners=3pt] (0,0) rectangle (6.4,3.6);
-  \node[anchor=north west, text=acc, font=\small\scshape] at (0.15,3.55) {Panel frontal · la interfaz};
-  \draw[tdbl, line width=0.8pt, fill=bg] (0.4,2.2) rectangle (1.9,2.65);
-  \node[anchor=west, font=\tiny, text=tdbl] at (0.45,2.43) {$\blacktriangle\!\blacktriangledown$\ 4.7};
-  \node[anchor=south west, font=\tiny] at (0.35,2.66) {R (kΩ) \textcolor{muted}{control}};
-  \draw[tdbl, line width=0.4pt, fill=bg] (0.4,1.15) rectangle (1.9,1.6);
-  \node[anchor=east, font=\tiny, text=tdbl] at (1.85,1.38) {1.53};
-  \node[anchor=south west, font=\tiny] at (0.35,1.61) {I (mA) \textcolor{muted}{indicador}};
-  \draw[c5, line width=0.8pt, fill=bg, rounded corners=1pt] (0.4,0.3) rectangle (1.5,0.7);
-  \node[font=\tiny, text=fg] at (0.95,0.5) {STOP};
-  \draw[lvloop, fill=bg] (2.4,0.3) rectangle (6.1,2.9);
-  \node[anchor=north west, font=\tiny] at (2.45,2.88) {Waveform Chart};
-  \draw[acc, line width=0.7pt, domain=2.55:5.95, samples=60, smooth] plot (\x, {1.55+0.65*sin(deg(3.2*\x))*exp(-0.05*(\x-2.5))});
-  % Diagrama de bloques
-  \begin{scope}[xshift=7.2cm]
-  \draw[rulec, fill=boxbg, rounded corners=3pt] (0,0) rectangle (7.6,3.6);
-  \node[anchor=north west, text=acc, font=\small\scshape] at (0.15,3.55) {Diagrama de bloques · el código};
-  \node[ctrl=tdbl] (R) at (0.8,2.4) {DBL};
-  \node[anchor=south, font=\tiny] at (0.8,2.62) {R (kΩ)};
-  \node[ctrl=tdbl] (V) at (0.8,1.3) {DBL};
-  \node[anchor=north, font=\tiny] at (0.8,1.08) {V};
-  \node[tri, shape border rotate=0] (div) at (3.0,1.85) {$\div$};
-  \node[ind=tdbl] (I) at (5.0,1.85) {DBL};
-  \node[anchor=south, font=\tiny] at (5.0,2.07) {I (mA)};
-  \draw[wdbl] (R.east) -| ($(div.west)+(-0.35,0.12)$) -- ($(div.west)+(0,0.12)$);
-  \draw[wdbl] (V.east) -| ($(div.west)+(-0.35,-0.12)$) -- ($(div.west)+(0,-0.12)$);
-  \draw[wdbl] (div.east) -- (I.west);
-  \node[ctrl=tbool] (S) at (6.6,0.55) {TF};
-  \node[anchor=south, font=\tiny] at (6.6,0.77) {stop};
-  \node[ann, anchor=north west] at (2.0,1.1) {los datos fluyen por los cables:\\ un nodo se ejecuta cuando\\ le llegan \emph{todas} sus entradas};
+\begin{tikzpicture}[lvpic]
+  % ---- Panel frontal
+  \lvwin{(0,0)}{(7.4,4.3)}{Divisor.vi Front Panel}{f}
+  \fpnumctrl{(0.4,3.35)}{Vi (V)}{5}
+  \fpnumctrl{(0.4,2.45)}{R1 ($\Omega$)}{1000}
+  \fpnumctrl{(0.4,1.55)}{R2 ($\Omega$)}{2000}
+  \fpnumind{(3.0,3.35)}{i (mA)}{1.66667}
+  \fpnumind{(3.0,2.45)}{V1 (V)}{1.66667}
+  \fpnumind{(3.0,1.55)}{V2 (V)}{3.33333}
+  \fpstop{(0.4,0.35)}
+  \begin{scope}[shift={(5.0,1.15)}, scale=0.5, transform shape]
+    \draw[lvInk, line width=0.6pt] (0,0) -- (0,4) -- (2.2,4) (2.2,4) -- (2.2,3.3);
+    \draw[lvInk, line width=0.6pt] (2.2,3.3) -- (2.0,3.15) -- (2.4,2.95) -- (2.0,2.75) -- (2.4,2.55) -- (2.2,2.4) -- (2.2,1.8) -- (2.0,1.65) -- (2.4,1.45) -- (2.0,1.25) -- (2.4,1.05) -- (2.2,0.9) -- (2.2,0) -- (0,0);
+    \draw[lvInk, line width=0.6pt, fill=lvPaper] (0,1.7) circle (0.35); \node at (0,1.7) {\tiny$\sim$};
+    \node[font=\sffamily\bfseries\fontsize{9}{9}\selectfont] at (3.0,2.85) {R1}; \node[font=\sffamily\bfseries\fontsize{9}{9}\selectfont] at (3.0,1.35) {R2};
   \end{scope}
-  \draw[muted, dashed, line width=0.4pt, -{Stealth[length=3pt]}] (1.9,2.43) to[out=15,in=165] (7.6,2.45);
-  \draw[muted, dashed, line width=0.4pt, -{Stealth[length=3pt]}] (12.2,1.85) to[out=-150,in=-20] (1.9,1.38);
+  % ---- Diagrama de bloques
+  \lvwin{(7.8,0)}{(16.6,4.3)}{Divisor.vi Block Diagram}{b}
+  \lvwhile{(8.1,0.3)}{(16.3,3.85)}{DW}
+  \node[ctrl=lvO] (R1) at (9.1,3.25) {DBL}; \node[lbl, above=0.5pt of R1] {R1};
+  \node[ctrl=lvO] (Vi) at (9.1,2.25) {DBL}; \node[lbl, above=0.5pt of Vi] {Vi};
+  \node[ctrl=lvO] (R2) at (9.1,1.2) {DBL}; \node[lbl, below=0.5pt of R2] {R2};
+  \node[tri] (sum) at (10.9,1.75) {$+$};
+  \node[tri] (div) at (12.0,2.0) {$\div$};
+  \node[tri] (m1) at (13.4,3.2) {$\times$};
+  \node[tri] (m2) at (13.4,1.1) {$\times$};
+  \node[tri] (mk) at (14.3,2.1) {$\times$};
+  \node[const=lvO] (k) at (13.55,2.6) {1000};
+  \node[ind=lvO] (V1) at (15.4,3.2) {DBL}; \node[lbl, above=0.5pt of V1] {V1 (V)};
+  \node[ind=lvO] (I) at (15.4,2.1) {DBL}; \node[lbl, above=0.5pt of I] {i (mA)};
+  \node[ind=lvO] (V2) at (15.4,1.1) {DBL}; \node[lbl, above=0.5pt of V2] {V2 (V)};
+  \draw[w/dbl] (R1.east) -- (10.2,3.25) coordinate (j1) -- ($(m1.west)+(0,0.1)$);
+  \draw[w/dbl] (j1) |- ($(sum.west)+(0,0.1)$);
+  \draw[w/dbl] (R2.east) -- (10.4,1.2) coordinate (j2) -- ($(m2.west)+(0,0.1)$);
+  \draw[w/dbl] (j2) |- ($(sum.west)+(0,-0.1)$);
+  \draw[w/dbl] (Vi.east) -- (11.5,2.25) |- ($(div.west)+(0,0.1)$);
+  \draw[w/dbl] (sum.east) -| ($(div.west)+(-0.15,-0.1)$) -- ($(div.west)+(0,-0.1)$);
+  \draw[w/dbl] (div.east) -- (12.6,2.0) coordinate (j3) |- ($(m1.west)+(0,-0.1)$);
+  \draw[w/dbl] (j3) |- ($(m2.west)+(0,-0.1)$);
+  \draw[w/dbl] (j3) -- ($(mk.west)+(0,-0.1)$);
+  \draw[w/dbl] (k.east) -| ($(mk.west)+(-0.12,0.1)$) -- ($(mk.west)+(0,0.1)$);
+  \draw[w/dbl] (m1.east) -- (V1.west); \draw[w/dbl] (m2.east) -- (V2.west); \draw[w/dbl] (mk.east) -- (I.west);
+  \foreach \p in {j1,j2,j3}{\node[junc=lvO] at (\p) {};}
+  \node[ctrl=lvG] (st) at (14.9,0.65) {TF}; \node[lbl, left=1pt of st] {stop};
+  \draw[w/bool] (st) -- (DW-stop);
 \end{tikzpicture}
-\caption{Cada control o indicador del panel tiene su terminal en el diagrama. \ttag{fg}{Control} = entrada (borde grueso, sale el cable por la derecha); \ttag{fg}{indicador} = salida (borde doble, entra el cable por la izquierda).}
+\caption{Ejemplo del tema 1: divisor de tensión, $i=V_i/(R_1+R_2)$, $V_{R1}=R_1 i$, $V_{R2}=R_2 i$. Controles en el PF $\leftrightarrow$ terminales de borde grueso; indicadores $\leftrightarrow$ terminales de borde doble.}
+\label{fig:divisor}
 \end{figure}
 
-\begin{minipage}[t]{0.5\linewidth}
-\fh{Regla de oro: flujo de datos.} No hay orden «de arriba abajo» como en C o Python. Un nodo se ejecuta en cuanto tiene todas sus entradas; dos ramas sin conexión corren en paralelo. Para forzar un orden se encadena el \emph{cable de error}.
+\subsection{Barra de herramientas y atajos}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,1.0)}{Untitled 1 Block Diagram}{b}
+  \foreach \m/\x in {\tbRun/0.5, \tbRunning/1.05, \tbBroken/1.6, \tbCont/2.6, \tbAbort/3.15, \tbPause/3.7, \tbBulb/4.7, \tbRetain/5.25, \tbStep/6.25, \tbClean/7.25}{\m{(\x,0.5)}}
+  \draw[rulec!70!white, line width=0.4pt, fill=lvPaper] (8.0,0.3) rectangle (10.6,0.7);
+  \node[font=\sffamily\fontsize{6}{7}\selectfont] at (9.3,0.5) {15pt Application Font\ \ $\blacktriangledown$};
+  \draw[rulec!70!white, line width=0.4pt, fill=lvPaper] (15.3,0.3) rectangle (15.7,0.7); \node[font=\sffamily\bfseries\fontsize{7}{7}\selectfont, text=lvO] at (15.5,0.5) {?};
+  \draw[lvInk, line width=0.4pt, fill=lvPaper] (15.85,0.15) rectangle (16.45,0.85); \gDAQ{(16.15,0.5)}
+\end{tikzpicture}\\[3pt]
+{\footnotesize
+\begin{tabular}{@{}l l l l@{}}
+\color{sky}Run (\menu{Ctrl+R}) & ejecuta una vez & \color{sky}Run Continuously & repite sin fin: \textbf{evitar}, mejor un While\\
+\color{sky}Flecha rellena & el VI se está ejecutando & \color{sky}Flecha rota & hay errores: clic para ver la lista\\
+\color{sky}Abort / Pause & detener / pausar & \color{sky}Highlight Execution & animación del flujo de datos (depurar)\\
+\color{sky}Retain Wire Values & guarda el último valor de cada cable & \color{sky}Step Into/Over/Out & ejecución paso a paso\\
+\color{sky}Clean Up Diagram & ordena cables y nodos & \color{sky}? (\menu{Ctrl+H}) & ayuda contextual del nodo bajo el ratón\\
+\end{tabular}}
+\caption{Barra del diagrama de bloques. A la derecha, el icono del VI.}
+\end{figure}
+
+\begin{minipage}[t]{0.49\linewidth}
+\fh{Atajos que ahorran tiempo}
+\begin{itemize}
+  \item \menu{Ctrl+E}: panel $\leftrightarrow$ diagrama. \ \menu{Ctrl+B}: borra cables rotos.
+  \item \menu{Ctrl+Espacio} (Quick Drop): buscar una función por su nombre.
+  \item Clic derecho en un terminal $\to$ \menu{Create $\to$ Constant / Control / Indicator}: crea el elemento con el tipo correcto.
+  \item Clic derecho en el PF: paleta \emph{Controls}; en el DB: paleta \emph{Functions} (\menu{Programming}, \menu{Express}, \menu{Measurement I/O}, …).
+\end{itemize}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.46\linewidth}
-\fh{Atajos útiles:}\\
-\menu{Ctrl+E} panel $\leftrightarrow$ diagrama \quad \menu{Ctrl+H} ayuda contextual\\
-\menu{Ctrl+B} borrar cables rotos \quad \menu{Ctrl+R} ejecutar\\
-Clic derecho en un terminal $\to$ \menu{Create $\to$ Constant / Control / Indicator}.
+\begin{minipage}[t]{0.47\linewidth}
+\fh{Documentar el VI}
+\begin{itemize}
+  \item \menu{File $\to$ VI Properties} (\menu{Ctrl+I}) $\to$ \emph{Documentation}: descripción que sale en la ayuda contextual.
+  \item Clic derecho en un elemento $\to$ \menu{Description and Tip}.
+  \item Doble clic en un hueco: etiqueta libre (texto amarillo) para comentar el código.
+\end{itemize}
 \end{minipage}
 
-% ==========================================================
-\section{Tipos de dato: el color del cable lo dice todo}
-% ==========================================================
+\subsection{Flujo de datos}
 
-\begin{minipage}[c]{0.55\linewidth}
-\begin{tikzpicture}[lv]
-  \draw[wdbl] (0,0) -- (1.3,0);
-  \node[anchor=west, font=\scriptsize] at (1.5,0) {Numérico real (DBL)};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,0) {tensiones, temperaturas};
-  \draw[warr] (0,-0.5) -- (1.3,-0.5);
-  \node[anchor=west, font=\scriptsize] at (1.5,-0.5) {Array 1D de reales};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-0.5) {rampa, columnas a guardar};
-  \draw[wint] (0,-1.0) -- (1.3,-1.0);
-  \node[anchor=west, font=\scriptsize] at (1.5,-1.0) {Entero (I32)};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-1.0) {$i$, $N$, nº de muestras, ms};
-  \draw[wbool] (0,-1.5) -- (1.3,-1.5);
-  \node[anchor=west, font=\scriptsize] at (1.5,-1.5) {Booleano (TF)};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-1.5) {stop, LED, $T>T_{\max}$};
-  \draw[wbarr] (0,-2.0) -- (1.3,-2.0);
-  \node[anchor=west, font=\scriptsize] at (1.5,-2.0) {Array de booleanos};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-2.0) {líneas digitales del DAQ};
-  \draw[wstr] (0,-2.5) -- (1.3,-2.5);
-  \node[anchor=west, font=\scriptsize] at (1.5,-2.5) {Cadena de texto (abc)};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-2.5) {fecha, número formateado};
-  \draw[wdyn] (0,-3.0) -- (1.3,-3.0);
-  \node[anchor=west, font=\scriptsize] at (1.5,-3.0) {Dato dinámico};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-3.0) {salida del DAQ Assistant};
-  \draw[werr] (0,-3.5) -- (1.3,-3.5);
-  \node[anchor=west, font=\scriptsize] at (1.5,-3.5) {Cluster de error};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-3.5) {\emph{error in / error out}};
-  \draw[wref] (0,-4.0) -- (1.3,-4.0);
-  \node[anchor=west, font=\scriptsize] at (1.5,-4.0) {Refnum de archivo};
-  \node[anchor=west, font=\scriptsize, text=muted] at (4.4,-4.0) {referencia del fichero abierto};
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(7.6,3.6)}{Flujo.vi Block Diagram}{b}
+  \node[ctrl=lvO] (a) at (0.8,2.85) {DBL}; \node[lbl, left=1pt of a] {a};
+  \node[ctrl=lvO] (b) at (0.8,1.95) {DBL}; \node[lbl, left=1pt of b] {b};
+  \node[ctrl=lvO] (c) at (3.0,1.7) {DBL}; \node[lbl, below=0.5pt of c] {c};
+  \node[tri] (add) at (2.7,2.65) {$+$};
+  \node[tri] (sub) at (2.7,0.75) {$-$};
+  \node[tri] (mul) at (4.6,2.5) {$\times$};
+  \node[tri] (div) at (4.6,0.9) {$\div$};
+  \node[ind=lvO] (r1) at (6.6,2.5) {DBL}; \node[lbl, above=0.5pt of r1] {(a+b)·c};
+  \node[ind=lvO] (r2) at (6.6,0.9) {DBL}; \node[lbl, above=0.5pt of r2] {c/(a$-$b)};
+  \draw[w/dbl] (a.east) -- (1.6,2.85) coordinate (ja) |- ($(add.west)+(0,0.1)$);
+  \draw[w/dbl] (ja) |- ($(sub.west)+(0,0.1)$);
+  \draw[w/dbl] (b.east) -- (1.85,1.95) coordinate (jb) |- ($(add.west)+(0,-0.1)$);
+  \draw[w/dbl] (jb) |- ($(sub.west)+(0,-0.1)$);
+  \draw[w/dbl] (add.east) -- ($(mul.west)+(0,0.1)$);
+  \draw[w/dbl] (c.east) -- (3.9,1.7) coordinate (jc) |- ($(mul.west)+(0,-0.1)$);
+  \draw[w/dbl] (jc) |- ($(div.west)+(0,0.1)$);
+  \draw[w/dbl] (sub.east) -| ($(div.west)+(-0.2,-0.1)$) -- ($(div.west)+(0,-0.1)$);
+  \draw[w/dbl] (mul.east) -- (r1.west); \draw[w/dbl] (div.east) -- (r2.west);
+  \foreach \p in {ja,jb,jc}{\node[junc=lvO] at (\p) {};}
+  \foreach \p/\n in {(2.7,3.15)/1, (2.7,0.25)/1, (4.6,3.0)/2, (4.6,0.4)/2}{\node[circle, fill=gold, text=lvCanvas, font=\sffamily\bfseries\fontsize{5.5}{6}\selectfont, inner sep=0.6pt] at \p {\n};}
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}
-\begin{fisica}[trucos con tipos]
+\begin{minipage}[c]{0.46\linewidth}
 \begin{itemize}
-  \item \textbf{Cable grueso} = array; \textbf{fino} = escalar.
-  \item \textbf{Cable roto} (gris discontinuo) = tipos incompatibles $\Rightarrow$ la flecha de ejecución sale rota.
-  \item \textbf{Punto rojo de coerción} en una entrada: LabVIEW convierte el tipo (p.\,ej.\ I32$\to$DBL). Funciona, pero indica descuido.
-  \item El \emph{dato dinámico} hay que convertirlo antes de operar (sección~\ref{sec:conv}).
+  \item Un nodo se ejecuta \textbf{cuando le llegan todas sus entradas}, y entonces entrega sus salidas.
+  \item Aquí $+$ y $-$ \textcolor{gold}{(1)} pueden ir en paralelo; $\times$ y $\div$ \textcolor{gold}{(2)} esperan a sus resultados.
+  \item No existe «arriba antes que abajo»: \textbf{el orden lo fijan los cables}. Para forzar un orden entre nodos sin datos en común se encadena el \emph{cable de error} (DAQ, archivos).
+  \item \menu{Highlight Execution} lo muestra animado.
 \end{itemize}
-\end{fisica}
 \end{minipage}
 
 % ==========================================================
-\section{Estructuras imprescindibles}
+\section{Tipos de datos, terminales y cables}
 % ==========================================================
 
-\subsection{Bucle While: repetir hasta pulsar STOP}
-
-\begin{minipage}[c]{0.56\linewidth}\centering
-\begin{tikzpicture}[lv]
-  \draw[loopframe] (0,0) rectangle (7.2,3.4);
-  \node[anchor=south west, font=\tiny, text=muted] at (0,3.45) {While Loop};
-  \node[iterm] (i) at (0.35,0.3) {i};
-  \node[const=tint] (c200) at (0.9,2.9) {200};
-  \node[fn, minimum width=6mm] (w) at (1.8,2.9) {\faStopwatch};
-  \draw[wint] (c200) -- (w);
-  \node[anchor=west, font=\tiny, text=muted] at (2.2,2.9) {Wait (ms)};
-  \node[express] (daq) at (1.3,1.55) {DAQ\\Assistant};
-  \node[fn] (conv) at (3.0,1.55) {Convert\\{\tiny DDT$\to$DBL}};
-  \node[tri] (mul) at (4.4,1.55) {$\times$};
-  \node[const=tdbl] (k) at (4.0,0.75) {100};
-  \node[ind=tdbl] (T) at (6.0,1.55) {DBL};
-  \node[anchor=south, font=\tiny] at (6.0,1.77) {T (°C)};
-  \draw[wdyn] (daq.east) -- (conv.west);
-  \draw[wdbl] (conv.east) -- ($(mul.west)+(0,0.12)$);
-  \draw[wdbl] (k.east) -| ($(mul.west)+(-0.15,-0.12)$) -- ($(mul.west)+(0,-0.12)$);
-  \draw[wdbl] (mul.east) -- (T.west);
-  \node[ctrl=tbool] (st) at (5.6,0.35) {TF};
-  \node[anchor=east, font=\tiny] at (5.15,0.35) {stop};
-  \node[stopterm] (stop) at (6.8,0.35) {};
-  \fill[c5] (stop) circle (1pt);
-  \draw[wbool] (st.east) -- (stop.west);
-  \node[num] at (0.35,3.0) {1};
-  \node[num] at (6.8,0.85) {2};
-  \node[num] at (0.35,0.75) {3};
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \fill[lvCanvas, rounded corners=2pt] (0,0) rectangle (16.6,5.2);
+  % cabecera
+  \foreach \t/\x in {Tipo/0.9, Escalar/4.0, Matriz 1D/6.6, Matriz 2D/9.2, Terminal (control · indicador · constante)/13.3}{\node[font=\sffamily\bfseries\fontsize{6.5}{7}\selectfont] at (\x,4.85) {\t};}
+  \draw[rulec, line width=0.4pt] (0.2,4.6) -- (16.4,4.6);
+  % filas
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (0.2,4.2) {Real \ttc{lvO}{DBL}};
+  \draw[w/dbl] (3.3,4.2) -- (4.7,4.2); \draw[w/a1] (5.9,4.2) -- (7.3,4.2); \draw[w/a2] (8.5,4.2) -- (9.9,4.2);
+  \node[ctrl=lvO] at (11.8,4.2) {DBL}; \node[ind=lvO] at (13.0,4.2) {DBL}; \node[const=lvO] at (14.2,4.2) {3.14}; \node[ind=lvO] at (15.5,4.2) {[DBL]};
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (0.2,3.55) {Entero \ttc{lvB}{I32, U16…}};
+  \draw[w/int] (3.3,3.55) -- (4.7,3.55); \draw[w/ia1] (5.9,3.55) -- (7.3,3.55); \draw[draw=lvB, line width=0.8pt, double=lvCanvas, double distance=1.1pt] (8.5,3.55) -- (9.9,3.55);
+  \node[ctrl=lvB] at (11.8,3.55) {I32}; \node[ind=lvB] at (13.0,3.55) {I32}; \node[const=lvB] at (14.2,3.55) {100}; \node[ind=lvB] at (15.5,3.55) {[I32]};
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (0.2,2.9) {Booleano \ttc{lvG}{TF}};
+  \draw[w/bool] (3.3,2.9) -- (4.7,2.9); \draw[w/ba1] (5.9,2.9) -- (7.3,2.9); \draw[draw=lvG, line width=0.8pt, double=lvCanvas, double distance=1.1pt, dash pattern=on 1.2pt off 0.6pt] (8.5,2.9) -- (9.9,2.9);
+  \node[ctrl=lvG] at (11.8,2.9) {TF}; \node[ind=lvG] at (13.0,2.9) {TF}; \node[bconst] at (14.2,2.9) {T}; \node[ind=lvG] at (15.5,2.9) {[TF]};
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (0.2,2.25) {Texto \ttc{lvP}{abc}};
+  \draw[w/str] (3.3,2.25) -- (4.7,2.25); \draw[w/sa1] (5.9,2.25) -- (7.3,2.25); \draw[draw=lvP, line width=0.8pt, double=lvCanvas, double distance=1.2pt, dash pattern=on 1.4pt off 0.7pt] (8.5,2.25) -- (9.9,2.25);
+  \node[ctrl=lvP] at (11.8,2.25) {abc}; \node[ind=lvP] at (13.0,2.25) {abc}; \node[const=lvP] at (14.2,2.25) {Volt}; \node[ind=lvP] at (15.5,2.25) {[abc]};
+  \draw[rulec, line width=0.4pt] (0.2,1.85) -- (16.4,1.85);
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (0.2,1.45) {Dinámico (Express)}; \draw[w/dyn] (3.3,1.45) -- (4.7,1.45);
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (5.6,1.45) {Cluster de error}; \draw[w/err] (7.6,1.45) -- (9.0,1.45);
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (9.6,1.45) {Refnum de archivo}; \draw[w/ref] (11.9,1.45) -- (13.3,1.45);
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (13.8,1.45) {Ruta (Path)}; \draw[w/path] (15.2,1.45) -- (16.3,1.45);
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (0.2,0.75) {Cluster numérico}; \draw[w/clu] (3.3,0.75) -- (4.7,0.75);
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (5.6,0.75) {Cable roto}; \draw[w/broken] (7.6,0.75) -- (9.0,0.75);
+  \node[text=lvRed, font=\sffamily\bfseries\fontsize{9}{9}\selectfont] at (8.3,0.75) {$\times$};
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=west] at (9.6,0.75) {Punto de coerción};
+  \node[tri] (cq) at (12.6,0.75) {$+$}; \draw[w/int] (11.8,0.85) -- ($(cq.west)+(0,0.1)$); \fill[lvRed] ($(cq.west)+(0.03,0.1)$) circle (0.045);
+  \node[font=\sffamily\fontsize{6}{7}\selectfont, anchor=west, text=lvMute] at (13.1,0.75) {I32 entrando en una entrada DBL};
 \end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}
-\begin{enumerate}
-  \item[\textcolor{gold}{\bfseries 1}] \emph{Temporización}: fija el ritmo (aquí, una vuelta cada \SI{200}{ms}).
-  \item[\textcolor{gold}{\bfseries 2}] \emph{Terminal de condición}: \textbf{Stop if True}. Se cablea un booleano (botón STOP, o un OR con el error).
-  \item[\textcolor{gold}{\bfseries 3}] \emph{Contador} $i$ (I32): $0,1,2,\dots$
-\end{enumerate}
-Se ejecuta \textbf{al menos una vez}: comprueba la condición al final. Uso: medir de forma continua (prácticas 1, 2 y 4).
-\end{minipage}
+\caption{Código de colores de LabVIEW. Cable \textbf{fino} = escalar, \textbf{grueso} = 1D, \textbf{doble} = 2D. Control: borde grueso y triángulo a la derecha (sale el dato); indicador: borde doble y triángulo a la izquierda (entra el dato).}
+\label{fig:tipos}
+\end{figure}
 
-\subsection{Bucle For y túneles con autoindexado}
-
-\begin{minipage}[c]{0.56\linewidth}\centering
-\resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[lv]
-  \node[fn, minimum height=9mm] (ramp) at (-1.4,1.6) {Ramp\\Pattern};
-  \node[ctrl=tint] (n) at (-3.0,2.1) {I32}; \node[anchor=south,font=\tiny] at (-3.0,2.32) {Muestras};
-  \node[ctrl=tdbl] (a) at (-3.0,1.6) {DBL}; \node[anchor=south,font=\tiny] at (-3.0,1.25) {};
-  \node[ctrl=tdbl] (b) at (-3.0,1.1) {DBL};
-  \node[anchor=east,font=\tiny] at (-3.45,1.6) {$V_{\mathrm{end}}$};
-  \node[anchor=east,font=\tiny] at (-3.45,1.1) {$V_{\mathrm{start}}$};
-  \draw[wint] (n.east) -- ++(0.35,0) |- ($(ramp.west)+(0,0.25)$);
-  \draw[wdbl] (a.east) -- ($(ramp.west)+(0,0)$);
-  \draw[wdbl] (b.east) -- ++(0.35,0) |- ($(ramp.west)+(0,-0.25)$);
-  \draw[loopframe] (0,0) rectangle (5.4,3.2);
-  \node[anchor=south west, font=\tiny, text=muted] at (0,3.25) {For Loop};
-  \node[iterm] at (0.3,2.85) {N};
-  \node[iterm] at (0.3,0.3) {i};
-  \node[sr, draw=tdbl, minimum width=2.6mm] (tin) at (0,1.6) {\tiny[\,]};
-  \draw[warr] (ramp.east) -- (tin.west);
-  \node[express] (ao) at (1.7,1.6) {DAQ\\ao0};
-  \draw[wdbl] (tin.east) -- (ao.west);
-  \node[ann, anchor=north] at (1.7,1.0) {1 valor\\por vuelta};
-  \node[fn] (calc) at (3.6,1.6) {$I_D$};
-  \draw[wdbl] (ao.east) -- (calc.west);
-  \node[sr, draw=tdbl, minimum width=2.6mm] (tout) at (5.4,1.6) {\tiny[\,]};
-  \draw[wdbl] (calc.east) -- (tout.west);
-  \draw[warr] (tout.east) -- ++(1.0,0) node[right, font=\tiny] {array};
-\end{tikzpicture}}
+\begin{minipage}[t]{0.49\linewidth}
+\fh{Representación numérica} (clic derecho $\to$ \menu{Representation})\\[2pt]
+{\footnotesize
+\begin{tabular}{@{}l l@{}}
+\ttc{lvO}{SGL · DBL · EXT} & reales de 32 · 64 · 80 bits\\
+\ttc{lvB}{I8 · I16 · I32 · I64} & enteros con signo\\
+\ttc{lvB}{U8 · U16 · U32 · U64} & enteros sin signo (U8: 0–255)\\
+\end{tabular}}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}
+\begin{minipage}[t]{0.47\linewidth}
+\fh{Errores de cableado}
 \begin{itemize}
-  \item Repite \textbf{$N$ veces} (sabes cuántas de antemano). $i$ va de $0$ a $N-1$.
-  \item \textbf{Túnel autoindexado} \textcolor{tdbl}{[\,]}: a la entrada, un array entra \emph{elemento a elemento}; a la salida, los valores se \emph{acumulan} en un array.
-  \item Con un array autoindexado, \textbf{$N$ no hace falta}: el bucle da tantas vueltas como elementos (si hay varios, las del más corto).
+  \item \textbf{Cable roto} (negro discontinuo con $\times$ roja): tipos incompatibles (número $\to$ texto) o dimensiones distintas (escalar $\to$ matriz). La flecha Run sale rota.
+  \item \textbf{Punto de coerción} rojo: LabVIEW convierte el tipo solo. Funciona, pero indica descuido (y gasta memoria con matrices).
 \end{itemize}
-Uso: barrer una rampa de tensiones (práctica 3).
 \end{minipage}
+
+\subsection{Booleanos: acción mecánica}
+
+Clic derecho en un botón $\to$ \menu{Mechanical Action}. Seis comportamientos:\\[2pt]
+{\footnotesize
+\begin{tabular}{@{}p{3.4cm}p{12.8cm}@{}}
+\toprule
+{\color{acc}Acción} & {\color{acc}Comportamiento}\\
+\midrule
+\textbf{Switch when pressed} & cambia al pulsar y se queda (interruptor)\\
+\textbf{Switch when released} & cambia al soltar y se queda\\
+\textbf{Switch until released} & cambia mientras se mantiene pulsado\\
+\textbf{Latch when pressed} & cambia al pulsar y \emph{vuelve solo} en cuanto el código lo lee: típico del \textbf{STOP}\\
+\textbf{Latch when released} & cambia al soltar y vuelve tras leerse\\
+\textbf{Latch until released} & cambia y se mantiene hasta que se lee o se suelta (lo que ocurra primero)\\
+\bottomrule
+\end{tabular}}
+
+\subsection{Texto, menús y enum}
+
+Las cadenas (\ttc{lvP}{abc}) son secuencias ASCII: comandos para instrumentos, archivos de texto, diálogos. Un \textbf{Ring} o un \textbf{Enum} (\menu{Ring \& Enum}) muestra un texto al usuario pero su valor en el DB es un \textbf{entero} (U16): el elemento 0, 1, 2… Son ideales para elegir el caso de una estructura Case o el modo de \fn{Open/Create/Replace File} (\ttc{lvB}{open · replace · create · open or create…}).
+
+% ==========================================================
+\section{Estructuras}
+% ==========================================================
+
+Están en \menu{Programming $\to$ Structures}. Todo lo que queda \emph{dentro} del marco se repite (o se elige); lo de fuera se ejecuta una vez.
+
+\subsection{Bucle While}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(5.2,3.0)}{(a) Stop if True}{b}
+  \lvwhile{(0.3,0.3)}{(4.9,2.6)}{A}
+  \lvfn[6mm]{d1}{(1.0,1.9)}{\gDice} \node[ind=lvO] (n1) at (2.4,1.9) {DBL}; \node[lbl, above=0.5pt of n1] {number (0 to 1)};
+  \draw[w/dbl] (d1) -- (n1);
+  \node[ctrl=lvG] (s1) at (3.3,0.75) {TF}; \node[lbl, above=0.5pt of s1] {stop}; \draw[w/bool] (s1) -- (A-stop);
+  \lvwin{(5.7,0)}{(10.9,3.0)}{(b) Continue if True}{b}
+  \draw[lvLoop, line width=3.6pt] (6.0,0.3) rectangle (10.6,2.6);
+  \node[iterm, anchor=south west] at (6.12,0.42) {i};
+  \node[rectangle, draw=lvG, line width=0.8pt, fill=lvPaper, minimum size=3.9mm, inner sep=0pt, anchor=south east] (cc) at (10.48,0.42) {};
+  \draw[lvG, line width=0.6pt, -{Stealth[length=2pt]}] ($(cc.center)+(0.1,0.02)$) arc (0:300:0.1);
+  \lvfn[6mm]{d2}{(6.7,1.9)}{\gDice} \node[ind=lvO] (n2) at (8.1,1.9) {DBL}; \node[lbl, above=0.5pt of n2] {number (0 to 1)};
+  \draw[w/dbl] (d2) -- (n2);
+  \node[ctrl=lvG] (s2) at (9.0,0.75) {TF}; \node[lbl, above=0.5pt of s2] {condición}; \draw[w/bool] (s2) -- (cc);
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{0.33\linewidth}\footnotesize
+\begin{itemize}
+  \item \textbf{i}: iteración actual (empieza en \textbf{0}).
+  \item \textbf{Terminal de condición}: \emph{Stop if True} (círculo rojo) o, con clic derecho, \emph{Continue if True} (flecha verde).
+  \item Se ejecuta \textbf{al menos una vez}: la condición se evalúa al final.
+  \item Si el botón STOP está \emph{fuera} del bucle, se lee una sola vez y el bucle nunca para.
+\end{itemize}
+\end{minipage}
+\caption{Las dos configuraciones del bucle While (tema 2). Varias condiciones se combinan con puertas lógicas (OR: para si \emph{cualquiera} es cierta).}
+\end{figure}
+
+\begin{ejemplo}[auto coincidencia · tema 2]
+Generar enteros aleatorios en $[0,1000]$ hasta que coincidan con el \emph{Número Final} del usuario, y contar cuántos se han generado.
+\end{ejemplo}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(13.2,3.1)}{Auto Coincidencia.vi Block Diagram}{b}
+  \node[ctrl=lvB] (nf) at (1.0,1.2) {I32}; \node[lbl, above=0.5pt of nf] {Número Final};
+  \lvwhile{(2.3,0.3)}{(9.6,2.7)}{AC}
+  \lvtun{tn}{(2.3,1.2)}{lvB}
+  \draw[w/int] (nf) -- (tn);
+  \node[const=lvB] (c10) at (3.2,2.25) {10}; \lvfn[6mm]{w}{(3.9,2.25)}{\gMetronome} \draw[w/int] (c10) -- (w);
+  \lvfn[6mm]{dd}{(4.9,1.7)}{\gDice}
+  \node[const=lvO] (k1) at (4.9,0.85) {1000};
+  \node[tri] (mm) at (6.0,1.55) {$\times$};
+  \draw[w/dbl] (dd.east) -- ($(mm.west)+(0,0.1)$); \draw[w/dbl] (k1.east) -| ($(mm.west)+(-0.12,-0.1)$) -- ($(mm.west)+(0,-0.1)$);
+  \lvfn[6mm]{cv}{(6.9,1.55)}{\gNone} \node[font=\sffamily\bfseries\fontsize{5}{5}\selectfont, text=lvB] at (cv) {I32};
+  \draw[w/dbl] (mm) -- (cv);
+  \node[ind=lvB] (na) at (8.5,2.25) {I32}; \node[lbl, below=1pt of na] {Número Actual};
+  \node[tri] (eq) at (8.3,1.1) {$=$};
+  \draw[w/int] (cv.east) -- (7.5,1.55) coordinate (jj) |- (na.west);
+  \draw[w/int] (jj) |- ($(eq.west)+(0,0.1)$);
+  \draw[w/int] (tn.east) -- (3.0,1.2) -- (3.0,0.95) -- (7.7,0.95) |- ($(eq.west)+(0,-0.1)$);
+  \draw[w/bool] (eq.east) -- (9.05,1.1) |- (AC-stop.north);
+  \node[junc=lvB] at (jj) {};
+  \lvtun{ti}{(9.6,0.55)}{lvB}
+  \draw[w/int] (AC-i.east) -- (2.8,0.55) -- (ti.west);
+  \node[tri] (inc) at (10.6,0.55) {$+1$};
+  \draw[w/int] (ti) -- (inc);
+  \node[ind=lvB] (it) at (12.2,0.55) {I32}; \node[lbl, above=0.5pt of it] {\# iteraciones};
+  \draw[w/int] (inc) -- (it);
+\end{tikzpicture}
+\caption{$i$ sale del bucle por un túnel: el indicador se actualiza \textbf{al terminar}. Se suma 1 porque la primera iteración es $i=0$. Si se cambia el Número Final con el VI corriendo no pasa nada: el control está fuera y se leyó una sola vez.}
+\end{figure}
+
+\subsection{Bucle For y túneles}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(9.0,3.5)}{Túneles.vi Block Diagram}{b}
+  \node[const=lvB] (c5) at (0.55,3.0) {5};
+  \lvfor{(1.1,0.35)}{(4.4,3.2)}{FT}
+  \draw[w/int] (c5) -- (FT-N);
+  \lvfn[6.5mm]{dc}{(2.3,1.9)}{\gDice}
+  \lvtun{tl}{(4.4,2.6)}{lvO} \lvtunidx{tx}{(4.4,1.75)}{lvO}
+  \lvtunidx{tc}{(4.4,0.85)}{lvO}
+  \node[rectangle, draw=lvG, fill=lvPaper, line width=0.6pt, font=\sffamily\bfseries\fontsize{5}{5}\selectfont, text=lvG, minimum size=2.5mm, inner sep=0pt] (cq) at (4.4,0.55) {?};
+  \draw[w/dbl] (dc.east) -- (3.3,1.9) coordinate (jd) |- (tl.west);
+  \draw[w/dbl] (jd) |- (tx.west);
+  \draw[w/dbl] (jd) |- (tc.west);
+  \node[ctrl=lvG] (si) at (2.6,0.65) {TF}; \node[lbl, left=1pt of si] {Si?};
+  \draw[w/bool] (si.east) -- (cq.west);
+  \node[junc=lvO] at (jd) {};
+  \node[ind=lvO] (o1) at (6.3,2.6) {DBL}; \node[lbl, right=1pt of o1] {Número};
+  \node[ind=lvO] (o2) at (6.3,1.75) {[DBL]}; \node[lbl, right=1pt of o2] {Matriz (5 valores)};
+  \node[ind=lvO] (o3) at (6.3,0.85) {[DBL]}; \node[lbl, right=1pt of o3] {solo los «Si»};
+  \draw[w/dbl] (tl) -- (o1); \draw[w/a1] (tx) -- (o2); \draw[w/a1] (tc) -- (o3);
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{0.38\linewidth}\footnotesize
+\begin{itemize}
+  \item \textbf{N}: número de vueltas; \textbf{i} de 0 a $N-1$.
+  \item \textbf{Último valor} (túnel lleno): sale el dato de la última vuelta.
+  \item \textbf{Indexación} (túnel \textcolor{lvO}{[\,]}): sale una matriz con un elemento por vuelta. A la \emph{entrada}, recorre la matriz elemento a elemento.
+  \item \textbf{Condicional} (\textcolor{lvG}{?}): solo guarda las vueltas en que el booleano es T.
+  \item \textbf{Concatenación}: une matrices de cada vuelta en una sola.
+  \item Con entradas autoindexadas \textbf{no hace falta cablear N}: manda el tamaño de la matriz (la más corta si hay varias).
+\end{itemize}
+\end{minipage}
+\caption{Modos de túnel (tema 3). Se cambian con clic derecho en el túnel $\to$ \menu{Tunnel Mode}. En el For la indexación es la opción por defecto; en el While, el último valor.}
+\end{figure}
 
 \begin{metodo}{While o For}
-\textbf{For} si conoces el número de iteraciones (un barrido de 150 puntos). \textbf{While} si el usuario decide cuándo parar (medir hasta pulsar STOP). Un túnel \emph{sin} autoindexado deja pasar solo el valor final (la última iteración); en el While es el modo por defecto, en el For no.
+\textbf{For} si se sabe cuántas veces repetir (un barrido de 150 puntos, una matriz de 100 números). \textbf{While} si se repite hasta que pase algo (botón STOP, error, coincidencia). Un While que para «al llegar a $N$» se hace comparando $i$ con $N$ (ejercicio~\ref{ej:whilefor}).
 \end{metodo}
 
-\subsection{Registro de desplazamiento: la memoria del bucle}\label{sec:sr}
+\subsection{Registro de desplazamiento}\label{sec:sr}
 
-\begin{minipage}[c]{0.6\linewidth}\centering
-\begin{tikzpicture}[lv]
-  \node[subvi] (t0) at (-1.3,2.2) {T °C};
-  \node[ann, anchor=north] at (-1.3,1.6) {inicializa};
-  \draw[loopframe] (0,0) rectangle (7.0,3.3);
-  \node[sr] (sl1) at (0,2.35) {$\blacktriangledown$};
-  \node[sr] (sl2) at (0,1.95) {$\blacktriangledown$};
-  \node[sr] (srr) at (7.0,2.35) {$\blacktriangle$};
-  \draw[wdbl] (t0.east) -- ++(0.35,0) coordinate (q) -- (sl1.west);
-  \draw[wdbl] (q) |- (sl2.west);
-  \node[subvi] (t) at (1.6,2.9) {T °C};
-  \node[fn, minimum height=12mm, minimum width=6mm] (sum) at (3.1,2.2) {$+$};
-  \draw[wdbl] (t.east) -- ++(0.4,0) coordinate (p) |- ($(sum.west)+(0,0.4)$);
-  \draw[wdbl] (sl1.east) -- ($(sum.west)+(0,0.15)$);
-  \draw[wdbl] (sl2.east) -- ++(0.6,0) |- ($(sum.west)+(0,-0.25)$);
-  \draw[wdbl] (p) -- (6.3,2.9) |- (srr.west);
-  \node[tri] (div) at (4.5,2.2) {$\div$};
-  \node[const=tint] (tres) at (4.0,1.35) {3};
-  \draw[wdbl] (sum.east) -- ($(div.west)+(0,0.12)$);
-  \draw[wint] (tres.east) -| ($(div.west)+(-0.15,-0.12)$) -- ($(div.west)+(0,-0.12)$);
-  \node[ind=tdbl] (avg) at (5.8,1.6) {DBL};
-  \draw[wdbl] (div.east) -| (avg.north);
-  \node[anchor=north, font=\tiny] at (5.8,1.38) {promedio};
-  \node[ann, anchor=west] at (0.15,0.65) {$T_{n-1}$ y $T_{n-2}$ salen por la izquierda;\\ $T_n$ entra por la derecha};
-  \node[font=\tiny, text=tdbl, anchor=south] at (2.0,3.1) {$T_n$};
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.36\linewidth}
-\begin{itemize}
-  \item Clic derecho en el borde $\to$ \menu{Add Shift Register}. Lo que entra por la \textbf{derecha} en la vuelta $n$ sale por la \textbf{izquierda} en la vuelta $n+1$.
-  \item \menu{Add Element} en el terminal izquierdo: más memoria ($n-1$, $n-2$, …).
-  \item \textbf{Inicializar} siempre desde fuera; si no, guarda el valor de la ejecución anterior.
-\end{itemize}
-Práctica 4: promedio móvil de 3 medidas,
-\[ \overline T_n=\frac{T_n+T_{n-1}+T_{n-2}}{3}. \]
-\end{minipage}
-\par\medskip
+Clic derecho en el borde de un bucle $\to$ \menu{Add Shift Register}. Lo que entra por el terminal \textbf{derecho} \textcolor{lvO}{$\blacktriangle$} en la vuelta $i$ sale por el \textbf{izquierdo} \textcolor{lvO}{$\blacktriangledown$} en la vuelta $i+1$: es la \emph{memoria} del bucle. Se \textbf{inicializa} cableando una constante al terminal izquierdo desde fuera (si no, conserva el valor de la ejecución anterior). Estirando el terminal izquierdo (\menu{Add Element}) se obtienen $i-1$, $i-2$, …
 
-\begin{ejemplo}[qué valores tiene el registro]
-Inicializado con $T_0=28$; medidas $29,\ 30,\ 31$:
-\begin{center}\small
-\begin{tabular}{@{}cccccc@{}}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(9.2,3.5)}{Registro.vi Block Diagram}{b}
+  \node[const=lvB] (n5) at (1.0,3.0) {5};
+  \lvfor{(1.5,0.35)}{(6.6,3.2)}{FR}
+  \draw[w/int] (n5) -- (FR-N);
+  \node[const=lvO] (i2) at (0.7,2.15) {2}; \node[const=lvO] (i1) at (0.7,1.05) {1};
+  \lvsr{l1}{(1.5,2.15)}{lvO}{l} \lvsr{l2}{(1.5,1.05)}{lvO}{l}
+  \lvsr{r1}{(6.6,2.15)}{lvO}{r} \lvsr{r2}{(6.6,1.05)}{lvO}{r}
+  \draw[w/dbl] (i2) -- (l1); \draw[w/dbl] (i1) -- (l2);
+  \node[const=lvO] (k2) at (2.5,2.75) {2};
+  \node[tri] (ad) at (3.4,2.25) {$+$};
+  \draw[w/dbl] (l1.east) -- ($(ad.west)+(0,-0.1)$); \draw[w/dbl] (k2.east) -| ($(ad.west)+(-0.12,0.1)$) -- ($(ad.west)+(0,0.1)$);
+  \node[ind=lvO] (S1) at (5.0,2.65) {DBL}; \node[lbl, above=0.5pt of S1] {S1};
+  \draw[w/dbl] (ad.east) -- (4.1,2.25) coordinate (js) |- (S1.west);
+  \draw[w/dbl] (js) -- (5.9,2.25) |- (r1.west);
+  \node[tri] (mu) at (4.6,1.15) {$\times$};
+  \draw[w/dbl] (js) |- ($(mu.west)+(0,0.1)$); \draw[w/dbl] (l2.east) -- ($(mu.west)+(0,-0.1)$);
+  \node[ind=lvO] (S2) at (5.75,0.7) {DBL}; \node[lbl, right=1pt of S2] {S2};
+  \draw[w/dbl] (mu.east) -- (5.15,1.15) coordinate (jm) -- (6.0,1.15) |- (r2.west); \draw[w/dbl] (jm) |- (S2.west);
+  \node[junc=lvO] at (js) {}; \node[junc=lvO] at (jm) {};
+  \lvtunidx{m1}{(6.6,2.7)}{lvO} \draw[w/dbl] (6.3,2.25) |- (m1.west);
+  \node[ind=lvO] (M1) at (8.2,2.7) {[DBL]}; \node[lbl, above=0.5pt of M1] {M1}; \draw[w/a1] (m1) -- (M1);
+  \node[ind=lvO] (M2) at (8.2,1.05) {[DBL]}; \node[lbl, above=0.5pt of M2] {M2}; \draw[w/dbl] (r2) -- (M2);
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{0.36\linewidth}\footnotesize
+\begin{tabular}{@{}cccc@{}}
 \toprule
-{\color{acc}vuelta} & {\color{acc}$T_n$} & {\color{acc}$T_{n-1}$} & {\color{acc}$T_{n-2}$} & {\color{acc}promedio} & {\color{acc}nota}\\
+{\color{acc}$i$} & {\color{acc}entra S1} & {\color{acc}S1 $=$ S1$+$2} & {\color{acc}S2 $=$ S2$\cdot$S1}\\
 \midrule
-0 & 29 & 28 & 28 & 28.33 & los dos de la izquierda vienen de la inicialización\\
-1 & 30 & 29 & 28 & 29.00 & \\
-2 & 31 & 30 & 29 & 30.00 & ya son tres medidas reales\\
+0 & 2 & 4 & $1\cdot4=4$\\
+1 & 4 & 6 & $4\cdot6=24$\\
+2 & 6 & 8 & 192\\
+3 & 8 & 10 & 1920\\
+4 & 10 & 12 & 23040\\
 \bottomrule
-\end{tabular}
-\end{center}
-\end{ejemplo}
+\end{tabular}\\[4pt]
+M1 $=[4,6,8,10,12]$ (túnel indexado). El registro derecho de S2 entrega a la salida su último valor, 23040.
+\end{minipage}
+\caption{Ejemplo del tema 2: dos registros inicializados a 2 y 1. Saber rellenar esta tabla es una pregunta típica.}
+\label{fig:sr}
+\end{figure}
 
-También sirve para \emph{arrastrar} cosas de vuelta en vuelta: el refnum del archivo y el cluster de error (sección~\ref{sec:guardado}), o un máximo acumulado (práctica 4, con $-\infty$ como valor inicial).
+\begin{ejemplo}[promedio de tres medidas · tema 2 y práctica 4]
+Con un registro de \textbf{dos} elementos, en cada vuelta están disponibles $T_i$ (medida actual), $T_{i-1}$ y $T_{i-2}$:
+\[ \overline T_i=\frac{T_i+T_{i-1}+T_{i-2}}{3}. \]
+El diagrama está en la portada y en la figura~\ref{fig:p4}: \fn{Compound Arithmetic} (suma de 3 entradas), $\div 3$, y \fn{Bundle} para dibujar medida y promedio en el mismo Chart. El valor inicial del registro solo afecta a las dos primeras vueltas.
+\end{ejemplo}
 
 \subsection{Estructura Case y función Select}
 
-\begin{minipage}[c]{0.6\linewidth}\centering
-\begin{tikzpicture}[lv]
-  \foreach \xo/\lab in {0/True, 4.3/False}{
-    \begin{scope}[xshift=\xo cm]
-      \draw[lvloop, line width=2pt, dash pattern=on 1pt off 0.6pt] (0,0) rectangle (3.7,2.6);
-      \node[draw=fg, fill=boxbg, font=\tiny, minimum width=14mm, inner sep=1pt] at (1.85,2.6) {$\blacktriangleleft$ \lab\ $\blacktriangleright$};
-      \node[draw=tbool, fill=boxbg, font=\tiny, text=tbool, minimum size=3mm, inner sep=0pt] at (0,1.3) {?};
-      \node[tunnel=tbool] at (3.7,1.85) {};
-      \node[tunnel=tdbl] at (3.7,0.8) {};
-      \node[tunnel=tdbl] at (0,0.5) {};
-    \end{scope}
-  }
-  \node[ctrl=tbool] (an) at (-1.0,1.3) {TF}; \node[anchor=south,font=\tiny] at (-1.0,1.52) {Analysis?};
-  \draw[wbool] (an.east) -- (-0.15,1.3);
-  \node[ctrl=tdbl] (tm) at (0.9,1.85) {DBL}; \node[anchor=south,font=\tiny] at (0.9,2.05) {Tmax};
-  \node[tri] (g) at (2.4,1.85) {$>$};
-  \draw[wdbl] (tm.east) -- ($(g.west)+(0,-0.1)$);
-  \draw[wdbl] (0,0.5) -- (1.6,0.5) |- ($(g.west)+(0,0.12)$);
-  \draw[wbool] (g.east) -- (3.65,1.85);
-  \node[fn] (sel) at (2.4,0.8) {máx};
-  \draw[wdbl] (1.6,0.5) |- (sel.west);
-  \draw[wdbl] (sel.east) -- (3.65,0.8);
-  \node[const=tbool] (f) at (7.0,1.85) {F};
-  \draw[wbool] (f.east) -- (7.95,1.85);
-  \node[const=tdbl] (mi) at (7.0,0.8) {$-\infty$};
-  \draw[wdbl] (mi.east) -- (7.95,0.8);
-  \node[ann, anchor=north] at (4.0,-0.15) {cada túnel de salida necesita valor en \emph{todos} los casos};
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(8.1,2.7)}{raiz cuadrada.vi · caso False}{b}
+  \node[ctrl=lvO] (x) at (0.7,1.35) {DBL}; \node[lbl, above=0.5pt of x] {X};
+  \node[tri] (lt) at (1.9,1.35) {$<$0};
+  \lvcase{(2.7,0.3)}{(6.6,2.3)}{CF}{False}
+  \draw[w/dbl] (x) -- (lt); \draw[w/bool] (lt.east) -- (CF-sel.west);
+  \lvtun{t1}{(2.7,0.75)}{lvO} \draw[w/dbl] (1.3,1.35) |- (t1.west);
+  \node[tri] (sq) at (4.6,0.75) {$\sqrt{x}$};
+  \lvtun{t2}{(6.6,0.75)}{lvO}
+  \draw[w/dbl] (t1) -- (sq); \draw[w/dbl] (sq) -- (t2);
+  \node[ind=lvO] (y) at (7.4,1.35) {DBL}; \node[lbl, above=0.5pt of y] {Y};
+  \draw[w/dbl] (t2.east) -- (7.0,0.75) |- (y.west);
+  \lvwin{(8.5,0)}{(16.6,2.7)}{raiz cuadrada.vi · caso True}{b}
+  \node[ctrl=lvO] (x2) at (9.2,1.35) {DBL}; \node[lbl, above=0.5pt of x2] {X};
+  \node[tri] (lt2) at (10.4,1.35) {$<$0};
+  \lvcase{(11.2,0.3)}{(15.1,2.3)}{CT}{True}
+  \draw[w/dbl] (x2) -- (lt2); \draw[w/bool] (lt2.east) -- (CT-sel.west);
+  \lvtun{u1}{(11.2,0.75)}{lvO} \draw[w/dbl] (9.8,1.35) |- (u1.west);
+  \node[const=lvP] (msg) at (12.75,1.55) {Error... Número Negativo};
+  \lvfn[6mm]{dlg}{(14.45,1.55)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4.5}{5}\selectfont] at (dlg) {OK!};
+  \draw[w/str] (msg) -- (dlg);
+  \node[const=lvO] (nan) at (14.4,0.75) {NaN};
+  \lvtun{u2}{(15.1,0.75)}{lvO} \draw[w/dbl] (nan) -- (u2);
+  \node[ind=lvO] (y2) at (15.9,1.35) {DBL}; \node[lbl, above=0.5pt of y2] {Y};
+  \draw[w/dbl] (u2.east) -- (15.5,0.75) |- (y2.west);
 \end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.36\linewidth}
+\caption{Ejercicio del tema 2: raíz de un número. El selector \textcolor{lvG}{?} recibe el booleano «X$<$0»; solo se ejecuta el caso elegido. En True: diálogo de error (\fn{One Button Dialog}) y NaN a la salida.}
+\end{figure}
+
 \begin{itemize}
-  \item Es el \textbf{if/else}: el selector \textcolor{tbool}{?} recibe un booleano (o un entero/enum para más casos) y se ejecuta \emph{solo} el caso elegido.
-  \item Túnel de salida hueco $\Rightarrow$ falta cablearlo en algún caso: el VI no ejecuta (o, con \menu{Use Default if Unwired}, saca 0/F).
-  \item \textbf{Select} \textcolor{gold}{$\triangleright$} (\menu{Comparison}): versión mínima, elige entre dos valores ya calculados: $s\ ?\ t : f$. Práctica 4: °C o °F según el interruptor.
+  \item El selector admite \textbf{booleano} (True/False), \textbf{entero}, \textbf{enum} o \textbf{texto}: un caso por valor, más uno \emph{Default}.
+  \item \textbf{Un túnel de salida necesita valor en todos los casos}: si falta en alguno queda hueco y el VI no ejecuta (o, con \menu{Use Default If Unwired}, sale 0/F/vacío).
+  \item \fn{Select} (\menu{Comparison}): elige entre dos valores ya calculados, $s\ ?\ t:f$. Para algo tan simple como «°C o °F» es más limpio que un Case (práctica 4).
 \end{itemize}
-\end{minipage}
 
-\subsection{El tiempo}
+% ==========================================================
+\section{Control del tiempo}
+% ==========================================================
 
-\begin{center}\small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}p{4.1cm}p{6.6cm}p{4.6cm}@{}}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \fill[lvCanvas, rounded corners=2pt] (0,0) rectangle (16.6,1.55);
+  \foreach \g/\x/\t [count=\k] in {\gWatch/1.0/Wait (ms), \gMetronome/3.6/Wait Until Next ms Multiple, \gNone/6.4/Tick Count (ms), \gNone/8.9/{Get Date/Time String}, \gWatch/11.4/Elapsed Time, \gNone/14.0/{Format Date/Time String}}{
+    \node[fnbox=7mm] (nt\k) at (\x,0.95) {}; \g{(nt\k.center)}
+    \node[font=\sffamily\fontsize{6}{7}\selectfont, anchor=base] at (\x,0.25) {\t};}
+  \node[font=\sffamily\bfseries\fontsize{4.6}{5}\selectfont] at (6.4,0.95) {ms};
+  \node[font=\sffamily\bfseries\fontsize{4}{5}\selectfont, align=center] at (8.9,0.95) {1/09\\10:21};
+  \node[font=\sffamily\bfseries\fontsize{4}{5}\selectfont] at (14.0,0.95) {\%H:\%M};
+\end{tikzpicture}
+\caption{Paleta \menu{Programming $\to$ Timing}.}
+\end{figure}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{4.2cm}p{7.6cm}p{4.2cm}@{}}
 \toprule
-{\color{acc}Función} & {\color{acc}Qué hace} & {\color{acc}Dónde}\\
+{\color{acc}Función} & {\color{acc}Qué hace} & {\color{acc}Uso}\\
 \midrule
-\textbf{Wait (ms)} & espera $t$ ms \emph{además} de lo que tarde el código & ritmo aproximado\\
-\textbf{Wait Until Next ms Multiple} & espera hasta el siguiente múltiplo de $t$ ms del reloj: período \emph{fijo} & prácticas 2 (\SI{500}{ms}), 3 (\SI{100}{ms}), 4 (\SI{200}{ms})\\
-\textbf{DAQ en Continuous} & el propio DAQ marca el ritmo: período $=N/f_s$ & práctica 1: \emph{no} añadir Wait\\
-\textbf{Get Date/Time String} & fecha y hora como texto & guardar con marca temporal\\
+\textbf{Wait (ms)} & espera $t$ ms \emph{además} de lo que tarde el resto de la vuelta & pausa aproximada\\
+\textbf{Wait Until Next ms Multiple} & espera hasta el siguiente múltiplo de $t$ del reloj: el período de la vuelta queda \textbf{fijo} & muestreo regular (prácticas 2, 3, 4)\\
+\textbf{Tick Count (ms)} & valor del reloj en ms & medir duraciones (restando dos lecturas)\\
+\textbf{Get Date/Time String} & fecha y hora como texto & marcas de tiempo en archivos (práctica 4)\\
+\textbf{DAQ en modo continuo} & el propio DAQ marca el ritmo: $T=N/f_s$ & práctica 1, sin Wait\\
 \bottomrule
 \end{tabular}
 \end{center}
-Sin ninguna espera, un While corre tan rápido como puede y acapara la CPU: \textbf{siempre} hay que poner un Wait o dejar que el DAQ marque el ritmo.
+Un While \textbf{sin espera} corre tan rápido como puede y acapara la CPU: siempre hace falta un Wait, o que el DAQ marque el ritmo.
 
 % ==========================================================
-\section{DAQ Assistant}\label{sec:daq}
+\Needspace{14\baselineskip}\section{Matrices (arrays)}
 % ==========================================================
 
-\menu{Express $\to$ Input $\to$ DAQ Assistant}. Un Express VI que configura la tarjeta con un asistente. Se elige \emph{qué} y \emph{cómo}:
-
-\begin{minipage}[t]{0.5\linewidth}
-\fh{Qué tarea}\\[2pt]
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}l l@{}}
-\menu{Acquire $\to$ Analog Input $\to$ Voltage} & medir: ai0, ai1\\
-\menu{Generate $\to$ Analog Output $\to$ Voltage} & imponer: ao0, ao1\\
-\menu{Generate $\to$ Digital Output $\to$ Line} & LEDs: port0/line0…3\\
-\end{tabular}}\\[3pt]
-Más canales: botón \textcolor{acc}{\bfseries+} del asistente (práctica 1, dos señales).
-\end{minipage}\hfill
-\begin{minipage}[t]{0.46\linewidth}
-\fh{Cómo (Timing)}\\[2pt]
-{\small\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{@{}l l@{}}
-\textbf{1 Sample (On Demand)} & un valor por vuelta\\
-\textbf{N Samples} & un bloque y para\\
-\textbf{Continuous Samples} & bloques sin parar\\
-\end{tabular}}\\[3pt]
-1 muestra: prácticas 2, 3 y 4. Continuo: práctica 1.
-\end{minipage}
-
-\begin{minipage}[c]{0.56\linewidth}\centering
-\begin{tikzpicture}[lv]
-  \draw[muted, -{Stealth[length=4pt]}] (0,0) -- (8.0,0) node[right, font=\tiny] {$t$};
-  \foreach \k in {0,1,2}{
-    \pgfmathsetmacro{\xa}{0.2+2.5*\k}
-    \draw[acc, fill=acc, fill opacity=0.15] (\xa,0.15) rectangle ++(2.3,0.55);
-    \foreach \m in {0,...,9}{ \fill[acc] (\xa+0.12+0.23*\m,0.42) circle (0.7pt); }
-    \node[font=\tiny, text=fg] at (\xa+1.15,0.95) {vuelta \k};
-  }
-  \draw[gold, {Stealth[length=3pt]}-{Stealth[length=3pt]}] (0.2,-0.3) -- (2.5,-0.3);
-  \node[font=\tiny, text=gold, anchor=north] at (1.35,-0.35) {$T_{\mathrm{vuelta}}=N/f_s$};
-  \draw[tdbl, {Stealth[length=3pt]}-{Stealth[length=3pt]}] (2.82,-0.3) -- (3.05,-0.3);
-  \node[font=\tiny, text=tdbl, anchor=north] at (3.5,-0.35) {$1/f_s$};
+\begin{minipage}[c]{0.36\linewidth}\centering
+\begin{tikzpicture}
+  \foreach \c in {0,...,4}{\node[font=\sffamily\scriptsize, text=muted] at (0.55*\c+0.27,2.45) {\c};}
+  \foreach \r in {0,...,3}{\node[font=\sffamily\scriptsize, text=muted] at (-0.25,1.92-0.5*\r) {\r};}
+  \foreach \r in {0,...,3}{\foreach \c in {0,...,4}{\draw[rulec, fill=boxbg] (0.55*\c,2.17-0.5*\r) rectangle ++(0.55,-0.5);}}
+  \fill[acc!40] (0.55,1.17) rectangle ++(0.55,-0.5); \node[font=\sffamily\bfseries\small] at (0.82,0.92) {7};
+  \node[font=\sffamily\scriptsize, text=muted, anchor=north] at (1.37,0.1) {columna $\to$};
+  \node[font=\sffamily\scriptsize, text=muted, rotate=90, anchor=south] at (-0.5,1.2) {fila $\to$};
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.4\linewidth}
-\fh{Rate y Samples to Read} ($f_s$ y $N$):
-\[ \res{T_{\mathrm{vuelta}}=\frac{N}{f_s}},\qquad \Delta t=\frac1{f_s}. \]
-Práctica 1: $N=1000$, $f_s=\SI{1}{kHz}$ $\Rightarrow$ \SI{1}{s} de señal por vuelta (el guion dice «cada 1 ms»: es cada muestra la que llega cada \SI{1}{ms}).\\
-\fhg{Nyquist:} $f_s>2f_{\mathrm{señal}}$ (\SI{70}{Hz} con \SI{1}{kHz}: bien).
+\begin{minipage}[c]{0.6\linewidth}
+\begin{itemize}
+  \item Una matriz tiene \textbf{elementos} (todos del mismo tipo: números, booleanos, textos) y \textbf{dimensiones}. Los índices empiezan en \textbf{0}: el 7 está en (fila 2, columna 1).
+  \item \textbf{En el PF}: \menu{Array, Matrix \& Cluster $\to$ Array} y se arrastra dentro un control o indicador. El cuadrito de la izquierda es el índice del primer elemento visible.
+  \item \textbf{En el DB}: \menu{Programming $\to$ Array}. Una \emph{Array Constant} vacía se rellena arrastrando dentro una constante.
+  \item Formas habituales de crear una: túnel indexado de un For, \fn{Build Array}, \fn{Initialize Array}, o una constante.
+\end{itemize}
 \end{minipage}
 
-\begin{fisica}[detalles que caen]
-\begin{itemize}
-  \item La salida \texttt{data} es \textbf{dato dinámico} \textcolor{tdyn}{\rule[0.6ex]{6mm}{1.2pt}}: para operar, \menu{Convert from Dynamic Data} $\to$ \emph{Single Scalar} (1 muestra) o \emph{1D Array}.
-  \item \textbf{Salida digital}: espera un \emph{array} de booleanos, uno por línea $\Rightarrow$ \menu{Build Array}. Los LEDs del DAQ tienen \textbf{lógica inversa}: se encienden con 0 (se marca \emph{Invert} en el asistente o se pone un Not).
-  \item Conexión: señal a \textbf{ai+}, referencia a \textbf{ai$-$}/AGND; respetar la polaridad. Salidas analógicas \SI{\pm10}{V}; DIO a \SI{5}{V}.
-  \item Para encadenar varios DAQ Assistant en orden (primero imponer ao0, luego leer ai1): unirlos con el \textbf{cable de error}.
-\end{itemize}
-\end{fisica}
-
-% ==========================================================
-\section{Conversión y manipulación de datos}\label{sec:conv}
-% ==========================================================
-
-\begin{center}\small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}p{4.3cm}p{6.7cm}p{4.3cm}@{}}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{3.6cm}p{8.2cm}p{4.2cm}@{}}
 \toprule
-{\color{acc}Función} & {\color{acc}Qué hace} & {\color{acc}Práctica}\\
+{\color{acc}Función} & {\color{acc}Qué hace} & {\color{acc}Ejemplo}\\
 \midrule
-\textbf{Convert from Dynamic Data} & \textcolor{tdyn}{dinámico} $\to$ \textcolor{tdbl}{escalar o array} & 2, 3, 4\\
-\textbf{Build Array} & junta escalares (o arrays) en un array & LEDs (2, 4); columnas (3)\\
-\textbf{Bundle} & junta dos señales en un cluster $\Rightarrow$ dos curvas en un Chart & 4 (T y promedio)\\
-\textbf{Unbundle by Name} & saca un campo de un cluster (\texttt{status} del error) & 4 (parar si error)\\
-\textbf{Number To Fractional String} & número $\to$ texto con $p$ decimales & 4 (guardar T)\\
-\textbf{Concatenate Strings} & une textos: fecha + espacio + T + fin de línea & 4\\
-\textbf{Ramp Pattern} & array de $N$ valores equiespaciados entre dos límites & 3\\
-\textbf{Build XY Graph} & une arrays $X$ e $Y$ para un XY Graph & 3\\
-\textbf{Compound Arithmetic} & suma (o producto, AND, OR) de $n$ entradas & 4 (suma de 3)\\
-\textbf{Statistics / Filter / Spectral} (Express) & media, RMS, máx.; filtro paso bajo; FFT & 1\\
+\textbf{Array Size} & número de elementos (1D) o [filas, columnas] (2D) & $[5,4]$\\
+\textbf{Index Array} & extrae un elemento, una fila o una columna (dejando sin cablear el otro índice) & fila 2 $\to[8,2,34,4]$\\
+\textbf{Build Array} & junta elementos o matrices; clic derecho \emph{Concatenate Inputs} para unir en vez de apilar & dos 1D $\to$ una 2D\\
+\textbf{Initialize Array} & matriz de tamaño dado con un valor repetido & $2\times3$ de seises\\
+\textbf{Replace Array Subset} & cambia un elemento & M[1,2] $\leftarrow 2$\\
+\textbf{Insert Into / Delete From} & inserta o borra filas/elementos & añadir M2 a M1\\
+\textbf{Array Subset} & trozo a partir de un índice y una longitud & 4 elementos desde el 2\\
+\textbf{Array Max \& Min} & máximo, mínimo y sus índices & 44 y 0\\
+\textbf{Reverse 1D Array} & invierte el orden & ejercicio 2\\
+\textbf{Sort / Search 1D Array} & ordena / busca un valor y da su índice ($-1$ si no está) & ejercicio 3\\
+\textbf{Add Array Elements} ($\Sigma$) & suma de todos los elementos & contar T con \fn{Boolean To (0,1)}\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\begin{minipage}[t]{0.48\linewidth}
-\fh{Formatos de número a texto:} \texttt{\%.3f} $\to$ \texttt{28.512} (3 decimales); \texttt{\%.4e} $\to$ \texttt{2.8512e+1} (exponencial, práctica 3); \texttt{\%d} $\to$ entero.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}
-\fh{Constantes de texto útiles:} \emph{Space Constant}, \emph{Tab Constant} (separar columnas), \emph{End of Line Constant} (salto de línea: si falta, todo se escribe en una sola línea).
+\begin{observacion}[aritmética con matrices]
+Las funciones numéricas son \emph{polimórficas}: matriz $\times$ escalar multiplica cada elemento; matriz $>$ escalar da una matriz de booleanos. Así se escala una señal entera de una vez (tema 3: $F\times M_1$).
+\end{observacion}
+
+% ==========================================================
+\section{Clusters}
+% ==========================================================
+
+Un \textbf{cluster} agrupa datos de \emph{tipos distintos} (como un \texttt{struct}): simplifica el diagrama al llevar varios datos en un solo cable. El más importante es el \textbf{cluster de error} (\emph{status} booleano, \emph{code} entero, \emph{source} texto), que recorre DAQ y funciones de archivo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(9.0,3.4)}{Cluster.vi Block Diagram}{b}
+  \node[ctrl=lvP] (cc) at (1.0,1.745) {[{\tiny\ttfamily ::}]}; \node[lbl, above=0.5pt of cc] {Cluster Control};
+  \lvbyname{ub}{(2.6,2.15)}{Voltaje (V)/lvO, Unidad/lvP, Estado/lvG}{}{u}
+  \draw[w/clu, draw=lvP] (cc.east) -- (ub-c);
+  \node[ind=lvO] (vv) at (5.4,2.85) {DBL}; \node[lbl, right=1pt of vv] {Voltaje (V)};
+  \node[ind=lvP] (uu) at (5.4,2.0) {abc}; \node[lbl, right=1pt of uu] {Unidad};
+  \node[ind=lvG] (ee) at (5.4,1.15) {TF}; \node[lbl, right=1pt of ee] {Estado};
+  \draw[w/dbl] (ub-f1) -- (4.3,2.015) |- (vv.west);
+  \draw[w/str] (ub-f2) -- (4.5,1.745) |- (uu.west);
+  \draw[w/bool] (ub-f3) -- (4.7,1.475) |- (ee.west);
+  \node[font=\sffamily\fontsize{6}{7}\selectfont, text=lvMute, anchor=north west] at (0.3,0.9) {\fn{Unbundle By Name}: saca campos por su nombre (orden indiferente).};
+  \node[font=\sffamily\fontsize{6}{7}\selectfont, text=lvMute, anchor=north west] at (0.3,0.6) {\fn{Bundle By Name}: cambia campos de un cluster existente.};
+\end{tikzpicture}\hfill
+\begin{minipage}[b]{0.39\linewidth}\footnotesize
+\begin{itemize}
+  \item \fn{Bundle} / \fn{Unbundle}: agrupan / separan por \textbf{orden} (0, 1, 2…; se cambia con \menu{Reorder Controls In Cluster}).
+  \item \fn{Bundle By Name} / \fn{Unbundle By Name}: por \textbf{nombre} de campo; más legible.
+  \item Un cluster de números se puede multiplicar por otro cluster del mismo tipo campo a campo (tema 3: escalar Temperatura $\times50$, Flujo $\times10$, Presión $\times10^4$).
+  \item \fn{Unbundle By Name} $\to$ \texttt{status} del error: así se para un bucle si hay fallo (práctica 4).
+\end{itemize}
 \end{minipage}
+\caption{Manipulación de un cluster desde el diagrama de bloques (tema 3).}
+\end{figure}
 
 % ==========================================================
 \section{Gráficos}
 % ==========================================================
 
-\begin{center}\small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}p{2.8cm}p{4.6cm}p{4.2cm}p{3.4cm}@{}}
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{2.9cm}p{4.6cm}p{4.3cm}p{3.6cm}@{}}
 \toprule
-{\color{acc}Indicador} & {\color{acc}Recibe} & {\color{acc}Comportamiento} & {\color{acc}Dónde}\\
+{\color{acc}Indicador} & {\color{acc}Recibe} & {\color{acc}Comportamiento} & {\color{acc}Varias curvas}\\
 \midrule
-\textbf{Waveform Chart} & un punto (o varios) por vuelta & \emph{acumula} historia, como un registrador de papel & dentro del While (4)\\
-\textbf{Waveform Graph} & un array/forma de onda entera & \emph{redibuja} todo en cada llamada & señal de 1000 muestras (1)\\
-\textbf{XY Graph} & pares $(x,y)$ vía Build XY Graph & curva $y(x)$; desactivar \emph{Clear data on each call} para que acumule & $I_D(V_D)$ (3)\\
-\bottomrule
-\end{tabular}
-\end{center}
-Dos curvas en un Chart: \menu{Bundle} de las dos señales (práctica 4: temperatura y promedio). Dos en un Graph: \menu{Build Array} de las dos formas de onda.
-
-% ==========================================================
-\section{Guardar datos en un archivo}\label{sec:guardado}
-% ==========================================================
-
-Tres caminos, de más fácil a más control:
-
-\begin{center}\small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabular}{@{}p{4.2cm}p{7.2cm}p{3.9cm}@{}}
-\toprule
-{\color{acc}Método} & {\color{acc}Cómo} & {\color{acc}Práctica}\\
-\midrule
-\textbf{Write to Measurement File} (Express) & dentro del bucle; un booleano \emph{enable} decide si guarda en cada vuelta & 1 (botón «guardar?»)\\
-\textbf{Write to Spreadsheet File} (Delimited) & \emph{después} del bucle, con los arrays acumulados por túneles autoindexados; \emph{transpose}=T para guardar en columnas & 3 ($V_D$, $I_D$, formato \texttt{\%.4e})\\
-\textbf{File I/O de bajo nivel} & Open $\to$ Write (en el bucle) $\to$ Close; ver figura & 4 (fecha, hora y T)\\
+\textbf{Waveform Chart} & un valor (o varios) por vuelta & \emph{acumula} historia (registrador): va \textbf{dentro} del bucle & \fn{Bundle} de los valores\\
+\textbf{Waveform Graph} & una matriz entera (o forma de onda) & \emph{redibuja} todo de golpe: suele ir \textbf{fuera} del bucle & \fn{Build Array} de las matrices\\
+\textbf{XY Graph} & matriz X y matriz Y (\fn{Bundle} o \fn{Build XY Graph}) & curva $y(x)$ con muestreo no uniforme & \fn{Build Array} de clusters (X,Y)\\
+\textbf{Intensity Graph} & matriz 2D & colores según el valor & --\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[lv]
-  \node[const=tint] (oc) at (-2.6,2.45) {open or create};
-  \node[const=tint] (rw) at (-2.6,1.75) {read/write};
-  \node[fn, minimum height=10mm] (open) at (-0.9,2.1) {Open/\\Create};
-  \draw[wint] (oc.east) -- ++(0.3,0) |- ($(open.west)+(0,0.2)$);
-  \draw[wint] (rw.east) -- ++(0.3,0) |- ($(open.west)+(0,-0.2)$);
-  \draw[loopframe] (0.4,0) rectangle (9.6,3.4);
-  \node[anchor=south west, font=\tiny, text=muted] at (0.4,3.45) {While Loop};
-  % shift registers
-  \node[sr, draw=tref, text=tref] (rl) at (0.4,2.3) {$\blacktriangledown$};
-  \node[sr, draw=terr, text=terr] (el) at (0.4,1.85) {$\blacktriangledown$};
-  \node[sr, draw=tref, text=tref] (rr) at (9.6,2.3) {$\blacktriangle$};
-  \node[sr, draw=terr, text=terr] (er) at (9.6,1.85) {$\blacktriangle$};
-  \draw[wref] ($(open.east)+(0,0.2)$) -- ++(0.25,0) |- (rl.west);
-  \draw[werr] ($(open.east)+(0,-0.2)$) -- ++(0.25,0) |- (el.west);
-  % string building
-  \node[fn] (date) at (1.9,1.0) {Get Date/\\Time String};
-  \node[fn] (n2s) at (2.1,0.35) {Num$\to$Str};
-  \node[ctrl=tdbl] (T) at (0.95,0.35) {T};
-  \node[fn, minimum height=12mm, minimum width=6mm] (cat) at (3.6,0.75) {abc\\$+$};
-  \draw[wstr] (date.east) -- ($(cat.west)+(0,0.25)$);
-  \draw[wdbl] (T.east) -- (n2s.west);
-  \draw[wstr] (n2s.east) -- ++(0.4,0) |- ($(cat.west)+(0,-0.15)$);
-  \node[ann, anchor=north] at (3.6,-0.12) {Concatenate: fecha + espacio + T + fin de línea};
-  \node[fn, minimum height=10mm] (wr) at (5.6,2.05) {Write to\\Text File};
-  \draw[wref] (rl.east) -- ($(wr.west)+(0,0.25)$);
-  \draw[werr] (el.east) -- ($(wr.west)+(0,-0.2)$);
-  \draw[wstr] (cat.east) -| (wr.south);
-  \draw[wref] ($(wr.east)+(0,0.25)$) -- (rr.west);
-  \draw[werr] ($(wr.east)+(0,-0.2)$) -- (er.west);
-  % stop logic
-  \node[fn] (unb) at (7.0,1.0) {status};
-  \draw[werr] (7.0,1.85) -- (unb.north);
-  \node[ctrl=tbool] (st) at (7.0,0.35) {TF};
-  \node[fn, minimum width=6mm] (or) at (8.3,0.7) {OR};
-  \draw[wbool] (unb.east) -- ++(0.3,0) |- ($(or.west)+(0,0.12)$);
-  \draw[wbool] (st.east) -- ++(0.3,0) |- ($(or.west)+(0,-0.12)$);
-  \node[stopterm] (stop) at (9.25,0.35) {}; \fill[c5] (stop) circle (1pt);
-  \draw[wbool] (or.east) -| (stop.north);
-  % close
-  \node[fn, minimum height=10mm] (close) at (10.7,2.1) {Close\\File};
-  \node[fn, minimum height=10mm] (h) at (12.2,2.1) {Error\\Handler};
-  \draw[wref] (rr.east) -- ($(close.west)+(0,0.2)$);
-  \draw[werr] (er.east) -- ($(close.west)+(0,-0.25)$);
-  \draw[werr] (close.east) -- (h.west);
-  \node[num] at (-0.9,2.95) {1}; \node[num] at (5.6,2.85) {2}; \node[num] at (10.7,2.95) {3}; \node[num] at (7.6,1.35) {4};
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(8.1,3.3)}{(a) Chart con tres curvas}{b}
+  \lvwhile{(0.3,0.3)}{(7.8,2.9)}{GC}
+  \node[const=lvB] (c1) at (1.0,2.45) {100}; \lvfn[6mm]{wg}{(1.7,2.45)}{\gMetronome} \draw[w/int] (c1) -- (wg);
+  \foreach \y/\n in {1.85/1, 1.3/2, 0.75/3}{\lvfn[5.5mm]{r\n}{(1.4,\y)}{\gDice}}
+  \node[tri, minimum width=5mm, minimum height=4.4mm] (p1) at (2.6,1.85) {$+1$};
+  \node[tri, minimum width=5mm, minimum height=4.4mm] (p3) at (2.6,0.75) {$-1$};
+  \draw[w/dbl] (r1) -- (p1); \draw[w/dbl] (r3) -- (p3);
+  \lvfn[6.5mm]{bnd}{(3.9,1.3)}{\gBundle}
+  \draw[w/dbl] (p1.east) -| ($(bnd.west)+(-0.2,0.15)$) -- ($(bnd.west)+(0,0.15)$);
+  \draw[w/dbl] (r2.east) -- (bnd.west);
+  \draw[w/dbl] (p3.east) -| ($(bnd.west)+(-0.2,-0.15)$) -- ($(bnd.west)+(0,-0.15)$);
+  \node[subvi=6mm] (cht) at (5.4,1.3) {}; \gChart{(cht.center)} \node[lbl, above=1pt of cht] {Chart};
+  \draw[w/clu] (bnd) -- (cht);
+  \node[ctrl=lvG] (s) at (6.5,0.65) {TF}; \draw[w/bool] (s) -- (GC-stop);
+  \lvwin{(8.5,0)}{(16.6,3.3)}{(b) XY Graph}{b}
+  \node[const=lvB] (n100) at (9.0,2.85) {100};
+  \lvfor{(9.5,0.35)}{(13.2,3.0)}{XY}
+  \draw[w/int] (n100) -- (XY-N);
+  \node[const=lvO] (k01) at (10.0,1.85) {0.1};
+  \node[tri] (mx) at (10.9,1.4) {$\times$};
+  \draw[w/int] (XY-i.east) -| ($(mx.west)+(-0.25,-0.1)$) -- ($(mx.west)+(0,-0.1)$);
+  \draw[w/dbl] (k01.east) -| ($(mx.west)+(-0.12,0.1)$) -- ($(mx.west)+(0,0.1)$);
+  \lvfn[6mm]{sn}{(12.1,1.1)}{\gSine}
+  \draw[w/dbl] (mx.east) -- (11.4,1.4) coordinate (jx) |- (sn.west);
+  \lvtunidx{tx1}{(13.2,1.9)}{lvO} \lvtunidx{ty1}{(13.2,1.1)}{lvO}
+  \draw[w/dbl] (jx) |- (tx1.west); \draw[w/dbl] (sn) -- (ty1);
+  \node[junc=lvO] at (jx) {};
+  \lvfn[6.5mm]{b2}{(14.3,1.5)}{\gBundle}
+  \draw[w/a1] (tx1.east) -- (13.7,1.9) |- ($(b2.west)+(0,0.12)$); \draw[w/a1] (ty1.east) -- (13.7,1.1) |- ($(b2.west)+(0,-0.12)$);
+  \node[note] at (12.6,2.65) {X data}; \node[note] at (12.4,0.6) {Y data};
+  \node[subvi=6mm] (xyg) at (15.6,1.5) {}; \gXY{(xyg.center)} \node[lbl, above=1pt of xyg] {XY Graph};
+  \draw[w/clu] (b2) -- (xyg);
 \end{tikzpicture}
-\caption{Patrón de guardado de la práctica 4. \textcolor{gold}{\bfseries 1} Se abre \emph{fuera} del bucle (una vez). \textcolor{gold}{\bfseries 2} En cada vuelta se escribe una línea de texto; el \textcolor{tref}{refnum} y el \textcolor{terr}{error} viajan por registros de desplazamiento. \textcolor{gold}{\bfseries 3} Se cierra \emph{fuera}, al terminar. \textcolor{gold}{\bfseries 4} El bucle para con STOP \emph{o} si hay un error.}
+\caption{(a) Tres números aleatorios agrupados con \fn{Bundle} dibujan tres curvas en un Waveform Chart (tema 2). (b) XY Graph: $x=0.1\,i$, $y=\sin x$; las matrices X e Y salen por túneles indexados y se agrupan con \fn{Bundle}.}
 \end{figure}
 
-\begin{observacion}[el archivo resultante]
-Cada vuelta escribe \texttt{23/11/2026 19:35:02 28.512}$\hookleftarrow$. Errores típicos: abrir o cerrar \emph{dentro} del bucle (se reabre y machaca en cada vuelta) y olvidar el \emph{End of Line}.
+\begin{observacion}[detalles de los gráficos]
+Clic derecho $\to$ \menu{Visible Items}: leyenda, cursores, paleta. En un Waveform Graph, \fn{Bundle}$(x_0,\Delta x,Y)$ fija el eje X (inicio y paso). En el XY Graph de la práctica 3 se desactiva \emph{Clear data on each call} para que los puntos se acumulen. Un Chart se borra con \menu{Data Operations $\to$ Clear Chart}.
 \end{observacion}
 
 % ==========================================================
-\section{Sub-VIs: funciones reutilizables}
+\section{Texto y conversión}
 % ==========================================================
 
-\begin{minipage}[c]{0.4\linewidth}\centering
-\begin{tikzpicture}[lv]
-  \node[subvi, minimum width=11mm, minimum height=11mm] (ic) at (0,0) {};
-  \fill[c5] (-0.12,-0.3) circle (1.6pt); \draw[c5, line width=1.4pt] (-0.12,-0.25) -- (-0.12,0.25);
-  \node[font=\tiny] at (0.18,0.12) {°C};
-  \node[anchor=north, font=\tiny, text=muted] at (0,-0.65) {icono};
-  \draw[fg, line width=0.5pt] (1.5,-0.55) rectangle (2.6,0.55);
-  \fill[tbool] (1.5,-0.55) rectangle (2.05,0.55);
-  \fill[tdbl] (2.05,-0.55) rectangle (2.6,0.55);
-  \node[anchor=north, font=\tiny, text=muted] at (2.05,-0.65) {conectores};
-  \draw[wbool] (0.9,0.85) node[left, font=\tiny] {in: Escala} -- (1.78,0.85) -- (1.78,0.55);
-  \draw[wdbl] (3.4,0.85) node[right, font=\tiny] {out: T} -- (2.33,0.85) -- (2.33,0.55);
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,3.6)}{Comando.vi Block Diagram}{b}
+  \node[ctrl=lvP] (ci) at (6.4,3.0) {abc}; \node[lbl, left=1pt of ci] {Cadena de inicio};
+  \node[ctrl=lvO] (in) at (1.4,2.35) {DBL}; \node[lbl, left=1pt of in] {Intensidad};
+  \node[const=lvB] (c4) at (2.1,1.65) {4};
+  \lvfn[7mm]{ns}{(3.4,2.19)}{\gNumStr} \node[lbl, above=1pt of ns] {Number To Fractional String};
+  \draw[w/dbl] (in.east) -- ($(ns.west)+(0,0.2)$); \draw[w/int] (c4.east) -| ($(ns.west)+(-0.15,-0.15)$) -- ($(ns.west)+(0,-0.15)$);
+  \node[const=lvP] (sp) at (6.4,1.75) {\textvisiblespace};  \node[lbl, left=1pt of sp] {Space Constant};
+  \node[const=lvP, align=left, font=\sffamily\fontsize{5}{5.5}\selectfont] (pl) at (4.9,0.97) {AAC\\ADC\\VAC\\VDC};
+  \lvfn[7mm]{pk}{(6.4,0.85)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4}{5}\selectfont, align=center] at (pk) {Pick\\Line};
+  \node[ctrl=lvB] (cf) at (4.9,0.25) {U16}; \node[lbl, left=1pt of cf] {Configuración};
+  \draw[w/str] (pl.east) -- ($(pk.west)+(0,0.12)$); \draw[w/int] (cf.east) -| ($(pk.west)+(-0.15,-0.15)$) -- ($(pk.west)+(0,-0.15)$);
+  \lvfn[8mm]{cat}{(8.6,2.1)}{\gConcat} \node[lbl, anchor=south west] at ($(cat.north west)+(0.05,0.03)$) {Concatenate Strings};
+  \draw[w/str] (ci.east) -| ($(cat.west)+(-0.35,0.28)$) -- ($(cat.west)+(0,0.28)$);
+  \draw[w/str] (ns.east) -- (7.5,2.15) |- ($(cat.west)+(0,0.09)$);
+  \draw[w/str] (sp.east) -| ($(cat.west)+(-0.25,-0.09)$) -- ($(cat.west)+(0,-0.09)$);
+  \draw[w/str] (pk.east) -| ($(cat.west)+(-0.15,-0.28)$) -- ($(cat.west)+(0,-0.28)$);
+  \node[ind=lvP] (cmd) at (11.4,2.6) {abc}; \node[lbl, above=0.5pt of cmd] {Command};
+  \lvfn[6mm]{sl}{(11.4,1.4)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4.3}{5}\selectfont] at (sl) {abc$\to$\#}; \node[lbl, below=1pt of sl] {String Length};
+  \node[ind=lvB] (lg) at (13.2,1.4) {I32}; \node[lbl, above=0.5pt of lg] {Longitud};
+  \draw[w/str] (cat.east) -- (10.75,2.1) coordinate (jc) |- (cmd.west); \draw[w/str] (jc) |- (sl.west); \draw[w/int] (sl) -- (lg);
+  \node[note, anchor=north west] at (13.9,3.05) {Resultado:\\ \texttt{Set 4.7000 VDC}\\ (longitud 14)};
+\end{tikzpicture}
+\caption{Ejemplo del tema 2: línea de control para un instrumento. \fn{Pick Line} elige una línea según el índice del menú.}
+\end{figure}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{4.6cm}p{11.4cm}@{}}
+\toprule
+{\color{acc}Función (\menu{Programming $\to$ String})} & {\color{acc}Qué hace}\\
+\midrule
+\textbf{Number To Fractional String} & número $\to$ texto con $p$ decimales (\texttt{4.7}, $p=4$ $\to$ \texttt{4.7000})\\
+\textbf{Format Into String} & varios datos $\to$ texto con formato: \texttt{\%.3f} (3 decimales), \texttt{\%.4e} (exponencial), \texttt{\%d} (entero)\\
+\textbf{Concatenate Strings} · \textbf{String Length} & une textos · cuenta caracteres\\
+\textbf{Search and Replace String} & sustituye (con \emph{replace all?}=T, todas las apariciones)\\
+\textbf{Array To Spreadsheet String} / \textbf{Spreadsheet String To Array} & matriz $\leftrightarrow$ texto con delimitador (tabulador por defecto) y formato\\
+\textbf{Match Pattern} + \textbf{Fract/Exp String To Number} & buscar un patrón (p.\,ej. \texttt{=}) y convertir lo que sigue en número\\
+\textbf{Space} · \textbf{Tab} · \textbf{End of Line Constant} & espacio, tabulador, salto de línea (o, en una constante con \menu{'\textbackslash' Codes Display}: \texttt{\textbackslash s}, \texttt{\textbackslash t}, \texttt{\textbackslash n})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ==========================================================
+\section{Archivos (File I/O)}\label{sec:archivos}
+% ==========================================================
+
+\begin{minipage}[t]{0.47\linewidth}
+\fh{Formatos}\\[2pt]
+{\footnotesize
+\begin{tabular}{@{}l p{0.58\linewidth}@{}}
+\textbf{ASCII (texto)} & legible con cualquier editor\\
+\textbf{Binario} & ocupa poco y se escribe rápido\\
+\textbf{LVM} & texto con tabuladores y cabecera (fecha, hora)\\
+\textbf{TDMS} & binario de NI, con atributos y buscable\\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+\fh{Dos niveles}
+\begin{itemize}
+  \item \textbf{Alto nivel}: una sola función abre, escribe y cierra. Cómoda, pero si se usa dentro de un bucle reabre el archivo en cada vuelta.
+  \item \textbf{Bajo nivel}: un nodo por fase (abrir, leer/escribir, cerrar). Más control y más rápido en bucles.
+\end{itemize}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \fill[lvCanvas, rounded corners=2pt] (0,0) rectangle (16.6,3.15);
+  % Write Delimited Spreadsheet
+  \lvfn[13mm]{wds}{(3.85,1.75)}{\gSheet} \node[lbl, above=2pt of wds] {Write Delimited Spreadsheet.vi};
+  \foreach \t/\y/\st in {format (\%.3f)/0.5/{w/str}, file path (dialog if empty)/0.3/{w/path}, 2D data/0.1/{w/a2}, 1D data/-0.1/{w/a1}, append to file? (F)/-0.3/{w/bool}, transpose? (F)/-0.5/{w/bool}}{
+    \draw[\st] ($(wds.west)+(-0.55,\y)$) -- ($(wds.west)+(0,\y)$);
+    \node[font=\sffamily\fontsize{5.2}{5}\selectfont, anchor=east] at ($(wds.west)+(-0.58,\y)$) {\t};}
+  \draw[w/path] ($(wds.east)+(0,0.3)$) -- ++(0.45,0) node[right, font=\sffamily\fontsize{5.2}{5}\selectfont] {new file path};
+  \draw[w/err] ($(wds.east)+(0,-0.3)$) -- ++(0.45,0) node[right, font=\sffamily\fontsize{5.2}{5}\selectfont] {error out};
+  % Open / Write / Close
+  \lvfn[7mm]{op}{(8.8,1.35)}{\gOpen} \node[lbl, above=2pt of op] {Open/Create/Replace};
+  \lvfn[7mm]{wt}{(11.6,1.35)}{\gWrite} \node[lbl, above=2pt of wt] {Write to Text File};
+  \lvfn[7mm]{cl}{(14.4,1.35)}{\gClose} \node[lbl, above=2pt of cl] {Close File};
+  \node[enumc] (oc) at (7.4,1.55) {$\bullet$ open or create $\blacktriangledown$};
+  \draw[w/int] (oc.east) -- ($(op.west)+(0,0.2)$);
+  \node[const=lvT] (pt) at (7.4,0.95) {C:\textbackslash datos.txt}; \draw[w/path] (pt.east) -- ($(op.west)+(0,-0.05)$);
+  \draw[w/ref] ($(op.east)+(0,0.15)$) -- ($(wt.west)+(0,0.15)$); \draw[w/ref] ($(wt.east)+(0,0.15)$) -- ($(cl.west)+(0,0.15)$);
+  \draw[w/err] ($(op.east)+(0,-0.2)$) -- ($(wt.west)+(0,-0.2)$); \draw[w/err] ($(wt.east)+(0,-0.2)$) -- ($(cl.west)+(0,-0.2)$);
+  \node[const=lvP] (tx) at (10.5,0.45) {texto}; \draw[w/str] (tx.east) -| ($(wt.south)+(-0.12,0)$);
+  \lvfn[6.5mm]{eh}{(15.8,1.15)}{\gErrH}
+  \draw[w/err] ($(cl.east)+(0,-0.2)$) -- (eh.west);
+  \node[font=\sffamily\fontsize{5.2}{5}\selectfont, text=lvT] at (10.2,1.65) {refnum};
+  \node[font=\sffamily\fontsize{5.2}{5}\selectfont, text=lvE] at (10.2,0.98) {error};
+\end{tikzpicture}
+\caption{Izquierda: función de alto nivel (pines de \fn{Write Delimited Spreadsheet}; formato y separador configurables, tabulador por defecto). Derecha: las tres fases de bajo nivel, encadenadas por el \textcolor{lvT}{refnum} y el \textcolor{lvE}{cluster de error}, que terminan en \fn{Simple Error Handler}.}
+\end{figure}
+
+\fh{Funciones} (\menu{Programming $\to$ File I/O}): \fn{Write/Read Delimited Spreadsheet} (matriz 1D/2D $\leftrightarrow$ archivo de texto), \fn{Write To/Read From Measurement File} (Express, \texttt{.lvm} o TDMS, configurable con un diálogo), \fn{Open/Create/Replace File}, \fn{Write/Read Text File}, \fn{Write/Read Binary File}, \fn{Close File}, \fn{Build Path}.
+
+\subsection{Guardar dentro de un bucle: tres versiones}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(7.9,3.0)}{(a) todo dentro del For}{b}
+  \node[const=lvB] (n6) at (0.55,2.55) {6};
+  \lvfor{(1.0,0.35)}{(6.7,2.7)}{FA}
+  \draw[w/int] (n6) -- (FA-N);
+  \lvfn[5.5mm]{da}{(1.8,1.9)}{\gDice} \lvfn[5.5mm]{nsa}{(2.6,1.9)}{\gNumStr} \draw[w/dbl] (da) -- (nsa);
+  \lvfn[5.5mm]{opa}{(3.7,1.0)}{\gOpen} \lvfn[5.5mm]{wra}{(4.7,1.0)}{\gWrite} \lvfn[5.5mm]{cla}{(5.7,1.0)}{\gClose}
+  \draw[w/str] (nsa.east) -| (wra.north);
+  \draw[w/ref] ($(opa.east)+(0,0.1)$) -- ($(wra.west)+(0,0.1)$); \draw[w/ref] ($(wra.east)+(0,0.1)$) -- ($(cla.west)+(0,0.1)$);
+  \draw[w/err] ($(opa.east)+(0,-0.12)$) -- ($(wra.west)+(0,-0.12)$); \draw[w/err] ($(wra.east)+(0,-0.12)$) -- ($(cla.west)+(0,-0.12)$);
+  \node[note, anchor=north east] at (6.55,2.6) {Solo queda el último valor};
+  \lvwin{(8.7,0)}{(16.6,3.0)}{(b) disk streaming}{b}
+  \lvfn[5.5mm]{opb}{(9.3,1.2)}{\gOpen}
+  \node[const=lvB] (n6b) at (10.0,2.55) {6};
+  \lvfor{(10.4,0.35)}{(14.9,2.7)}{FB}
+  \draw[w/int] (n6b) -- (FB-N);
+  \lvsr{rl}{(10.4,1.35)}{lvT}{l} \lvsr{el}{(10.4,0.95)}{lvE}{l} \lvsr{rr}{(14.9,1.35)}{lvT}{r} \lvsr{er}{(14.9,0.95)}{lvE}{r}
+  \draw[w/ref] ($(opb.east)+(0,0.1)$) -- ++(0.3,0) |- (rl.west); \draw[w/err] ($(opb.east)+(0,-0.12)$) -- ++(0.3,0) |- (el.west);
+  \lvfn[5.5mm]{db}{(11.3,2.0)}{\gDice} \lvfn[5.5mm]{nsb}{(12.1,2.0)}{\gNumStr} \draw[w/dbl] (db) -- (nsb);
+  \lvfn[5.5mm]{wrb}{(13.3,1.25)}{\gWrite}
+  \draw[w/str] (nsb.east) -| (wrb.north);
+  \draw[w/ref] (rl.east) -- ($(wrb.west)+(0,0.1)$); \draw[w/err] (el.east) -- (12.6,0.95) |- ($(wrb.west)+(0,-0.12)$);
+  \draw[w/ref] ($(wrb.east)+(0,0.1)$) -- ++(0.4,0) |- (rr.west); \draw[w/err] ($(wrb.east)+(0,-0.12)$) -- ++(0.4,0) |- (er.west);
+  \lvfn[5.5mm]{clb}{(15.75,1.25)}{\gClose}
+  \draw[w/ref] (rr.east) -- ++(0.2,0) |- ($(clb.west)+(0,0.1)$); \draw[w/err] (er.east) -- ++(0.2,0) |- ($(clb.west)+(0,-0.12)$);
+\end{tikzpicture}
+\caption{(a) Abrir con \emph{open or create}, escribir y cerrar en cada vuelta: el puntero vuelve al principio y cada vuelta \textbf{machaca} la anterior; queda solo el último número. (b) \emph{Disk streaming}: se abre \textbf{fuera}, se escribe dentro (añadiendo \fn{End of Line} al texto) y se cierra \textbf{fuera}; refnum y error pasan por registros de desplazamiento. La tercera opción del tema 4 acumula todo el texto en un registro de desplazamiento y lo escribe de una vez.}
+\label{fig:streaming}
+\end{figure}
+
+% ==========================================================
+\section{DAQ Assistant}\label{sec:daq}
+% ==========================================================
+
+\menu{Express $\to$ Input $\to$ DAQ Assistant}: un Express VI que configura la tarjeta con un asistente. Doble clic para reconfigurarlo.
+
+\begin{minipage}[t]{0.5\linewidth}
+\fh{Qué}\\[2pt]
+{\footnotesize\begin{tabular}{@{}l l@{}}
+\menu{Acquire $\to$ Analog Input $\to$ Voltage} & medir: ai0, ai1\\
+\menu{Generate $\to$ Analog Output $\to$ Voltage} & imponer: ao0, ao1\\
+\menu{Generate $\to$ Digital Output $\to$ Line} & LEDs: port0/line0--3\\
+\end{tabular}}\\[3pt]
+Más canales: botón \textcolor{acc}{\bfseries +} del asistente.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}
+\fh{Cómo (Timing)}\\[2pt]
+{\footnotesize\begin{tabular}{@{}l p{0.42\linewidth}@{}}
+\textbf{1 Sample (On Demand)} & un valor por vuelta (pr. 2, 3, 4)\\
+\textbf{N Samples} & un bloque y para\\
+\textbf{Continuous Samples} & bloques sin parar (pr. 1)\\
+\end{tabular}}\\[3pt]
+$T_{\mathrm{vuelta}}=N/f_s$: 1000 muestras a \SI{1}{kHz} = \SI{1}{s}.
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,2.95)}{Cadena DAQ.vi Block Diagram}{b}
+  \node[ctrl=lvO] (vin) at (0.9,0.815) {DBL}; \node[lbl, above=0.5pt of vin] {Vin (V)};
+  \lvexpress{ao}{(2.0,2.0)}{DAQ Assistant}{\gDAQ}{data}
+  \lvexpress{ai}{(5.0,2.0)}{DAQ Assistant2}{\gDAQ}{data}
+  \draw[w/dbl] (vin.east) -- (ao-i1);
+  \draw[w/err] (ao-errout) -- (ai-errin);
+  \lvfn[6mm]{cv}{(7.8,0.815)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4.3}{5}\selectfont, text=lvD] at (cv) {DDT$\to$\#};
+  \draw[w/dyn] (ai-o1) -- (cv.west);
+  \node[lbl, below=1pt of cv] {Convert from Dynamic Data};
+  \node[ind=lvO] (vo) at (9.7,0.815) {DBL}; \node[lbl, above=0.5pt of vo] {Vo (V)};
+  \draw[w/dbl] (cv) -- (vo);
+  \lvfn[6mm]{bav}{(12.2,0.815)}{\gBuildArray}
+  \node[ctrl=lvG] (led) at (11.0,0.815) {TF}; \node[lbl, above=0.5pt of led] {LED};
+  \draw[w/bool] (led) -- (bav);
+  \lvexpress{do}{(13.6,2.0)}{Digital Out}{\gDAQ}{data}
+  \draw[w/ba1] (bav.east) -- (do-i1);
+  \node[note, anchor=south west] at (2.0,2.08) {el cable de error obliga a escribir ao0 \emph{antes} de leer ai1};
+\end{tikzpicture}
+\caption{Imponer una tensión y medir otra (prácticas 2 y 3). La salida \texttt{data} es \textcolor{lvD}{dato dinámico}: se convierte a número. La salida digital espera una \textbf{matriz de booleanos} (\fn{Build Array}) y los LEDs del DAQ tienen \textbf{lógica inversa} (se encienden con 0).}
+\end{figure}
+
+% ==========================================================
+\section{Sub-VIs: aplicaciones modulares}\label{sec:subvi}
+% ==========================================================
+
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[lvpic]
+  \fill[lvCanvas, rounded corners=2pt] (0,0) rectangle (8.0,3.3);
+  \node[ctrl=lvO] (dc) at (1.0,2.3) {DBL}; \node[lbl, above=0.5pt of dc] {Deg C};
+  \node[subvi=9mm] (ic) at (3.4,2.3) {}; \node[font=\sffamily\bfseries\fontsize{6.5}{7}\selectfont] at (ic) {C$\to$F};
+  \node[lbl, above=1pt of ic] {icono};
+  \node[ind=lvO] (df) at (5.8,2.3) {DBL}; \node[lbl, above=0.5pt of df] {Deg F};
+  \draw[w/dbl] (dc) -- (ic); \draw[w/dbl] (ic) -- (df);
+  \draw[lvInk, line width=0.5pt] (3.0,0.35) rectangle (3.8,1.15); \fill[lvO] (3.02,0.37) rectangle (3.4,1.13); \fill[lvO] (3.42,0.37) rectangle (3.78,1.13);
+  \node[font=\sffamily\fontsize{6}{7}\selectfont] at (3.4,0.15) {panel de conectores};
+  \draw[muted, line width=0.5pt, -{Stealth[length=3pt]}] (1.0,1.95) |- (2.95,0.75); \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, text=lvB] at (1.5,0.95) {entrada};
+  \draw[muted, line width=0.5pt, -{Stealth[length=3pt]}] (3.85,0.75) -| (5.8,1.95); \node[font=\sffamily\bfseries\fontsize{6}{7}\selectfont, text=lvB] at (5.3,0.95) {salida};
+  \node[font=\sffamily\fontsize{6.5}{7}\selectfont, anchor=north east, text=lvMute] at (7.85,3.2) {$T_F=1.8\,T_C+32$};
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.56\linewidth}
+\begin{minipage}[c]{0.46\linewidth}
+Un sub-VI es un VI usado dentro de otro, como una función.
 \begin{enumerate}
   \item Hacer el VI normal (panel + diagrama).
-  \item Doble clic en el icono (arriba a la derecha) y dibujar un glifo.
-  \item \emph{Connector pane}: elegir patrón (1 entrada/1 salida); clic en el hueco y luego en el control (entrada) o indicador (salida). El hueco toma el color del tipo.
-  \item Guardar y usarlo en otro VI: \menu{Functions $\to$ Select a VI}.
+  \item Doble clic en el \textbf{icono} (esquina superior derecha) $\to$ \emph{Icon Editor}: glifos, texto, plantillas.
+  \item Clic derecho en el \textbf{panel de conectores} $\to$ \menu{Patterns}: entradas a la izquierda, salidas a la derecha.
+  \item Clic en un hueco y luego en el control (entrada) o indicador (salida): el hueco toma el color del tipo.
+  \item Usarlo: \menu{Functions $\to$ Select a VI}. Doble clic sobre él para abrirlo.
 \end{enumerate}
-Práctica 4: \textbf{DegC-F.vi} ($T_F=1.8\,T_C+32$) dentro de \textbf{Termómetro.vi}, dentro de \textbf{Control\_Temperatura.vi}.
+\textbf{Atajo}: seleccionar un trozo de diagrama $\to$ \menu{Edit $\to$ Create SubVI}.
 \end{minipage}
 
 % ==========================================================
-\Needspace{20\baselineskip}
-\section{Las cuatro prácticas de un vistazo}
+\Needspace{14\baselineskip}\section{Las cuatro prácticas}
 % ==========================================================
 
-\subsection{Práctica 1: adquisición y análisis de una señal}
+\subsection{Práctica 1: adquirir, analizar y presentar}
 
-\begin{center}
-\begin{tikzpicture}[lv]
-  \node[flow=acc] (gf) at (0,0) {Generador\\ \SI{70}{Hz}, \SI{5}{V_{pp}}};
-  \node[express] (daq) at (3.0,0) {DAQ ai1\\ {\tiny Continuous}\\ {\tiny 1000 @ 1 kHz}};
-  \draw[acc, -{Stealth[length=3pt]}] (gf) -- node[above, font=\tiny, text=muted] {cable} (daq);
-  \foreach \y/\t/\c in {1.6/{Waveform Graph · señal}/tdyn, 0.8/{Statistics · media, RMS, máx}/gold, 0/{Filter · paso bajo, $f_c$ del panel}/gold, -0.8/{Spectral · FFT}/gold, -1.6/{Write to Measurement File}/gold}{
-    \node[flow=\c, minimum height=6mm, minimum width=50mm] at (7.4,\y) {\t};
-    \draw[wdyn] (4.3,0) -- (4.6,0) |- (4.85,\y);
-  }
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,7.0)}{Simple AAP.vi Block Diagram}{b}
+  \lvwhile{(0.3,0.3)}{(16.3,6.6)}{P1}
+  % adquisición
+  \lvexpress{daq}{(1.9,4.45)}{DAQ Assistant}{\gDAQ}{data}
+  \node[ctrl=lvG] (st) at (1.05,3.96) {TF}; \node[lbl, above=0.5pt of st] {stop (F)};
+  \draw[w/bool] (st.east) -- ($(daq-nw)+(0,-0.49)$);
+  \draw[w/dyn] (daq-o1) -- (4.4,3.265) coordinate (b0);
+  % análisis
+  \node[ctrl=lvO] (fc) at (4.6,6.03) {DBL}; \node[lbl, left=1pt of fc] {frecuencia de corte};
+  \lvexpress{fil}{(5.2,6.35)}{Filter}{\gSine}{Signal, Filtered Signal}
+  \lvexpress{sta}{(5.2,4.45)}{Statistics}{\gNone}{Signals, Arithmetic Mean, RMS, Maximum}
+  \lvexpress{spe}{(5.2,2.15)}{Spectral}{\gNone}{Signals, Power Spectrum}
+  \draw[w/dbl] (fc.east) -- ($(fil-nw)+(0,-0.32)$);
+  \draw[w/dyn] (4.4,0.965) -- (4.4,5.165);
+  \draw[w/dyn] (4.4,5.165) -- (fil-i1); \draw[w/dyn] (4.4,3.265) -- (sta-i1); \draw[w/dyn] (4.4,0.965) -- (spe-i1);
+  % presentación
+  \node[subvi=6mm] (gf) at (9.6,5.5) {}; \gChart{(gf.center)} \node[lbl, right=2pt of gf] {Señal Filtrada};
+  \draw[w/dyn] (fil-o2) -- (7.4,4.895) |- (gf.west);
+  \node[subvi=6mm] (gs) at (9.6,4.6) {}; \gChart{(gs.center)} \node[lbl, right=2pt of gs] {Señal};
+  \draw[w/dyn] (4.4,4.6) -- (gs.west);
+  \node[ind=lvO] (o2) at (9.6,3.6) {DBL}; \node[lbl, right=1pt of o2] {Mean};
+  \node[ind=lvO] (o3) at (9.6,3.03) {DBL}; \node[lbl, right=1pt of o3] {RMS};
+  \node[ind=lvO] (o4) at (9.6,2.455) {DBL}; \node[lbl, right=1pt of o4] {Maximum};
+  \draw[w/dyn] (sta-o2) -- (7.35,2.995) |- (o2.west);
+  \draw[w/dyn] (sta-o3) -- (7.6,2.725) |- (o3.west);
+  \draw[w/dyn] (sta-o4) -- (o4.west);
+  \node[subvi=6mm] (gp) at (9.6,0.695) {}; \gChart{(gp.center)} \node[lbl, right=2pt of gp] {Power Spectrum};
+  \draw[w/dyn] (spe-o2) -- (gp.west);
+  % guardado
+  \lvexpress{wm}{(13.8,5.335)}{Write Meas. File}{\gWrite}{Signals}
+  \node[ctrl=lvG] (gu) at (12.9,4.845) {TF}; \node[lbl, above=0.5pt of gu] {guardar?};
+  \draw[w/bool] (gu.east) -- ($(wm-nw)+(0,-0.49)$);
+  \draw[w/dyn] (8.6,4.6) -- (8.6,4.15) -- (wm-i1);
+  \foreach \p in {b0, {4.4,4.6}, {8.6,4.6}}{\node[junc=lvD] at (\p) {};}
 \end{tikzpicture}
-\end{center}
-Todo con \textbf{Express VIs} y \textbf{dato dinámico}, sin convertir. Un While sin Wait: el DAQ en continuo marca el ritmo (\SI{1}{s} por vuelta). Con dos canales, el DAQ Assistant saca las dos señales juntas en el mismo cable.
+\caption{Práctica 1. El DAQ en modo \emph{Continuous Samples} (1000 muestras a \SI{1}{kHz}) marca el ritmo; todo son Express VIs y el \textcolor{lvD}{dato dinámico} se cablea directamente, sin convertir. El booleano «guardar?» es la entrada \emph{enable} de \fn{Write To Measurement File}.}
+\label{fig:p1}
+\end{figure}
 
-\subsection{Práctica 2: potenciómetro y LDR (divisor de tensión)}
+\subsection{Práctica 2: potenciómetro y LDR}
 
-\begin{minipage}[c]{0.3\linewidth}\centering
-\begin{circuitikz}[cto, scale=0.78, transform shape]
-  \draw (0,0) to[sV, l=$V_{\mathrm{in}}$] (0,3) -- (1.6,3) to[R, l=$R$, i>^=$I$] (1.6,1.5) to[vR, l=$R_v$, *-] (1.6,0) -- (0,0);
-  \draw (1.6,1.5) to[short, -o] (2.7,1.5) node[right, nv] {$V_o$};
-  \node[font=\scriptsize, text=c5, anchor=east] at (-0.55,3.0) {ao0};
-  \node[font=\scriptsize, text=acc, anchor=north] at (2.8,1.4) {ai1};
-  \draw (0.8,0) node[ground]{};
-\end{circuitikz}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.66\linewidth}\centering
-\begin{tikzpicture}[lv]
-  \node[ctrl=tdbl] (vin) at (0,1.0) {DBL}; \node[anchor=south,font=\tiny] at (0,1.22) {$V_{\mathrm{in}}$};
-  \node[express, minimum width=10mm] (ao) at (1.4,1.0) {ao0};
-  \node[express, minimum width=10mm] (ai) at (2.9,1.0) {ai1};
-  \draw[wdbl] (vin) -- (ao); \draw[werr] (ao) -- (ai);
-  \node[fn] (cv) at (4.2,1.0) {Conv.};
-  \draw[wdyn] (ai) -- (cv);
-  \node[fn, minimum width=16mm] (I) at (6.0,1.55) {$I=\frac{V_{\mathrm{in}}-V_o}{R}$};
-  \node[fn, minimum width=13mm] (Rv) at (6.0,0.45) {$R_v=\frac{V_o}{I}$};
-  \draw[wdbl] (cv.east) -- ++(0.3,0) |- (I.west);
-  \draw[wdbl] (cv.east) ++(0.3,0) |- (Rv.west);
-  \draw[wdbl] (I.south) -- (Rv.north);
-  \node[tri] (ge) at (7.7,0.45) {$\geq$};
-  \node[const=tdbl] (k8) at (7.7,-0.3) {8};
-  \draw[wdbl] (Rv.east) -- (ge.west); \draw[wdbl] (k8.north) -- (ge.south);
-  \node[fn] (ba) at (8.9,0.45) {Build\\Array};
-  \draw[wbool] (ge.east) -- (ba.west);
-  \node[express, minimum width=10mm] (do) at (10.2,0.45) {DO};
-  \draw[wbarr] (ba.east) -- (do.west);
-  \node[ann, anchor=north] at (9.3,-0.15) {LED «oscuridad»\\ si $R_v\ge\SI{8}{k\ohm}$};
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,4.75)}{Instr LDR.vi Block Diagram}{b}
+  \lvwhile{(0.3,0.3)}{(16.3,4.35)}{P2}
+  \node[const=lvB] (c500) at (1.0,3.85) {500}; \lvfn[6mm]{wu}{(1.75,3.85)}{\gMetronome} \draw[w/int] (c500) -- (wu);
+  % imponer y medir
+  \node[ctrl=lvO] (vin) at (1.15,2.215) {DBL}; \node[lbl, above=0.5pt of vin] {Vin (V)};
+  \lvexpress{ao}{(2.4,3.4)}{Analog Output}{\gDAQ}{data}
+  \lvexpress{ai}{(4.9,3.4)}{Analog Input}{\gDAQ}{data}
+  \draw[w/dbl] (vin.east) -- (ao-i1);
+  \draw[w/err] (ao-errout) -- (ai-errin);
+  \lvfn[5.5mm]{cv}{(7.3,2.215)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4}{4}\selectfont, text=lvD] at (cv) {DDT};
+  \draw[w/dyn] (ai-o1) -- (cv);
+  % I = (Vin - V)/R
+  \node[tri] (sb) at (8.7,1.4) {$-$};
+  \node[tri] (dv) at (10.0,1.3) {$\div$};
+  \node[ctrl=lvO] (rk) at (9.0,0.6) {DBL}; \node[lbl, left=1pt of rk] {R (k$\Omega$)};
+  \draw[w/dbl] (2.0,2.215) -- (2.0,1.5) -- ($(sb.west)+(0,0.1)$);
+  \draw[w/dbl] (cv.east) -- (7.85,2.215) coordinate (jv) |- ($(sb.west)+(0,-0.1)$);
+  \draw[w/dbl] (sb.east) -- ($(dv.west)+(0,0.1)$);
+  \draw[w/dbl] (rk.east) -| ($(dv.west)+(-0.2,-0.1)$) -- ($(dv.west)+(0,-0.1)$);
+  \node[ind=lvO] (I) at (11.4,0.7) {DBL}; \node[lbl, right=1pt of I] {I (mA)};
+  \draw[w/dbl] (dv.east) -- (10.6,1.3) coordinate (ji) |- (I.west);
+  % Rv = V / I
+  \node[tri] (rv) at (11.6,2.115) {$\div$};
+  \draw[w/dbl] (jv) -- ($(rv.west)+(0,0.1)$);
+  \node[ind=lvO] (vrv) at (10.0,3.2) {DBL}; \node[lbl, above=0.5pt of vrv] {V$_{Rv}$ (V)};
+  \draw[w/dbl] (9.3,2.215) coordinate (jw) |- (vrv.west);
+  \draw[w/dbl] (ji) |- ($(rv.west)+(0,-0.1)$);
+  \node[ind=lvO] (Rv) at (13.0,3.2) {DBL}; \node[lbl, above=0.5pt of Rv] {Rv (k$\Omega$)};
+  \draw[w/dbl] (rv.east) -- (12.2,2.115) coordinate (jr) |- (Rv.west);
+  % LED si Rv >= 8
+  \node[tri] (ge) at (12.9,1.6) {$\geq$}; \node[const=lvO] (k8) at (12.35,1.22) {8};
+  \draw[w/dbl] (jr) |- ($(ge.west)+(0,0.1)$); \draw[w/dbl] (k8.east) -| ($(ge.west)+(-0.15,-0.1)$) -- ($(ge.west)+(0,-0.1)$);
+  \lvfn[6mm]{ba}{(13.85,1.6)}{\gBuildArray}
+  \draw[w/bool] (ge.east) -- (13.42,1.6) coordinate (jb) -- (ba.west);
+  \node[ind=lvG] (led) at (13.85,0.75) {TF}; \node[lbl, right=1pt of led] {Oscuridad};
+  \draw[w/bool] (jb) |- (led.west);
+  \lvexpress{do}{(14.4,4.2)}{Digital Out}{\gDAQ}{data}
+  \draw[w/ba1] (ba.east) -- (14.22,1.6) |- (do-i1);
+  \node[ctrl=lvG] (s) at (15.2,1.6) {TF}; \node[lbl, above=0.5pt of s] {stop};
+  \draw[w/bool] (s.east) -| (P2-stop.north);
+  \foreach \p in {jv,jw,ji,jr,jb,{2.0,2.215}}{\node[junc=lvO] at (\p) {};}
+  \node[junc=lvG] at (jb) {};
 \end{tikzpicture}
-\end{minipage}
-\par\medskip
-Unidades: con $R$ en k$\Omega$ y tensiones en V, $I$ sale en mA y $R_v$ en k$\Omega$. \textbf{Cuidado}: si $V_o=V_{\mathrm{in}}$, $I=0$ y $R_v\to\infty$. Pot: $R=\SI{1}{k\ohm}$; LDR: $R=\SI{4.7}{k\ohm}$ (más luz $\Rightarrow$ menor $R_v$). Wait Until Next ms Multiple \SI{500}{ms}; DAQ en \emph{1 Sample (On Demand)}.
+\caption{Práctica 2. $I=(V_{\mathrm{in}}-V_o)/R$ en mA (con R en k$\Omega$) y $R_v=V_o/I$ en k$\Omega$. Si $R_v\ge\SI{8}{k\ohm}$ (oscuridad) se enciende el LED del panel y, vía \fn{Build Array}, una línea digital del DAQ. Ambos DAQ en \emph{1 Sample (On Demand)}.}
+\end{figure}
 
 \subsection{Práctica 3: curva característica de diodos}
 
-\begin{minipage}[c]{0.3\linewidth}\centering
-\begin{circuitikz}[cto, scale=0.78, transform shape]
-  \draw (0,0) to[sV, l=$V_{\mathrm{in}}$] (0,3) -- (1.6,3) to[R, l=$R$] (1.6,1.5) to[full led, l=$V_D$, *-] (1.6,0) -- (0,0);
-  \draw (1.6,1.5) to[short, -o] (2.7,1.5);
-  \node[font=\scriptsize, text=c5, anchor=east] at (-0.55,3.0) {ao0};
-  \node[font=\scriptsize, text=acc, anchor=south] at (2.8,1.6) {ai1};
-  \draw (0.8,0) node[ground]{};
-\end{circuitikz}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.66\linewidth}
-\begin{enumerate}
-  \item \textbf{Ramp Pattern}: 150 valores de $-5$ a $\SI{5}{V}$ (paso $10/149\approx\SI{67}{mV}$).
-  \item \textbf{For} con túnel autoindexado: un $V_{\mathrm{in}}$ por vuelta; Wait Until Next ms Multiple \SI{100}{ms} $\Rightarrow$ barrido de $150\times0.1=\SI{15}{s}$.
-  \item DAQ ao0 impone $V_{\mathrm{in}}$ $\xrightarrow{\text{error}}$ DAQ ai1 lee $V_D$ $\to$ Convert.
-  \item $I_D=\dfrac{V_{\mathrm{in}}-V_D}{R}$ $\to$ \textbf{Build XY Graph} (sin borrar) $\to$ curva $I_D(V_D)$.
-  \item \textbf{Después} del bucle: ao0 $=0$ (no dejar el diodo polarizado); arrays $V_D$, $I_D$ $\to$ Build Array $\to$ \textbf{Write to Spreadsheet File} (\texttt{\%.4e}, transpose).
-\end{enumerate}
-\end{minipage}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,4.6)}{Diodo.vi Block Diagram}{b}
+  \node[ctrl=lvB] (mu) at (0.8,3.5) {I32}; \node[lbl, above=0.5pt of mu] {Muestras};
+  \node[ctrl=lvO] (ve) at (0.8,2.6) {DBL}; \node[lbl, above=0.5pt of ve] {Vin\_End};
+  \node[ctrl=lvO] (vs) at (0.8,1.7) {DBL}; \node[lbl, above=0.5pt of vs] {Vin\_Start};
+  \lvfn[7mm]{rp}{(2.35,2.6)}{\gRamp} \node[lbl, below=2pt of rp] {Ramp Pattern};
+  \draw[w/int] (mu.east) -- (1.6,3.5) |- ($(rp.west)+(0,0.2)$); \draw[w/dbl] (ve) -- (rp); \draw[w/dbl] (vs.east) -- (1.6,1.7) |- ($(rp.west)+(0,-0.2)$);
+  \lvfor{(3.3,0.35)}{(11.3,4.2)}{P3}
+  \lvtunidx{ti}{(3.3,2.6)}{lvO} \draw[w/a1] (rp) -- (ti);
+  \node[const=lvB] (c100) at (4.35,3.75) {100}; \lvfn[6mm]{wu}{(5.1,3.75)}{\gMetronome} \draw[w/int] (c100) -- (wu);
+  \lvexpress{ao}{(4.1,3.2)}{DAQ ao0}{\gDAQ}{data}
+  \lvexpress{ai}{(6.2,3.2)}{DAQ ai1}{\gDAQ}{data}
+  \draw[w/dbl] (ti.east) -- (3.75,2.6) coordinate (jt) |- (ao-i1);
+  \draw[w/err] (ao-errout) -- (ai-errin);
+  \lvfn[5.5mm]{cv}{(8.4,2.015)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4}{4}\selectfont, text=lvD] at (cv) {DDT};
+  \draw[w/dyn] (ai-o1) -- (cv);
+  \node[tri] (sb) at (9.3,1.3) {$-$}; \node[tri] (dv) at (10.3,1.2) {$\div$};
+  \node[ctrl=lvO] (rr) at (9.3,0.65) {DBL}; \node[lbl, left=1pt of rr] {R (k$\Omega$)};
+  \draw[w/dbl] (jt) -- (3.75,1.4) -- ($(sb.west)+(0,0.1)$);
+  \draw[w/dbl] (cv.east) -- (8.85,2.015) coordinate (jd) |- ($(sb.west)+(0,-0.1)$);
+  \draw[w/dbl] (sb.east) -- ($(dv.west)+(0,0.1)$); \draw[w/dbl] (rr.east) -| ($(dv.west)+(-0.15,-0.1)$) -- ($(dv.west)+(0,-0.1)$);
+  \lvfn[6.5mm]{xy}{(10.3,2.55)}{\gXY} \node[lbl, above=1pt of xy] {XY Graph};
+  \draw[w/dbl] (jd) -- (9.7,2.015) |- ($(xy.west)+(0,0.12)$);
+  \draw[w/dbl] (dv.east) -- (10.75,1.2) coordinate (jI) |- ($(xy.south)+(0.12,0)$);
+  \lvtunidx{tv}{(11.3,2.015)}{lvO} \lvtunidx{tI}{(11.3,1.2)}{lvO}
+  \draw[w/dbl] (jd) -- (tv.west); \draw[w/dbl] (jI) -- (tI.west);
+  \foreach \p in {jt,jd,jI}{\node[junc=lvO] at (\p) {};}
+  \lvexpress{az}{(12.0,4.25)}{DAQ ao0 = 0}{\gDAQ}{data}
+  \node[const=lvO] (z) at (11.75,2.9) {0}; \draw[w/dbl] (z.east) -- ++(0.1,0) |- (az-i1);
+  \lvtun{te}{(11.3,4.1)}{lvE} \draw[w/err] (ai-errout) -- (8.9,3.05) |- (te.west); \draw[w/err] (te.east) -- (az-errin);
+  \lvfn[6mm]{bd}{(12.5,1.6)}{\gBuildArray}
+  \draw[w/a1] (tv.east) -- ++(0.25,0) |- ($(bd.west)+(0,0.12)$); \draw[w/a1] (tI.east) -- ++(0.25,0) |- ($(bd.west)+(0,-0.12)$);
+  \lvfn[7mm]{ws}{(14.0,1.6)}{\gSheet} \node[lbl, anchor=north west, align=left] at ($(ws.south east)+(0.05,-0.02)$) {Write Delimited\\Spreadsheet};
+  \draw[w/a2] (bd) -- (ws);
+  \node[const=lvP] (fm) at (14.0,2.6) {\%.4e}; \draw[w/str] (fm) -- (ws);
+  \node[bconst] (tt) at (13.3,0.55) {T}; \draw[w/bool] (tt.east) -| ($(ws.south)+(-0.1,0)$);
+  \node[ctrl=lvT] (pa) at (15.7,2.6) {Path}; \node[lbl, above=0.5pt of pa] {Guardado en};
+  \draw[w/path] (pa.south) |- ($(ws.east)+(0,0.15)$);
+\end{tikzpicture}
+\caption{Práctica 3. \fn{Ramp Pattern} da 150 tensiones de $-5$ a \SI{5}{V}; el For (sin cablear N) da una vuelta por valor cada \SI{100}{ms}. $I_D=(V_{\mathrm{in}}-V_D)/R$. Al acabar: ao0 $=0$ (no dejar el diodo polarizado) y las dos columnas $V_D$, $I_D$ al archivo con formato \texttt{\%.4e} y \emph{transpose}=T.}
+\label{fig:p3}
+\end{figure}
 
 \subsection{Práctica 4: sensor de temperatura}
 
-\begin{center}
-\begin{tikzpicture}[lv]
-  \node[express] (daq) at (0,0) {DAQ ai0\\ {\tiny 1 sample}};
-  \node[fn] (cv) at (1.7,0) {Convert\\ {\tiny Single Scalar}};
-  \node[tri] (m) at (3.2,0) {$\times$};
-  \node[const=tdbl] (c) at (3.2,-0.8) {100};
-  \node[subvi] (f) at (4.7,-0.8) {°C$\to$°F};
-  \node[fn] (sel) at (6.2,0) {Select};
-  \node[ctrl=tbool] (esc) at (6.2,0.9) {TF};
-  \node[anchor=south,font=\tiny] at (6.2,1.12) {Escala};
-  \node[ind=tdbl] (t) at (7.6,0) {DBL};
-  \node[anchor=south,font=\tiny] at (7.6,0.22) {Termómetro};
-  \draw[wdyn] (daq) -- (cv); \draw[wdbl] (cv) -- (m); \draw[wdbl] (c) -- (m);
-  \draw[wdbl] (m.east) -- (sel.west); \draw[wdbl] (m.east) ++(0.3,0) |- (f.west);
-  \draw[wdbl] (f.east) -| ($(sel.south)+(0,-0.02)$);
-  \draw[wbool] (esc) -- (sel); \draw[wdbl] (sel) -- (t);
-  \draw[rulec, dashed, rounded corners=3pt] (-0.9,-1.35) rectangle (8.3,1.5);
-  \node[anchor=south east, font=\tiny, text=acc] at (8.3,1.5) {Termómetro.vi};
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,7.9)}{Control\_Temperatura.vi Block Diagram}{b}
+  \lvwhilec{(1.2,0.3)}{(14.9,7.5)}{P4}{(11.1,2.4)}
+  % ---- medida y promedio (registro de 2 elementos)
+  \lvsub[6mm]{t0}{(0.55,6.35)}{\gNone} \draw[lvRed, line width=0.9pt] (0.55,6.22) -- (0.55,6.5); \fill[lvRed] (0.55,6.19) circle (0.05);
+  \lvsr{s1}{(1.2,6.55)}{lvO}{l} \lvsr{s2}{(1.2,6.15)}{lvO}{l} \lvsr{s3}{(14.9,6.55)}{lvO}{r}
+  \draw[w/dbl] (t0.east) -- (1.0,6.35) |- (s1.west); \draw[w/dbl] (1.0,6.35) |- (s2.west);
+  \node[const=lvB] (c200) at (2.3,7.15) {200}; \lvfn[6mm]{wu}{(3.05,7.15)}{\gMetronome} \draw[w/int] (c200) -- (wu);
+  \lvsub[6.5mm]{t}{(1.75,5.6)}{\gNone} \draw[lvRed, line width=0.9pt] (1.75,5.46) -- (1.75,5.76); \fill[lvRed] (1.75,5.43) circle (0.05);
+  \lvcompound{ca}{(4.2,6.23)}{3}{+}
+  \draw[w/dbl] (s1.east) -- (ca-i1);
+  \draw[w/dbl] (s2.east) -- (3.6,6.15) |- (ca-i2);
+  \draw[w/dbl] (t.east) -- (3.9,5.6) coordinate (jt2) |- (ca-i3);
+  \node[tri] (dv) at (5.5,6.35) {$\div$}; \node[const=lvB] (k3) at (4.85,5.9) {3};
+  \draw[w/dbl] (ca-o) -- (4.72,6.23) |- ($(dv.west)+(0,0.1)$);
+  \draw[w/int] (k3.east) -| ($(dv.west)+(-0.12,-0.1)$) -- ($(dv.west)+(0,-0.1)$);
+  \lvfn[6mm]{bu}{(6.65,6.35)}{\gBundle}
+  \draw[w/dbl] (dv.east) -- (6.05,6.35) |- ($(bu.west)+(0,0.12)$);
+  \draw[w/dbl] (6.2,5.6) |- ($(bu.west)+(0,-0.12)$);
+  \node[subvi=6mm] (ch) at (7.85,6.35) {}; \gChart{(ch.center)} \node[lbl, right=2pt of ch] {Temperatura};
+  \draw[w/clu] (bu) -- (ch);
+  \draw[w/dbl] (jt2) -- (14.5,5.6) |- (s3.west);
+  % ---- análisis (Case, caso True)
+  \lvsr{m1}{(1.2,3.2)}{lvO}{l} \lvsr{m2}{(14.9,3.2)}{lvO}{r}
+  \node[const=lvO] (z0) at (0.5,3.2) {$-\infty$}; \draw[w/dbl] (z0) -- (m1);
+  \lvcase{(3.6,3.0)}{(9.6,5.25)}{AN}{True}
+  \node[ctrl=lvG] (an) at (2.95,4.125) {TF}; \node[lbl, above=0.5pt of an] {Analysis?};
+  \draw[w/bool] (an.east) -- (AN-sel.west);
+  \lvtun{tT}{(3.6,4.75)}{lvO} \lvtun{tM}{(3.6,3.2)}{lvO}
+  \draw[w/dbl] (2.3,5.6) -- (2.3,2.6) -- (2.65,2.6);
+  \draw[w/dbl] (2.3,4.75) -- (tT.west);
+  \draw[w/dbl] (m1.east) -- (tM.west);
+  \node[tri] (g1) at (5.9,4.65) {$>$};
+  \node[ctrl=lvO] (tm) at (4.75,4.2) {DBL}; \node[lbl, above=0.5pt of tm] {Tmax};
+  \draw[w/dbl] (tT.east) -- ($(g1.west)+(0,0.1)$);
+  \draw[w/dbl] (tm.east) -- (5.38,4.2) |- ($(g1.west)+(0,-0.1)$);
+  \lvfn[6mm]{mm}{(5.4,3.65)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4.2}{4.6}\selectfont, align=center] at (mm) {max\\min};
+  \draw[w/dbl] (4.3,4.75) -- (4.3,3.75) -- ($(mm.west)+(0,0.1)$);
+  \draw[w/dbl] (tM.east) -- (4.0,3.2) |- ($(mm.west)+(0,-0.1)$);
+  \lvtun{oL}{(9.6,4.65)}{lvG} \lvtun{oM}{(9.6,3.75)}{lvO}
+  \draw[w/bool] (g1.east) -- (oL.west); \draw[w/dbl] ($(mm.east)+(0,0.1)$) -- (oM.west);
+  \node[ind=lvG] (led) at (10.9,4.65) {TF}; \node[lbl, above=0.5pt of led] {Temp>Tmax};
+  \node[ind=lvO] (mx) at (10.9,3.75) {DBL}; \node[lbl, below=1pt of mx] {Máximo};
+  \draw[w/bool] (oL.east) -- (10.1,4.65) coordinate (jl) -- (led.west);
+  \draw[w/dbl] (oM.east) -- (10.1,3.75) coordinate (jm) -- (mx.west);
+  \draw[w/dbl] (jm) -- (10.1,3.2) -- (m2.west);
+  \lvexpress{do}{(12.8,5.25)}{Digital Out}{\gDAQ}{data}
+  \lvfn[6mm]{ba}{(12.0,4.065)}{\gBuildArray}
+  \draw[w/bool] (jl) |- (ba.west); \draw[w/ba1] (ba.east) -- (do-i1);
+  % ---- archivo (disk streaming) y parada
+  \lvfn[5.5mm]{op}{(0.6,1.3)}{\gOpen}
+  \lvsr{r1}{(1.2,1.4)}{lvT}{l} \lvsr{e1}{(1.2,1.0)}{lvE}{l} \lvsr{r2}{(14.9,1.4)}{lvT}{r} \lvsr{e2}{(14.9,1.0)}{lvE}{r}
+  \draw[w/ref] ($(op.east)+(0,0.1)$) -- (r1.west); \draw[w/err] ($(op.east)+(0,-0.12)$) -- (0.95,1.18) |- (e1.west);
+  \lvfn[6mm]{ns}{(2.95,2.6)}{\gNumStr}
+  \lvfn[5.5mm]{dt}{(2.95,2.0)}{\gNone} \node[font=\sffamily\bfseries\fontsize{3.6}{4}\selectfont, align=center] at (dt) {1/09\\10:21};
+  \lvfn[6.5mm]{cc}{(4.3,2.45)}{\gConcat}
+  \draw[w/str] (ns.east) -- ($(cc.west)+(-0.45,0.15)$) -- ($(cc.west)+(0,0.15)$);
+  \draw[w/str] (dt.east) -- ($(dt.east)+(0.35,0)$) |- ($(cc.west)+(0,-0.15)$);
+  \lvfn[6mm]{wr}{(7.0,1.3)}{\gWrite}
+  \draw[w/str] (cc.east) -| (wr.north);
+  \draw[w/ref] (r1.east) -- ($(wr.west)+(0,0.1)$); \draw[w/err] (e1.east) -- (6.4,1.0) |- ($(wr.west)+(0,-0.12)$);
+  \draw[w/ref] ($(wr.east)+(0,0.1)$) -- (r2.west); \draw[w/err] ($(wr.east)+(0,-0.12)$) -- (7.6,1.18) |- (e2.west);
+  \lvfn[5.5mm]{ub}{(9.0,2.1)}{\gNone} \node[font=\sffamily\fontsize{3.8}{4}\selectfont] at (ub) {status};
+  \draw[w/err] (8.2,1.0) |- (ub.west);
+  \node[ctrl=lvG] (sp) at (9.0,2.7) {TF}; \node[lbl, left=1pt of sp] {Stop};
+  \lvgate{or}{(10.4,2.4)}{$\vee$}
+  \draw[w/bool] (sp.east) -- (9.9,2.7) |- (or-a); \draw[w/bool] (ub.east) -- (10.05,2.1) |- (or-b);
+  \draw[w/bool] (or-o) -- (P4-stop.west);
+  \lvfn[5.5mm]{cl}{(15.55,1.3)}{\gClose} \lvfn[5.5mm]{eh}{(16.25,1.3)}{\gErrH}
+  \draw[w/ref] (r2.east) -- ($(cl.west)+(0,0.1)$); \draw[w/err] (e2.east) -- (15.1,1.0) |- ($(cl.west)+(0,-0.12)$);
+  \draw[w/err] ($(cl.east)+(0,-0.12)$) -- ($(eh.west)+(0,-0.12)$);
+  \foreach \p in {jt2, {2.3,5.6}, {2.3,4.75}, {4.3,4.75}, {6.2,5.6}, jm, {1.0,6.35}}{\node[junc=lvO] at (\p) {};}
+  \node[junc=lvG] at (jl) {}; \node[junc=lvE] at (8.2,1.0) {};
 \end{tikzpicture}
-\end{center}
+\caption{Práctica 4 (caso True del análisis). Arriba: \textbf{Termómetro.vi} (sub-VI con DAQ ai0, $T=100\,V_o$ y Select °C/°F) más registro de 2 elementos $\Rightarrow$ promedio de 3. Centro: Case con LED si $T>T_{\mathrm{max}}$ y máximo acumulado (registro iniciado en $-\infty$); el LED también sale al DAQ. Abajo: archivo con fecha, hora y $T$; el bucle para con Stop \textbf{o} error.}
+\label{fig:p4}
+\end{figure}
+
+% ==========================================================
+\section{Ejercicios extra resueltos}
+% ==========================================================
+
+\begin{problema}[comparar · Comparar.vi]
+Encender un LED si $A\ge B$.
+\end{problema}
+\begin{minipage}[c]{0.4\linewidth}\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(5.6,1.9)}{Comparar.vi Block Diagram}{b}
+  \node[ctrl=lvO] (a) at (0.9,1.3) {DBL}; \node[lbl, left=1pt of a] {A};
+  \node[ctrl=lvO] (b) at (0.9,0.5) {DBL}; \node[lbl, left=1pt of b] {B};
+  \node[tri] (ge) at (2.6,1.15) {$\geq$};
+  \node[ind=lvG] (l) at (4.3,1.15) {TF}; \node[lbl, above=0.5pt of l] {A >= B};
+  \draw[w/dbl] (a.east) -- ($(ge.west)+(0,0.15)$); \draw[w/dbl] (b.east) -| ($(ge.west)+(-0.25,-0.1)$) -- ($(ge.west)+(0,-0.1)$);
+  \draw[w/bool] (ge) -- (l);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\linewidth}
+\fn{Greater Or Equal?} (\menu{Comparison}) devuelve un booleano que va directo al LED. Orden de las entradas: la de arriba es $x$ y la de abajo $y$ en $x\ge y$.
+\end{minipage}
+
+\Needspace{12\baselineskip}\begin{problema}[invertir una matriz · Inversa un Array de 1D.vi]
+Generar 100 números aleatorios e invertir su orden (el índice 0 pasa al 99).
+\end{problema}
+\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(6.6,2.6)}{Inversa.vi Block Diagram}{b}
+  \node[const=lvB] (n) at (0.55,2.0) {100};
+  \lvfor{(1.1,0.35)}{(3.0,2.25)}{FI} \draw[w/int] (n) -- (FI-N);
+  \lvfn[6mm]{d}{(2.0,1.3)}{\gDice} \lvtunidx{t}{(3.0,1.3)}{lvO} \draw[w/dbl] (d) -- (t);
+  \lvfn[6mm]{rv}{(4.3,1.0)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4.5}{5}\selectfont] at (rv) {[\,]$\leftrightarrow$};
+  \node[ind=lvO] (m1) at (5.6,1.85) {[DBL]}; \node[lbl, above=0.5pt of m1] {Matriz aleatoria};
+  \node[ind=lvO] (m2) at (5.6,1.0) {[DBL]}; \node[lbl, below=0.5pt of m2] {Matriz invertida};
+  \draw[w/a1] (t.east) -- (3.5,1.3) coordinate (j) |- (m1.west); \draw[w/a1] (j) |- (rv.west); \draw[w/a1] (rv) -- (m2);
+  \node[junc=lvO] at (j) {};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+El túnel indexado del For crea la matriz de 100 elementos; \fn{Reverse 1D Array} (\menu{Array}) la invierte. Sin bucle no hay matriz: un solo \fn{Random Number} da un escalar.
+\end{minipage}
+
+\begin{problema}[matriz con umbral · Matriz con umbral.vi]
+Dadas una matriz y un umbral, devolver solo los valores mayores que el umbral. Después, usarlo como sub-VI con 10 números aleatorios en $[0,5]$ y umbral 2.5.
+\end{problema}
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(7.9,2.7)}{Matriz con umbral.vi Block Diagram}{b}
+  \node[ctrl=lvO] (me) at (1.15,1.7) {[DBL]}; \node[lbl, above=0.5pt of me] {Matriz de entrada};
+  \node[ctrl=lvO] (um) at (1.15,0.95) {DBL}; \node[lbl, below=0.5pt of um] {Umbral};
+  \lvfor{(2.2,0.35)}{(5.5,2.35)}{FU}
+  \lvtunidx{ti}{(2.2,1.7)}{lvO} \draw[w/a1] (me) -- (ti);
+  \lvtun{tu}{(2.2,0.95)}{lvO} \draw[w/dbl] (um) -- (tu);
+  \node[tri] (gt) at (3.9,1.05) {$>$};
+  \draw[w/dbl] (ti.east) -- (3.1,1.7) coordinate (j) |- ($(gt.west)+(0,0.1)$); \draw[w/dbl] (tu.east) -- ($(gt.west)+(0,-0.1)$);
+  \lvtunidx{to}{(5.5,1.7)}{lvO}
+  \node[rectangle, draw=lvG, fill=lvPaper, line width=0.6pt, font=\sffamily\bfseries\fontsize{5}{5}\selectfont, text=lvG, minimum size=2.5mm, inner sep=0pt] (cq) at (5.5,1.4) {?};
+  \draw[w/dbl] (j) -- (to.west); \draw[w/bool] (gt.east) -- (4.9,1.05) |- (cq.west);
+  \node[junc=lvO] at (j) {};
+  \node[ind=lvO] (ms) at (6.95,1.7) {[DBL]}; \node[lbl, below=0.5pt of ms] {Matriz de salida};
+  \draw[w/a1] (to) -- (ms);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}
 \begin{itemize}
-  \item Conversión: sensor interno $T=100\,V_o$; LM61 externo $T=\dfrac{V_o-\SI{600}{mV}}{\SI{10}{mV/\celsius}}$ (alimentado con \SI{5}{V} desde ao0).
-  \item \textbf{Medio\_Temperatura}: While a \SI{200}{ms} + registro de 2 elementos $\Rightarrow$ promedio de 3 (sección~\ref{sec:sr}); Bundle de $T$ y $\overline T$ al Chart.
-  \item \textbf{Control\_Temperatura}: Case con «Analysis?» (LED si $T>T_{\max}$; máximo acumulado con registro inicializado a $-\infty$), LED del DAQ con lógica inversa y guardado con File I/O.
+  \item El For recorre la matriz (túnel indexado: no se cablea N).
+  \item El \textbf{túnel condicional} de salida solo guarda el elemento cuando «valor $>$ umbral» es T.
+  \item La solución de clase hace lo mismo con más funciones: compara toda la matriz de golpe, cuenta los T con \fn{Boolean To (0,1)} $+$ $\Sigma$ y busca cada T con \fn{Search 1D Array}.
+  \item Segunda parte: asignar entradas/salidas en el panel de conectores y llamarlo desde otro VI (sección~\ref{sec:subvi}).
 \end{itemize}
+\end{minipage}
+
+\begin{problema}[de tabuladores a comas]
+Guardar una matriz $20\times3$ de números aleatorios, leerla y mostrarla como texto separado por tabuladores y por comas.
+\end{problema}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(16.6,3.3)}{Tab a coma.vi Block Diagram}{b}
+  \node[const=lvB] (n20) at (0.55,2.8) {20};
+  \lvfor{(1.0,0.35)}{(2.9,2.95)}{FE} \draw[w/int] (n20) -- (FE-N);
+  \foreach \y/\k in {2.2/1,1.5/2,0.8/3}{\lvfn[5.5mm]{dd\k}{(1.8,\y)}{\gDice} \lvtunidx{tt\k}{(2.9,\y)}{lvO} \draw[w/dbl] (dd\k) -- (tt\k);}
+  \lvfn[6.5mm]{ba}{(3.9,1.5)}{\gBuildArray}
+  \draw[w/a1] (tt1.east) -- (3.3,2.2) |- ($(ba.west)+(0,0.15)$); \draw[w/a1] (tt2) -- (ba); \draw[w/a1] (tt3.east) -- (3.3,0.8) |- ($(ba.west)+(0,-0.15)$);
+  \lvfn[7mm]{ws}{(5.6,1.5)}{\gSheet} \node[lbl, anchor=north west] at ($(ws.south west)+(0,-0.03)$) {Write Delimited};
+  \lvfn[7mm]{rs}{(7.9,1.5)}{\gSheet} \node[lbl, below=1pt of rs] {Read Delimited};
+  \draw[w/a2] (ba) -- (ws);
+  \node[const=lvP] (f3) at (6.75,2.6) {\%.3f};
+  \draw[w/str] (f3.west) -| (ws.north); \draw[w/str] (f3.east) -| (rs.north);
+  \node[bconst] (tr) at (4.65,0.55) {T}; \node[lbl, left=1pt of tr] {transpose?}; \draw[w/bool] (tr.east) -- (4.95,0.55) |- ($(ws.west)+(0,-0.25)$);
+  \draw[w/path] ($(ws.east)+(0,0.12)$) -- ($(rs.west)+(0,0.12)$); \draw[w/err] ($(ws.east)+(0,-0.15)$) -- ($(rs.west)+(0,-0.15)$);
+  \lvfn[7mm]{a2s}{(9.85,1.5)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4}{5}\selectfont, align=center] at (a2s) {[\#]$\to$\\abc}; \node[lbl, above=1pt of a2s] {Array To Spreadsheet String};
+  \node[const=lvP] (f4) at (9.85,0.6) {\%.3f}; \draw[w/str] (f4) -- (a2s);
+  \draw[w/a2] (rs) -- (a2s);
+  \draw[w/str] (a2s.east) -- (11.3,1.5) coordinate (jj);
+  \node[ind=lvP] (ss) at (11.9,0.6) {abc}; \node[lbl, right=1pt of ss] {spreadsheet string};
+  \draw[w/str] (jj) |- (ss.west);
+  \lvfn[8mm]{sr}{(13.3,1.85)}{\gNone} \node[font=\sffamily\bfseries\fontsize{4.6}{5}\selectfont] at (sr) {a$\to$b}; \node[lbl, above=1pt of sr] {Search and Replace String};
+  \draw[w/str] (jj) |- ($(sr.west)+(0,0.22)$);
+  \node[const=lvP] (tab) at (12.2,1.85) {$\rightarrow\!|$}; \draw[w/str] (tab.east) -- (sr.west);
+  \node[const=lvP] (com) at (12.2,1.3) {\,,\,}; \draw[w/str] (com.east) -- (12.65,1.3) |- ($(sr.west)+(0,-0.22)$);
+  \node[bconst] (ra) at (13.3,0.95) {T}; \draw[w/bool] (ra) -- (sr);
+  \node[ind=lvP] (rsl) at (15.65,1.85) {abc}; \node[lbl, above=0.5pt of rsl] {result string};
+  \draw[w/str] (sr) -- (rsl);
+  \node[junc=lvP] at (jj) {};
+\end{tikzpicture}
+\caption{Ejercicio 4. El cable de ruta une escritura y lectura (mismo archivo y orden fijado por flujo de datos). \fn{Search and Replace String} cambia cada \fn{Tab Constant} por una coma; \emph{replace all?}=T para que no cambie solo la primera.}
+\end{figure}
+
+\begin{problema}[While que hace de For · While\_For\_Loop.vi]\label{ej:whilefor}
+Parar con un botón \textbf{o} cuando las iteraciones lleguen a un número dado por el usuario.
+\end{problema}
+\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(6.6,3.0)}{While\_For\_Loop.vi Block Diagram}{b}
+  \lvwhile{(0.3,0.3)}{(6.3,2.6)}{WF}
+  \node[const=lvB] (c200) at (1.0,2.15) {200}; \lvfn[6mm]{wu}{(1.75,2.15)}{\gMetronome} \draw[w/int] (c200) -- (wu);
+  \lvfn[5.5mm]{d}{(2.9,2.15)}{\gDice} \node[ind=lvO] (wc) at (4.1,2.15) {DBL}; \node[lbl, right=1pt of wc] {Chart}; \draw[w/dbl] (d) -- (wc);
+  \node[ctrl=lvB] (ci) at (1.65,1.15) {I32}; \node[lbl, above=0.5pt of ci] {Cuántas iteraciones?};
+  \node[tri] (eq) at (4.0,1.05) {$=$};
+  \draw[w/int] (ci.east) -- ($(eq.west)+(0,0.1)$); \draw[w/int] (WF-i.east) -- (2.6,0.62) |- ($(eq.west)+(0,-0.1)$);
+  \node[ctrl=lvG] (s) at (4.35,1.7) {TF}; \node[lbl, left=1pt of s] {stop};
+  \lvgate{or}{(5.25,1.15)}{$\vee$}
+  \draw[w/bool] (eq.east) -- (or-b); \draw[w/bool] (s.east) -- (4.85,1.7) |- (or-a);
+  \draw[w/bool] (or-o) -| (WF-stop.north);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\fn{Equal?} da T cuando $i$ iguala el número pedido; \fn{Or} lo combina con el botón. Ojo: como $i$ empieza en 0 y la condición se mira al final, con 100 se dan \textbf{101} vueltas; para que sean $N$, comparar $i+1$ con $N$. Y es más robusto \fn{Greater Or Equal?}: si el usuario baja el número por debajo de $i$ con el VI en marcha, «$=$» ya nunca se cumple.
+\end{minipage}
+
+\begin{problema}[llenado de un tanque]
+Simular un depósito que se llena hasta un tamaño dado.
+\end{problema}
+\begin{minipage}[c]{0.46\linewidth}\centering
+\begin{tikzpicture}[lvpic]
+  \lvwin{(0,0)}{(6.6,3.2)}{Tanque.vi Block Diagram}{b}
+  \node[ctrl=lvB] (tq) at (0.8,2.0) {I32}; \node[lbl, above=0.5pt of tq] {tamaño};
+  \lvfor{(2.6,0.35)}{(6.0,2.9)}{FT}
+  \node[tri, minimum width=5mm, minimum height=4.4mm] (p1) at (1.95,0 |- FT-N.west) {$+1$};
+  \draw[w/int] (tq.east) -- (1.4,2.0) coordinate (j) |- (p1.west); \draw[w/int] (p1.east) -- (FT-N.west);
+  \lvtun{tt}{(2.6,2.0)}{lvB} \draw[w/int] (j) -- (tt);
+  \node[const=lvB, font=\sffamily\fontsize{5.5}{6}\selectfont] (sm) at (4.4,2.0) {Tank: Scale.Maximum}; \draw[w/int] (tt) -- (sm);
+  \node[const=lvB] (z) at (2.1,1.25) {0}; \lvsr{l}{(2.6,1.25)}{lvB}{l} \lvsr{r}{(6.0,1.25)}{lvB}{r} \draw[w/int] (z) -- (l);
+  \node[ind=lvO] (tk) at (4.0,1.25) {DBL}; \node[lbl, above=0.5pt of tk] {Tank};
+  \draw[w/int] (l.east) -- (3.15,1.25) coordinate (jl) -- (tk.west);
+  \node[tri, minimum width=5mm, minimum height=4.4mm] (p2) at (4.4,0.7) {$+1$};
+  \draw[w/int] (jl) |- (p2.west); \draw[w/int] (p2.east) -- (5.6,0.7) |- (r.west);
+  \fill[lvRed] ($(tk.west)+(0.03,0)$) circle (0.045);
+  \foreach \p in {j,jl}{\node[junc=lvB] at (\p) {};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+El registro de desplazamiento lleva el nivel de vuelta en vuelta ($0,1,2,\dots$); el For da tamaño$+1$ vueltas para llegar justo al máximo. El \emph{property node} \texttt{Scale.Maximum} ajusta la escala del indicador al tamaño elegido. (El punto rojo: entero entrando en un indicador DBL.) Con un Wait de \SI{300}{ms} dentro se ve el llenado.
+\end{minipage}
 
 % ==========================================================
 \section{Tips para el examen}
 % ==========================================================
 
 \begin{minipage}[t]{0.49\linewidth}
-\fhg{Si te dan un diagrama y preguntan qué hace:}
+\fhg{Si te dan un diagrama: qué hace}
 \begin{enumerate}
-  \item Busca la \textbf{estructura} exterior (While/For) y cómo para.
-  \item Mira el \textbf{ritmo}: Wait (ms), Wait Until Next ms Multiple o $N/f_s$.
-  \item Sigue los cables \textbf{de izquierda a derecha}; el color dice el tipo.
-  \item \textbf{Registros}: qué se arrastra entre vueltas y con qué valor empieza.
-  \item \textbf{Túneles}: ¿autoindexados (array) o no (último valor)?
-  \item Qué se \textbf{muestra} (indicadores, gráficos) y qué se \textbf{guarda}.
+  \item \textbf{Estructura} exterior (While/For) y \textbf{cómo para}.
+  \item \textbf{Ritmo}: Wait, Wait Until Next ms Multiple o $N/f_s$.
+  \item Sigue los \textbf{cables}; el color y el grosor dicen el tipo.
+  \item \textbf{Registros}: qué arrastran y con qué empiezan.
+  \item \textbf{Túneles}: último valor, indexado o condicional.
+  \item Qué se \textbf{muestra} y qué se \textbf{guarda}.
 \end{enumerate}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.47\linewidth}
-\fhg{Errores típicos (y cómo se ven):}
+\fhg{Errores típicos}
 \begin{itemize}
-  \item Flecha de ejecución rota: cable roto o túnel sin cablear en un Case.
-  \item While sin Wait: CPU al 100\,\%.
-  \item Registro sin inicializar: arrastra valores de la ejecución anterior.
-  \item Operar con \textcolor{tdyn}{dato dinámico} sin convertir.
-  \item LED del DAQ al revés: lógica inversa.
-  \item Abrir/cerrar el archivo dentro del bucle.
-  \item Usar \menu{Run Continuously} en vez de un While con STOP.
+  \item Flecha Run rota: cable roto o túnel sin valor en un caso.
+  \item STOP fuera del While: nunca para.
+  \item While sin espera: CPU al 100\,\%.
+  \item Registro sin inicializar: arrastra la ejecución anterior.
+  \item Abrir/cerrar archivo dentro del bucle: solo queda el último dato.
+  \item Operar con \textcolor{lvD}{dato dinámico} sin convertir.
+  \item Olvidar que $i$ empieza en 0.
 \end{itemize}
 \end{minipage}
 
-\subsection{Mini-ejercicios resueltos}
+\subsection{Mini-ejercicios}
 
-\begin{problema}[tiempo de adquisición]
-DAQ en continuo con $f_s=\SI{2}{kHz}$ y $N=500$. ¿Cuánto dura cada vuelta y cuántos puntos dibuja el Graph?
+\begin{problema}[contar vueltas]
+For con $N=5$ y un registro inicializado a 1 que en cada vuelta se multiplica por 3. ¿Qué sale?
 \end{problema}
-\resolucion $T_{\mathrm{vuelta}}=N/f_s=500/2000=\SI{0.25}{s}$; el Graph dibuja 500 puntos separados $\Delta t=\SI{0.5}{ms}$, y se redibuja 4 veces por segundo. Señal máxima sin aliasing: $f<f_s/2=\SI{1}{kHz}$.
+\resolucion $1\to3\to9\to27\to81\to243$: tras 5 vueltas sale $3^5=243$. Si además se indexa el valor de cada vuelta: $[3,9,27,81,243]$.
 
-\begin{problema}[For autoindexado]
-Entran en un For dos arrays autoindexados de 150 y 100 elementos y se cablea $N=200$. ¿Cuántas vueltas da? ¿Qué tamaño tiene el array de salida?
+\begin{problema}[túneles]
+Un For recibe dos matrices autoindexadas de 150 y 100 elementos y $N=200$. ¿Cuántas vueltas da?
 \end{problema}
-\resolucion Manda el \textbf{menor}: 100 vueltas. El túnel de salida autoindexado acumula 100 elementos (uno por vuelta).
+\resolucion 100: manda la más corta. La salida indexada tiene 100 elementos.
 
-\begin{problema}[práctica 2 con números]
-$V_{\mathrm{in}}=\SI{7}{V}$, $R=\SI{4.7}{k\ohm}$, se mide $V_o=\SI{4.2}{V}$. ¿Qué muestran los indicadores y el LED?
+\begin{problema}[tiempo]
+DAQ continuo a $f_s=\SI{2}{kHz}$ leyendo $N=500$: ¿período del bucle? For de 150 vueltas con Wait Until Next ms Multiple de 100: ¿duración?
 \end{problema}
-\resolucion
-\[ I=\frac{7-4.2}{4.7}=\SI{0.596}{mA},\qquad R_v=\frac{4.2}{0.596}=\SI{7.05}{k\ohm}<8 \]
-$\Rightarrow$ LED de oscuridad \textbf{apagado} (hay luz). $V_R=\SI{2.8}{V}$, $V_{R_v}=\SI{4.2}{V}$.
+\resolucion $500/2000=\SI{0.25}{s}$ por vuelta. $150\times\SI{0.1}{s}=\SI{15}{s}$.
 
-\begin{problema}[sensor]
-El sensor interno da $V_o=\SI{0.2857}{V}$ y el interruptor está en °F. ¿Qué marca el termómetro?
+\begin{problema}[práctica 4]
+Sensor interno con $V_o=\SI{0.2857}{V}$ y escala en °F. ¿Qué marca el termómetro?
 \end{problema}
-\resolucion $T=100\cdot0.2857=\SI{28.57}{\celsius}$; Select elige la rama de DegC-F: $1.8\cdot28.57+32=\SI{83.43}{\degree F}$.
-
-\begin{problema}[duración de un barrido]
-For de 150 vueltas con Wait Until Next ms Multiple de \SI{100}{ms}. ¿Cuánto tarda y qué valores toma $i$?
-\end{problema}
-\resolucion $150\times\SI{0.1}{s}=\SI{15}{s}$; $i=0,1,\dots,149$, y $V_{\mathrm{in}}(i)=-5+i\cdot\frac{10}{149}$.
+\resolucion $T=100\cdot0.2857=\SI{28.57}{\celsius}$; Select elige la rama de DegC-F: $1.8\cdot28.57+32=83.43$\,°F.
 
 \end{document}
