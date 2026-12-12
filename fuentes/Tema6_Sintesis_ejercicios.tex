@@ -1,0 +1,785 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Tema 6\ \ ·\ \ Síntesis para ejercicios}
+\hypersetup{pdftitle={Tema 6. Sistemas de EDO lineales: síntesis para ejercicios},pdfauthor={Daniel Martín Guerrero}}
+
+% ---------- notación (la del tema 6) ----------
+\newcommand\vy{\bm{y}}
+\newcommand\vb{\bm{b}}
+\newcommand\vv{\bm{v}}
+\newcommand\vk{\bm{k}}
+\newcommand\vc{\bm{c}}
+\newcommand\va{\bm{a}}
+\newcommand\vw{\bm{w}}
+\newcommand\vp{\bm{p}}
+\newcommand\vq{\bm{q}}
+\newcommand\vbeta{\bm{\beta}}
+\newcommand\eu{\bm{e}}
+\newcommand\mat[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand\smat[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\filac{\rule[-1.7ex]{0pt}{5.0ex}}
+\newcommand\clave[1]{\par\smallskip\noindent{\color{acc}\footnotesize\textsc{Clave.}}\ {\small#1}\par\smallskip}
+\newcommand\fisica[1]{\par\smallskip\noindent{\color{gold}\footnotesize\textsc{Sentido físico.}}\ {\small#1}\par}
+\newcommand\fases[1]{\par\smallskip\noindent{\color{gold}\footnotesize\textsc{Retrato de fase.}}\ {\small#1}\par}
+\newcommand\compr[1]{\par\smallskip\noindent{\color{lav}\footnotesize\textsc{Comprobación.}}\ {\small#1}\par}
+\newcommand\paso[1]{\textcolor{lav}{\itshape #1}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.05cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Tema 6\ \ ·\ \ Síntesis para ejercicios}}}\par
+\vspace{1.0cm}
+{\fontsize{27}{33}\selectfont\bfseries Sistemas de EDO lineales\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries seminario resuelto paso a paso\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape Teoría esencial\quad·\quad Atajos de cálculo\quad·\quad Seminario del tema VI\par
+Jordan en $3\times3$\quad·\quad Examen ordinario de enero de 2024\quad·\quad Ejercicios propuestos\par}
+\vspace{0.45cm}
+\includegraphics[width=0.80\textwidth]{figuras/portada_t6.png}\par
+\vspace{0.3cm}
+{\small$\displaystyle \det(A-\lambda I)=0,\quad (A-\lambda I)\vv=\bm 0\quad\Longrightarrow\quad
+\vy=\sum_j k_j\,\e^{\lambda_jt}\vv_j=P\,\e^{Jt}\vk$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Síntesis práctica y seminario}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section{La teoría imprescindible}\label{sec:teoria}
+% =====================================================================
+
+\begin{motivacion}{Para qué sirve esta síntesis}
+Reúne lo que hace falta del tema~6 para \emph{resolver ejercicios}: la teoría mínima, los atajos de cálculo, el seminario
+del tema~VI resuelto con todos los cálculos intermedios, los ejemplos de Jordan $3\times3$ de clase y la cuestión de
+sistemas del examen ordinario de enero de 2024. Las demostraciones están en los apuntes del tema, que citamos como (T6).
+\end{motivacion}
+
+\subsection{Estructura de la solución}
+
+\begin{definicion}[Sistema lineal con coeficientes constantes]
+Es $\vy\,'=A\,\vy+\vb(t)$ con $A\in\R^{n\times n}$ constante y $\vy=(y_1,\dots,y_n)\T$. La solución general es
+\begin{equation}\label{eq:estructura}
+\res{\vy=\vy_h+\vy_p=\Phi(t)\,\vk+\vy_p,\qquad \vk\in\R^n}
+\end{equation}
+donde $\Phi=(\vy_1|\cdots|\vy_n)$ es una \emph{matriz fundamental} (columnas: $n$ soluciones independientes de la homogénea)
+e $\vy_p$ es una solución cualquiera de la completa. Hay \emph{tantas constantes como ecuaciones}.
+\end{definicion}
+
+\begin{proposicion}[El ansatz exponencial]
+$\vy=\e^{\lambda t}\vv$, con $\vv\neq\bm 0$ constante, es solución de $\vy\,'=A\vy$ si y sólo si
+\begin{equation}\label{eq:autovalor}
+A\vv=\lambda\vv\qquad\Longleftrightarrow\qquad (A-\lambda I)\,\vv=\bm 0,\qquad \det(A-\lambda I)=0 .
+\end{equation}
+\end{proposicion}
+
+\noindent Basta sustituir: $\vy\,'=\lambda\e^{\lambda t}\vv$ y $A\vy=\e^{\lambda t}A\vv$, y $\e^{\lambda t}\neq0$. Según cómo sean las
+raíces del polinomio característico $p_A(\lambda)=\det(A-\lambda I)$ hay tres casos.
+
+\begin{teorema}[Los tres casos de la homogénea]\label{teo:casos}
+\begin{pasos}
+\item \emph{Autovalores reales y una base de autovectores} (en particular, si son distintos):
+\begin{equation}\label{eq:caso1}
+\vy_h=k_1\e^{\lambda_1t}\vv_1+\cdots+k_n\e^{\lambda_nt}\vv_n .
+\end{equation}
+\item \emph{Pareja compleja} $\lambda=\alpha\pm\iu\beta$ con autovector $\vv=\vp+\iu\vq$: las partes real e imaginaria de
+$\e^{\lambda t}\vv$ son dos soluciones reales independientes,
+\begin{equation}\label{eq:caso2}
+\vy=c_1\,\e^{\alpha t}\big[\vp\cos\beta t-\vq\sen\beta t\big]+c_2\,\e^{\alpha t}\big[\vp\sen\beta t+\vq\cos\beta t\big].
+\end{equation}
+\item \emph{Raíz múltiple sin autovectores suficientes} ($g<h$): con $N=A-\lambda I$ se construye una \emph{cadena de Jordan}
+$\vv_h\xrightarrow{N}\vv_{h-1}\xrightarrow{N}\cdots\xrightarrow{N}\vv_1\xrightarrow{N}\bm 0$, y cada eslabón da una solución
+\begin{equation}\label{eq:cadena}
+\e^{\lambda t}\Big(\vv_m+t\,\vv_{m-1}+\frac{t^2}{2!}\vv_{m-2}+\cdots+\frac{t^{m-1}}{(m-1)!}\vv_1\Big),\qquad m=1,\dots,h .
+\end{equation}
+\end{pasos}
+Aquí $h$ es la multiplicidad algebraica (como raíz de $p_A$) y $g=\dim\ker(A-\lambda I)=n-\rg(A-\lambda I)$ la geométrica
+(número de autovectores independientes).
+\end{teorema}
+
+\subsection{La exponencial de una matriz}
+
+\begin{definicion}[Exponencial y solución del problema de valor inicial]
+$\e^{At}\defeq\sum_{k\ge0}\frac{t^k}{k!}A^k$. Cumple $\frac{\dd}{\dd t}\e^{At}=A\,\e^{At}$ y $\e^{A\cdot0}=I$, así que
+\begin{equation}\label{eq:PVI}
+\res{\vy'=A\vy,\ \ \vy(t_0)=\vy_0\quad\Longrightarrow\quad \vy(t)=\e^{A(t-t_0)}\,\vy_0}
+\end{equation}
+Las columnas de $\e^{At}$ son las soluciones que parten de $\eu_1,\dots,\eu_n$.
+\end{definicion}
+
+\begin{proposicion}[Cómo se calcula]\label{prop:calculo}
+\begin{pasos}
+\item Si $[X,Y]=XY-YX=0$, entonces $\e^{X+Y}=\e^X\e^Y$. En particular, $\e^{(\lambda I+N)t}=\e^{\lambda t}\e^{Nt}$.
+\item Si $N^p=0$ (nilpotente), la serie se corta: $\e^{Nt}=I+tN+\frac{t^2}{2}N^2+\cdots+\frac{t^{p-1}}{(p-1)!}N^{p-1}$.
+\item Si $A=PJP^{-1}$, entonces $\e^{At}=P\,\e^{Jt}P^{-1}$; con $J=\diag(\lambda_i)$, $\e^{Jt}=\diag(\e^{\lambda_it})$.
+\item La solución general es $\vy=P\,\e^{Jt}\vk$ (no hace falta $P^{-1}$); $P^{-1}$ sólo se necesita para imponer datos iniciales.
+\end{pasos}
+\end{proposicion}
+
+\subsection{La ecuación completa}
+
+\begin{teorema}[Duhamel y coeficientes indeterminados]\label{teo:completa}
+\begin{pasos}
+\item \emph{Siempre:}\quad $\displaystyle\vy(t)=\e^{A(t-t_0)}\vy_0+\int_{t_0}^{t}\e^{A(t-s)}\,\vb(s)\,\dd s$.
+\item \emph{Fuente exponencial} $\vb=\e^{\mu t}\vbeta$ con $\mu$ \emph{no} autovalor: $\vy_p=\e^{\mu t}\va$ con
+\begin{equation}\label{eq:indet}
+(A-\mu I)\,\va=-\vbeta .
+\end{equation}
+\item \emph{Fuente trigonométrica} $\vb=\vbeta_1\cos\omega t+\vbeta_2\sen\omega t$ con $\pm\iu\omega$ no autovalores:
+$\vy_p=\va\cos\omega t+\vc\sen\omega t$, igualando los coeficientes de $\cos$ y $\sen$.
+\item \emph{Resonancia} ($\mu$ es autovalor): $\vy_p=\e^{\mu t}(\va\,t+\vc)$ con
+\begin{equation}\label{eq:resonancia}
+(A-\mu I)\,\va=\bm 0,\qquad (A-\mu I)\,\vc=\va-\vbeta ,
+\end{equation}
+donde $\va$ es el autovector que hace \emph{compatible} el segundo sistema.
+\end{pasos}
+\end{teorema}
+
+\noindent Se deduce sustituyendo: con $\vy_p=\e^{\mu t}(\va t+\vc)$, $\vy_p'=\e^{\mu t}(\mu\va t+\mu\vc+\va)$, e igualando a
+$A\vy_p+\e^{\mu t}\vbeta$ los términos en $t\,\e^{\mu t}$ y en $\e^{\mu t}$ salen las dos ecuaciones~\eqref{eq:resonancia}.
+
+\subsection{Estabilidad en el plano}
+
+Para $n=2$, $p_A(\lambda)=\lambda^2-\tau\lambda+\Delta$ con $\tau=\tr A$ y $\Delta=\det A$, y $\lambda_1+\lambda_2=\tau$,
+$\lambda_1\lambda_2=\Delta$. El origen es:
+\begin{itemize}
+\item \emph{silla} si $\Delta<0$ (reales de signo opuesto: inestable);
+\item \emph{nodo} si $0<\Delta<\tau^2/4$ (reales del mismo signo: estable si $\tau<0$); \emph{nodo degenerado} si $\Delta=\tau^2/4$;
+\item \emph{foco} si $\Delta>\tau^2/4$ y $\tau\neq0$ (complejos: espirales); \emph{centro} si $\tau=0<\Delta$ (imaginarios puros).
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.12cm,y=0.92cm]
+\fill[acc,opacity=0.10] (-3.7,0) rectangle (3.7,-2.6);
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (-3.85,0) -- (3.95,0) node[right,fg,font=\small]{$\tau$};
+\draw[muted,line width=0.4pt,-{Stealth[length=4pt]}] (0,-2.7) -- (0,3.75) node[above,fg,font=\small]{$\Delta$};
+\draw[gold,line width=0.9pt,domain=-3.6:3.6,samples=80] plot (\x,{\x*\x/4});
+\draw[lav,line width=1.1pt] (0,0) -- (0,3.5);
+\node[gold,font=\scriptsize,anchor=south] at (-3.6,3.3) {$\Delta=\tau^2/4$};
+\node[muted,font=\scriptsize,align=center] at (-1.35,2.95) {focos\\estables};
+\node[muted,font=\scriptsize,align=center] at (1.05,3.05) {focos\\inestables};
+\node[muted,font=\scriptsize,align=center] at (-3.05,0.55) {nodos\\estables};
+\node[muted,font=\scriptsize,align=center] at (3.05,0.55) {nodos\\inestables};
+\node[muted,font=\scriptsize] at (-2.6,-1.95) {sillas};
+% problemas
+\fill[gold] (-2,1) circle (2.2pt) node[anchor=west,font=\scriptsize,gold,inner sep=4pt] {P1};
+\fill[acc] (3,2) circle (2.4pt) node[anchor=north west,font=\scriptsize,acc,inner sep=3pt,align=left] {P2 = examen};
+\fill[gold] (2,2) circle (2.2pt) node[anchor=south east,font=\scriptsize,gold,inner sep=3pt] {P4};
+\fill[gold] (-1,-1) circle (2.2pt) node[anchor=north,font=\scriptsize,gold,inner sep=4pt] {P5};
+\fill[gold] (2,-2) circle (2.2pt) node[anchor=west,font=\scriptsize,gold,inner sep=4pt] {P7};
+\fill[lav] (0,1) circle (2.2pt) node[anchor=west,font=\scriptsize,lav,inner sep=4pt] {campo $\bm B$};
+\end{tikzpicture}
+\caption{Plano traza--determinante con los sistemas $2\times2$ de esta síntesis (P4: bloque $(y_1,y_2)$; campo $\bm B$ con
+$\omega_0=1$). Banda azul: sillas. Dorado: raíz doble. Lavanda: centros.}
+\label{fig:traza}
+\end{figure}
+
+\fisica{cada $\e^{\lambda t}\vv$ es un \emph{modo normal}: todas las componentes evolucionan con el mismo ritmo $\lambda$ y en la
+proporción fija que marca $\vv$. La solución general es una superposición de modos; $\Re\lambda$ decide si el modo crece o
+decae e $\Im\lambda$ si oscila. El autovalor de mayor parte real domina a tiempos largos.}
+
+% =====================================================================
+\section{Atajos de cálculo y algoritmo}\label{sec:kit}
+% =====================================================================
+
+\begin{table}[!htbp]
+\centering
+\caption{Atajos para sistemas $2\times2$, $A=\smat{a_{11}&a_{12}\\a_{21}&a_{22}}$, $\tau=\tr A$, $\Delta=\det A$.}\label{tab:atajos}
+\renewcommand\arraystretch{1.0}
+\small
+\begin{tabular}{@{}>{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{10.4cm}@{}}
+\toprule
+\textcolor{acc}{Para\dots} & \textcolor{acc}{usa\dots}\\
+\midrule
+el polinomio & $p_A(\lambda)=\lambda^2-\tau\lambda+\Delta$ (sin desarrollar el determinante)\filac\\
+comprobar autovalores & $\lambda_1+\lambda_2=\tau$, \ $\lambda_1\lambda_2=\Delta$\filac\\
+un autovector & primera fila de $(A-\lambda I)\vv=\bm 0$: \ $\vv=\mat{a_{12}\\ \lambda-a_{11}}$ \ (si $a_{12}\neq0$)\filac\\
+$\e^{At}$, $\lambda_1\neq\lambda_2$ reales & $\e^{At}=\dfrac{\e^{\lambda_1t}-\e^{\lambda_2t}}{\lambda_1-\lambda_2}\,A+\dfrac{\lambda_1\e^{\lambda_2t}-\lambda_2\e^{\lambda_1t}}{\lambda_1-\lambda_2}\,I$\filac\\
+$\e^{At}$, raíz doble $\lambda$ & $\e^{At}=\e^{\lambda t}\big[I+t\,(A-\lambda I)\big]$\filac\\
+$\e^{At}$, $\lambda=\alpha\pm\iu\beta$ & $\e^{At}=\e^{\alpha t}\Big[\cos\beta t\ I+\dfrac{\sen\beta t}{\beta}\,(A-\alpha I)\Big]$\filac\\
+invertir $P$ & $\smat{a&b\\c&d}^{-1}=\dfrac{1}{ad-bc}\smat{d&-b\\-c&a}$\filac\\
+eliminar $y_2$ & $y_1''-\tau\,y_1'+\Delta\,y_1=0$, \ y después $y_2=\dfrac{y_1'-a_{11}y_1}{a_{12}}$\filac\\
+comprobar $\e^{At}$ & $\e^{A\cdot0}=I$ \ y \ $\det\e^{At}=\e^{\tau t}$ (Liouville)\filac\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{observacion}[de dónde salen las fórmulas de $\e^{At}$]
+Por Cayley--Hamilton, $A^2=\tau A-\Delta I$: todas las potencias de $A$ se reducen a combinaciones de $I$ y $A$, luego
+$\e^{At}=f(t)\,I+g(t)\,A$. Imponiendo que $\e^{\lambda t}=f+g\lambda$ para cada autovalor (dos ecuaciones lineales en $f$, $g$)
+salen las tres filas de la tabla. Todas están comprobadas con los problemas del seminario.
+\end{observacion}
+
+\begin{consejo}{Determinantes $3\times3$}
+Antes de desarrollar, busca ceros: desarrolla por la fila o columna con más ceros (problema~\ref{p:3}), o crea ceros
+restando columnas o sumando filas, que no cambia el determinante (problema~\ref{p:6}). Así el polinomio sale ya
+factorizado. Comprueba siempre: la suma de las raíces es $\tr A$ y su producto es $\det A$.
+\end{consejo}
+
+\begin{algoritmo}[Resolver $\vy\,'=A\vy+\vb(t)$]\label{alg:general}
+\begin{pasosalg}
+\item \emph{Autovalores:} $\det(A-\lambda I)=0$. Comprueba con traza y determinante.
+\item \emph{Para cada $\lambda$:} resuelve $(A-\lambda I)\vv=\bm 0$ y comprueba $A\vv=\lambda\vv$. Si $g=h$, basta;
+si $\lambda$ es compleja, usa \eqref{eq:caso2}; si $g<h$, calcula potencias de $N=A-\lambda I$ y la cadena~\eqref{eq:cadena}.
+\item \emph{Homogénea:} $\vy_h=\sum$ de lo anterior $=P\e^{Jt}\vk$, o bien $\e^{At}\vc$ con la tabla~\ref{tab:atajos}.
+\item \emph{Particular:} coeficientes indeterminados \eqref{eq:indet}--\eqref{eq:resonancia} si $\vb$ es sencilla;
+Duhamel en general.
+\item \emph{Datos iniciales:} se imponen \emph{al final}, sobre $\vy_h+\vy_p$.
+\item \emph{Comprobación:} sustituye al menos una componente en su ecuación; clasifica el retrato de fase.
+\end{pasosalg}
+\end{algoritmo}
+
+\begin{nota}{Errores típicos}
+(i) Escribir mal un signo en $A$ al pasar del sistema a la matriz: todo lo demás hereda el error.
+(ii) No comprobar el autovector: $A\vv=\lambda\vv$ cuesta una línea.
+(iii) Tomar como cabeza de la cadena un vector de $\ker N^{h-1}$: la cadena se corta antes de tiempo.
+(iv) Escribir la solución real con $\e^{\pm\iu\beta t}$: hay que tomar parte real e imaginaria de \emph{una sola}.
+(v) Imponer los datos iniciales sobre $\vy_h$ antes de sumar $\vy_p$.
+(vi) En resonancia, probar $\vy_p=\va\,t\,\e^{\mu t}$ sin el término $\vc\,\e^{\mu t}$.
+\end{nota}
+
+% =====================================================================
+\section{Seminario del tema VI resuelto paso a paso}\label{sec:seminario}
+% =====================================================================
+
+\begin{observacion}[cómo leer las soluciones]
+Cada problema empieza por su \textcolor{acc}{clave}, sigue con \emph{todos} los cálculos intermedios (polinomio, sistemas
+lineales, comprobaciones de autovectores) y termina con el resultado recuadrado, una comprobación por sustitución y el
+retrato de fase. Todas las soluciones están comprobadas con SymPy.
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\begin{enunciado}[raíz doble]\label{p:1}
+Resolver $y_1'=-3y_1-4y_2$, \ $y_2'=y_1+y_2$.
+\end{enunciado}
+\clave{$\tau^2=4\Delta$: raíz doble. $N=A-\lambda I$ es nilpotente y $\e^{At}=\e^{\lambda t}(I+tN)$ sale sin autovectores.}
+\begin{pasos}
+\item \paso{Matriz:}\quad $A=\mat{-3&-4\\1&1}$,\qquad $\tau=-3+1=-2$,\qquad $\Delta=(-3)(1)-(-4)(1)=-3+4=1$.
+\item \paso{Polinomio característico:}
+\begin{equation*}
+\det\mat{-3-\lambda&-4\\1&1-\lambda}=(-3-\lambda)(1-\lambda)+4=\lambda^2+2\lambda-3+4=\lambda^2+2\lambda+1=(\lambda+1)^2 .
+\end{equation*}
+Raíz doble $\lambda=-1$ ($h=2$).
+\item \paso{Multiplicidad geométrica:}
+\begin{equation*}
+N=A+I=\mat{-2&-4\\1&2},\qquad F_1=-2F_2\ \Rightarrow\ \rg N=1\ \Rightarrow\ g=2-1=1<h=2 .
+\end{equation*}
+No es diagonalizable.
+\item \paso{Nilpotencia:}
+\begin{equation*}
+N^2=\mat{-2&-4\\1&2}\mat{-2&-4\\1&2}=\mat{4-4&8-8\\-2+2&-4+4}=\mat{0&0\\0&0}.
+\end{equation*}
+\item \paso{Exponencial:} como $A=-I+N$ y $-I$ conmuta con todo,
+\begin{equation*}
+\e^{At}=\e^{-t}\,\e^{Nt}=\e^{-t}(I+tN)=\e^{-t}\mat{1-2t&-4t\\t&1+2t}.
+\end{equation*}
+\item \paso{Solución general} $\vy=\e^{At}\vc$, con $\vc=\vy(0)=(c_1,c_2)\T$:
+\begin{equation*}
+\res{\vy=\e^{-t}\mat{c_1+(-2c_1-4c_2)\,t\\ c_2+(c_1+2c_2)\,t}}
+\end{equation*}
+\item \paso{Por cadenas} (forma de los apuntes): cabeza $\vv_2=(1,0)\T\notin\ker N$, y $\vv_1=N\vv_2=(-2,1)\T$. Por~\eqref{eq:cadena},
+\begin{equation*}
+\vy=\e^{-t}\big[k_1\vv_1+k_2(\vv_2+t\vv_1)\big]=\e^{-t}\mat{-2k_1+k_2-2k_2t\\k_1+k_2t},
+\end{equation*}
+que es la misma familia con $c_1=-2k_1+k_2$, $c_2=k_1$.
+\end{pasos}
+\compr{con la segunda ecuación: $y_2'=\e^{-t}\big[(c_1+2c_2)-c_2-(c_1+2c_2)t\big]=\e^{-t}\big[c_1+c_2-(c_1+2c_2)t\big]$, y
+$y_1+y_2=\e^{-t}\big[c_1+c_2+(-2c_1-4c_2+c_1+2c_2)t\big]=\e^{-t}\big[c_1+c_2-(c_1+2c_2)t\big]$. \checkmark\ Además
+$\det\e^{At}=\e^{-2t}\big[(1-2t)(1+2t)+4t^2\big]=\e^{-2t}=\e^{\tau t}$.}
+\fases{nodo degenerado estable: todas las órbitas van al origen tangentes a la única recta de autovectores, $\vv_1=(-2,1)\T$.}
+
+% ---------------------------------------------------------------------
+\begin{enunciado}[autovalores frente a eliminación]\label{p:2}
+Resolver $y_1'=-y_1-2y_2$, \ $y_2'=3y_1+4y_2$. \ \textcolor{muted}{(Es la cuestión~5 del examen de enero de 2024; ver
+sección~\ref{sec:examen}.)}
+\end{enunciado}
+\clave{autovalores reales distintos: dos autovectores y dos modos exponenciales.}
+\begin{pasos}
+\item \paso{Matriz y polinomio:} $A=\mat{-1&-2\\3&4}$, $\tau=3$, $\Delta=-4+6=2$:
+\begin{equation*}
+\det\mat{-1-\lambda&-2\\3&4-\lambda}=(-1-\lambda)(4-\lambda)+6=\lambda^2-3\lambda-4+6=\lambda^2-3\lambda+2=(\lambda-1)(\lambda-2).
+\end{equation*}
+Comprobación: $1+2=3=\tau$ y $1\cdot2=2=\Delta$.
+\item \paso{$\lambda_1=1$:}\quad $(A-I)\vv=\mat{-2&-2\\3&3}\mat{x\\y}=\bm 0\ \Rightarrow\ x+y=0\ \Rightarrow\ \vv_1=\mat{1\\-1}$.\\
+Comprobación: $A\vv_1=(-1+2,\ 3-4)\T=(1,-1)\T=1\cdot\vv_1$. \checkmark
+\item \paso{$\lambda_2=2$:}\quad $(A-2I)\vv=\mat{-3&-2\\3&2}\mat{x\\y}=\bm 0\ \Rightarrow\ 3x+2y=0\ \Rightarrow\ \vv_2=\mat{2\\-3}$.\\
+Comprobación: $A\vv_2=(-2+6,\ 6-12)\T=(4,-6)\T=2\,\vv_2$. \checkmark
+\item \paso{Solución general:}
+\begin{equation*}
+\res{\vy=k_1\e^{t}\mat{1\\-1}+k_2\e^{2t}\mat{2\\-3}=\mat{k_1\e^t+2k_2\e^{2t}\\-k_1\e^t-3k_2\e^{2t}}}
+\end{equation*}
+\item \paso{Por eliminación.} De la primera ecuación, $y_2=-\frac12(y_1'+y_1)$. Derivando la primera y sustituyendo la segunda:
+\begin{align*}
+y_1''&=-y_1'-2y_2'=-y_1'-2(3y_1+4y_2)=-y_1'-6y_1-8y_2\\
+&=-y_1'-6y_1-8\Big[-\tfrac12(y_1'+y_1)\Big]=-y_1'-6y_1+4y_1'+4y_1=3y_1'-2y_1 .
+\end{align*}
+Es decir, $y_1''-3y_1'+2y_1=0$ (el mismo polinomio $\lambda^2-\tau\lambda+\Delta$), luego $y_1=C_1\e^t+C_2\e^{2t}$ y
+\begin{equation*}
+y_2=-\tfrac12\big[(C_1\e^t+2C_2\e^{2t})+(C_1\e^t+C_2\e^{2t})\big]=-C_1\e^t-\tfrac32C_2\e^{2t}.
+\end{equation*}
+Con $C_1=k_1$ y $C_2=2k_2$ es la misma solución.
+\end{pasos}
+\compr{$y_2'=-k_1\e^t-6k_2\e^{2t}$ y $3y_1+4y_2=3k_1\e^t+6k_2\e^{2t}-4k_1\e^t-12k_2\e^{2t}=-k_1\e^t-6k_2\e^{2t}$. \checkmark}
+\fases{nodo inestable ($0<\Delta=2<\tau^2/4=\frac94$, $\tau>0$). Las órbitas salen del origen tangentes a $\vv_1$ (el modo
+lento, $\e^{t}$) y a lo lejos se alinean con $\vv_2$ (el rápido, $\e^{2t}$).}
+
+% ---------------------------------------------------------------------
+\begin{enunciado}[tres autovalores reales]\label{p:3}
+Resolver $y_1'=2y_1+y_2$, \ $y_2'=y_1+2y_2$, \ $y_3'=-y_1+2y_3$.
+\end{enunciado}
+\clave{la tercera columna tiene dos ceros: desarrollando por ella el polinomio sale factorizado.}
+\begin{pasos}
+\item \paso{Polinomio:} desarrollando por la tercera columna, $(0,0,2-\lambda)\T$,
+\begin{align*}
+\det\mat{2-\lambda&1&0\\1&2-\lambda&0\\-1&0&2-\lambda}&=(2-\lambda)\det\mat{2-\lambda&1\\1&2-\lambda}=(2-\lambda)\big[(2-\lambda)^2-1\big]\\
+&=(2-\lambda)(2-\lambda-1)(2-\lambda+1)=-(\lambda-1)(\lambda-2)(\lambda-3).
+\end{align*}
+Comprobación: $1+2+3=6=\tr A$ y $1\cdot2\cdot3=6=\det A$.
+\item \paso{$\lambda=1$:}\quad $\mat{1&1&0\\1&1&0\\-1&0&1}\mat{x\\y\\z}=\bm0\ \Rightarrow\ \begin{cases}x+y=0\\-x+z=0\end{cases}\Rightarrow\ \vv_1=\mat{1\\-1\\1}$.
+\item \paso{$\lambda=2$:}\quad $\mat{0&1&0\\1&0&0\\-1&0&0}\mat{x\\y\\z}=\bm0\ \Rightarrow\ y=0,\ x=0,\ z\ \text{libre}\ \Rightarrow\ \vv_2=\mat{0\\0\\1}$.
+\item \paso{$\lambda=3$:}\quad $\mat{-1&1&0\\1&-1&0\\-1&0&-1}\mat{x\\y\\z}=\bm0\ \Rightarrow\ \begin{cases}y=x\\z=-x\end{cases}\Rightarrow\ \vv_3=\mat{1\\1\\-1}$.
+\item \paso{Comprobaciones:} $A\vv_1=(2-1,\ 1-2,\ -1+2)\T=\vv_1$; \ $A\vv_3=(2+1,\ 1+2,\ -1-2)\T=3\vv_3$. \checkmark
+\item \paso{Solución general:}
+\begin{equation*}
+\res{\vy=k_1\e^{t}\mat{1\\-1\\1}+k_2\e^{2t}\mat{0\\0\\1}+k_3\e^{3t}\mat{1\\1\\-1}}
+\end{equation*}
+\end{pasos}
+\compr{$y_3=k_1\e^t+k_2\e^{2t}-k_3\e^{3t}$ da $y_3'=k_1\e^t+2k_2\e^{2t}-3k_3\e^{3t}$, y
+$-y_1+2y_3=-(k_1\e^t+k_3\e^{3t})+2(k_1\e^t+k_2\e^{2t}-k_3\e^{3t})=k_1\e^t+2k_2\e^{2t}-3k_3\e^{3t}$. \checkmark}
+\fisica{el bloque $(y_1,y_2)$ es simétrico y se desacopla con $u=y_1+y_2$, $w=y_1-y_2$: $u'=3u$ y $w'=w$. Son los dos modos
+normales de un sistema simétrico, como la suma y la diferencia en dos osciladores idénticos acoplados; $y_3$ es
+arrastrada por $y_1$.}
+
+% ---------------------------------------------------------------------
+\begin{enunciado}[autovalores complejos]\label{p:4}
+Resolver $y_1'=y_1-y_2$, \ $y_2'=y_1+y_2$, \ $y_3'=y_3$.
+\end{enunciado}
+\clave{$y_3$ va sola; el bloque $(y_1,y_2)$ tiene $\tau^2<4\Delta$: pareja compleja y fórmula~\eqref{eq:caso2}.}
+\begin{pasos}
+\item \paso{Desacoplo:} $y_3'=y_3\Rightarrow y_3=c_3\e^t$. Queda $B=\mat{1&-1\\1&1}$, con $\tau=2$, $\Delta=1+1=2$.
+\item \paso{Autovalores:} $\det(B-\lambda I)=(1-\lambda)^2+1=0\ \Rightarrow\ 1-\lambda=\pm\iu\ \Rightarrow\ \lambda=1\pm\iu$ \ ($\alpha=\beta=1$).
+\item \paso{Autovector de $\lambda=1+\iu$:}
+\begin{equation*}
+\begin{gathered}
+\big(B-(1+\iu)I\big)\vv=\mat{-\iu&-1\\1&-\iu}\mat{x\\y}=\bm0\ \Rightarrow\ -\iu x-y=0\ \Rightarrow\ y=-\iu x ,\\
+\vv=\mat{1\\-\iu}=\underbrace{\mat{1\\0}}_{\vp}+\iu\underbrace{\mat{0\\-1}}_{\vq}.
+\end{gathered}
+\end{equation*}
+\item \paso{Partes real e imaginaria:} con $\e^{(1+\iu)t}=\e^t(\cos t+\iu\sen t)$,
+\begin{equation*}
+\e^{(1+\iu)t}\vv=\e^t(\cos t+\iu\sen t)\mat{1\\-\iu}=\e^t\mat{\cos t+\iu\sen t\\ \sen t-\iu\cos t}
+=\e^t\mat{\cos t\\ \sen t}+\iu\,\e^t\mat{\sen t\\-\cos t}.
+\end{equation*}
+\item \paso{Solución general:}
+\begin{equation*}
+\res{\vy=\e^{t}\mat{c_1\cos t+c_2\sen t\\ c_1\sen t-c_2\cos t\\ c_3}}
+\end{equation*}
+\item \paso{Con la tabla~\ref{tab:atajos}:} $\e^{Bt}=\e^{t}\big[\cos t\,I+\sen t\,(B-I)\big]=\e^t\mat{\cos t&-\sen t\\ \sen t&\cos t}$,
+una rotación por el ángulo $t$ multiplicada por $\e^t$.
+\end{pasos}
+\compr{$y_1'=\e^t(c_1\cos t+c_2\sen t)+\e^t(-c_1\sen t+c_2\cos t)$, y $y_1-y_2=\e^t\big[c_1\cos t+c_2\sen t-c_1\sen t+c_2\cos t\big]$. \checkmark}
+\fases{en el plano $(y_1,y_2)$, $\rho=\sqrt{y_1^2+y_2^2}=\e^t\sqrt{c_1^2+c_2^2}$ y el ángulo avanza como $t$: foco inestable
+recorrido en sentido antihorario.}
+
+% ---------------------------------------------------------------------
+\begin{enunciado}[fuente trigonométrica]\label{p:5}
+Resolver $y_1'=-2y_1-y_2+\sen t$, \ $y_2'=y_1+y_2+\cos t$.
+\end{enunciado}
+\clave{$\pm\iu$ no son autovalores: $\vy_p=\va\cos t+\vc\sen t$ y se igualan coeficientes componente a componente.}
+\begin{pasos}
+\item \paso{Homogénea:} $A=\mat{-2&-1\\1&1}$, $\tau=-1$, $\Delta=-2+1=-1<0$ (silla):
+\begin{equation*}
+\lambda^2+\lambda-1=0\ \Rightarrow\ \lambda_\pm=\frac{-1\pm\sqrt{1+4}}{2}=\frac{-1\pm\sqrt5}{2}.
+\end{equation*}
+\item \paso{Autovectores} (primera fila de $A-\lambda I$): $(-2-\lambda)x-y=0\Rightarrow \vv=\big(1,\ -(2+\lambda)\big)\T$. Como
+$2+\lambda_\pm=\frac{3\pm\sqrt5}{2}$, multiplicando por $2$: \ $\vv_\pm=\big(2,\ -(3\pm\sqrt5)\big)\T$.
+\item \paso{Ansatz:} $\vy_p=\va\cos t+\vc\sen t$ con $\va=(a_1,a_2)\T$, $\vc=(c_1,c_2)\T$. Sustituyendo,
+\begin{equation*}
+-\va\sen t+\vc\cos t=A\va\cos t+A\vc\sen t+\eu_2\cos t+\eu_1\sen t ,
+\end{equation*}
+e igualando los coeficientes de $\cos t$ y de $\sen t$ en cada componente:
+\begin{equation*}
+\cos t:\ \begin{cases}c_1=-2a_1-a_2\\ c_2=a_1+a_2+1\end{cases}\qquad\qquad
+\sen t:\ \begin{cases}-a_1=-2c_1-c_2+1\\ -a_2=c_1+c_2\end{cases}
+\end{equation*}
+\item \paso{Eliminando $\vc$:} sustituyendo las de $\cos t$ en las de $\sen t$,
+\begin{align*}
+-a_1&=-2(-2a_1-a_2)-(a_1+a_2+1)+1=3a_1+a_2 &&\Longrightarrow\quad 4a_1+a_2=0,\\
+-a_2&=(-2a_1-a_2)+(a_1+a_2+1)=-a_1+1 &&\Longrightarrow\quad a_1-a_2=1 .
+\end{align*}
+Sumando: $5a_1=1$, luego $a_1=\frac15$, $a_2=-\frac45$, y de las de $\cos t$: $c_1=-\frac25+\frac45=\frac25$, $c_2=\frac15-\frac45+1=\frac25$.
+\item \paso{Solución general:}
+\begin{equation*}
+\res{\vy=k_+\e^{\frac{-1+\sqrt5}{2}t}\mat{2\\-3-\sqrt5}+k_-\e^{-\frac{1+\sqrt5}{2}t}\mat{2\\-3+\sqrt5}+\frac15\mat{\cos t+2\sen t\\-4\cos t+2\sen t}}
+\end{equation*}
+\end{pasos}
+\compr{segunda componente de $\vy_p$: $y_{2p}'=\frac15(4\sen t+2\cos t)$ y
+$y_{1p}+y_{2p}+\cos t=\frac15(-3\cos t+4\sen t)+\cos t=\frac15(2\cos t+4\sen t)$. \checkmark}
+\fisica{$\vy_p$ es la \emph{respuesta forzada}, con el periodo $2\pi$ de la fuente. Como el origen es una silla, el modo
+$\e^{\lambda_+t}$ crece: sólo las condiciones iniciales con $k_+=0$ quedan acotadas.}
+
+% ---------------------------------------------------------------------
+\begin{enunciado}[autovalor nulo]\label{p:6}
+Resolver $y_1'=6y_1+6y_2-y_3$, \ $y_2'=-8y_1-8y_2+y_3$, \ $y_3'=-y_1-y_2-y_3$.
+\end{enunciado}
+\clave{las dos primeras columnas son iguales ($\det A=0$): $\lambda=0$ es autovalor. Restar columnas crea ceros.}
+\begin{pasos}
+\item \paso{Polinomio.} Restamos la primera columna a la segunda (no cambia el determinante) y sacamos $\lambda$ de la segunda columna:
+\begin{equation*}
+\begin{aligned}
+\det\mat{6-\lambda&6&-1\\-8&-8-\lambda&1\\-1&-1&-1-\lambda}&=\det\mat{6-\lambda&\lambda&-1\\-8&-\lambda&1\\-1&0&-1-\lambda}\\
+&=\lambda\det\mat{6-\lambda&1&-1\\-8&-1&1\\-1&0&-1-\lambda}.
+\end{aligned}
+\end{equation*}
+Sumando la segunda fila a la primera, ésta queda $(-2-\lambda,\ 0,\ 0)$, y desarrollando por ella:
+\begin{equation*}
+p_A(\lambda)=\lambda\,(-2-\lambda)\det\mat{-1&1\\0&-1-\lambda}=\lambda(-2-\lambda)(1+\lambda)=-\lambda(\lambda+1)(\lambda+2).
+\end{equation*}
+Comprobación: $0-1-2=-3=\tr A$ y $\det A=0$.
+\item \paso{$\lambda=0$:} $A\vv=\bm0$; sumando las dos primeras ecuaciones, $-2x-2y=0\Rightarrow y=-x$, y entonces la tercera
+da $z=0$: \ $\vv_1=(1,-1,0)\T$.
+\item \paso{$\lambda=-1$:}\quad $\mat{7&6&-1\\-8&-7&1\\-1&-1&0}\mat{x\\y\\z}=\bm0$: de la tercera, $y=-x$; de la primera,
+$z=7x+6y=x$: \ $\vv_2=(1,-1,1)\T$.
+\item \paso{$\lambda=-2$:}\quad $\mat{8&6&-1\\-8&-6&1\\-1&-1&1}\mat{x\\y\\z}=\bm0$: de la primera, $z=8x+6y$; en la tercera,
+$-x-y+8x+6y=7x+5y=0$. Con $x=-5$, $y=7$, $z=-40+42=2$: \ $\vv_3=(-5,7,2)\T$.
+\item \paso{Comprobaciones:} $A\vv_2=(6-6-1,\ -8+8+1,\ -1+1-1)\T=-\vv_2$; \
+$A\vv_3=(-30+42-2,\ 40-56+2,\ 5-7-2)\T=(10,-14,-4)\T=-2\vv_3$. \checkmark
+\item \paso{Solución general:}
+\begin{equation*}
+\res{\vy=k_1\mat{1\\-1\\0}+k_2\e^{-t}\mat{1\\-1\\1}+k_3\e^{-2t}\mat{-5\\7\\2}}
+\end{equation*}
+\end{pasos}
+\fisica{cada punto de la recta $k_1(1,-1,0)\T$ es un equilibrio, y toda solución tiende a uno de ellos. ¿A cuál? El
+autovalor nulo trae una \emph{integral primera} (tema~3): buscando $\vw$ con $\vw\T A=\bm0\T$ sale $\vw=(9,7,-2)$, y
+\begin{equation*}
+\frac{\dd}{\dd t}\big(9y_1+7y_2-2y_3\big)=(54-56+2)\,y_1+(54-56+2)\,y_2+(-9+7+2)\,y_3=0 .
+\end{equation*}
+Como $\vw\cdot\vv_2=\vw\cdot\vv_3=0$ y $\vw\cdot\vv_1=2$, el equilibrio final tiene $k_1=\frac12\big(9y_1+7y_2-2y_3\big)(0)$.}
+
+% ---------------------------------------------------------------------
+\begin{enunciado}[fuente exponencial y datos iniciales]\label{p:7}
+Resolver $y_1'=-y_1-y_2+\e^{t}$, \ $y_2'=y_1+3y_2+\e^{-t}$. Hallar la solución general y la que cumple $\vy(0)=(1,-1)\T$.
+\end{enunciado}
+\clave{fuente $=\e^{t}\eu_1+\e^{-t}\eu_2$ y $\pm1$ no son autovalores: superposición de dos ansatz~\eqref{eq:indet}.}
+\begin{pasos}
+\item \paso{Homogénea:} $A=\mat{-1&-1\\1&3}$, $\tau=2$, $\Delta=-3+1=-2<0$ (silla):
+\begin{equation*}
+\lambda^2-2\lambda-2=0\ \Rightarrow\ \lambda_\pm=\frac{2\pm\sqrt{4+8}}{2}=1\pm\sqrt3 .
+\end{equation*}
+Autovectores (primera fila): $(-1-\lambda)x-y=0\Rightarrow\vv=\big(1,-(1+\lambda)\big)\T$, es decir, $\vv_\pm=\big(1,\ -(2\pm\sqrt3)\big)\T$.
+\item \paso{Ecuaciones para la particular.} Con $\vy_p=\va\,\e^{t}+\vc\,\e^{-t}$:
+\begin{equation*}
+\va\,\e^t-\vc\,\e^{-t}=A\va\,\e^t+A\vc\,\e^{-t}+\eu_1\e^t+\eu_2\e^{-t}\quad\Longrightarrow\quad
+\begin{cases}\e^{t}:& (A-I)\,\va=-\eu_1\\ \e^{-t}:& (A+I)\,\vc=-\eu_2\end{cases}
+\end{equation*}
+\item \paso{Coeficiente de $\e^t$:}
+\begin{equation*}
+\mat{-2&-1\\1&2}\mat{a_1\\a_2}=\mat{-1\\0}\ \Rightarrow\ \begin{cases}-2a_1-a_2=-1\\ a_1+2a_2=0\end{cases}\Rightarrow\ \begin{aligned}&a_1=-2a_2,\\ &4a_2-a_2=-1\end{aligned}\
+\Rightarrow\ \va=\mat{2/3\\-1/3}.
+\end{equation*}
+\item \paso{Coeficiente de $\e^{-t}$:}
+\begin{equation*}
+\mat{0&-1\\1&4}\mat{c_1\\c_2}=\mat{0\\-1}\ \Rightarrow\ c_2=0,\ \ c_1+4c_2=-1\ \Rightarrow\ \vc=\mat{-1\\0}.
+\end{equation*}
+\item \paso{Solución general:}
+\begin{equation*}
+\res{\vy=k_+\e^{(1+\sqrt3)t}\mat{1\\-2-\sqrt3}+k_-\e^{(1-\sqrt3)t}\mat{1\\-2+\sqrt3}+\mat{\frac23\e^t-\e^{-t}\\[2pt]-\frac13\e^t}}
+\end{equation*}
+\item \paso{Datos iniciales} (sobre la solución completa): $\vy_p(0)=\big(\frac23-1,\ -\frac13\big)\T=\big(-\frac13,-\frac13\big)\T$, luego
+$k_+\vv_++k_-\vv_-=\vy(0)-\vy_p(0)=\big(\frac43,-\frac23\big)\T$:
+\begin{equation*}
+\begin{gathered}
+\begin{cases}k_++k_-=\frac43\\[2pt] -(2+\sqrt3)k_+-(2-\sqrt3)k_-=-\frac23\end{cases}\\[4pt]
+\Longrightarrow\quad -2\underbrace{(k_++k_-)}_{4/3}-\sqrt3\,(k_+-k_-)=-\tfrac23\quad\Longrightarrow\quad k_+-k_-=-\tfrac{2}{\sqrt3}.
+\end{gathered}
+\end{equation*}
+\item \paso{Resultado:}\qquad $\res{k_\pm=\dfrac23\mp\dfrac{1}{\sqrt3}}$
+\end{pasos}
+\compr{$y_{1p}'=\frac23\e^t+\e^{-t}$ y $-y_{1p}-y_{2p}+\e^t=-\frac23\e^t+\e^{-t}+\frac13\e^t+\e^t=\frac23\e^t+\e^{-t}$. \checkmark\ En $t=0$:
+$y_1(0)=k_++k_-+\frac23-1=\frac43-\frac13=1$. \checkmark}
+\fases{silla ($\Delta<0$): el modo $\e^{(1+\sqrt3)t}$ domina y, como $k_+\neq0$, la solución diverge en la dirección de $\vv_+$.}
+
+% =====================================================================
+\section{Ejemplos de clase: Jordan en $3\times3$}\label{sec:jordan}
+% =====================================================================
+
+\begin{observacion}[por qué incluirlos]
+El seminario no tiene ningún caso $3\times3$ no diagonalizable, pero es el tipo de ejercicio que más se complica. Los tres
+ejemplos de clase cubren las tres situaciones posibles con una raíz múltiple: un bloque de tamaño 3 ($g=1$), bloques
+$2+1$ ($g=2$) y raíz doble diagonalizable ($g=h$).
+\end{observacion}
+
+\begin{metodo}{Receta para una raíz múltiple $\lambda$ con $N=A-\lambda I$}
+\begin{pasos}
+\item $g=n-\rg N$. Si $g=h$: autovectores y listo.
+\item Si $g<h$: calcula $N^2$, $N^3$, \dots\ hasta que $N^p=0$ (si $\lambda$ es el único autovalor) o el rango se estabilice.
+\item Atajo si $\lambda$ es el único autovalor: $\e^{At}=\e^{\lambda t}\big(I+tN+\frac{t^2}{2}N^2+\cdots\big)$, \emph{sin} calcular $P$.
+\item Si piden $P$ y $J$: cabeza $\vv_h\notin\ker N^{h-1}$ y bajar con $N$; comprobar $AP=PJ$.
+\end{pasos}
+\end{metodo}
+
+\begin{enunciado}[un bloque de tamaño 3, $g=1$]\label{e:46}
+Resolver $\vy\,'=A\vy$ con
+\begin{equation*}
+A=\mat{6&-6&5\\13&-12&9\\6&-5&3}.
+\end{equation*}
+\end{enunciado}
+\begin{pasos}
+\item \paso{Polinomio:} $p_A(\lambda)=-(\lambda+1)^3$ (comprobación: $\tr A=6-12+3=-3=3\cdot(-1)$).
+\item \paso{Potencias de $N=A+I$:}
+\begin{equation*}
+\begin{gathered}
+N=\mat{7&-6&5\\13&-11&9\\6&-5&4},\\[4pt]
+N^2=\mat{49-78+30&-42+66-25&35-54+20\\91-143+54&-78+121-45&65-99+36\\42-65+24&-36+55-20&30-45+16}=\mat{1&-1&1\\2&-2&2\\1&-1&1},
+\end{gathered}
+\end{equation*}
+y $N^3=N\cdot N^2=0$ (cada fila de $N$ por la columna $(1,2,1)\T$ da $7-12+5=0$, $13-22+9=0$, $6-10+4=0$). Como $N^2\neq0$: $g=1$, un
+único bloque de tamaño 3.
+\item \paso{Exponencial directa:}
+\begin{equation*}
+\e^{At}=\e^{-t}\Big(I+tN+\frac{t^2}{2}N^2\Big)=\e^{-t}\mat{1+7t+\frac{t^2}{2}&-6t-\frac{t^2}{2}&5t+\frac{t^2}{2}\\[2pt]
+13t+t^2&1-11t-t^2&9t+t^2\\[2pt] 6t+\frac{t^2}{2}&-5t-\frac{t^2}{2}&1+4t+\frac{t^2}{2}}.
+\end{equation*}
+\item \paso{Cadena:} $\vv_3=(1,0,0)\T$ ($N^2\vv_3=(1,2,1)\T\neq\bm0$), $\vv_2=N\vv_3=(7,13,6)\T$, $\vv_1=N\vv_2=(1,2,1)\T$; y $N\vv_1=\bm0$.
+\item \paso{Forma de Jordan:}
+\begin{equation*}
+P=(\vv_1|\vv_2|\vv_3)=\mat{1&7&1\\2&13&0\\1&6&0},\quad P^{-1}=\mat{0&-6&13\\0&1&-2\\1&-1&1},\quad J=\mat{-1&1&0\\0&-1&1\\0&0&-1}.
+\end{equation*}
+\item \paso{Solución} por~\eqref{eq:cadena}: $\vy=\e^{-t}\big[k_1\vv_1+k_2(\vv_2+t\vv_1)+k_3(\vv_3+t\vv_2+\frac{t^2}{2}\vv_1)\big]$:
+\begin{equation*}
+\res{\vy=\e^{-t}\mat{k_1+7k_2+k_3+(k_2+7k_3)\,t+\frac{k_3}{2}t^2\\[2pt] 2k_1+13k_2+(2k_2+13k_3)\,t+k_3t^2\\[2pt] k_1+6k_2+(k_2+6k_3)\,t+\frac{k_3}{2}t^2}}
+\end{equation*}
+\end{pasos}
+
+\begin{enunciado}[bloques $2+1$, $g=2$]\label{e:45}
+Resolver $\vy\,'=A\vy$ con $A=\mat{6&-6&5\\14&-13&10\\7&-6&4}$.
+\end{enunciado}
+\begin{pasos}
+\item \paso{Polinomio:} $p_A(\lambda)=-(\lambda+1)^3$.
+\item \paso{Rango de $N$:} $N=A+I=\mat{7&-6&5\\14&-12&10\\7&-6&5}$: las tres filas son proporcionales a $(7,-6,5)$, luego $\rg N=1$ y
+$g=3-1=2$: dos bloques, de tamaños 2 y 1. Y $N^2=0$, porque cada columna de $N$ es múltiplo de $(1,2,1)\T$ y
+$(7,-6,5)\cdot(1,2,1)=7-12+5=0$.
+\item \paso{Exponencial directa:}
+\begin{equation*}
+\res{\e^{At}=\e^{-t}(I+tN)=\e^{-t}\mat{1+7t&-6t&5t\\14t&1-12t&10t\\7t&-6t&1+5t}}
+\end{equation*}
+\item \paso{Base de Jordan:} autovector libre $\vv_1$ con $7x-6y+5z=0$, por ejemplo $\vv_1=(1,0,-\frac75)\T$; cadena $\vv_3=(1,0,0)\T$,
+$\vv_2=N\vv_3=(7,14,7)\T$. Con $P=(\vv_1|\vv_2|\vv_3)$, $J=\diag\big(-1,\smat{-1&1\\0&-1}\big)$, y
+$\vy=\e^{-t}\big[k_1\vv_1+k_2\vv_2+k_3(\vv_3+t\vv_2)\big]$.
+\end{pasos}
+
+\begin{enunciado}[raíz doble diagonalizable]\label{e:47}
+Resolver $\vy\,'=A\vy$ con $A=\mat{1&-2&2\\-2&1&-2\\2&-2&1}$.
+\end{enunciado}
+\begin{pasos}
+\item \paso{Polinomio:} $p_A(\lambda)=-(\lambda+1)^2(\lambda-5)$ (comprobación: $-1-1+5=3=\tr A$; $(-1)^2\cdot5=5=\det A$).
+\item \paso{$\lambda=-1$:} $A+I=\mat{2&-2&2\\-2&2&-2\\2&-2&2}$ tiene rango 1: $g=2=h$, \emph{no hace falta cadena}. Ecuación $x-y+z=0$:
+$\vv_1=(1,1,0)\T$, $\vv_2=(0,1,1)\T$.
+\item \paso{$\lambda=5$:} $A-5I=\mat{-4&-2&2\\-2&-4&-2\\2&-2&-4}$: sumando las dos primeras filas, $-6x-6y=0\Rightarrow y=-x$, y la primera da $z=x$: \ $\vv_3=(1,-1,1)\T$; \
+$A\vv_3=(1+2+2,\ -2-1-2,\ 2+2+1)\T=5\vv_3$. \checkmark
+\item \paso{Solución:}\qquad $\res{\vy=\e^{-t}\big[k_1(1,1,0)\T+k_2(0,1,1)\T\big]+k_3\e^{5t}(1,-1,1)\T}$
+\end{pasos}
+\compr{Liouville: $\det\e^{At}=\e^{-t}\e^{-t}\e^{5t}=\e^{3t}=\e^{t\tr A}$.}
+
+\begin{enunciado}[física: carga en un campo magnético]\label{e:B}
+Una carga $q$ de masa $m$ se mueve en $\bm B=B\hat{\bm k}$. Con $\omega_0=qB/(mc)$, $v_x'=\omega_0v_y$, $v_y'=-\omega_0v_x$, $v_z'=0$.
+Hallar $\bm v(t)$ con $\bm v(0)=(v_{x0},v_{y0},v_{z0})$.
+\end{enunciado}
+\begin{pasos}
+\item \paso{Bloque:} $A=\mat{0&\omega_0\\-\omega_0&0}$, $\tau=0$, $\Delta=\omega_0^2$: $\lambda=\pm\iu\omega_0$, centro ($\alpha=0$, $\beta=\omega_0$).
+\item \paso{Exponencial} (tabla~\ref{tab:atajos}): $\e^{At}=\cos\omega_0t\,I+\dfrac{\sen\omega_0t}{\omega_0}\,A=\mat{\cos\omega_0t&\sen\omega_0t\\-\sen\omega_0t&\cos\omega_0t}$.
+\item \paso{Solución:}\quad $\res{\mat{v_x\\v_y}=\mat{v_{x0}\cos\omega_0t+v_{y0}\sen\omega_0t\\-v_{x0}\sen\omega_0t+v_{y0}\cos\omega_0t},\qquad v_z=v_{z0}}$
+\end{pasos}
+\fisica{la velocidad perpendicular gira con la frecuencia ciclotrónica $\omega_0$ sin cambiar de módulo (el campo magnético no
+trabaja); integrando, la trayectoria es una hélice de radio $v_\perp/\omega_0$ alrededor de $\bm B$ (T6, sección~7).}
+
+% =====================================================================
+\section{El examen ordinario de enero de 2024}\label{sec:examen}
+% =====================================================================
+
+\begin{enunciado}[examen del 11-01-2024, cuestión 5]\label{ex:5}
+Resolver el sistema \ $\dfrac{\dd y_1}{\dd t}=-y_1-2y_2$, \quad $\dfrac{\dd y_2}{\dd t}=3y_1+4y_2$.
+\end{enunciado}
+
+\begin{observacion}[qué cayó]
+Es exactamente el problema~\ref{p:2} del seminario. La resolución oficial usa el método canónico $\vy=Q\,\e^{Jt}K$, con $Q$
+la matriz de autovectores en columnas. Abajo está con ese formato, que es el que conviene escribir en el examen, más dos
+caminos alternativos para comprobar.
+\end{observacion}
+
+\subsection{Resolución modelo}
+
+\begin{pasos}
+\item \paso{Forma matricial:}
+\begin{equation*}
+\mat{y_1'\\y_2'}=\underbrace{\mat{-1&-2\\3&4}}_{A}\mat{y_1\\y_2}.
+\end{equation*}
+\item \paso{Ecuación característica:}
+\begin{equation*}
+\abs{A-\lambda I}=\begin{vmatrix}-1-\lambda&-2\\3&4-\lambda\end{vmatrix}=(-1-\lambda)(4-\lambda)-(-2)(3)=\lambda^2-3\lambda+2=0
+\ \Rightarrow\ \lambda_1=1,\ \ \lambda_2=2 .
+\end{equation*}
+\item \paso{Núcleo de $A-I$:}
+\begin{equation*}
+\mat{-2&-2\\3&3}\mat{x\\y}=\mat{0\\0}\ \Rightarrow\ y=-x\ \Rightarrow\ \vv_1=x\mat{1\\-1}.
+\end{equation*}
+\item \paso{Núcleo de $A-2I$:}
+\begin{equation*}
+\mat{-3&-2\\3&2}\mat{x'\\y'}=\mat{0\\0}\ \Rightarrow\ y'=-\tfrac32x'\ \Rightarrow\ \vv_2=x'\mat{1\\-3/2}.
+\end{equation*}
+\item \paso{Matrices del método canónico:}
+\begin{equation*}
+Q=(\vv_1|\vv_2)=\mat{1&1\\-1&-\frac32},\qquad J=Q^{-1}AQ=\mat{1&0\\0&2},\qquad \e^{Jt}=\mat{\e^t&0\\0&\e^{2t}}.
+\end{equation*}
+\item \paso{Solución general} $\vy=Q\,\e^{Jt}K$:
+\begin{equation*}
+\mat{y_1\\y_2}=\mat{1&1\\-1&-\frac32}\mat{\e^t&0\\0&\e^{2t}}\mat{K_1\\K_2}=\mat{1&1\\-1&-\frac32}\mat{K_1\e^t\\K_2\e^{2t}}
+\ \Rightarrow\ \res{\begin{aligned}y_1&=K_1\e^t+K_2\e^{2t}\\ y_2&=-K_1\e^t-\tfrac32K_2\e^{2t}\end{aligned}}
+\end{equation*}
+\end{pasos}
+
+\begin{observacion}[detalle de la solución oficial]
+En la resolución publicada aparece $Q=\smat{-1&1\\1&-3/2}$, con la primera columna cambiada de signo. Es también un
+autovector, pero con esa $Q$ el producto $Q\e^{Jt}K$ da $y_1=-K_1\e^t+K_2\e^{2t}$, no la solución que se escribe después. El
+resultado final es correcto (equivale a cambiar $K_1\to-K_1$); simplemente la $Q$ coherente con él es la de arriba.
+\end{observacion}
+
+\subsection{Caminos alternativos y comprobación}
+
+\begin{desarrollo}{Con la exponencial (útil si piden datos iniciales)}
+Con $\vv_2$ escalado a $(2,-3)\T$, $P=\smat{1&2\\-1&-3}$, $\det P=-3+2=-1$ y $P^{-1}=\frac{1}{-1}\smat{-3&-2\\1&1}=\smat{3&2\\-1&-1}$. Entonces
+\begin{equation*}
+\e^{At}=P\mat{\e^t&0\\0&\e^{2t}}P^{-1}=\mat{\e^t&2\e^{2t}\\-\e^t&-3\e^{2t}}\mat{3&2\\-1&-1}
+=\mat{3\e^t-2\e^{2t}&2\e^t-2\e^{2t}\\-3\e^t+3\e^{2t}&-2\e^t+3\e^{2t}} .
+\end{equation*}
+La tabla~\ref{tab:atajos} da lo mismo sin $P$: $\e^{At}=(\e^{2t}-\e^{t})\,A+(2\e^{t}-\e^{2t})\,I$; por ejemplo, el elemento
+$(1,1)$ es $-(\e^{2t}-\e^t)+2\e^t-\e^{2t}=3\e^t-2\e^{2t}$. \ Comprobaciones: en $t=0$ queda $I$, y
+\begin{equation*}
+\det\e^{At}=(3\e^t-2\e^{2t})(-2\e^t+3\e^{2t})-(2\e^t-2\e^{2t})(-3\e^t+3\e^{2t})=13\e^{3t}-12\e^{3t}=\e^{3t}=\e^{t\tr A}.
+\end{equation*}
+Por ejemplo, con $\vy(0)=(1,0)\T$ (primera columna): \ $y_1=3\e^t-2\e^{2t}$, \ $y_2=-3\e^t+3\e^{2t}$.
+\end{desarrollo}
+
+\begin{desarrollo}{Por eliminación (sin álgebra lineal)}
+Del problema~\ref{p:2}: $y_1''-3y_1'+2y_1=0$, luego $y_1=C_1\e^t+C_2\e^{2t}$ e $y_2=-\frac12(y_1'+y_1)=-C_1\e^t-\frac32C_2\e^{2t}$:
+la misma solución con $C_1=K_1$, $C_2=K_2$.
+\end{desarrollo}
+
+\begin{consejo}{Qué escribir en el examen}
+(i) La matriz $A$ y la ecuación característica \emph{con el determinante desarrollado}. (ii) Cada autovector con el sistema
+$(A-\lambda I)\vv=\bm0$ del que sale. (iii) $Q$, $J$ y la solución en componentes. (iv) Una línea de comprobación
+($\lambda_1+\lambda_2=\tau$, $\lambda_1\lambda_2=\Delta$, o sustituir una componente). (v) Si sobra tiempo, la clasificación:
+nodo inestable.
+\end{consejo}
+
+\subsection{Variante con resonancia}
+
+\begin{enunciado}[variante del examen]\label{ex:res}
+Resolver $y_1'=-y_1-2y_2+\e^{t}$, \ $y_2'=3y_1+4y_2$.
+\end{enunciado}
+\clave{la fuente es $\e^{\mu t}\vbeta$ con $\mu=1$, que \emph{es} autovalor: ansatz~\eqref{eq:resonancia}, $\vy_p=\e^t(\va t+\vc)$.}
+\begin{pasos}
+\item \paso{Primera ecuación de~\eqref{eq:resonancia}:} $(A-I)\va=\bm0\Rightarrow\va=\alpha\,(1,-1)\T$, con $\alpha$ por determinar.
+\item \paso{Segunda:} $(A-I)\vc=\va-\vbeta$ con $\vbeta=(1,0)\T$:
+\begin{equation*}
+\mat{-2&-2\\3&3}\mat{c_1\\c_2}=\mat{\alpha-1\\-\alpha}\ \Rightarrow\ \begin{cases}-2(c_1+c_2)=\alpha-1\\ \phantom{-}3(c_1+c_2)=-\alpha\end{cases}
+\end{equation*}
+\item \paso{Compatibilidad:} igualando los dos valores de $c_1+c_2$, $\dfrac{1-\alpha}{2}=-\dfrac{\alpha}{3}\Rightarrow 3-3\alpha=-2\alpha\Rightarrow\alpha=3$,
+y entonces $c_1+c_2=-1$; tomamos $\vc=(-1,0)\T$.
+\item \paso{Solución general:}
+\begin{equation*}
+\res{\vy=k_1\e^t\mat{1\\-1}+k_2\e^{2t}\mat{2\\-3}+\e^{t}\mat{3t-1\\-3t}}
+\end{equation*}
+\end{pasos}
+\compr{$y_{2p}=-3t\e^t$ da $y_{2p}'=-3\e^t-3t\e^t$, y $3y_{1p}+4y_{2p}=(9t-3-12t)\e^t=-3\e^t-3t\e^t$. \checkmark}
+\fisica{es la versión vectorial de la resonancia del tema~4: la fuente excita exactamente un modo propio del sistema y la
+respuesta crece como $t\,\e^{t}$, más deprisa que el propio modo.}
+
+% =====================================================================
+\section{Ejercicios propuestos}\label{sec:propuestos}
+% =====================================================================
+
+\begin{observacion}[para practicar]
+Soluciones comprobadas por sustitución con SymPy. Sigue el algoritmo~\ref{alg:general} y comprueba con la tabla~\ref{tab:atajos}.
+\end{observacion}
+
+\begin{enumerate}
+\item $y_1'=y_1+y_2$, \ $y_2'=4y_1+y_2$. \hfill{\small\color{muted}$\tau=2$, $\Delta=-3$: silla.}\\
+{\small Solución: $\vy=c_1\e^{3t}(1,2)\T+c_2\e^{-t}(1,-2)\T$.}
+\item $y_1'=y_1-5y_2$, \ $y_2'=y_1-3y_2$. \hfill{\small\color{muted}$\lambda=-1\pm\iu$, $\vv=(5,\,2-\iu)\T$: foco estable.}\\
+{\small Solución: $\vy=\e^{-t}\big[c_1(5\cos t,\ 2\cos t+\sen t)\T+c_2(5\sen t,\ 2\sen t-\cos t)\T\big]$.}
+\item $y_1'=3y_1-y_2$, \ $y_2'=y_1+y_2$. \hfill{\small\color{muted}raíz doble $\lambda=2$, $N^2=0$.}\\
+{\small Solución: $\e^{At}=\e^{2t}\smat{1+t&-t\\t&1-t}$ y $\vy=\e^{At}\vc$.}
+\item $y_1'=y_2$, \ $y_2'=y_3$, \ $y_3'=y_1-3y_2+3y_3$. \hfill{\small\color{muted}matriz compañera de $(\lambda-1)^3$; $N^3=0$.}\\
+{\small Solución: $y_1=\e^t(c_1+c_2t+c_3t^2)$, $y_2=y_1'$, $y_3=y_1''$: es $y'''-3y''+3y'-y=0$ del tema~4.}
+\item $y_1'=-3y_1-4y_2+\e^{2t}$, \ $y_2'=y_1+y_2$. \hfill{\small\color{muted}el problema~\ref{p:1} con fuente; $\mu=2$ no es autovalor.}\\
+{\small Solución: la del problema~\ref{p:1} más $\vy_p=\frac19\e^{2t}(1,1)\T$, de $(A-2I)\va=-\eu_1$.}
+\end{enumerate}
+
+% =====================================================================
+\section{Formulario}\label{sec:formulario}
+% =====================================================================
+
+\begin{desarrollo}{Todo el tema en una caja}
+\begin{equation*}
+\begin{gathered}
+\vy=\Phi\vk+\vy_p,\qquad \e^{\lambda t}\vv\ \text{ solución}\iff (A-\lambda I)\vv=\bm0,\qquad g=n-\rg(A-\lambda I)\\[3pt]
+\lambda=\alpha\pm\iu\beta,\ \vv=\vp+\iu\vq:\ \ \e^{\alpha t}\big[\vp\cos\beta t-\vq\sen\beta t\big],\ \ \e^{\alpha t}\big[\vp\sen\beta t+\vq\cos\beta t\big]\\[3pt]
+\text{cadena } \vv_h\xrightarrow{N}\cdots\xrightarrow{N}\vv_1\xrightarrow{N}\bm0:\ \ \e^{\lambda t}\Big(\vv_m+t\vv_{m-1}+\cdots+\tfrac{t^{m-1}}{(m-1)!}\vv_1\Big)\\[3pt]
+\vy=\e^{A(t-t_0)}\vy_0+\int_{t_0}^{t}\e^{A(t-s)}\vb(s)\,\dd s\\[3pt] \e^{At}=P\e^{Jt}P^{-1},\qquad \e^{(\lambda I+N)t}=\e^{\lambda t}\textstyle\sum_k\frac{t^k}{k!}N^k\\[3pt]
+2\times2:\ \lambda^2-\tau\lambda+\Delta=0,\quad \e^{At}=f(t)I+g(t)A,\quad \det\e^{At}=\e^{\tau t}\\[3pt]
+\vb=\e^{\mu t}\vbeta:\ (A-\mu I)\va=-\vbeta\\[3pt] \text{resonancia: } \e^{\mu t}(\va t+\vc),\ \ (A-\mu I)\va=\bm0,\ \ (A-\mu I)\vc=\va-\vbeta\\[3pt]
+\Delta<0\ \text{silla};\quad 0<\Delta<\tfrac{\tau^2}{4}\ \text{nodo};\quad \Delta>\tfrac{\tau^2}{4}\ \text{foco};\quad \tau=0<\Delta\ \text{centro}\\[2pt]
+\text{estable si } \Re\lambda_i<0\ \text{para todo } i\ \ (\text{en } 2\times2:\ \tau<0<\Delta)
+\end{gathered}
+\end{equation*}
+\end{desarrollo}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+{\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2em,itemsep=1pt]
+\item D.~Martín Guerrero. \emph{Tema 6. Sistemas de EDO lineales} (apuntes formalizados de la asignatura), 2026.
+\item Apuntes de teoría de la asignatura: \emph{Capítulo VI. Sistemas de ODE lineales}, pp.~199--219.
+\item Examen ordinario de Ecuaciones Diferenciales, Universidad de Salamanca, 11 de enero de 2024, cuestión~5.
+\end{enumerate}}
+
+\end{document}
