@@ -7,5 +7,10 @@
    (los destinos nombrados se convierten en destinos explícitos para que los enlaces y marcadores
    de cada tema no choquen entre sí) y añade marcadores y enlaces del índice.
 
-Los PDF de los temas se leen del repositorio ODE (`/home/user/danimartinguerrero/ode`); los
-complementos del tema 4 son la guía de variación de las constantes y «Simetría y ansatz».
+Los PDF de los temas 1–7 se leen del repositorio ODE (`/home/user/danimartinguerrero/ode`); el tema 8,
+la demostración de existencia de la transformada de Laplace, la guía de variación de las constantes y el
+apéndice de ampliaciones y demostraciones se compilan en este repositorio (`fuentes/`). Los documentos del
+autor que se incluyen tal cual («Simetría y ansatz», «Convolución») están en `externos/`.
+
+Orden del volumen: temas 1–4 · complementos al tema 4 · temas 5–7 · complementos al tema 7 · tema 8 · apéndice.
+Cada complemento lleva en `generar.py` el tema al que acompaña (último campo de cada entrada).

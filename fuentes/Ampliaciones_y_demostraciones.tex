@@ -1,0 +1,617 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Complemento\ \ ·\ \ Ampliaciones y demostraciones}
+\hypersetup{pdftitle={Ampliaciones y demostraciones},pdfauthor={Daniel Martín Guerrero}}
+
+\newcommand\vy{\bm{y}}
+\newcommand\vv{\bm{v}}
+\newcommand\va{\bm{a}}
+\newcommand\vc{\bm{c}}
+\newcommand\vu{\bm{u}}
+\newcommand\vw{\bm{w}}
+\newcommand\vp{\bm{p}}
+\newcommand\vq{\bm{q}}
+\newcommand\vx{\bm{x}}
+\newcommand\vb{\bm{b}}
+\newcommand\vbeta{\bm{\beta}}
+\newcommand\eu{\bm{e}}
+\newcommand\cero{\bm 0}
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\mat[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand\smat[1]{\left(\begin{smallmatrix}#1\end{smallmatrix}\right)}
+\newcommand\paso[1]{\textcolor{lav}{\itshape #1}}
+\providecommand\sec{\operatorname{sec}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.25cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Complemento}}}\par
+\vspace{1.25cm}
+{\fontsize{27}{33}\selectfont\bfseries Ampliaciones y demostraciones\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries lo que surgió al estudiar los temas\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape Integrales primeras\quad·\quad Integrales y fuentes del tema 4\quad·\quad Matriz compañera\par
+Cadenas de Jordan\quad·\quad Exponencial de una matriz\quad·\quad Cayley--Hamilton\quad·\quad Orden exponencial\par}
+\vspace{0.45cm}
+\includegraphics[width=0.86\textwidth]{figuras/portada_ampliaciones.png}\par
+\vspace{0.35cm}
+{\small$\displaystyle \e^{X+Y}=\e^X\e^Y\ \text{si}\ [X,Y]=0,\qquad p_A(A)=0,\qquad
+\norm{\e^{At}}\le\e^{\abs t\,\norm A}$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Demostraciones y aclaraciones}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+
+\begin{motivacion}{Qué contiene}
+Reúne, ordenadas por temas, las aclaraciones y demostraciones que fueron surgiendo al estudiar y que no están (o están
+sólo enunciadas) en los apuntes de cada tema. Se citan los temas como (T3), (T4), etc. Cada apartado es independiente.
+\end{motivacion}
+\clearpage
+
+% =====================================================================
+\section{Tema 3: integrales primeras}\label{sec:t3}
+% =====================================================================
+
+\subsection{Ecuaciones autónomas y sistema característico}
+
+Una EDO es \emph{autónoma} si la variable independiente no aparece explícitamente. Para el oscilador amortiguado crítico,
+$\ddot x+2\omega\dot x+\omega^2x=0$ (con $b/m=2\gamma$, $k/m=\omega^2$ y $\gamma=\omega$, la raíz doble del polinomio
+característico),
+\begin{equation}\label{eq:autonoma}
+\ddot x=-\big(2\omega\,\dot x+\omega^2x\big)=f(x,\dot x)\qquad\text{y no}\qquad f(t,x,\dot x).
+\end{equation}
+La aceleración cambia con el tiempo sólo \emph{a través} de $x(t)$ y $\dot x(t)$: es una regla fija aplicada a un estado
+que cambia. Con $z_1=x$, $z_2=\dot x$, el sistema característico es
+\begin{equation}\label{eq:caract}
+\dd t=\frac{\dd z_1}{z_2}=-\frac{\dd z_2}{2\omega z_2+\omega^2z_1}.
+\end{equation}
+Las dos últimas fracciones \emph{no contienen $t$}: al igualarlas sale una integral primera $I_1(z_1,z_2)$, una curva fija
+del plano de fases. El tiempo sólo está en $\dd t$, y por eso la segunda integral primera es la que contiene $t$. En el
+oscilador forzado, $\ddot x=-(2\omega\dot x+\omega^2x)+F\cos\Omega t$, el tiempo aparece en las fracciones y no se separa así.
+
+\subsection{El cambio homogéneo en el plano de fases}
+
+Igualando las dos últimas fracciones de~\eqref{eq:caract}:
+\begin{equation}\label{eq:homog}
+(2\omega z_2+\omega^2z_1)\,\dd z_1+z_2\,\dd z_2=0 .
+\end{equation}
+Los dos coeficientes son homogéneos de grado~1 en $(z_1,z_2)$, así que vale el cambio del tema~1 para ecuaciones
+homogéneas:
+\begin{equation}\label{eq:cambio}
+z=\frac{z_2}{z_1}\quad\Longleftrightarrow\quad z_2=z\,z_1,\qquad \dd z_2=z\,\dd z_1+z_1\,\dd z .
+\end{equation}
+\begin{pasos}
+\item \paso{Sustituir y sacar factor común $z_1$:}
+$z_1\big[(z^2+2\omega z+\omega^2)\,\dd z_1+z_1\,z\,\dd z\big]=0$.
+\item \paso{Separar}, usando $z^2+2\omega z+\omega^2=(z+\omega)^2$:
+$\ \dfrac{\dd z_1}{z_1}+\dfrac{z\,\dd z}{(z+\omega)^2}=0$.
+\item \paso{Integrar}, escribiendo $z=(z+\omega)-\omega$:
+$\ \dfrac{z}{(z+\omega)^2}=\dfrac{1}{z+\omega}-\dfrac{\omega}{(z+\omega)^2}$, de donde
+$\ln\abs{z_1}+\ln\abs{z+\omega}+\dfrac{\omega}{z+\omega}=C$.
+\item \paso{Deshacer el cambio}, con $z_1(z+\omega)=z_2+\omega z_1$:
+\begin{equation}\label{eq:I1}
+\res{I_1=\ln\abs{z_2+\omega z_1}+\frac{\omega z_1}{z_2+\omega z_1}}
+\end{equation}
+\end{pasos}
+Se comprueba que $\dot I_1=\pd{I_1}{z_1}z_2-\pd{I_1}{z_2}(2\omega z_2+\omega^2z_1)=0$; sobre $x=(c_1+c_2t)\e^{-\omega t}$
+vale $I_1=\ln c_2+\omega c_1/c_2$. La variable $z=\dot x/x$ tiende a $-\omega$ en todas las soluciones (que van como
+$\e^{-\omega t}$), y por eso aparece siempre la combinación $z+\omega$.
+
+% =====================================================================
+\section{Tema 4: integrales y fuentes}\label{sec:t4}
+% =====================================================================
+
+\subsection{El cambio de variable en una convolución}
+
+En $\int_0^x g(x-s)\,b(s)\,\dd s$ se cambia $u=x-s$ con $x$ fijo: $\dd u=-\dd s$, y los límites se intercambian
+($s=0\mapsto u=x$, $s=x\mapsto u=0$). Los dos signos se cancelan:
+\begin{equation}\label{eq:convcambio}
+\int_0^x g(x-s)\,b(s)\,\dd s=\int_x^0 g(u)\,b(x-u)\,(-\dd u)=\int_0^x g(u)\,b(x-u)\,\dd u .
+\end{equation}
+Por ejemplo, $\int_0^x\sen\omega(x-s)\,\dd s=\int_0^x\sen\omega u\,\dd u=(1-\cos\omega x)/\omega$.
+
+\subsection{La integral de la secante}
+
+\begin{proposicion}
+$\displaystyle\int\frac{\dd x}{\cos x}=\ln\abs{\sec x+\tan x}+C=\frac12\ln\frac{1+\sen x}{1-\sen x}+C.$
+\end{proposicion}
+
+\begin{demostracion}
+\paso{Derivadas previas}, por la regla del cociente y la de la cadena:
+\[
+(\tan x)'=\frac{\cos^2x+\sen^2x}{\cos^2x}=\sec^2x=1+\tan^2x,\qquad (\sec x)'=\frac{\sen x}{\cos^2x}=\sec x\tan x .
+\]
+\paso{Primer camino.} Con $u=\sec x+\tan x$ es $u'=\sec x\tan x+\sec^2x=\sec x\cdot u$, así que $\sec x=u'/u$ y su integral es
+$\ln\abs u$.
+
+\paso{Segundo camino}, sin trucos: $\int\frac{\cos x\,\dd x}{1-\sen^2x}$ con $u=\sen x$ es
+$\int\frac{\dd u}{(1-u)(1+u)}=\frac12\ln\frac{1+u}{1-u}$. Las dos formas coinciden, porque
+$\frac{1+\sen x}{1-\sen x}=\frac{(1+\sen x)^2}{\cos^2x}=(\sec x+\tan x)^2$.
+\end{demostracion}
+
+\subsection{Intervalo de validez}
+
+Cuando la fuente o los coeficientes tienen singularidades, la solución sólo vale entre dos de ellas. En
+$y''+y=\tan x$, $\tan x$ no está definida en $x=\pm\frac\pi2,\pm\frac{3\pi}2,\dots$: el teorema de existencia y la fórmula de
+variación de las constantes se aplican en cada intervalo por separado, y se toma el que contiene al dato inicial, por
+ejemplo $\abs x<\frac\pi2$. Ahí $\cos x>0$ y $\sec x+\tan x=\frac{1+\sen x}{\cos x}>0$, y los logaritmos de la solución están
+definidos sin valores absolutos. En otro intervalo las constantes son independientes.
+
+\subsection{Cuántas incógnitas tiene el ansatz}
+
+Para la fuente $\e^{\alpha x}[P(x)\cos\beta x+Q(x)\sen\beta x]$ con $m=\max(\deg P,\deg Q)$, el ansatz lleva dos polinomios
+\emph{completos} de grado $m$. Cada uno tiene $m+1$ coeficientes ($a_0,\dots,a_m$, contando el término independiente), así que
+\begin{equation}\label{eq:incognitas}
+\#\text{incógnitas}=\begin{cases}2(m+1), & \beta\neq0\ \ (\text{seno y coseno}),\\ m+1, & \beta=0\ \ (\cos0=1,\ \sen0=0).\end{cases}
+\end{equation}
+Al igualar coeficientes de $x^k\e^{\alpha x}\cos\beta x$ y $x^k\e^{\alpha x}\sen\beta x$ ($k=0,\dots,m$) salen exactamente
+tantas ecuaciones como incógnitas. Por ejemplo, $y''+y=x\sen x$ pide $(Ax+B)\cos x+(Cx+D)\sen x$ (por la resonancia, además
+multiplicado por $x$).
+
+% =====================================================================
+\section{Tema 6: autovalores y matriz compañera}\label{sec:t6a}
+% =====================================================================
+
+\subsection{Por qué aparece el determinante}
+
+Para cada $\lambda$ fijo, $(A-\lambda I)\vv=\cero$ es un sistema homogéneo, que siempre admite $\vv=\cero$. Si
+$A-\lambda I$ fuera invertible, ésa sería la única solución: $\vv=(A-\lambda I)^{-1}\cero=\cero$. Por tanto
+\begin{equation}\label{eq:detcero}
+\exists\,\vv\neq\cero\ \text{con}\ (A-\lambda I)\vv=\cero\iff A-\lambda I\ \text{no es invertible}\iff\det(A-\lambda I)=0 .
+\end{equation}
+El determinante elimina $\vv$ y deja una ecuación sólo en $\lambda$. Que se anule significa que las ecuaciones del sistema
+son dependientes; en $2\times2$, que las dos filas son proporcionales y queda una sola ecuación.
+
+\subsection{La EDO de orden \texorpdfstring{$n$}{n} como sistema}
+
+\begin{proposicion}[Matriz compañera]\label{prop:comp}
+La EDO $y^{(n)}+a_{n-1}y^{(n-1)}+\cdots+a_1y'+a_0y=0$ equivale, con $y_1=y$, $y_2=y'$, \dots, $y_n=y^{(n-1)}$, al sistema
+$\vy\,'=A\vy$ con
+\begin{equation}\label{eq:companera}
+A=\mat{0&1&0&\cdots&0\\ 0&0&1&\cdots&0\\ \vdots&&&\ddots&\vdots\\ 0&0&0&\cdots&1\\ -a_0&-a_1&-a_2&\cdots&-a_{n-1}}.
+\end{equation}
+Además:
+\begin{pasos}
+\item $\det(A-\lambda I)=(-1)^n\,p(\lambda)$, con $p(\lambda)=\lambda^n+a_{n-1}\lambda^{n-1}+\cdots+a_0$ el polinomio
+característico del tema~4.
+\item Para cada raíz $\lambda$, el autovector es $\vv=(1,\lambda,\lambda^2,\dots,\lambda^{n-1})\T$, y
+$\e^{\lambda t}\vv=(y,y',\dots,y^{(n-1)})\T$ con $y=\e^{\lambda t}$.
+\end{pasos}
+\end{proposicion}
+
+\begin{demostracion}
+\paso{1. Desarrollo por la última fila.} El elemento de la columna $k$ de la última fila de $A-\lambda I$ es $-a_{k-1}$ (en
+la última columna, $-a_{n-1}-\lambda$). Al quitar la fila $n$ y la columna $k$, el menor queda diagonal por bloques:
+\begin{equation}\label{eq:menor}
+M_{nk}=\det\mat{T_{k-1}&0\\0&L_{n-k}}=(-\lambda)^{k-1}\cdot1^{\,n-k},
+\end{equation}
+donde $T_{k-1}$ es triangular \emph{superior} con $-\lambda$ en la diagonal (lo que queda a la izquierda de la columna quitada)
+y $L_{n-k}$ triangular \emph{inferior} con unos en la diagonal (a la derecha, los unos bajan a la diagonal). Por ejemplo, con
+$n=5$ y $k=3$:
+\[
+M_{53}=\det\left(\begin{array}{cc|cc}-\lambda&1&0&0\\0&-\lambda&0&0\\ \hline 0&0&1&0\\0&0&-\lambda&1\end{array}\right)
+=(-\lambda)^2\cdot1 .
+\]
+Sumando elemento $\times$ signo $\times$ menor, y escribiendo aparte el $-\lambda$ de la esquina:
+\[
+\det(A-\lambda I)=\sum_{k=1}^n(-a_{k-1})(-1)^{n+k}(-\lambda)^{k-1}+(-\lambda)(-\lambda)^{n-1}
+=(-1)^n\Big(\sum_{k=1}^na_{k-1}\lambda^{k-1}+\lambda^n\Big),
+\]
+porque $(-1)\cdot(-1)^{n+k}\cdot(-1)^{k-1}=(-1)^{n+2k}=(-1)^n$.
+
+\paso{2. Autovector.} En $A\vv=\lambda\vv$ con $\vv=(1,\lambda,\dots,\lambda^{n-1})\T$, las filas $1$ a $n-1$ sólo desplazan una
+posición ($\lambda^k=\lambda\cdot\lambda^{k-1}$), y la última pide $-a_0-a_1\lambda-\cdots-a_{n-1}\lambda^{n-1}=\lambda^n$, es
+decir, $p(\lambda)=0$.
+\end{demostracion}
+
+\noindent Así, la solución del sistema es $\vy=\sum_jk_j\e^{\lambda_jt}(1,\lambda_j,\dots)\T$, cuya primera componente es la
+solución del tema~4, $y=\sum_jk_j\e^{\lambda_jt}$. En el tema~4 el autovector venía «gratis»: son las derivadas de
+$\e^{\lambda t}$ divididas por $\e^{\lambda t}$.
+
+\begin{observacion}[el caso complejo, en $n=2$]
+Con $\lambda=\alpha+\iu\beta$, el autovector es $(1,\alpha+\iu\beta)\T=\vp+\iu\vq$ con $\vp=(1,\alpha)\T$ y
+$\vq=(0,\beta)\T$. La solución real (T6) es
+\[
+\vy=c_1\e^{\alpha t}\big[\vp\cos\beta t-\vq\sen\beta t\big]+c_2\e^{\alpha t}\big[\vp\sen\beta t+\vq\cos\beta t\big].
+\]
+Como la primera componente de $\vq$ es $0$, la primera componente es $y=c_1\e^{\alpha t}\cos\beta t+c_2\e^{\alpha t}\sen\beta t$,
+la fórmula del tema~4; la segunda es su derivada.
+\end{observacion}
+
+\begin{nota}{No confundir}
+La matriz compañera (de Frobenius) no es la «matriz de Kovalevskaya»: ésta aparece en el test de Painlevé de sistemas no
+lineales (T8), y sus autovalores son las resonancias.
+\end{nota}
+
+% =====================================================================
+\section{Tema 6: cadenas y forma de Jordan}\label{sec:t6b}
+% =====================================================================
+
+\subsection{Autovector y autovector generalizado}
+
+Con $N=A-\lambda I$, la diferencia está en cuántas veces hay que aplicar $N$ para llegar a cero:
+\begin{equation}\label{eq:generalizado}
+\underbrace{N\vv_1=\cero}_{\text{autovector: }A\vv_1=\lambda\vv_1}\qquad\qquad
+\underbrace{N\vv_2=\vv_1\neq\cero,\quad N^2\vv_2=\cero}_{\text{generalizado: }A\vv_2=\lambda\vv_2+\vv_1}.
+\end{equation}
+$\vv_2$ es \emph{otro} vector: $A$ no sólo lo estira, también le añade un trozo en la dirección de $\vv_1$. Una
+\emph{cadena} de longitud $h$ se construye eligiendo la \emph{cabeza} $\vv_h$ y bajando:
+\begin{equation}\label{eq:cadena}
+\vv_h\xrightarrow{N}\vv_{h-1}\xrightarrow{N}\cdots\xrightarrow{N}\vv_1\xrightarrow{N}\cero,\qquad
+\vv_j=N^{\,h-j}\,\vv_h .
+\end{equation}
+El último eslabón $\vv_1=N^{h-1}\vv_h$ es un autovector, que nunca es nulo: la cabeza debe cumplir $N^{h-1}\vv_h\neq\cero$. Si
+no, la cadena llega a cero antes de tiempo y faltan soluciones. En la práctica se prueba un vector sencillo, como
+$(1,0,0)\T$.
+
+\begin{proposicion}[Solución asociada a una cadena]\label{prop:cadena}
+Si $N^h\vv_h=\cero$, entonces
+\begin{equation}\label{eq:solcadena}
+\vy(t)=\e^{\lambda t}\sum_{k=0}^{h-1}\frac{t^k}{k!}N^k\vv_h=\e^{\lambda t}\Big(\vv_h+t\,\vv_{h-1}+\frac{t^2}{2!}\vv_{h-2}+\cdots
++\frac{t^{h-1}}{(h-1)!}\vv_1\Big)
+\end{equation}
+es solución de $\vy\,'=A\vy$, y vale $\vv_h$ en $t=0$.
+\end{proposicion}
+
+\begin{demostracion}
+\paso{Derivada.} El término $k=0$ es constante y su derivada es nula; en los demás,
+$\frac{\dd}{\dd t}\frac{t^k}{k!}=\frac{t^{k-1}}{(k-1)!}$:
+\[
+\vy\,'=\lambda\vy+\e^{\lambda t}\sum_{k=1}^{h-1}\frac{t^{k-1}}{(k-1)!}N^k\vv_h .
+\]
+\paso{$N\vy$.} Al aplicar $N$, cada potencia sube en uno; el término $k=h-1$ da $N^h\vv_h=\cero$ y desaparece. Con $j=k+1$:
+\[
+N\vy=\e^{\lambda t}\sum_{k=0}^{h-2}\frac{t^k}{k!}N^{k+1}\vv_h=\e^{\lambda t}\sum_{j=1}^{h-1}\frac{t^{j-1}}{(j-1)!}N^{j}\vv_h .
+\]
+Es la misma suma, luego $\vy\,'=\lambda\vy+N\vy=(\lambda I+N)\vy=A\vy$.
+\end{demostracion}
+
+\noindent En el fondo, \eqref{eq:solcadena} es $\e^{\lambda t}\e^{Nt}\vv_h=\e^{At}\vv_h$: la serie de $\e^{Nt}$ se corta porque
+$N^h\vv_h=\cero$. Para $h=2$ es el ansatz $\e^{\lambda t}(\vv_2+t\,\vv_1)$, que también se comprueba igualando potencias de
+$t$; para $h=3$, los términos en $t^2$ y $t$ coinciden solos y el independiente da $(A-\lambda I)\vv_3=\vv_2$.
+
+\subsection{De las cadenas a la forma de Jordan}
+
+Una cadena es un conjunto de vectores; la forma canónica de Jordan es la matriz que resulta al usarlos como base. Con
+$P=(\vv_1|\vv_2)$ ordenada «de autovector a cabeza», las relaciones~\eqref{eq:generalizado} se escriben juntas como $AP=PJ$:
+\begin{equation}\label{eq:APPJ}
+AP=(A\vv_1\,|\,A\vv_2)=(\lambda\vv_1\,|\,\vv_1+\lambda\vv_2)=(\vv_1|\vv_2)\mat{\lambda&1\\0&\lambda}=PJ .
+\end{equation}
+Por eso $J$ se escribe \emph{antes} de calcular $P^{-1}AP$: los autovalores en la diagonal y un $1$ encima por cada eslabón.
+Si se ordena $P$ al revés, el $1$ pasa debajo de la diagonal.
+
+\begin{proposicion}[Número y tamaño de los bloques]
+Para un autovalor $\lambda$ de multiplicidad $h$ y $g=n-\rg(A-\lambda I)$:
+\begin{equation}\label{eq:bloques}
+\#\text{bloques de }\lambda=g,\qquad \sum_{\text{bloques de }\lambda}m_k=h,\qquad m_k\le h,\qquad m_k=h\iff g=1 .
+\end{equation}
+Un bloque de tamaño $m$ cumple $N^m=0$: cada potencia sube los unos una diagonal, y tras $m$ potencias se salen.
+\end{proposicion}
+
+\noindent Así, $m_k$ es el tamaño del bloque (la longitud de su cadena), no la multiplicidad. Para una raíz triple en
+$3\times3$ sólo hay tres posibilidades:
+
+\begin{table}[ht]
+\centering
+\renewcommand\arraystretch{1.3}
+\begin{tabular}{c c c c l}
+\toprule
+\textcolor{acc}{$\rg N$} & \textcolor{acc}{$g$} & \textcolor{acc}{Bloques} & \textcolor{acc}{Nilpotencia} &
+\textcolor{acc}{Cómo es $P$}\\
+\midrule
+$0$ & $3$ & $1+1+1$ & $N=0$ & $A=\lambda I$: cualquier base (\emph{nodo estrella})\\
+$1$ & $2$ & $2+1$ & $N\neq0$, $N^2=0$ & autovector suelto $+$ cadena de 2\\
+$2$ & $1$ & $3$ & $N^2\neq0$, $N^3=0$ & cadena de 3 con $N^2\vv_3\neq\cero$\\
+\bottomrule
+\end{tabular}
+\caption{Raíz triple en $3\times3$. Basta calcular $\rg N$; $N^2$ sólo hace falta para elegir la cabeza.}
+\label{tab:triple}
+\end{table}
+
+\noindent Si $A=\lambda I$, \emph{cualquier} vector es autovector, porque $(\lambda I)\vv=\lambda\vv$: en $2\times2$ con raíz
+doble, $g=2$ sólo si $A$ ya es diagonal. Ejemplo con dos bloques ($2+1$):
+\[
+J=\left(\begin{array}{c|cc}-1&0&0\\ \hline 0&-1&1\\0&0&-1\end{array}\right),\qquad
+J_1=(-1)\ \ (N_1=0),\qquad J_2=\mat{-1&1\\0&-1}\ \ (N_2^2=0).
+\]
+
+% =====================================================================
+\section{Tema 6: la exponencial de una matriz}\label{sec:t6c}
+% =====================================================================
+
+\subsection{Definición y convergencia}
+
+Se copia la serie de Taylor de la exponencial cambiando el número $x$ por la matriz $At$:
+\begin{equation}\label{eq:expdef}
+\e^{At}\defeq\sum_{n=0}^\infty\frac{t^n}{n!}A^n=I+tA+\frac{t^2}{2!}A^2+\cdots
+\end{equation}
+Con matrices es una \emph{definición} (no hay una función previa que desarrollar), pero en la variable $t$ es su propia serie
+de Taylor, porque $\frac{\dd^n}{\dd t^n}\e^{At}\big|_{t=0}=A^n$.
+
+\begin{proposicion}[Convergencia]
+La serie~\eqref{eq:expdef} converge para todo $t\in\R$ y toda $A$, y $\norm{\e^{At}}\le\e^{\abs t\,\norm A}$.
+\end{proposicion}
+
+\begin{demostracion}
+Con la \emph{norma de operador}, $\norm A\defeq\max_{\vx\neq\cero}\norm{A\vx}/\norm{\vx}$, se tiene
+$\norm{A\vx}\le\norm A\norm\vx$ y, aplicándolo dos veces, $\norm{AB\vx}\le\norm A\norm B\norm\vx$, es decir,
+\begin{equation}\label{eq:submult}
+\norm{AB}\le\norm A\,\norm B\qquad\Longrightarrow\qquad\norm{A^n}\le\norm A^n .
+\end{equation}
+Con la desigualdad triangular y la homogeneidad $\norm{cX}=\abs c\norm X$:
+\[
+\Big\|\sum_n\frac{t^n}{n!}A^n\Big\|\le\sum_n\frac{\abs t^n}{n!}\norm{A^n}\le\sum_n\frac{\abs t^n}{n!}\norm A^n=\e^{\abs t\norm A}.
+\]
+La serie escalar converge para todo $x=\abs t\norm A$ por el criterio del cociente: $\frac{x}{n+1}\to0<1$. Para cada $t$
+la cota es un número finito, aunque crezca con $t$.
+\end{demostracion}
+
+\noindent No toda norma de matrices es submultiplicativa: con «el mayor elemento en valor absoluto», $A=\smat{1&1\\1&1}$ da
+$A^2=\smat{2&2\\2&2}$ y $2>1\cdot1$.
+
+\subsection{El propagador y sus columnas}
+
+$\vy(t)=\e^{A(t-t_0)}\vy_0$ cumple la ecuación, porque $\frac{\dd}{\dd t}\e^{A(t-t_0)}=A\e^{A(t-t_0)}$, y el dato inicial,
+porque en $t=t_0$ el exponente es $A(t_0-t_0)=0$ y en la serie sólo sobrevive $I$. Por unicidad, es \emph{la} solución.
+$U(t,t_0)=\e^{A(t-t_0)}$ es el \emph{propagador} (operador de evolución).
+
+Como $M\eu_j$ es la columna $j$ de $M$ y $\e^{A\cdot0}\eu_j=\eu_j$,
+\begin{equation}\label{eq:columnas}
+\text{columna }j\text{ de }\e^{At}=\e^{At}\eu_j=\text{solución con }\vy(0)=\eu_j ,
+\end{equation}
+donde $\eu_j$ es el $j$-ésimo vector de la base canónica. Por tanto $\e^{At}$ es la matriz fundamental que vale $I$ en $t=0$, y
+$\vy=\e^{At}\vy_0=\sum_jy_{0,j}\,(\text{columna }j)$.
+
+\subsection{Propiedades de la exponencial}
+
+\begin{proposicion}\label{prop:propexp}
+\begin{pasos}
+\item Si $[X,Y]\defeq XY-YX=0$, entonces $\e^{X+Y}=\e^X\e^Y$. En particular, $\e^{A(t+s)}=\e^{At}\e^{As}$ y
+$(\e^{At})^{-1}=\e^{-At}$.
+\item $\e^{P^{-1}AP\,t}=P^{-1}\e^{At}P$.
+\item $\e^{Dt}=\diag(\e^{\lambda_1t},\dots,\e^{\lambda_nt})$ si $D=\diag(\lambda_1,\dots,\lambda_n)$.
+\item Si $N^p=0$, la serie de $\e^{Nt}$ es un polinomio: $\e^{Nt}=\sum_{k=0}^{p-1}\frac{t^k}{k!}N^k$.
+\end{pasos}
+\end{proposicion}
+
+\begin{demostracion}
+\paso{1.} Como conmutan, vale el binomio de Newton: $(X+Y)^n=\sum_k\binom nkX^kY^{n-k}$. Con
+$\binom nk=\frac{n!}{k!\,(n-k)!}$ y $m=n-k$,
+\[
+\e^{X+Y}=\sum_{n=0}^\infty\sum_{k=0}^n\frac{X^kY^{n-k}}{k!\,(n-k)!}=\sum_{k=0}^\infty\sum_{m=0}^\infty\frac{X^k}{k!}\frac{Y^m}{m!}
+=\e^X\e^Y .
+\]
+Cada término $X^kY^m$ aparece una sola vez en las dos sumas: la primera recorre la tabla de pares $(k,m)$ por
+\emph{diagonales} $k+m=n$, y la segunda por filas y columnas (figura~\ref{fig:diagonales}). La condición $k\le n$ se convierte
+en $m\ge0$. Reordenar está permitido porque la serie converge absolutamente. Sin conmutatividad,
+$(X+Y)^2=X^2+XY+YX+Y^2\neq X^2+2XY+Y^2$ y la propiedad falla. $At$ y $As$ siempre conmutan.
+
+\paso{2.} Las $P$ interiores se cancelan en cadena: $(P^{-1}AP)^n=P^{-1}A\,(PP^{-1})\,A\cdots AP=P^{-1}A^nP$, y se suma la serie.
+
+\paso{3.} $D^n=\diag(\lambda_i^n)$ y cada elemento de la diagonal es la serie escalar de $\e^{\lambda_it}$.
+
+\paso{4.} Todos los términos con $k\ge p$ llevan $N^k=N^pN^{k-p}=0$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.15cm,y=0.85cm,font=\small]
+% posiciones de los términos (invisibles), bandas detrás y términos encima
+\foreach \k in {0,...,3}{\foreach \m in {0,...,3}{
+  \node[opacity=0] (n\k\m) at (\m,-\k) {$X^{\k}Y^{\m}$};}}
+\foreach \s/\c in {0/c0,1/c1,2/c2,3/c3}{
+  \draw[\c,line width=15pt,line cap=round,opacity=0.22] (n0\s.center)--(n\s0.center);
+  \node[\c,font=\scriptsize,anchor=south] at ($(n0\s.north)+(0,0.08)$) {$n=\s$};}
+\foreach \k in {0,...,3}{\foreach \m in {0,...,3}{
+  \node[fg] at (n\k\m.center) {$X^{\k}Y^{\m}$};}}
+\node[muted,font=\scriptsize,anchor=west] at (3.55,0) {$m\rightarrow$};
+\node[muted,font=\scriptsize,anchor=east] at (-0.55,-3) {$k\downarrow$};
+\end{tikzpicture}
+\caption{Los mismos términos $X^kY^m$, recorridos por diagonales $k+m=n$ (bandas de color: la suma del binomio) o por filas y
+columnas ($k$ y $m$ libres: el producto de las dos series).}
+\label{fig:diagonales}
+\end{figure}
+
+\begin{observacion}[por qué conmutan $D$ y $N$ en la forma de Jordan]
+En cada bloque de Jordan hay un solo autovalor, así que ahí $D=\lambda I$, que conmuta con todo:
+$DN=\lambda N=ND$. Con dos autovalores distintos en un mismo «bloque», $D=\diag(a,b)$ y $N=\smat{0&1\\0&0}$ dan
+\[
+[D,N]=\mat{0&a\\0&0}-\mat{0&b\\0&0}=(a-b)\mat{0&1\\0&0}\neq0 .
+\]
+Por eso no basta con separar «diagonal + nilpotente» en cualquier triangular: $\smat{a&1\\0&b}$ con $a\neq b$ es
+diagonalizable y su forma de Jordan es $\diag(a,b)$. El resultado general es la \emph{descomposición de Jordan--Chevalley}:
+toda matriz es, de forma única, $A=S+N$ con $S$ diagonalizable, $N$ nilpotente y $SN=NS$; entonces
+$\e^{At}=\e^{St}\e^{Nt}$.
+\end{observacion}
+
+\begin{observacion}[relación con los modos normales]
+Si $A=PDP^{-1}$, las propiedades 2 y 3 dan
+$\vy=\e^{At}\vc=P\e^{Dt}(P^{-1}\vc)=\sum_jk_j\e^{\lambda_jt}\vv_j$: la superposición de modos normales.
+\end{observacion}
+
+% =====================================================================
+\section{Tema 6: Cayley--Hamilton y cálculos}\label{sec:t6d}
+% =====================================================================
+
+\subsection{El teorema de Cayley--Hamilton}
+
+\begin{teorema}[Cayley--Hamilton]
+Toda matriz anula su polinomio característico: $p_A(A)=0$.
+\end{teorema}
+
+\begin{demostracion}
+\paso{Caso diagonalizable}, $A=PDP^{-1}$:
+\[
+p_A(A)=P\,p_A(D)\,P^{-1}=P\,\diag\big(p_A(\lambda_1),\dots,p_A(\lambda_n)\big)\,P^{-1}=0 .
+\]
+\paso{Caso general.} Con $p_A(\lambda)=\pm\prod_j(\lambda-\lambda_j)^{h_j}$ y $A=PJP^{-1}$, basta ver que $p_A(B)=0$ en cada
+bloque de Jordan $B$, de autovalor $\lambda_i$ y tamaño $m\le h_i$:
+\[
+p_A(B)=\pm\underbrace{(B-\lambda_iI)^{h_i}}_{N^{h_i}=0}\cdot\underbrace{\prod_{j\neq i}(B-\lambda_jI)^{h_j}}_{\text{otros autovalores}}=0 .
+\]
+Todos los factores son polinomios de la misma matriz $B$, así que conmutan. Como $J$ es diagonal por bloques,
+$p_A(J)=0$ y $p_A(A)=P\,p_A(J)\,P^{-1}=0$.
+\end{demostracion}
+
+\begin{nota}{Demostración falsa}
+«$p_A(A)=\det(A-A\,I)=\det0=0$» no vale: $p_A(A)$ es una \emph{matriz} (se sustituye $\lambda\to A$ en el polinomio ya
+desarrollado), mientras que $\det(\cdots)$ es un número.
+\end{nota}
+
+Para un único autovalor de multiplicidad $n$, Cayley--Hamilton da $N^n=0$ con $N=A-\lambda I$. Es sólo una \emph{cota}: la
+potencia exacta a la que se anula $N$ es el tamaño del bloque más grande. Un caso frecuente:
+
+\begin{proposicion}[Nilpotente de rango 1]
+Si $\rg N=1$, entonces $N=\vu\,\vw\T$ y $N^2=(\tr N)\,N$. En particular, si todos los autovalores de $N$ son nulos,
+$N^2=0$.
+\end{proposicion}
+
+\begin{demostracion}
+$N^2=\vu\,(\vw\T\vu)\,\vw\T$, y $\vw\T\vu=\sum_iw_iu_i=\tr(\vu\vw\T)=\tr N$.
+\end{demostracion}
+
+\noindent Por ejemplo, con $A=\smat{6&-6&5\\14&-13&10\\7&-6&4}$ es $p_A=-(\lambda+1)^3$ y
+\[
+N=A+I=\mat{7&-6&5\\14&-12&10\\7&-6&5}=\mat{1\\2\\1}\mat{7&-6&5},\qquad \tr N=7-12+5=0\ \Rightarrow\ N^2=0 ,
+\]
+mientras que Cayley--Hamilton sólo garantizaba $N^3=0$. En $A=\smat{6&-6&5\\13&-12&9\\6&-5&3}$, en cambio, $\rg N=2$ y
+$N^2=\smat{1&-1&1\\2&-2&2\\1&-1&1}\neq0$: un único bloque de tamaño 3.
+
+\subsection{Determinantes \texorpdfstring{$3\times3$}{3x3} sin errores}
+
+\begin{itemize}
+\item \textbf{Operaciones de fila, una detrás de otra.} $F_i\to F_i+cF_j$ ($j\neq i$) no cambia el determinante, pero cada
+operación usa las filas \emph{tal como están en ese momento}. Hacer a la vez $F_1\to F_1-F_3$ y $F_3\to F_3-F_1$ con las
+originales deja dos filas opuestas y daría $\det=0$ falsamente. Y $F_i\to2F_i-F_j$ multiplica el determinante por $2$.
+\item \textbf{Buscar un factor común.} Si una combinación de columnas (o de filas) deja todo proporcional a $(\lambda-\lambda_0)$,
+se saca fuera. En $A=\smat{6&-6&5\\13&-12&9\\6&-5&3}$, $C_1\to C_1+2C_2+C_3$ da $C_1=-(1+\lambda)(1,2,1)\T$, y
+\[
+\det(A-\lambda I)=-(1+\lambda)\det\mat{1&-6&5\\0&-\lambda&-1\\0&1&-2-\lambda}=-(1+\lambda)(\lambda^2+2\lambda+1)=-(\lambda+1)^3 .
+\]
+Los coeficientes $(1,2,1)$ son el autovector. Si no se ve la combinación, se desarrolla por una fila, que siempre funciona.
+\item \textbf{Comprobación:} la suma de raíces es $\tr A$ y su producto es $\det A=p_A(0)$ (con el signo de $(-1)^n$).
+\end{itemize}
+
+% =====================================================================
+\section{Tema 6: soluciones particulares}\label{sec:t6e}
+% =====================================================================
+
+\begin{proposicion}[Fuente exponencial]\label{prop:fexp}
+Para $\vy\,'=A\vy+\e^{\mu t}\vbeta$:
+\begin{pasos}
+\item si $\mu$ no es autovalor, $\vy_p=\e^{\mu t}\va$ con $(A-\mu I)\,\va=-\vbeta$;
+\item si $\mu$ es autovalor (\emph{resonancia}), se prueba $\vy_p=\e^{\mu t}(\va\,t+\vc)$, con
+\begin{equation}\label{eq:resonancia}
+(A-\mu I)\,\va=\cero,\qquad (A-\mu I)\,\vc=\va-\vbeta .
+\end{equation}
+\end{pasos}
+\end{proposicion}
+
+\begin{demostracion}
+\paso{1.} Sustituyendo, $\mu\e^{\mu t}\va=A\e^{\mu t}\va+\e^{\mu t}\vbeta$; se divide por $\e^{\mu t}$. Si $\det(A-\mu I)\neq0$, la
+solución es única. En una sola ecuación, $y'=\lambda y+\beta\e^{\mu t}$, sale $a=\beta/(\mu-\lambda)$, que explota si
+$\mu=\lambda$: invertir $A-\mu I$ es el análogo de dividir por $\mu-\lambda$.
+
+\paso{2.} $\vy_p'=\e^{\mu t}(\mu\va\,t+\mu\vc+\va)$ y $A\vy_p+\e^{\mu t}\vbeta=\e^{\mu t}(A\va\,t+A\vc+\vbeta)$. Igualando $t^1$
+y $t^0$ salen las dos ecuaciones de~\eqref{eq:resonancia}. La primera dice que $\va=\alpha\,\vv$ es un autovector; la segunda
+sólo tiene solución para un $\alpha$ concreto (compatibilidad), que es el que hay que buscar. Si el bloque de $\mu$ es mayor,
+puede hacer falta subir el grado: $\e^{\mu t}(\va_2t^2+\va_1t+\vc)$.
+\end{demostracion}
+
+\begin{proposicion}[Fuente polinómica]\label{prop:fpol}
+Para $\vb(t)=\vbeta_0+\vbeta_1t+\cdots+\vbeta_mt^m$ (el caso $\mu=0$) y $\det A\neq0$, se prueba
+$\vy_p=\va_0+\va_1t+\cdots+\va_mt^m$, y los coeficientes cumplen
+\begin{equation}\label{eq:recpol}
+\res{A\,\va_k=(k+1)\,\va_{k+1}-\vbeta_k,\qquad \va_{m+1}=\cero}
+\end{equation}
+que se resuelve de arriba abajo: $\va_m$, $\va_{m-1}$, \dots, $\va_0$. Si $\det A=0$ (resonancia con $\mu=0$), se sube el
+grado en uno.
+\end{proposicion}
+
+\begin{demostracion}
+Derivando y renombrando el índice,
+$\vy_p'=\sum_{k=1}^mk\,\va_kt^{k-1}=\sum_{k=0}^{m-1}(k+1)\va_{k+1}t^k$, y $A\vy_p+\vb=\sum_{k=0}^m(A\va_k+\vbeta_k)t^k$. Se iguala el
+coeficiente de $t^k$; en $t^m$ el lado izquierdo no tiene término, de ahí $\va_{m+1}=\cero$.
+\end{demostracion}
+
+\begin{ejemplo}
+$A=\smat{-1&-2\\3&4}$ ($\det A=2$, $A^{-1}=\frac12\smat{4&2\\-3&-1}$) y $\vb=(t,0)\T$:
+\begin{gather*}
+t^1:\ A\va_1=-\vbeta_1=\mat{-1\\0}\ \Rightarrow\ \va_1=\mat{-2\\ \tfrac32},\qquad
+t^0:\ A\va_0=\va_1\ \Rightarrow\ \va_0=\mat{-\tfrac52\\ \tfrac94},\\[4pt]
+\vy_p=\mat{-2t-\tfrac52\\[2pt] \tfrac32t+\tfrac94}.
+\end{gather*}
+\end{ejemplo}
+
+% =====================================================================
+\section{Tema 7: orden exponencial}\label{sec:t7}
+% =====================================================================
+
+La condición $\abs{f(t)}\le M\e^{\alpha t}$ para $t\ge T$ equivale a que el cociente $\abs f/\e^{\alpha t}$ esté
+\emph{acotado}; no hace falta que tenga límite, ni que sea constante:
+
+\begin{table}[ht]
+\centering
+\renewcommand\arraystretch{1.3}
+\begin{tabular}{l c l c}
+\toprule
+\textcolor{acc}{$f(t)$} & \textcolor{acc}{$\alpha$} & \textcolor{acc}{$\abs f/\e^{\alpha t}$} & \textcolor{acc}{¿Acotado?}\\
+\midrule
+$\e^{2t}$ & $2$ & $1$ (constante) & sí, $M=1$\\
+$\e^{2t}$ & $3$ & $\e^{-t}\to0$ & sí\\
+$\e^{2t}$ & $1$ & $\e^{t}\to\infty$ & no\\
+$\e^{2t}(2+\sen t)$ & $2$ & $2+\sen t$ (oscila) & sí, $M=3$\\
+$t^3$ & $0{,}1$ & $t^3\e^{-0{,}1t}\to0$ & sí\\
+$\e^{t^2}$ & cualquiera & $\e^{t(t-\alpha)}\to\infty$ & no, para ningún $\alpha$\\
+\bottomrule
+\end{tabular}
+\caption{Basta \emph{un} $\alpha$ que funcione; si sirve $\alpha$, sirve cualquier $\alpha'>\alpha$.}
+\label{tab:ordenexp}
+\end{table}
+
+\noindent El núcleo $\e^{-st}$ sólo frena exponenciales. Para $\e^{t^2}$, completando el cuadrado,
+\[
+\e^{-st}\e^{t^2}=\e^{-s^2/4}\,\e^{(t-s/2)^2},
+\]
+una «gaussiana al revés»: baja hasta un mínimo en $t=s/2$ y después crece sin control, por grande que sea $s$. Es la función
+más sencilla que cae justo fuera del teorema de existencia: es continua, y sólo falla el orden exponencial. Las soluciones y
+las fuentes de los problemas del tema ($t^k\e^{\lambda t}$, senos, escalones, pulsos) son todas de orden exponencial. La
+demostración completa del teorema está en el complemento «Existencia de la transformada de Laplace».
+
+\end{document}

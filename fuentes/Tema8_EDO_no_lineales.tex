@@ -1,0 +1,751 @@
+% !TEX program = lualatex
+\documentclass[11pt,twoside]{article}
+\usepackage{apuntes-oscuro}
+
+\asignatura{Ecuaciones Diferenciales}
+\cabecera{Tema 8\ \ ·\ \ EDO no lineales}
+\hypersetup{pdftitle={Tema 8. EDO no lineales: singularidades móviles y propiedad de Painlevé},pdfauthor={Daniel Martín Guerrero}}
+
+% ---------- notación del tema ----------
+\newcommand\abs[1]{\lvert#1\rvert}
+\newcommand\sn{\operatorname{sn}}
+\newcommand\cn{\operatorname{cn}}
+\newcommand\dn{\operatorname{dn}}
+\newcommand\sech{\operatorname{sech}}
+\newcommand\PP{\textup{PP}}
+\newcommand\paso[1]{\textcolor{lav}{\itshape #1}}
+\newcommand\filat{\rule[-1.6ex]{0pt}{4.6ex}}
+\newcommand\leyenda[2]{\textcolor{#1}{\rule[2.2pt]{11pt}{1.1pt}}\ #2}
+\newcommand\leyendad[2]{\textcolor{#1}{\rule[2.2pt]{3.5pt}{1.1pt}\,\rule[2.2pt]{3.5pt}{1.1pt}}\ #2}
+\pgfplotsset{t8/.style={oscuro,axis lines=left,
+  every axis x label/.style={at={(axis description cs:1.0,0)},anchor=west,xshift=4pt},
+  every axis y label/.style={at={(axis description cs:0,1.0)},anchor=south,yshift=3pt},samples=300}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-0.6cm}
+\includegraphics[width=4.6cm]{figuras/usal.png}\par
+\vspace{0.75cm}
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.55cm}
+{\color{muted}\small\textls[220]{\textsc{Facultad de Ciencias}}\quad·\quad\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.25cm}
+{\color{acc}\textls[260]{\textsc{Ecuaciones Diferenciales}}}\par
+\vspace{0.2cm}
+{\color{muted}\small\textls[260]{\textsc{Tema 8}}}\par
+\vspace{1.25cm}
+{\fontsize{27}{33}\selectfont\bfseries Ecuaciones diferenciales\\[2pt] ordinarias no lineales\par}
+\vspace{0.12cm}
+{\fontsize{19}{24}\selectfont\bfseries singularidades móviles y propiedad de Painlevé\par}
+\vspace{0.55cm}
+{\color{acc}\rule{2.4cm}{0.8pt}}\par
+\vspace{0.45cm}
+{\color{muted}\small\itshape Singularidades fijas y móviles\quad·\quad Kovalevskaya y Painlevé\quad·\quad Solitones\par
+Test de Ablowitz--Ramani--Segur\quad·\quad Resonancias\quad·\quad Osciladores anarmónicos\par}
+\vspace{0.45cm}
+\includegraphics[width=0.86\textwidth]{figuras/portada_t8.png}\par
+\vspace{0.35cm}
+{\small$\displaystyle x(t)=\sum_{j\ge0}a_j\,(t-t_0)^{\,j-\alpha},\qquad
+(j+1)(j-\beta_1)\cdots(j-\beta_{n-1})\,a_j=F_j(a_0,\dots,a_{j-1})$\par}
+\vfill
+{\color{sky}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.3cm}
+\begin{minipage}[t]{0.32\textwidth}\raggedright
+{\color{acc}\footnotesize\textls[200]{\textsc{Autor}}}\par\vspace{2pt}
+{\small Daniel Martín Guerrero}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+{\color{acc}\footnotesize\textls[200]{\textsc{Profesorado}}}\par\vspace{2pt}
+{\small Pilar García Estévez\\ José Beltrán Jiménez\\ María Pérez Garrote}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\raggedleft
+{\color{acc}\footnotesize\textls[200]{\textsc{Apuntes formalizados}}}\par\vspace{2pt}
+{\small Salamanca, curso 2026/2027}\\[1pt]
+{\footnotesize\color{muted}Teoría, ejemplos y ejercicios}
+\end{minipage}
+\end{titlepage}
+
+\setcounter{page}{2}
+{\hypersetup{linkcolor=fg}\tableofcontents}
+\clearpage
+
+% =====================================================================
+\section{Singularidades de las soluciones}\label{sec:sing}
+% =====================================================================
+
+\begin{motivacion}{Plan del tema}
+Hasta ahora \emph{integrar} una EDO era escribir su solución con funciones conocidas. Para las no lineales eso casi nunca es
+posible, y la pregunta cambia: \emph{¿se puede saber si una ecuación es integrable sin resolverla?} La respuesta de
+Kovalevskaya y Painlevé es mirar las \emph{singularidades} de las soluciones en el plano complejo. Las de una ecuación lineal
+están fijadas por sus coeficientes; las de una no lineal pueden \emph{moverse} con las condiciones iniciales
+(sección~\ref{sec:sing}). Las ecuaciones cuyas singularidades móviles son sólo polos (\emph{propiedad de Painlevé}) resultan
+ser las integrables (sección~\ref{sec:historia}), y el \emph{test de Ablowitz--Ramani--Segur} permite comprobarlo con una serie
+de Laurent (sección~\ref{sec:ars}). Lo aplicamos a los osciladores anarmónicos y a otros ejemplos en la
+sección~\ref{sec:ejemplos}.
+\end{motivacion}
+
+\subsection{Qué es una singularidad}
+
+\begin{definicion}[Punto regular y punto singular]
+Sea $y(x)$ una solución de una EDO, con la variable independiente $x\in\C$. Un punto $x_*$ es \emph{regular} si $y$ es
+analítica en un entorno de $x_*$:
+\begin{equation}\label{eq:regular}
+y(x)=\sum_{n\ge0}c_n\,(x-x_*)^n .
+\end{equation}
+En otro caso, $x_*$ es un \emph{punto singular} (o \emph{singularidad}) de $y$.
+\end{definicion}
+
+\noindent Los tipos que aparecen en el tema son éstos:
+\begin{itemize}
+\item \textbf{Polo de orden $n\in\N$:} $y\sim c\,(x-x_*)^{-n}$. La función explota, pero sigue siendo \emph{univaluada}: al dar
+una vuelta alrededor de $x_*$ vuelve a su valor.
+\item \textbf{Punto de ramificación algebraico:} $y\sim(x-x_*)^a$ con $a\in\mathbb Q\setminus\Z$. Al dar una vuelta,
+\begin{equation}\label{eq:vuelta}
+(x-x_*)^a\ \longmapsto\ \e^{2\pi\iu a}\,(x-x_*)^a\neq(x-x_*)^a ,
+\end{equation}
+así que $y$ es \emph{multivaluada}. Aunque $y$ no explote (si $a>0$), alguna derivada sí lo hace.
+\item \textbf{Punto de ramificación transcendente:} $y\sim(x-x_*)^a$ con $a\notin\mathbb Q$, o $y\sim\ln(x-x_*)$, que cambia
+a $\ln+2\pi\iu$ en cada vuelta (\emph{ramificación logarítmica}).
+\item \textbf{Singularidad esencial:} como $\e^{1/(x-x_*)}$; la serie de Laurent tiene infinitos términos negativos.
+\end{itemize}
+Se llaman \emph{puntos críticos} todas las singularidades que no son polos: ramificaciones y singularidades esenciales.
+
+\subsection{Singularidades fijas y móviles}
+
+\begin{definicion}[Singularidad fija y móvil]\label{def:fijamovil}
+Sea $y(x;C_1,\dots,C_n)$ la solución general de una EDO de orden $n$. Una singularidad $x_*$ de $y$ es
+\begin{itemize}
+\item \emph{fija} si su posición no depende de las constantes $C_k$: la marcan los coeficientes de la ecuación;
+\item \emph{móvil} si $x_*=x_*(C_1,\dots,C_n)$, es decir, si se desplaza al cambiar las condiciones iniciales.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}[lineal: singularidad fija]\label{ej:lineal}
+$(x-c)\,y_x=a\,y$. Separando variables,
+\begin{equation}\label{eq:linealsol}
+\frac{\dd y}{y}=\frac{a\,\dd x}{x-c}\ \Longrightarrow\ \ln y=a\ln(x-c)+\text{cte}\ \Longrightarrow\ \res{y=K_0\,(x-c)^a}.
+\end{equation}
+Según $a$: si $a\in\N$, la solución es holomorfa; si $a\in\Z^-$, $x=c$ es un \emph{polo fijo}; si $a\in\mathbb Q\setminus\Z$, un
+\emph{punto de ramificación algebraico fijo}; en otro caso, un \emph{punto de ramificación transcendente fijo}. En todos los
+casos la singularidad es \textbf{fija}: no depende de la constante $K_0$, sino del parámetro $c$ de la ecuación, donde se
+anula el coeficiente de $y_x$.
+\end{ejemplo}
+
+\begin{ejemplo}[no lineal: polo móvil]\label{ej:ycuadrado}
+$y'=y^2$, $y(0)=y_0$. Separando variables:
+\begin{equation}\label{eq:ycuadrado}
+-\frac1y=x+C\ \Longrightarrow\ \res{y=\frac{1}{x_0-x}},\qquad x_0=\frac{1}{y_0}.
+\end{equation}
+Hay un polo simple en $x_0=1/y_0$, y cambiar $y_0$ lo mueve. La ecuación no tiene nada de especial en $x_0$: sus
+coeficientes son constantes.
+\end{ejemplo}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t8,name=izq,width=7.4cm,height=5.4cm,xmin=-1,xmax=3,ymin=-4.5,ymax=4.5,xlabel=$x$,ylabel=$y$,
+  xtick={-1,0,1,2,3},xticklabels={$-1$,$0$,$c$,$2$,$3$},ytick={-4,-2,0,2,4},
+  title={\small\color{muted}$(x-c)\,y_x=-y$:\ \ fija},title style={yshift=-2pt}]
+\addplot[rulec,dashed,line width=0.6pt] coordinates {(1,-4.5) (1,4.5)};
+\addplot[c0,domain=-1:0.985] {0.4/(x-1)}; \addplot[c0,domain=1.015:3] {0.4/(x-1)};
+\addplot[c1,domain=-1:0.985] {1/(x-1)}; \addplot[c1,domain=1.015:3] {1/(x-1)};
+\addplot[c3,domain=-1:0.985] {-0.7/(x-1)}; \addplot[c3,domain=1.015:3] {-0.7/(x-1)};
+\addplot[c5,domain=-1:0.985] {-1.6/(x-1)}; \addplot[c5,domain=1.015:3] {-1.6/(x-1)};
+\end{axis}
+\begin{axis}[t8,at={(izq.east)},anchor=west,xshift=1.3cm,width=7.4cm,height=5.4cm,xmin=-1,xmax=3,ymin=-4.5,ymax=4.5,
+  xlabel=$x$,ylabel=$y$,xtick={-1,0,1,2,3},ytick={-4,-2,0,2,4},
+  title={\small\color{muted}$y'=y^2$:\ \ móvil},title style={yshift=-2pt}]
+\addplot[rulec,dashed,line width=0.6pt] coordinates {(0.5,-4.5) (0.5,4.5)};
+\addplot[rulec,dashed,line width=0.6pt] coordinates {(1.25,-4.5) (1.25,4.5)};
+\addplot[rulec,dashed,line width=0.6pt] coordinates {(2,-4.5) (2,4.5)};
+\addplot[c0,domain=-1:0.47] {1/(0.5-x)}; \addplot[c0,domain=0.53:3] {1/(0.5-x)};
+\addplot[c1,domain=-1:1.22] {1/(1.25-x)}; \addplot[c1,domain=1.28:3] {1/(1.25-x)};
+\addplot[c3,domain=-1:1.97] {1/(2-x)}; \addplot[c3,domain=2.03:3] {1/(2-x)};
+\addplot[c5,domain=-1:3] {1/(-1.6-x)};
+\end{axis}
+\end{tikzpicture}
+\caption{Izquierda: $y=K_0/(x-c)$ para varios $K_0$; todas las soluciones explotan en el mismo $x=c$, que marca la
+ecuación. Derecha: $y=1/(x_0-x)$ para $y_0=2,\,0.8,\,0.5$ (azul, turquesa, oro) y $y_0=-0.625$ (rojo); cada una
+explota en su propio $x_0=1/y_0$.}
+\label{fig:fijamovil}
+\end{figure}
+
+\subsection{Las ecuaciones lineales sólo tienen singularidades fijas}
+
+\begin{proposicion}[Singularidades de las EDO lineales]\label{prop:lineales}
+Sea $y^{(n)}+p_{n-1}(x)\,y^{(n-1)}+\cdots+p_0(x)\,y=b(x)$ con $p_k$ y $b$ analíticos en un dominio simplemente conexo
+$D\subset\C$. Toda solución es analítica en $D$: sus singularidades sólo pueden estar en las de los coeficientes, que no
+dependen de las condiciones iniciales.
+\end{proposicion}
+
+\begin{demostracion}
+Se admite (es el teorema de existencia para EDO lineales analíticas). La idea es la del tema~5: la serie de potencias de la
+solución en torno a un punto ordinario converge, al menos, en el mayor disco en el que los coeficientes son analíticos.
+Prolongando de disco en disco por cualquier camino de $D$, la solución sólo puede encontrar obstáculos donde los encuentren
+los coeficientes. El dominio simplemente conexo garantiza que la prolongación no depende del camino.
+\end{demostracion}
+
+\noindent La razón de fondo es que una ecuación lineal \emph{no puede hacer explotar} a su solución por sí sola: la derivada
+crece, como mucho, proporcionalmente a $y$. En $y'=y^2$, en cambio, cuanto mayor es $y$ más deprisa crece, y la solución
+llega a infinito en un tiempo finito que depende de dónde empezó.
+
+\subsection{Un ejemplo no lineal de segundo orden}
+
+\begin{ejemplo}[singularidad móvil de exponente arbitrario]\label{ej:ayy}
+Resolvemos $a\,y\,y_{xx}+(1-a)\,y_x^2=0$, con $a\neq0$.
+\begin{pasos}
+\item \paso{No aparece $x$} (tema~3): $y_x=p(y)$, $y_{xx}=p\,\dv{p}{y}$.
+\item \paso{Sustituyendo:} $a\,y\,p\,\dv{p}{y}+(1-a)\,p^2=0\ \overset{p\neq0}{\Longrightarrow}\
+\dfrac{\dd p}{p}+\dfrac{1-a}{a}\,\dfrac{\dd y}{y}=0$.
+\item \paso{Integrando:} $\ln p+\frac{1-a}{a}\ln y=\text{cte}$, es decir, $y_x\,y^{(1-a)/a}=C_1$.
+\item \paso{Segunda integración:} como $\dv{}{x}\big(a\,y^{1/a}\big)=y^{(1-a)/a}\,y_x=C_1$, se tiene $a\,y^{1/a}=C_1x+C_2$.
+\item \paso{Despejando,} con $x_0\defeq-C_2/C_1$ y $K_0\defeq(C_1/a)^a$:
+\begin{equation}\label{eq:ayysol}
+\res{y(x)=K_0\,(x-x_0)^a}
+\end{equation}
+\end{pasos}
+Tiene la misma forma que~\eqref{eq:linealsol}, pero ahora $x_0$ es una \emph{constante de integración}: la singularidad es
+\textbf{móvil}.
+\end{ejemplo}
+
+\begin{observacion}[tipo de singularidad de~\eqref{eq:ayysol}]\label{obs:tipos}
+Si $a\in\Z^-$, es un \emph{polo móvil} de orden $-a$. Si $a\notin\Z$, es una \emph{ramificación móvil}, aunque sea $a>0$
+($y^{(m)}$ explota para $m>a$). Si $a\in\N$, la solución es un polinomio y no hay singularidad. La ecuación tiene, por tanto,
+la propiedad de Painlevé (definición~\ref{def:PP}) si y sólo si $a\in\Z\setminus\{0\}$.
+\end{observacion}
+
+\subsection{Primer orden: por qué Riccati es especial}
+
+\begin{nota}{Complemento}
+Este apartado no está en los apuntes de clase. Explica por qué Briot, Bouquet y Fuchs se fijaron en la ecuación de Riccati
+(tema~1).
+\end{nota}
+
+\begin{ejemplo}[ramificación móvil]\label{ej:ycubo}
+$y'=y^3$, $y(0)=y_0$. Separando variables, $-\frac{1}{2y^2}=x+C$, y
+\begin{equation}\label{eq:ycubo}
+y=\pm\frac{1}{\sqrt{2\,(x_0-x)}},\qquad x_0=\frac{1}{2y_0^2}.
+\end{equation}
+Ahora $x_0$ es un punto de ramificación algebraico \emph{móvil}: al rodearlo, la raíz cambia de signo y se pasa de una rama a
+la otra. Basta pasar de $y^2$ a $y^3$ para perder la univaluación.
+\end{ejemplo}
+
+\begin{proposicion}[La ecuación de Riccati tiene la propiedad de Painlevé]\label{prop:riccati}
+Sea $y'=q_0(x)+q_1(x)\,y+q_2(x)\,y^2$ con $q_k$ analíticos y $q_2\neq0$. Sus singularidades móviles son polos simples.
+\end{proposicion}
+
+\begin{demostracion}
+Con el cambio del tema~1, $y=-\dfrac{u'}{q_2\,u}$, la ecuación se convierte en la \emph{lineal}
+\begin{equation}\label{eq:riccatilin}
+u''-\Big(q_1+\frac{q_2'}{q_2}\Big)u'+q_0\,q_2\,u=0 .
+\end{equation}
+Por la proposición~\ref{prop:lineales}, $u$ sólo tiene singularidades fijas. Las singularidades móviles de $y$ son los
+\emph{ceros} de $u$, que sí dependen de las constantes. En un cero simple $x_*$, $u\simeq u'(x_*)(x-x_*)$ y
+$y\simeq-\frac{1}{q_2(x_*)\,(x-x_*)}$: un polo simple.
+\end{demostracion}
+
+\noindent El recíproco también es cierto (Fuchs, 1884; Painlevé): entre las ecuaciones $y'=R(x,y)$ con $R$ racional en $y$,
+\emph{las únicas con la propiedad de Painlevé son las de Riccati}, salvo cambios de variable triviales. En $y'=y^2$
+(ejemplo~\ref{ej:ycuadrado}) es $q_2=1$ y $u=x_0-x$: el polo está en el cero de $u$.
+
+% =====================================================================
+\section{De Kovalevskaya a los solitones}\label{sec:historia}
+% =====================================================================
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.94cm,y=1cm,font=\scriptsize]
+\draw[rulec,line width=0.8pt] (-0.3,0)--(15.0,0);
+\foreach \x/\a/\t/\d/\c in {
+  0.0/1.5/{s.\,XVII}/{Leibniz: el signo $\int$}/muted,
+  1.9/-1.5/{c.\,1840}/{Cauchy: soluciones locales en $\C$}/muted,
+  3.8/1.5/{1856--1884}/{Briot--Bouquet y Fuchs: Riccati}/lav,
+  5.7/-1.5/{1888}/{Kovalevskaya: sólido rígido}/gold,
+  7.6/1.5/{1900--1910}/{Painlevé, Gambier: 50 tipos}/gold,
+  9.5/-1.5/{1955}/{Fermi--Pasta--Ulam: KdV}/lav,
+  11.4/1.5/{1965--1967}/{Zabusky--Kruskal: solitón; scattering inverso}/acc,
+  13.3/-1.5/{1978--1980}/{Ablowitz, Ramani y Segur: el test}/acc}{
+  \draw[\c,line width=0.6pt] (\x,0)--(\x,{0.55*\a});
+  \fill[\c] (\x,0) circle (2.2pt);
+  \node[\c,font=\scriptsize\bfseries] at (\x,{0.75*\a}) {\t};
+  \node[text width=2.75cm,align=center,font=\scriptsize,fg,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}] at (\x,{1.2*\a}) {\d};}
+\end{tikzpicture}
+\caption{Línea temporal del tema (no está a escala). En oro, los trabajos que relacionan singularidades e integrabilidad;
+en azul, su resurgimiento con los solitones.}
+\label{fig:linea}
+\end{figure}
+
+\subsection{Cauchy, Briot--Bouquet y Fuchs}
+
+Cuando Leibniz introdujo el signo integral en el siglo~XVII no sólo resolvió la ecuación diferencial más simple: inició una de
+las ramas más importantes de la matemática. A finales del siglo~XVIII se conocían ya casi todos los métodos de integración que
+hoy usamos, y la cuestión parecía cerrada, porque \emph{integrar} significaba construir soluciones globales con funciones
+elementales.
+
+El concepto se amplió después. A \textbf{Cauchy} se atribuye el estudio de las singularidades en el plano complejo: tomar
+soluciones \emph{locales} (series convergentes) y prolongarlas analíticamente para obtener soluciones globales. Para ello hay
+que saber dónde están las singularidades, y aquí aparece la distinción de la definición~\ref{def:fijamovil}.
+
+\textbf{Briot y Bouquet} y \textbf{Fuchs}, estudiando ecuaciones de tipo Riccati, encontraron singularidades móviles. Constataron
+que sólo integrando la ecuación se podía saber si las singularidades eran móviles, lo que parecía cerrar la puerta a conocer
+\emph{a priori} su tipo.
+
+\subsection{El trabajo de Sofía Kovalevskaya}
+
+El trabajo decisivo sobre la relación entre la estructura analítica de un sistema y su integrabilidad es el de
+\textbf{Sofía Kovalevskaya} (premio Bordin, 1888), sobre el \emph{sólido rígido pesado con un punto fijo}. Su movimiento lo
+describen seis EDO de primer orden, no lineales y acopladas, las \emph{ecuaciones de Euler--Poisson}:
+\begin{equation}\label{eq:euler}
+\begin{aligned}
+A\,\dot p&=(B-C)\,q\,r+Mg\,(y_0\gamma_3-z_0\gamma_2), &\qquad \dot\gamma_1&=r\gamma_2-q\gamma_3,\\
+B\,\dot q&=(C-A)\,r\,p+Mg\,(z_0\gamma_1-x_0\gamma_3), &\qquad \dot\gamma_2&=p\gamma_3-r\gamma_1,\\
+C\,\dot r&=(A-B)\,p\,q+Mg\,(x_0\gamma_2-y_0\gamma_1), &\qquad \dot\gamma_3&=q\gamma_1-p\gamma_2 .
+\end{aligned}
+\end{equation}
+Aquí $(p,q,r)$ es la velocidad angular en ejes principales, $A,B,C$ los momentos principales de inercia en el punto fijo,
+$(x_0,y_0,z_0)$ el centro de masas y $\bm\gamma$ el vector unitario en la dirección de la gravedad, todo en ejes del cuerpo.
+
+En su época sólo se conocían soluciones en algunos casos. Kovalevskaya buscó para qué valores de los parámetros \emph{las únicas
+singularidades móviles de las soluciones en el plano complejo son polos}, y encontró sólo cuatro:
+\begin{itemize}
+\item \textbf{Euler} (1758): el centro de masas está en el punto fijo, $x_0=y_0=z_0=0$;
+\item \textbf{Lagrange} (1788): trompo simétrico, $A=B$ y $x_0=y_0=0$;
+\item \textbf{Kovalevskaya}: $A=B=2C$ y $z_0=0$, un caso nuevo que integró con funciones hiperelípticas;
+\item el caso esférico $A=B=C$.
+\end{itemize}
+El resultado no se entendió en su época: parecía extraño que un estudio de singularidades complejas decidiera la integrabilidad,
+y se tomó como una propiedad particular del sólido rígido.
+
+\subsection{El trabajo de Paul Painlevé}
+
+En la última década del siglo~XIX varios matemáticos clasificaron las EDO según las singularidades de sus soluciones.
+\textbf{Paul Painlevé}, siguiendo a Fuchs, Kovalevskaya y Picard, clasificó completamente las de primer orden y estudió las de
+segundo orden
+\begin{equation}\label{eq:painleveclase}
+\dvn{y}{x}{2}=F\Big(\dv{y}{x},y,x\Big),
+\end{equation}
+con $F$ analítica en $x$ y racional en $y$ e $y'$. Estas ecuaciones pueden tener puntos críticos móviles, y Painlevé buscó, por
+un lado, las condiciones necesarias para que todos los puntos críticos sean fijos y, por otro, si esas condiciones bastan para
+asegurar la integrabilidad.
+
+\begin{definicion}[Propiedad de Painlevé]\label{def:PP}
+Una EDO tiene la \emph{propiedad de Painlevé} (\PP) si las únicas singularidades \emph{móviles} de sus soluciones son
+\emph{polos}. Dicho de otra forma: toda solución es univaluada salvo, quizá, en las singularidades fijas de los coeficientes.
+\end{definicion}
+
+Las singularidades fijas no cuentan: se conocen de antemano mirando la ecuación. Painlevé y Gambier encontraron
+\textbf{50 tipos} de ecuaciones~\eqref{eq:painleveclase} con la \PP. De ellos, \textbf{44} se integran con funciones conocidas
+(Riccati, funciones elípticas, ecuaciones lineales\ldots). Las \textbf{6} restantes tienen soluciones meromorfas, pero no admiten
+integrales algebraicas que las reduzcan a cuadraturas: definen funciones nuevas, los \emph{transcendentes de Painlevé}. Las dos
+primeras son
+\begin{equation}\label{eq:PIPII}
+\text{P\textsc{i}:}\ \ y''=6y^2+x,\qquad\qquad \text{P\textsc{ii}:}\ \ y''=2y^3+x\,y+\alpha ,
+\end{equation}
+y P\textsc{iii}--P\textsc{vi} contienen hasta cuatro parámetros.
+
+La aportación esencial de Painlevé es que, contra lo que se pensaba, un \emph{análisis local de singularidades} permitiría
+decidir \emph{a priori} sobre la integrabilidad. Sus resultados parecieron poco relevantes para la física y desaparecieron de la
+literatura hasta las últimas décadas del siglo~XX.
+
+\subsection{Los solitones y el algoritmo ARS}
+
+Entre 1955 y 1960 la ecuación de Korteweg--de Vries (KdV), conocida desde el siglo~XIX, reapareció en el trabajo de Fermi,
+Pasta y Ulam y en la física de plasmas. Hacia 1965, \textbf{Zabusky y Kruskal} introdujeron el concepto de \emph{solitón}: ondas
+solitarias que interaccionan sin deformarse, salvo un pequeño cambio de fase. A partir de ahí se desarrolló la técnica del
+\emph{scattering inverso} (IST), que resolvió KdV y muchas otras ecuaciones con solitones.
+
+Los éxitos del IST llevaron a \textbf{Ablowitz, Ramani y Segur} a diseñar un algoritmo, parecido al de Kovalevskaya, para
+decidir si una EDO tiene la \PP{} (sección~\ref{sec:ars}). Observaron que las reducciones a EDO de las ecuaciones resolubles por
+IST tienen siempre la \PP; un ejemplo es la onda viajera de KdV (problema~\ref{ej:kdv}).
+
+% =====================================================================
+\section{El test de Painlevé (algoritmo ARS)}\label{sec:ars}
+% =====================================================================
+
+El algoritmo determina la naturaleza de las singularidades móviles analizando las soluciones \emph{cerca} de ellas. Sea una EDO
+de orden $n$, por ejemplo $\ddot x=f(x,\dot x,t)$. Cerca de una singularidad móvil $t_0$ se propone una serie de Laurent
+\begin{equation}\label{eq:laurent}
+\res{x(t)=\sum_{j\ge0}a_j\,\tau^{\,j-\alpha},\qquad \tau\defeq t-t_0,\qquad a_0\neq0}
+\end{equation}
+con $a_j$ constantes. Si una serie así es consistente y contiene tantas constantes arbitrarias como el orden de la ecuación,
+la solución general sólo tiene polos móviles y se dice que la ecuación \emph{pasa el test}.
+
+\begin{algoritmo}[Test de Ablowitz--Ramani--Segur]\label{alg:ars}
+\begin{pasosalg}
+\item \textbf{Balance dominante.} Con $x\simeq a_0\tau^{-\alpha}$, se igualan los exponentes de los términos \emph{más
+singulares} de la ecuación; eso da $\alpha$. Igualando sus coeficientes sale $a_0$. Hace falta $\alpha\in\N$.
+
+Puede haber varias soluciones ($\alpha$ o $a_0$ distintos): son las \emph{ramas} de la expansión, y los pasos siguientes se
+hacen para cada una. La ecuación tiene la \PP{} sólo si la tiene en \emph{todas} las ramas.
+\item \textbf{Recurrencia.} Se sustituye~\eqref{eq:laurent} en la ecuación y se anula el coeficiente de cada potencia de
+$\tau$. Resulta
+\begin{equation}\label{eq:recurrencia}
+Q(j)\,a_j=F_j(a_0,\dots,a_{j-1}),\qquad Q(j)=(j+1)(j-\beta_1)\cdots(j-\beta_{n-1}),
+\end{equation}
+que da cada $a_j$ a partir de los anteriores mientras $Q(j)\neq0$.
+\item \textbf{Resonancias.} Son los $j$ con $Q(j)=0$. En ellos~\eqref{eq:recurrencia} se convierte en $0\cdot a_j=F_j$, así que
+\begin{itemize}
+\item si $F_j(a_0,\dots,a_{j-1})=0$ (\emph{condición de compatibilidad}), $a_j$ queda \emph{libre};
+\item si $F_j\neq0$, no hay solución de la forma~\eqref{eq:laurent}: hay que añadir términos $\tau^{\,j-\alpha}\ln\tau$, aparece
+una ramificación logarítmica móvil y la ecuación \emph{no pasa}.
+\end{itemize}
+Las resonancias $\beta_k$ deben ser enteros positivos.
+\item \textbf{Recuento.} $j=-1$ es siempre resonancia y corresponde a la arbitrariedad de $t_0$. Las otras $n-1$ dan las
+demás constantes. Una ecuación de orden $n$ pasa el test si se obtienen $n$ constantes libres ($t_0$ y los $a_{\beta_k}$) sin
+logaritmos.
+\end{pasosalg}
+\end{algoritmo}
+
+\begin{observacion}[por qué $j=-1$ es siempre resonancia]\label{obs:menosuno}
+Derivando la solución respecto de la constante $t_0$ se obtiene una solución de la ecuación \emph{linealizada} en torno a $x$:
+\begin{equation}\label{eq:dt0}
+\pd{x}{t_0}=\alpha\,a_0\,\tau^{-\alpha-1}+\cdots
+\end{equation}
+Su exponente es el que tendría el término $j=-1$ de~\eqref{eq:laurent}. Como las resonancias son justamente los exponentes de
+las soluciones de la linealizada, $Q(-1)=0$.
+\end{observacion}
+
+\begin{consejo}{Cálculo rápido de las resonancias}
+No hace falta escribir toda la recurrencia. Se sustituye $x=a_0\tau^{-\alpha}+\varepsilon\,\tau^{\,j-\alpha}$ \emph{sólo en
+los términos dominantes} y se impone que se anule el orden $\varepsilon$. Por ejemplo, en $\ddot x=2x^3$ con $\alpha=1$,
+$a_0^2=1$:
+\[
+\varepsilon\big[(j-1)(j-2)-6a_0^2\big]\tau^{\,j-3}=0\ \Longrightarrow\ Q(j)=j^2-3j-4=(j+1)(j-4).
+\]
+Si $j=-1$ no sale como raíz, hay un error de cálculo.
+\end{consejo}
+
+\begin{observacion}[alcance del test]
+El test da condiciones \emph{necesarias} para la \PP: comprueba que existe una familia de soluciones con polos y $n$
+constantes, pero no examina todas las singularidades posibles. Que una ecuación lo pase permite \emph{conjeturar} que es
+integrable; que no lo pase (exponente $\alpha$ no entero, resonancias no enteras o logaritmos) indica puntos críticos móviles.
+\end{observacion}
+
+% =====================================================================
+\section{Ejemplos de aplicación}\label{sec:ejemplos}
+% =====================================================================
+
+\subsection{Oscilador anarmónico}\label{sec:anarmonico}
+
+\begin{enunciado}[oscilador anarmónico]\label{p:anarm}
+Aplicar el test de Painlevé a
+\begin{equation}\label{eq:anarm}
+\ddot x+x-2x^3=0 .
+\end{equation}
+\end{enunciado}
+
+\begin{resolucion}
+\paso{Balance dominante.} Con $x\simeq a_0\tau^{-\alpha}$: $\ddot x\simeq\alpha(\alpha+1)a_0\,\tau^{-\alpha-2}$ y
+$x^3\simeq a_0^3\tau^{-3\alpha}$; el término $x\sim\tau^{-\alpha}$ es subdominante.
+\begin{equation}\label{eq:balance}
+-\alpha-2=-3\alpha\ \Rightarrow\ \alpha=1;\qquad 2a_0=2a_0^3\ \Rightarrow\ a_0^2=1,\quad a_0=\pm1 .
+\end{equation}
+Es un polo simple, con dos ramas ($a_0=\pm1$) que se tratan igual.
+
+\paso{Recurrencia.} Con $x=\sum_ja_j\tau^{j-1}$ y el convenio $a_{-1}=a_{-2}=0$, llevamos todo a la potencia $\tau^{j-3}$:
+\begin{equation}\label{eq:series}
+\ddot x=\sum_j(j-1)(j-2)\,a_j\,\tau^{j-3},\qquad x=\sum_ja_{j-2}\,\tau^{j-3},\qquad
+x^3=\sum_j\Big(\sum_{p+q+r=j}a_pa_qa_r\Big)\tau^{j-3}.
+\end{equation}
+El coeficiente de $\tau^{j-3}$ en~\eqref{eq:anarm} es
+\begin{equation}\label{eq:rec1}
+(j-1)(j-2)\,a_j+a_{j-2}-2\sum_{p+q+r=j}a_pa_qa_r=0 .
+\end{equation}
+\emph{Separamos $a_j$ del sumatorio.} Aparece cuando uno de $p,q,r$ vale $j$ y los otros dos $0$: son 3 posiciones, luego
+\begin{equation}\label{eq:Sj}
+\sum_{p+q+r=j}a_pa_qa_r=3a_0^2\,a_j+S_j,\qquad S_j\defeq\sum_{\substack{p+q+r=j\\ p,q,r<j}}a_pa_qa_r .
+\end{equation}
+Con $a_0^2=1$ y $(j-1)(j-2)-6=j^2-3j-4$:
+\begin{equation}\label{eq:rec2}
+\res{(j+1)(j-4)\,a_j=-a_{j-2}+2S_j}
+\end{equation}
+Las resonancias son $j=-1$ (la de $t_0$) y $j=4$.
+
+\paso{Coeficientes.}
+\begin{pasos}
+\item $j=1$: $S_1=0\ \Rightarrow\ -6a_1=0\ \Rightarrow\ a_1=0$.
+\item $j=2$: $S_2=3a_0a_1^2=0\ \Rightarrow\ -6a_2=-a_0\ \Rightarrow\ a_2=\dfrac{a_0}{6}$.
+\item $j=3$: $S_3=a_1^3+6a_0a_1a_2=0\ \Rightarrow\ -4a_3=-a_1=0\ \Rightarrow\ a_3=0$.
+\item $j=4$ (\emph{resonancia}): $S_4=3a_0a_2^2+3a_1^2a_2+6a_0a_1a_3=3a_0a_2^2$, y
+\begin{equation}\label{eq:compat}
+0\cdot a_4=-a_2+6a_0a_2^2=-\frac{a_0}{6}+6a_0\,\frac{a_0^2}{36}=-\frac{a_0}{6}+\frac{a_0}{6}=0 .
+\end{equation}
+Se cumple la compatibilidad: $a_4$ es \textbf{arbitrario}.
+\end{pasos}
+Siguiendo con~\eqref{eq:rec2}, los $a_j$ impares son nulos y los pares quedan fijados por $a_0$ y $a_4$:
+\begin{equation}\label{eq:laurentanarm}
+\res{x(t)=a_0\Big(\frac1\tau+\frac\tau6\Big)+a_4\,\tau^3+O(\tau^5),\qquad a_0=\pm1}
+\end{equation}
+Hay dos constantes libres, $t_0$ y $a_4$, para una EDO de orden 2, y no aparecen logaritmos: la ecuación \textbf{pasa el test}.
+Sus singularidades móviles son polos simples.
+\end{resolucion}
+
+\begin{observacion}[solución exacta]\label{obs:sn}
+La ecuación~\eqref{eq:anarm} se integra con la función elíptica de Jacobi $\sn$, que cumple
+$\sn''=-(1+k^2)\,\sn+2k^2\sn^3$. Con $x=A\,\sn(\omega t+\varphi,k)$:
+\begin{equation}\label{eq:sn}
+A\omega^2\big[-(1+k^2)\,\sn+2k^2\sn^3\big]=-A\,\sn+2A^3\sn^3\ \Longrightarrow\ \omega^2(1+k^2)=1,\qquad A^2=\omega^2k^2 .
+\end{equation}
+Las funciones elípticas son \emph{meromorfas} (sólo tienen polos), como predice el test. Sus polos forman una red en el plano
+complejo, $\omega t+\varphi=2pK+\iu(2q+1)K'$ con $p,q\in\Z$, y la red se desplaza y deforma con las condiciones iniciales
+(figura~\ref{fig:red}).
+\end{observacion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[t8,width=12.2cm,height=6.0cm,xmin=0,xmax=3.1,ymin=0,ymax=6.3,xlabel=$t$,ylabel=$x$,
+  xtick={0,1,2,3},ytick={0,2,4,6}]
+\addplot[c0,line width=0.6pt,dashed] coordinates {(2.5565,0) (2.5565,6.3)};
+\addplot[c2,line width=0.6pt,dashed] coordinates {(2.1565,0) (2.1565,6.3)};
+\addplot[c4,line width=0.6pt,dashed] coordinates {(1.8104,0) (1.8104,6.3)};
+\addplot[c0,smooth] table {figuras/t8/datos/polo_v0.8.dat};
+\addplot[c2,smooth] table {figuras/t8/datos/polo_v1.0.dat};
+\addplot[c4,smooth] table {figuras/t8/datos/polo_v1.3.dat};
+\addplot[fg,densely dotted,line width=0.8pt,domain=1.75:2.135] {-(1/(x-2.1565)+(x-2.1565)/6)};
+\end{axis}
+\end{tikzpicture}
+
+\smallskip
+{\small\leyenda{c0}{$v=0.8$,\ $t_0\simeq2.56$}\qquad\leyenda{c2}{$v=1.0$,\ $t_0\simeq2.16$}\qquad
+\leyenda{c4}{$v=1.3$,\ $t_0\simeq1.81$}\qquad\textcolor{fg}{$\cdots$}\ Laurent, $v=1$}
+\caption{Polo móvil en $t$ real para $\ddot x=-x+2x^3$ con $x(0)=0$, $\dot x(0)=v$. La conservación de la energía,
+$\dot x^2=v^2-x^2+x^4$, da $t_0=\int_0^\infty\dd x/\sqrt{v^2-x^2+x^4}$: el polo se mueve con la condición inicial. Cerca de
+$t_0$, la solución numérica y los dos primeros términos de la serie de Laurent ($a_0=-1$, porque $\tau<0$) son
+indistinguibles.}
+\label{fig:polo}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[caja,width=11.6cm,height=7.6cm,xmin=-10.4,xmax=10.4,ymin=-8.8,ymax=8.8,
+  axis equal image,xlabel={$\Re t$},ylabel={$\Im t$},xtick={-8,-4,0,4,8},ytick={-6,-3,0,3,6},
+  ylabel style={yshift=-4pt}]
+\addplot[rulec,line width=0.5pt] coordinates {(-10.4,0) (10.4,0)};
+\addplot[rulec,line width=0.5pt] coordinates {(0,-8.8) (0,8.8)};
+\addplot[fg,line width=1.0pt,domain=-10.4:10.4,samples=400] {1.1*sin(deg(0.6918*x))};
+\addplot[only marks,mark=*,mark size=2.2pt,gold] table {figuras/t8/datos/red_m0.5.dat};
+\addplot[only marks,mark=o,mark size=2.6pt,acc,line width=0.8pt] table {figuras/t8/datos/red_m0.15.dat};
+\end{axis}
+\end{tikzpicture}
+
+\smallskip
+{\small\textcolor{gold}{$\bullet$}\ $v\simeq0.47$ ($k^2=0.5$)\qquad\textcolor{acc}{$\circ$}\ $v\simeq0.34$ ($k^2=0.15$)\qquad
+\leyenda{fg}{solución real (esquemática)}}
+\caption{Polos de $x=A\,\sn(\omega t,k)$ en el plano complejo $t$ para dos condiciones iniciales $x(0)=0$, $\dot x(0)=v<1/2$.
+En el eje real la solución oscila acotada (no hay polos reales), pero en el plano complejo hay una red de polos simples cuya
+posición depende de $v$.}
+\label{fig:red}
+\end{figure}
+
+\subsection{Oscilador anarmónico amortiguado}\label{sec:amortiguado}
+
+\begin{enunciado}[oscilador amortiguado]\label{p:amort}
+¿Para qué valores de $b$ pasa el test de Painlevé la ecuación
+\begin{equation}\label{eq:amort}
+\ddot x+b\,\dot x+x-2x^3=0\ ?
+\end{equation}
+\end{enunciado}
+
+\begin{resolucion}
+\paso{Balance y resonancias.} El término $b\dot x\sim\tau^{-2}$ es subdominante, así que el balance es el mismo de antes:
+$\alpha=1$, $a_0=\pm1$, y las resonancias son $j=-1,4$.
+
+\paso{Recurrencia.} Como $\dot x=\sum_j(j-1)a_j\tau^{j-2}=\sum_j(j-2)a_{j-1}\tau^{j-3}$, aparece un término nuevo:
+\begin{equation}\label{eq:recamort}
+\res{(j+1)(j-4)\,a_j=-b\,(j-2)\,a_{j-1}-a_{j-2}+2S_j}
+\end{equation}
+
+\paso{Coeficientes} (usando $a_0^2=1$, es decir, $1/a_0=a_0$):
+\begin{pasos}
+\item $j=1$: $-6a_1=b\,a_0\ \Rightarrow\ a_1=-\dfrac{b\,a_0}{6}$.
+\item $j=2$: el término en $b$ lleva el factor $j-2=0$. Con $S_2=3a_0a_1^2$:
+$-6a_2=-a_0+6a_0a_1^2\ \Rightarrow\ a_2=\dfrac{a_0}{6}-\dfrac{b^2a_0}{36}$.
+\item $j=3$: $-4a_3=-b\,a_2-a_1+2\big(a_1^3+6a_0a_1a_2\big)\ \Rightarrow\ a_3=-\dfrac{b\,(2b^2-9)}{108\,a_0}$.
+\item $j=4$ (\emph{resonancia}):
+\begin{equation}\label{eq:compatamort}
+0\cdot a_4=-2b\,a_3-a_2+2\big(3a_0a_2^2+3a_1^2a_2+6a_0a_1a_3\big)=\frac{b^2\,(2b^2-9)}{27\,a_0}.
+\end{equation}
+\end{pasos}
+La compatibilidad exige $b^2(2b^2-9)=0$:
+\begin{equation}\label{eq:bvalores}
+\res{b=0\qquad\text{o}\qquad b=\pm\frac{3}{\sqrt2}}
+\end{equation}
+Para cualquier otro $b$, $a_4$ no puede elegirse y hay que añadir un término $c\,\tau^3\ln\tau$ con $c\propto b^2(2b^2-9)$: la
+solución tiene ramificaciones logarítmicas móviles y la ecuación \textbf{no tiene la \PP}.
+\end{resolucion}
+
+\begin{nota}{Erratas de los apuntes}
+\begin{itemize}
+\item La conclusión dice «$b=0$ o $b=\frac{\sqrt3}{2}$». De $b^2(2b^2-9)=0$ sale $b^2=\frac92$, es decir,
+$b=\pm\frac{3}{\sqrt2}=\pm\frac{3\sqrt2}{2}\simeq\pm2.12$.
+\item En la ecuación de $j=4$ falta el término $2b\,a_3$, que viene de $b(j-2)a_{j-1}$. Por eso el denominador que se escribe,
+$108\,a_0$, no coincide con el $27\,a_0$ de~\eqref{eq:compatamort}. La condición $b^2(2b^2-9)=0$ es la misma.
+\end{itemize}
+\end{nota}
+
+\begin{observacion}[sentido de los valores excepcionales]
+Con rozamiento la energía no se conserva y, en general, la ecuación no es integrable: el test lo detecta como logaritmos. Para
+$b=3/\sqrt2$ (y análogamente para $-3/\sqrt2$), el cambio
+\begin{equation}\label{eq:cambioamort}
+x(t)=\e^{-t/\sqrt2}\,X(T),\qquad T=\sqrt2\,\e^{-t/\sqrt2}
+\end{equation}
+transforma~\eqref{eq:amort} en $X_{TT}=2X^3$, que es integrable con funciones elípticas. El test ha encontrado, sin resolver
+nada, el único rozamiento para el que existe esa transformación.
+\end{observacion}
+
+\subsection{Onda viajera de la ecuación de KdV}\label{sec:kdv}
+
+\begin{nota}{Complemento}
+Este ejemplo conecta el tema con la presentación de solitones: la reducción de KdV a EDO tiene la \PP, como observaron ARS.
+\end{nota}
+
+\begin{enunciado}[onda viajera de KdV]\label{ej:kdv}
+Las ondas viajeras $u(x,t)=U(\xi)$, $\xi=x-ct$, de la ecuación de KdV $u_t+6uu_x+u_{xxx}=0$ cumplen, tras integrar una vez,
+\begin{equation}\label{eq:kdvode}
+U''+3U^2-c\,U=A ,
+\end{equation}
+con $A$ constante. Aplicar el test de Painlevé.
+\end{enunciado}
+
+\begin{resolucion}
+\paso{Balance:} $U\simeq a_0\tau^{-\alpha}$ con $\tau=\xi-\xi_0$. $U''\sim\tau^{-\alpha-2}$ y $U^2\sim\tau^{-2\alpha}$
+dan $\alpha=2$, y $6a_0+3a_0^2=0\Rightarrow a_0=-2$. Es un polo doble.
+
+\paso{Resonancias:} con $U=-2\tau^{-2}+\varepsilon\tau^{j-2}$ en $U''+3U^2$,
+$(j-2)(j-3)-12=j^2-5j-6=(j+1)(j-6)$. Resonancias en $j=-1$ y $j=6$.
+
+\paso{Coeficientes} (con $U=\sum_ja_j\tau^{j-2}$): $a_1=0$, $a_2=\frac{c}{6}$, $a_3=0$, $a_4=-\frac{12A+c^2}{120}$, $a_5=0$,
+y en $j=6$ la condición de compatibilidad se cumple idénticamente: $a_6$ es libre. Hay dos constantes libres ($\xi_0$ y
+$a_6$) para una EDO de orden 2, sin logaritmos: \textbf{pasa el test}.
+\end{resolucion}
+
+\noindent El solitón $U=\frac c2\sech^2\!\big(\tfrac{\sqrt c}{2}\,\xi\big)$ (con $A=0$) es real y acotado en $\xi\in\R$, pero
+tiene polos dobles en el eje imaginario, $\xi=\iu\pi(2n+1)/\sqrt c$. Cerca de ellos, con
+$\cosh\!\big(\iu\frac\pi2+w\big)=\iu\senh w\simeq\iu w$, se obtiene $U\simeq-2/\tau^2$, el término dominante del balance.
+
+\subsection{Primera ecuación de Painlevé}
+
+\begin{ejemplo}[P\textsc{i}]
+En $y''=6y^2+x$ la variable independiente aparece explícitamente; se escribe $x=x_0+\tau$.
+\begin{itemize}
+\item \paso{Balance:} $\alpha=2$, $6a_0=6a_0^2\Rightarrow a_0=1$.
+\item \paso{Resonancias:} $(j-2)(j-3)-12a_0=(j+1)(j-6)$.
+\item \paso{Coeficientes:} $a_1=a_2=a_3=0$, $a_4=-\frac{x_0}{10}$, $a_5=-\frac16$, y en $j=6$ la compatibilidad se cumple:
+$a_6$ es libre.
+\end{itemize}
+\[
+y=\frac{1}{(x-x_0)^2}-\frac{x_0}{10}\,(x-x_0)^2-\frac16\,(x-x_0)^3+a_6\,(x-x_0)^4+\cdots
+\]
+Dos constantes ($x_0$ y $a_6$) y ningún logaritmo: pasa el test, como corresponde a uno de los 50 tipos de Painlevé.
+\end{ejemplo}
+
+% =====================================================================
+\section{Resumen operativo}\label{sec:resumen}
+% =====================================================================
+
+\begin{metodo}{Cómo aplicar el test en un ejercicio}
+\begin{pasos}
+\item \textbf{Balance.} Sustituir $x\simeq a_0\tau^{-\alpha}$ y quedarse con los términos más singulares. Si $\alpha\notin\N$,
+la ecuación \emph{no pasa} (ramificación algebraica móvil).
+\item \textbf{Resonancias.} Sustituir $a_0\tau^{-\alpha}+\varepsilon\tau^{j-\alpha}$ en los términos dominantes y factorizar
+$Q(j)$; comprobar que $j=-1$ es raíz.
+\item \textbf{Recurrencia general}, separando $a_j$ de los productos (como en~\eqref{eq:Sj}): en $x^3$ aparece $3a_0^2a_j$; en
+$x^2$, $2a_0a_j$.
+\item \textbf{Coeficientes} hasta la mayor resonancia; en cada resonancia, comprobar la compatibilidad.
+\item \textbf{Conclusión.} Pasa si $\alpha\in\N$, las resonancias son enteras y todas las condiciones se cumplen (en todas las
+ramas). Si una falla, aparecen logaritmos y no tiene la \PP.
+\end{pasos}
+\end{metodo}
+
+\begin{table}[ht]
+\centering
+\renewcommand\arraystretch{1.25}
+\begin{tabular}{l c c c l}
+\toprule
+\textcolor{acc}{Ecuación} & \textcolor{acc}{$\alpha$} & \textcolor{acc}{$a_0$} & \textcolor{acc}{Resonancias} &
+\textcolor{acc}{Resultado}\\
+\midrule
+$\ddot x+x-2x^3=0$ & $1$ & $\pm1$ & $-1,\,4$ & pasa\\
+$\ddot x+b\dot x+x-2x^3=0$ & $1$ & $\pm1$ & $-1,\,4$ & sólo si $b=0,\ \pm3/\sqrt2$\\
+$U''+3U^2-cU=A$ & $2$ & $-2$ & $-1,\,6$ & pasa\\
+$y''=6y^2+x$ (P\textsc{i}) & $2$ & $1$ & $-1,\,6$ & pasa\\
+$y''=2y^3+xy+\alpha$ (P\textsc{ii}) & $1$ & $\pm1$ & $-1,\,4$ & pasa\\
+$y'=y^3$ & $\frac12$ & --- & --- & no pasa\\
+\bottomrule
+\end{tabular}
+\caption{Ejemplos del tema y de los ejercicios.}
+\label{tab:resumen}
+\end{table}
+
+% =====================================================================
+\section{Ejercicios propuestos}\label{sec:ejercicios}
+% =====================================================================
+
+\begin{enunciado}
+Comprobar con el balance dominante que $y'=y^3$ no tiene la \PP, y que el resultado coincide con la solución
+exacta~\eqref{eq:ycubo}.
+\end{enunciado}
+\noindent{\small\color{muted}Solución: $-\alpha a_0\tau^{-\alpha-1}=a_0^3\tau^{-3\alpha}$ da $\alpha=\frac12$, que no es entero, y $a_0^2=-\frac12$.
+Con $\tau=x-x_0$ es $y=\pm(-2\tau)^{-1/2}$, que es~\eqref{eq:ycubo}.}
+
+\begin{enunciado}
+¿Para qué valores de $a$ pasa el test la ecuación $a\,y\,y''+(1-a)\,y'^2=0$? Compararlo con la observación~\ref{obs:tipos}.
+\end{enunciado}
+\noindent{\small\color{muted}Solución: todos los términos tienen el mismo grado, y el balance da $-\alpha=a$ con $a_0$ libre:
+hace falta $a\in\Z^-$ para un polo. Para $a\in\N$ no hay singularidad, y para $a\notin\Z$ la singularidad es una ramificación
+móvil.}
+
+\begin{enunciado}
+Aplicar el test a la segunda ecuación de Painlevé, $y''=2y^3+xy+\alpha$.
+\end{enunciado}
+\noindent{\small\color{muted}Solución: $\alpha_{\text{balance}}=1$, $a_0=\pm1$, $Q(j)=(j+1)(j-4)$; $a_1=0$,
+$a_2=-\frac{a_0x_0}{6}$, $a_3=-\frac{a_0\alpha+1}{4}$, y la compatibilidad en $j=4$ se cumple en las dos ramas.}
+
+\begin{enunciado}
+Aplicar el test a $y''=y\,y'$ y comprobar el resultado integrando una vez.
+\end{enunciado}
+\noindent{\small\color{muted}Solución: $\alpha=1$, $a_0=-2$, $Q(j)=(j+1)(j-2)$ y la compatibilidad en $j=2$ se cumple. Al
+integrar, $y'=\frac12y^2+C$, que es de Riccati (proposición~\ref{prop:riccati}).}
+
+\begin{enunciado}
+Demostrar que $\ddot x=x^4$ no tiene la \PP.
+\end{enunciado}
+\noindent{\small\color{muted}Solución: $-\alpha-2=-4\alpha$ da $\alpha=\frac23\notin\N$.}
+
+% =====================================================================
+\section{Erratas de los apuntes}\label{sec:erratas}
+% =====================================================================
+
+\begin{itemize}
+\item \textbf{Apuntes digitales, sección~1.2:} faltan las ecuaciones de Euler y la lista de los cuatro casos de Kovalevskaya
+(el texto anuncia «son las siguientes» y queda en blanco). Se completan en~\eqref{eq:euler}.
+\item \textbf{Apuntes digitales, sección~2:} la serie y la recurrencia se citan como (4.1) y (4.2), pero son (2.1) y (2.2).
+\item \textbf{Apuntes digitales, oscilador amortiguado:} $b=\pm3/\sqrt2$, no $\sqrt3/2$, y falta el término $2b\,a_3$ en la
+ecuación de $j=4$ (sección~\ref{sec:amortiguado}).
+\item \textbf{Manuscrito, oscilador anarmónico:}
+\begin{itemize}
+\item en el primer sumatorio aparece $(j-1)(j)$; con $\ddot x$ de $\tau^{j-1}$ sale $(j-1)(j-2)$, como en la línea siguiente;
+\item el «6» del coeficiente de $a_j$ es $2\cdot3$: $a_j$ aparece en 3 posiciones del triple producto;
+\item «$a_4=a_2-6a_0a_2^2=0$»: lo que se anula es el segundo miembro de $0\cdot a_4=\dots$, es decir, la condición de
+compatibilidad. Por tanto $a_4$ es libre, no nulo.
+\end{itemize}
+\end{itemize}
+
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{itemize}
+\item Apuntes de la asignatura, capítulo~VIII: \emph{Ecuaciones diferenciales ordinarias no lineales}, pp.~267--274.
+\item Apuntes manuscritos de clase y resumen «Singularidades móviles y test de Painlevé».
+\item M.~J.~Ablowitz, A.~Ramani y H.~Segur, \emph{J. Math. Phys.} \textbf{21} (1980) 715--721.
+\item E.~L.~Ince, \emph{Ordinary Differential Equations}, Dover (1956), capítulos~XII--XIV.
+\end{itemize}
+
+\end{document}
