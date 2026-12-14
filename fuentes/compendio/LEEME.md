@@ -14,3 +14,10 @@ autor que se incluyen tal cual («Simetría y ansatz», «Convolución») están
 
 Orden del volumen: temas 1–4 · complementos al tema 4 · temas 5–7 · complementos al tema 7 · tema 8 · apéndice.
 Cada complemento lleva en `generar.py` el tema al que acompaña (último campo de cada entrada).
+
+## Versión para imprimir
+
+`python3 imprimible.py "<volumen>.pdf" "<volumen> (versión para imprimir).pdf"` (requiere `pikepdf`)
+convierte el volumen al fondo blanco: invierte la luminosidad de cada color en OKLab conservando el
+tono, tanto en los operadores de color del PDF como en las imágenes incrustadas. Texto, fórmulas y
+figuras vectoriales siguen siendo vectoriales; paginación, enlaces y marcadores no cambian.
