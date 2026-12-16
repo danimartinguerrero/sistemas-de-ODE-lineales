@@ -1,0 +1,300 @@
+% Cuestiones de fondo T1 · secciones 6–8
+\section{Potencial: referencias, tramos, saltos y picos}
+
+\subsection{Cuándo vale la referencia en el infinito}
+
+\begin{receta}{Idea clave}
+$\phi(\infty)=0$ vale si $\int^{\infty}E\,\dif r$ converge: campo exterior nulo o que decae al menos como $1/r^{2}$.
+En cilindros y planos eso solo ocurre si la carga total por unidad de longitud o de área es \textbf{exactamente
+cero}.
+\end{receta}
+
+\paso{Ejemplo: hilo con cáscara compensadora}Hilo $\lambda$ en el eje y cáscara cilíndrica de radio $b$ con
+$-\lambda$ por unidad de longitud. La carga por unidad de longitud $-\lambda$ se reparte sobre un perímetro $2\pi b$:
+\begin{equation}\label{cf:compens}
+  \sigma\cdot2\pi b\,\ell=-\lambda\ell\ \Longrightarrow\ \sigma=-\frac{\lambda}{2\pi b}.
+\end{equation}
+Comprobación con el salto en $r=b$: $0-\dfrac{\lambda}{2\pi\eo b}=\dfrac{\sigma}{\eo}$. Por Gauss,
+$E=\dfrac{\lambda}{2\pi\eo r}$ para $r<b$ y $E=0$ para $r>b$. Entonces:
+\begin{itemize}
+  \item $r\ge b$: $E=0$, así que $\phi$ es constante hasta el infinito; tomamos $\phi=0$, de modo que
+    $\phi(\infty)=\phi(b)=0$.
+  \item $r\le b$: $\phi(r)=\phi(b)-\displaystyle\int_b^{r}\frac{\lambda\,\dif r'}{2\pi\eo r'}=\frac{\lambda}{2\pi\eo}\ln\frac br$.
+\end{itemize}
+Con $\lambda=1$\,nC/m, $b=1$\,cm y $r=1$\,mm, se obtiene $\phi\approx18\ \text{V}\cdot\ln10\approx41$\,V. Si la
+cáscara llevara solo $-\lambda/2$, fuera quedaría $E\propto1/r$ y volvería a hacer falta una $r_0$ finita.
+
+\textbf{La neutralidad no anula el potencial}: dentro hay campo y $\phi$ varía. Solo permite una referencia
+cómoda sin divergencias.
+
+\subsection{Recorrido por tramos}
+
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Empezar en la región que contiene la referencia.
+  \item Integrar hasta el primer borde y calcular el valor de $\phi$ allí.
+  \item Usar ese valor como origen de la región siguiente, con el campo de esa región.
+  \item Repetir hasta el centro.
+\end{enumerate}
+
+\paso{Cilindro macizo con $\phi(r_0)=0$, $r_0\ge a$}El borde se obtiene evaluando la expresión exterior en $r=a$,
+que pertenece a la región $r\ge a$:
+\begin{equation}\label{cf:cilindro}
+  \phi(a)=\frac{\rho a^{2}}{2\eo}\ln\frac{r_0}{a},\qquad
+  \phi(r)=\phi(a)-\int_a^{r}\frac{\rho r'}{2\eo}\,\dif r'=\frac{\rho a^{2}}{2\eo}\ln\frac{r_0}{a}+\frac{\rho(a^{2}-r^{2})}{4\eo}
+  \quad(r\le a).
+\end{equation}
+Como el potencial es continuo, el valor al que se llega desde fuera es el punto de partida hacia dentro.
+\textbf{Error que hay que evitar:} integrar el campo interior desde $r_0$ de una vez.
+
+\paso{Adimensionalización para graficar ($r_0=a$)}Con $u=r/a$ y $\phi_0=\dfrac{\rho a^{2}}{2\eo}$:
+$\phi/\phi_0=\frac{1-u^{2}}{2}$ dentro y $-\ln u$ fuera. La escala $\phi_0$ no se deduce: se \textbf{elige} como el
+prefactor del potencial exterior. Tiene dimensiones de potencial y vale $\phi_0=E_0\,a$, con $E_0=\rho a/2\eo$ el
+campo en la superficie. Otra elección solo cambia los números del eje.
+
+\subsection{Plano infinito: referencia y tramos}
+
+Con $\phi(0)=0$ (sobre el plano, compatible con la simetría):
+\begin{equation}\label{cf:plano0}
+  \phi(z)=-\int_0^{z}E_z\,\dif z'=-\frac{\sigma}{2\eo}\abs z.
+\end{equation}
+\paso{Con $\phi(z_0)=0$}Si $z_0>0$, la región que contiene la referencia es $z>0$, $\phi(0)=\sigma z_0/2\eo$, y
+desde ahí se atraviesa a $z<0$. Si $z_0<0$, el orden se invierte. En ambos casos
+\begin{equation}\label{cf:planoz0}
+  \phi(z)=\frac{\sigma}{2\eo}\bigl(\abs{z_0}-\abs z\bigr),
+\end{equation}
+y el punto simétrico $-z_0$ también tiene potencial nulo.
+
+\subsection{Saltos del campo y picos del potencial}
+
+\begin{receta}{Idea clave}
+Como $E_n=-\partial_n\phi$, un \textbf{salto} de $\sigma/\eo$ en el campo equivale a un \textbf{pico} en el
+potencial: $\phi$ es continuo, pero su pendiente cambia bruscamente en $-\sigma/\eo$. Sin carga superficial, campo
+y pendiente son continuos y el potencial es suave.
+\end{receta}
+
+\paso{Disco en $z=0$}$\phi=\dfrac{\sigma}{2\eo}\Bigl[\,\underbrace{(z^{2}+a^{2})^{1/2}}_{\text{suave}}-\underbrace{\abs z}_{\text{anguloso}}\Bigr]$.
+Las derivadas laterales son $\phi'(0^{\pm})=\mp\sigma/2\eo$: forma de V invertida con máximo
+$\phi(0)=\sigma a/2\eo$. Cerca del centro,
+$\phi\simeq\dfrac{\sigma a}{2\eo}-\dfrac{\sigma\abs z}{2\eo}+\dfrac{\sigma z^{2}}{4\eo a}$: el disco se ve como un
+plano. En la corona no aparece $\abs z$, porque el eje pasa por el hueco, y el máximo es redondeado.
+
+\begin{figure}[H]
+\centering
+\pgfplotsset{cfeje/.style={axis lines=middle, width=0.43\textwidth, height=0.25\textwidth,
+  axis line style={-{Stealth[length=5pt]},color=fg!70}, tick style={color=fg!70},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south}, clip=false}}
+\begin{tikzpicture}
+  \begin{axis}[cfeje, xmin=-2.6, xmax=2.6, ymin=-1.5, ymax=1.5, xtick=\empty, ytick={-1,1},
+      yticklabels={{},1}, xlabel={$z$}, ylabel={$E_z/E_0$}]
+    \node[font=\scriptsize,anchor=west] at (axis cs:0.12,-1) {$-1$};
+    \addplot[acc, very thick, domain=0:2.4] {1};
+    \addplot[acc, very thick, domain=-2.4:0] {-1};
+    \draw[acc, thick, fill=white] (axis cs:0,1) circle (2pt) (axis cs:0,-1) circle (2pt);
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[cfeje, xmin=-2.6, xmax=2.6, ymin=-2.9, ymax=0.6, xtick=\empty, ytick={-2},
+      xlabel={$z$}, ylabel={$\phi/\phi_0$}]
+    \addplot[gold, very thick, domain=-2.4:2.4, samples=3] {-abs(x)};
+  \end{axis}
+\end{tikzpicture}\\[2pt]
+{\small\textbf{Plano:} salto en el campo $\iff$ pico en el potencial.}\\[10pt]
+\begin{tikzpicture}
+  \begin{axis}[cfeje, xmin=-2.6, xmax=2.6, ymin=-1.5, ymax=1.5, xtick={-1,1}, ytick={-1,1},
+      yticklabels={{},1}, xlabel={$u$}, ylabel={$E_z/E_0$}]
+    \node[font=\scriptsize,anchor=west] at (axis cs:0.12,-1) {$-1$};
+    \addplot[acc, very thick, samples=5, domain=-2.4:2.4] {max(-1,min(1,x))};
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[cfeje, xmin=-2.8, xmax=2.8, ymin=-4.9, ymax=0.8, xtick={-1,1}, ytick={-4,-2},
+      xticklabel style={anchor=south, yshift=3pt},
+      xlabel={$u$}, ylabel={$\phi/\phi_0$}]
+    \addplot[gold, very thick, domain=-1:1, samples=41] {-x^2};
+    \addplot[gold, very thick, domain=1:2.6] {1-2*x};
+    \addplot[gold, very thick, domain=-2.6:-1] {1+2*x};
+  \end{axis}
+\end{tikzpicture}\\[2pt]
+{\small\textbf{Lámina:} campo continuo $\iff$ potencial suave.}
+\caption{Plano: $E_0=\sigma/2\eo$. Lámina de espesor $a$: $u=2z/a$, $E_0=\rho a/2\eo$, $\phi_0=\rho a^{2}/8\eo$,
+  con $\phi(0)=0$.}
+\end{figure}
+
+\section{¿Integrar primero el potencial o el campo?}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  & \textbf{Campo directo} & \textbf{Potencial directo}\\
+  \midrule
+  Integrando & $\vc R/R^{3}$ (vector) & $1/R$ (escalar)\\
+  Número de integrales & Hasta tres & Una\\
+  Versores & Hay que descomponerlos & No aparecen\\
+  Simetría & Justificar las componentes nulas & Solo al derivar\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Conviene el potencial}
+\begin{itemize}
+  \item Distribuciones finitas evaluadas en su eje: anillo ($R$ constante), disco, corona, hilo finito.
+  \item Cuando la integral del campo es difícil y la del potencial no. Por ejemplo, en la esfera del problema~1.1,
+    con $\mu=\cos\theta'$,
+    \begin{equation}\label{cf:esferaMu}
+      \int_{-1}^{1}\frac{\dif\mu}{(z^{2}+r'^{2}-2zr'\mu)^{1/2}}=\frac{(z+r')-\abs{z-r'}}{zr'}=
+      \begin{cases}2/z, & z>r',\\ 2/r', & z<r',\end{cases}
+    \end{equation}
+    que es inmediata. Fuera, $\phi=\dfrac{\rho}{2\eo}\displaystyle\int_0^{a}r'^{2}\frac2z\,\dif r'=\frac{Q}{4\pi\eo z}$.
+    Dentro, separando capas interiores y exteriores al punto campo,
+    $\phi=\dfrac{\rho}{2\eo}\Bigl[\displaystyle\int_0^{z}\frac{2r'^{2}}{z}\,\dif r'+\int_z^{a}2r'\,\dif r'\Bigr]
+    =\dfrac{\rho(3a^{2}-z^{2})}{6\eo}$.
+  \item Sistemas de cargas puntuales o superposición de muchas piezas: sumar escalares.
+  \item Cuando se conoce $\phi$ en una región entera (dipolo, multipolos): el gradiente da todas las componentes.
+\end{itemize}
+
+\paso{No conviene}
+\begin{itemize}
+  \item Distribuciones infinitas: la integral de $1/R$ diverge y hay que regularizar.
+  \item Campo en un único punto especial (centro de una semicáscara): para derivar hace falta $\phi$ como función.
+  \item Simetría completa: Gauss y luego el método IV.
+\end{itemize}
+
+\section{Dipolo y momentos multipolares}
+
+\subsection{Del campo vectorial a componentes esféricas}
+
+Con $\vc p=p\,\uz$, se descompone $\uz$ en la base esférica proyectando sobre cada versor:
+\begin{equation}\label{cf:uz}
+  \uz\cdot\ur=\cos\theta,\quad \uz\cdot\uth=-\sen\theta,\quad \uz\cdot\uph=0\ \Longrightarrow\
+  \uz=\cos\theta\,\ur-\sen\theta\,\uth.
+\end{equation}
+Entonces $\vc p\cdot\ur=p\cos\theta$ y
+\begin{equation}\label{cf:dipolo}
+  3(\vc p\cdot\ur)\ur-\vc p=3p\cos\theta\,\ur-p(\cos\theta\,\ur-\sen\theta\,\uth)=2p\cos\theta\,\ur+p\sen\theta\,\uth,
+\end{equation}
+\[
+  \res{\vE_d=\frac{1}{4\pi\eo r^{3}}\bigl[3(\vc p\cdot\ur)\ur-\vc p\bigr]
+  =\frac{p}{4\pi\eo r^{3}}\bigl(2\cos\theta\,\ur+\sen\theta\,\uth\bigr)}
+\]
+En el eje ($\theta=0$), el campo es paralelo a $\vc p$ y el doble que en el ecuador. En el ecuador ($\theta=\pi/2$),
+es antiparalelo a $\vc p$. La forma vectorial no depende del sistema de coordenadas; la esférica exige alinear $z$
+con $\vc p$.
+
+\begin{figure}[tbp]
+\centering
+\tikzset{
+  ejes/.pic={
+    \draw[-{Stealth[length=5pt]},fg!70] (-0.3,0)--(3.6,0) node[right,font=\small]{$x$};
+    \draw[-{Stealth[length=5pt]},fg!70] (0,-0.5)--(0,4.6) node[above,font=\small]{$z$};
+    \draw[dashed,muted] (0,0)--(\Px,\Py);
+    \fill[rojo] (0,0.22) circle (1.6pt); \fill[azul] (0,-0.22) circle (1.6pt);
+    \draw[-{Stealth[length=4pt]},acc,thick] (0,-0.22)--(0,0.3);
+    \fill[fg] (\Px,\Py) circle (1.5pt) node[left=2pt,font=\small]{$P$};
+  }}
+\def\th{35}
+\pgfmathsetmacro\Px{3.6*sin(\th)}\pgfmathsetmacro\Py{3.6*cos(\th)}
+\pgfmathsetmacro\rx{sin(\th)}\pgfmathsetmacro\ry{cos(\th)}
+\pgfmathsetmacro\tx{cos(\th)}\pgfmathsetmacro\ty{-sin(\th)}
+\begin{tikzpicture}[scale=0.95,>={Stealth[length=5pt]}]
+  \pic{ejes};
+  \node[font=\small,rojo,left] at (-0.05,0.25) {$+q$};
+  \node[font=\small,azul,left] at (-0.05,-0.25) {$-q$};
+  \draw[muted] (0,1.0) arc[start angle=90,end angle=90-\th,radius=1.0];
+  \node[font=\footnotesize] at ({0.62*sin(\th/2)},{1.3*cos(\th/2)}) {$\theta$};
+  \def\L{1.45}
+  % componentes de û_z
+  \coordinate (P) at (\Px,\Py);
+  \coordinate (A) at ($(P)+({\L*cos(\th)*\rx},{\L*cos(\th)*\ry})$);
+  \coordinate (B) at ($(P)+({-\L*sin(\th)*\tx},{-\L*sin(\th)*\ty})$);
+  \coordinate (Z) at ($(P)+(0,\L)$);
+  \draw[densely dashed,muted] (A)--(Z)--(B);
+  \draw[->,muted,thick] (P)--++({\L*\rx},{\L*\ry}) node[above right,font=\footnotesize,fg!70]{$\ur$};
+  \draw[->,muted,thick] (P)--++({\L*\tx},{\L*\ty}) node[below right,font=\footnotesize,fg!70]{$\uth$};
+  \draw[->,gold,very thick] (P)--(A) node[right=1pt,font=\footnotesize]{$\cos\theta\,\ur$};
+  \draw[->,gold,very thick] (P)--(B) node[left=1pt,font=\footnotesize]{$-\sen\theta\,\uth$};
+  \draw[->,acc,very thick] (P)--(Z) node[above,font=\footnotesize]{$\uz$};
+  \node[font=\small] at (1.6,-0.9) {$\uz=\cos\theta\,\ur-\sen\theta\,\uth$};
+\end{tikzpicture}\hspace{1.2cm}
+\begin{tikzpicture}[scale=0.95,>={Stealth[length=5pt]}]
+  \pic{ejes};
+  \def\L{0.62}
+  \coordinate (P) at (\Px,\Py);
+  \coordinate (A) at ($(P)+({2*\L*cos(\th)*\rx*1.5},{2*\L*cos(\th)*\ry*1.5})$);
+  \coordinate (B) at ($(P)+({\L*sin(\th)*\tx*1.5},{\L*sin(\th)*\ty*1.5})$);
+  \coordinate (E) at ($(A)+(B)-(P)$);
+  \draw[densely dashed,muted] (A)--(E)--(B);
+  \draw[->,gold,very thick] (P)--(A) node[above left=0pt,font=\footnotesize]{$2\cos\theta\,\ur$};
+  \draw[->,gold,very thick] (P)--(B) node[below=1pt,font=\footnotesize]{$\sen\theta\,\uth$};
+  \draw[->,lav,very thick] (P)--(E) node[right=1pt,font=\footnotesize]{$\vE$};
+  \node[font=\small] at (1.6,-0.9) {$\vE\propto2\cos\theta\,\ur+\sen\theta\,\uth$};
+\end{tikzpicture}
+\caption{Izquierda: descomposición de $\uz$ en la base esférica en el punto $P$. Derecha: el campo del dipolo como
+  suma de sus componentes radial y polar.}
+\end{figure}
+
+\subsection{Flujo a través de una esfera centrada en el dipolo}
+
+Con $\dS=R^{2}\sen\theta\,\dif\theta\,\dif\varphi\,\ur$, solo contribuye la componente radial:
+\begin{equation}\label{cf:flujoDip}
+  \Phi=\frac{p}{2\pi\eo R}\int_0^{2\pi}\dif\varphi\int_0^{\pi}\cos\theta\sen\theta\,\dif\theta
+  =\frac{p}{\eo R}\biggl[\frac{\sen^{2}\theta}{2}\biggr]_0^{\pi}=0.
+\end{equation}
+Por hemisferios: $\Phi_{\text{norte}}=+\dfrac{p}{2\eo R}$ y $\Phi_{\text{sur}}=-\dfrac{p}{2\eo R}$; sale por un lado
+lo que entra por el otro. Coincide con Gauss, porque la carga neta es nula. Si la esfera está descentrada o el
+dipolo queda fuera, la integral directa se complica, pero por Gauss el flujo sigue siendo nulo.
+
+\subsection{Equipotenciales y líneas de campo}
+
+\begin{itemize}
+  \item \textbf{Equipotenciales.} Se iguala el potencial a una constante:
+    $\phi=\dfrac{p\cos\theta}{4\pi\eo r^{2}}=V\Rightarrow r^{2}=K\cos\theta$. Para $V=0$, el plano ecuatorial.
+    También se obtienen sin conocer $\phi$, por ortogonalidad: $\vE\cdot\dl=0$.
+  \item \textbf{Líneas de campo.} Paralelas al campo: $\dl\parallel\vE$.
+\end{itemize}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  & \textbf{Condición} & \textbf{EDO} & \textbf{Dipolo}\\
+  \midrule
+  Línea de campo & $\dl\parallel\vE$ & $\dfrac{\dif r}{r\,\dif\theta}=\dfrac{E_r}{E_\theta}=\dfrac{2\cos\theta}{\sen\theta}$ & $r=C\sen^{2}\theta$\\
+  Equipotencial & $\dl\perp\vE$ & $\dfrac{\dif r}{r\,\dif\theta}=-\dfrac{E_\theta}{E_r}=-\dfrac{\sen\theta}{2\cos\theta}$ & $r^{2}=K\cos\theta$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+Ambas son EDO de variables separables, y las dos familias son trayectorias ortogonales.
+
+\subsection{Cambio de origen de los momentos}
+
+Con $\vc d=\overrightarrow{OO'}$, la posición de cada elemento respecto de $O'$ es $\rp-\vc d$:
+\begin{equation}\label{cf:pO}
+  \vc p_{O'}=\int(\rp-\vc d)\,\dif q'=\vc p_O-Q\,\vc d.
+\end{equation}
+Para el cuadrupolo, desarrollando $3x''_jx''_k=3x'_jx'_k-3(x'_jd_k+d_jx'_k)+3d_jd_k$ y
+$r''^{2}=r'^{2}-2\rp\cdot\vc d+d^{2}$, e identificando cada integral con un momento:
+\begin{equation}\label{cf:QO}
+  Q'_{jk}=Q_{jk}-3(p_jd_k+d_jp_k)+2\delta_{jk}(\vc p\cdot\vc d)+Q\,(3d_jd_k-\delta_{jk}d^{2}).
+\end{equation}
+La traza sigue siendo nula: $Q'_{jj}=-6\,\vc p\cdot\vc d+6\,\vc p\cdot\vc d+0=0$.
+
+\begin{receta}{Idea clave}
+Cada momento cambia solo en términos con momentos de orden inferior. Por tanto, \textbf{el primer momento no nulo no
+depende del origen}. Si $Q\neq0$, tomando el origen en el centro de carga $\vc d=\vc p_O/Q$ se anula $\vc p$.
+\end{receta}
+
+\subsection{Simetría de inversión y momentos impares}
+
+Si $\rho(-\rp)=\rho(\rp)$, con el cambio $\rp=-\vc s$ (jacobiano $\abs{-1}^{3}=1$), el dominio se transforma en sí
+mismo:
+\begin{equation}\label{cf:inversion}
+  \vc p=\int\rp\rho(\rp)\,\dVp=-\int\vc s\,\rho(\vc s)\,\dif V_s=-\vc p\ \Longrightarrow\ \vc p=\vc0.
+\end{equation}
+En general, el momento de orden $n$ integra un polinomio homogéneo de grado $n$, que cambia en $(-1)^{n}$. Los
+momentos impares se anulan y los pares no quedan restringidos. Físicamente, cada pareja $\{\rp,-\rp\}$ tiene dipolo
+nulo respecto del centro.
+
+\textbf{Solo respecto del centro de inversión}, de ahí lo de «barra, caja, esfera \emph{centradas}». Respecto de
+otro punto, $\vc p_{O'}=-Q\vc d$. En el desarrollo multipolar, $P_\ell(-\cos\theta)=(-1)^{\ell}P_\ell(\cos\theta)$,
+de modo que solo sobreviven los términos pares.

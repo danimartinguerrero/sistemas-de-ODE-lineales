@@ -1,0 +1,157 @@
+% Cuestiones de fondo T1 · secciones 4–5
+\section{El hilo infinito por tres métodos}
+
+\subsection{Método I: integración directa del campo}
+
+Con $\vc r=r\,\urho$, $\rp=z'\,\uz$, $\dif q'=\lambda\,\dif z'$ y $R=(r^{2}+z'^{2})^{1/2}$:
+\begin{equation}\label{cf:hiloI}
+  \vE=\frac{\lambda}{4\pi\eo}\int_{-\infty}^{\infty}\frac{r\,\urho-z'\,\uz}{(r^{2}+z'^{2})^{3/2}}\,\dif z'.
+\end{equation}
+La componente $z$ se anula por paridad (integrando impar en un intervalo simétrico), y la radial da
+$\dfrac{\lambda r}{4\pi\eo}\cdot\dfrac{2}{r^{2}}$:
+\[
+  \res{\vE=\frac{\lambda}{2\pi\eo r}\,\urho}
+\]
+
+\subsection{Método II: integración directa del potencial}
+
+La integral $\displaystyle\int_{-\infty}^{\infty}\frac{\dif z'}{\sqrt{r^{2}+z'^{2}}}$ \textbf{diverge}: el integrando
+decae como $1/\abs{z'}$. La fórmula $\phi=\dfrac{1}{4\pi\eo}\displaystyle\int\frac{\dif q'}{R}$ lleva implícita la
+referencia $\phi(\infty)=0$, que no vale aquí.
+
+\paso{Regularización con un hilo de longitud $L$}Con $s=\sqrt{r^{2}+L^{2}/4}$ y usando
+$(s+L/2)(s-L/2)=r^{2}$:
+\begin{equation}\label{cf:hiloL}
+  \phi_L(r)=\frac{\lambda}{4\pi\eo}\ln\frac{s+L/2}{s-L/2}=\frac{\lambda}{2\pi\eo}\ln\frac{L/2+\sqrt{r^{2}+L^{2}/4}}{r}.
+\end{equation}
+\begin{itemize}
+  \item \textbf{Aproximación $L\gg r$}, con $L$ finito: $\phi_L\simeq\dfrac{\lambda}{2\pi\eo}\ln\dfrac Lr$, que es un
+    número finito.
+  \item \textbf{Límite $L\to\infty$} con $r$ fijo: $\ln(L/r)\to\infty$. La divergencia la produce el límite, no la
+    condición $L\gg r$.
+\end{itemize}
+
+\paso{Diferencia de potencial}Evaluando en $r$ y $r_0$, restando y agrupando los logaritmos:
+\begin{equation}\label{cf:hiloDif}
+  \phi_L(r)-\phi_L(r_0)=\frac{\lambda}{2\pi\eo}\biggl[\ln\frac{r_0}{r}
+  +\ln\frac{L/2+\sqrt{r^{2}+L^{2}/4}}{L/2+\sqrt{r_0^{2}+L^{2}/4}}\biggr].
+\end{equation}
+Dividiendo numerador y denominador del segundo cociente entre $L/2$, tiende a $(1+1)/(1+1)=1$, y su logaritmo a
+$0$. Los dos potenciales crecen igual que $\ln L$ y ese crecimiento se cancela al restar:
+\[
+  \res{\phi(r)=\frac{\lambda}{2\pi\eo}\ln\frac{r_0}{r}}
+\]
+
+\paso{Campo}$\vE=-\dfrac{\dif\phi}{\dif r}\,\urho=\dfrac{\lambda}{2\pi\eo r}\,\urho$. Derivando antes del límite se
+obtiene el campo del hilo finito,
+\begin{equation}\label{cf:hiloLE}
+  -\frac{\partial\phi_L}{\partial r}=\frac{\lambda L}{4\pi\eo\,r\sqrt{r^{2}+L^{2}/4}},
+\end{equation}
+que tiende al mismo resultado: los dos órdenes de límite coinciden.
+
+\subsection{Método III: ley de Gauss}
+
+Con las cuatro simetrías de la sección~\ref{cf:sec-hilo}, $\vE=E(r)\,\urho$. Para un cilindro coaxial de radio $r$
+y longitud $\ell$, las tapas no aportan flujo, la superficie lateral da $2\pi r\ell E$, y $\Qenc=\lambda\ell$ para
+todo $r>0$. Por tanto $E=\lambda/(2\pi\eo r)$ y $\ell$ se cancela.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  \textbf{Método} & \textbf{Integral clave} & \textbf{Dificultad} & \textbf{Obtiene}\\
+  \midrule
+  I. Campo directo & $\int\dif z'/(r^{2}+z'^{2})^{3/2}$ & Paridad y límites $\pm1$ & $\vE$\\
+  II. Potencial directo & $\int\dif z'/\sqrt{r^{2}+z'^{2}}$ & Regularizar y restar & $\phi$, luego $\vE$\\
+  III. Gauss & Ninguna & Argumento de simetría & $\vE$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Condición de contorno y campo en el eje \texorpdfstring{$x$}{x}}
+
+Sobre una recta que atraviesa el hilo, $E_x=\dfrac{\lambda}{2\pi\eo x}$ es impar y diverge en $x=0$. La condición
+$E_{2n}-E_{1n}=\sigma/\eo$ \textbf{no se aplica}: se demuestra para superficies con $\sigma$ finita y campo acotado
+a ambos lados, y el hilo es una línea con campo no acotado. Lo que sí se cumple siempre es la ley de Gauss.
+
+Si se le da grosor (cáscara de radio $a$ con $\lambda=2\pi a\sigma$), el campo es nulo dentro y el salto en $r=a$
+es exactamente $\sigma/\eo$. Con un cilindro macizo, el campo es continuo.
+
+\section{Carga encerrada a partir de densidades}
+
+\subsection{Esfera maciza con \texorpdfstring{$\rho$}{rho}}
+
+Para cualquier densidad que dependa solo de $r$:
+\begin{equation}\label{cf:qencEsf}
+  \Qenc(r)=4\pi\int_0^{r}\rho(r')\,r'^{2}\,\dif r'.
+\end{equation}
+\begin{itemize}
+  \item $r<a$: $\Qenc=\frac43\pi r^{3}\rho$, luego $\vE=\dfrac{\rho r}{3\eo}\,\ur$.
+  \item $r>a$: la integral se corta en $a$, porque fuera $\rho=0$; $\Qenc=\frac43\pi a^{3}\rho$, luego
+    $\vE=\dfrac{\rho a^{3}}{3\eo r^{2}}\,\ur$.
+\end{itemize}
+Con $\rho=\dfrac{3Q}{4\pi a^{3}}$, $\Qenc=Q\,r^{3}/a^{3}$ dentro: el factor $r^{3}/a^{3}$ es la \textbf{fracción de
+volumen}, que solo coincide con la fracción de carga si $\rho$ es uniforme. Con $\rho=\rho_0r/a$ hay que usar la
+integral.
+
+\subsection{Cáscara esférica con \texorpdfstring{$\sigma$}{sigma}}
+
+\begin{equation}\label{cf:qencCasc}
+  \Qenc=\int_{S'\cap V(r)}\sigma\,\dif S'=
+  \begin{cases}
+    0, & r<a,\\[2pt]
+    \sigma a^{2}\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}\sen\theta'\,\dif\theta'\,\dif\varphi'=4\pi a^{2}\sigma, & r>a.
+  \end{cases}
+\end{equation}
+Por tanto $\vE=\vc0$ dentro y $\vE=\dfrac{\sigma a^{2}}{\eo r^{2}}\,\ur$ fuera, con salto
+$E(a^{+})-E(a^{-})=\sigma/\eo$. En $r=a$ el campo no está definido.
+
+\paso{Con la delta de Dirac}Escribiendo $\rho(r')=\sigma\,\delta(r'-a)$, la fórmula general da
+$4\pi\int_0^{r}\sigma\,\delta(r'-a)\,r'^{2}\,\dif r'=4\pi a^{2}\sigma$ si $r>a$ y $0$ si $r<a$: la densidad
+superficial es un límite de la volúmica.
+
+\subsection{Cilindro: flujo en cilíndricas y carga por unidad de longitud}
+
+Para un cilindro gaussiano entre $z=0$ y $z=\ell$, y escribiendo $s$ para la coordenada radial dentro de las tapas:
+\begin{itemize}
+  \item \textbf{Tapas:} $\dS=\pm s\,\dif s\,\dif\varphi\,\uz$ y $\urho\cdot\uz=0$, así que el flujo es nulo.
+  \item \textbf{Lateral:} $\dS=r\,\dif\varphi\,\dif z\,\urho$ y $\displaystyle\int E(r)\,r\,\dif\varphi\,\dif z=2\pi r\ell\,E(r)$.
+\end{itemize}
+Con la carga por unidad de longitud encerrada,
+\begin{equation}\label{cf:lambdaenc}
+  E(r)=\frac{\lambda_{\text{enc}}(r)}{2\pi\eo r},\qquad \lambda_{\text{enc}}(r)=2\pi\int_0^{r}\rho(s)\,s\,\dif s.
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  \textbf{Distribución} & $\rho(s)$ & $\lambda_{\text{enc}}(r)$\\
+  \midrule
+  Cilindro macizo & $\rho$ si $s<a$ & $\rho\pi r^{2}$ ($r<a$);\ \ $\rho\pi a^{2}$ ($r\ge a$)\\
+  Cáscara cilíndrica & $\sigma\,\delta(s-a)$ & $0$ ($r<a$);\ \ $2\pi a\sigma$ ($r>a$)\\
+  Hilo & $\lambda\,\delta(x)\,\delta(y)$ & $\lambda$ para todo $r>0$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+En cilíndricas, $\delta(x)\delta(y)=\dfrac{\delta(s)}{2\pi s}$, con el convenio $\int_0^{r}\delta(s)\,\dif s=1$. La
+forma cartesiana evita esa sutileza.
+
+\paso{Sentido de «fuera, el campo es el de un hilo con $\lambda=\rho\pi a^{2}$»}La carga por unidad de longitud del
+cilindro es la densidad por la sección. Desde fuera, Gauss solo ve la carga encerrada, no cómo está repartida,
+igual que una esfera se ve como una carga puntual. Solo vale \textbf{fuera} y con simetría cilíndrica completa.
+Permite reutilizar el potencial del hilo en el exterior. Además, el hilo es el límite $a\to0$ del cilindro con
+$\lambda$ fijo.
+
+\subsection{Lámina: \texorpdfstring{$\abs z$}{|z|} en la carga, \texorpdfstring{$z$}{z} en el resultado}
+
+Dentro de una lámina de espesor $a$, la caja simétrica encierra $\Qenc=\rho A\cdot2\abs z$ (un espesor es
+positivo), así que $\abs{\vE}=\rho\abs z/\eo$. Al restituir el vector:
+\begin{equation}\label{cf:lamina}
+  \vE=\frac{\rho\abs z}{\eo}\cdot\frac{z}{\abs z}\,\uz=\frac{\rho z}{\eo}\,\uz\qquad(\abs z<a/2).
+\end{equation}
+Fuera, el módulo es constante y hay que escribir el signo explícitamente: $\vE=\dfrac{\rho a}{2\eo}\,\dfrac{z}{\abs z}\,\uz$.
+
+\begin{trampa}[Error típico]
+Escribir $\dfrac{\rho\abs z}{\eo}\,\uz$ dentro: rompe la antisimetría y produce un salto inexistente en $z=-a/2$.
+
+\textbf{Regla:} al final, la expresión debe ser impar en $z$; con $z$ si el módulo crece con $\abs z$, y con
+$z/\abs z$ si es constante.
+\end{trampa}

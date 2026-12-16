@@ -1,0 +1,243 @@
+% Cuestiones de fondo T1 · secciones 1–3
+\section{Fundamentos}
+
+\subsection{Por qué la carga de prueba tiende a cero}
+
+En la definición
+\begin{equation}\label{cf:campo}
+  \vE(\vc r)=\lim_{q\to0}\frac{\vF_q}{q}
+\end{equation}
+el límite no está para que la carga de prueba no ejerza fuerza: por la tercera ley de Newton, siempre la ejerce
+sobre las fuentes. Está para que esa fuerza \textbf{no altere la distribución que crea el campo}.
+\begin{itemize}
+  \item \textbf{En un conductor}, las cargas se mueven libremente; una $q$ apreciable las redistribuye y cambia el
+    campo.
+  \item \textbf{En un dieléctrico}, $q$ polariza el material y aparecen cargas de polarización que antes no estaban.
+\end{itemize}
+Con $q\to0$, la perturbación se anula y $\vF_q/q$ da el campo que había \emph{antes} de introducir la carga: el
+campo queda como propiedad exclusiva de las fuentes.
+
+\begin{nota}{Observación}
+\begin{itemize}
+  \item La carga de prueba no se cuenta entre las fuentes porque ninguna carga ejerce fuerza sobre sí misma.
+    Esto vale para cualquier $q$ y no necesita el límite.
+  \item Con fuentes rígidas (cargas fijas mecánicamente), el límite sería innecesario: $\vF_q/q$ no dependería
+    de $q$.
+  \item El límite es una idealización: no se puede bajar de la carga elemental $e$, pero a escala macroscópica
+    su perturbación es despreciable.
+\end{itemize}
+\end{nota}
+
+\subsection{Primas: punto fuente y punto campo}
+
+Las coordenadas con prima, $(r',\theta',\varphi')$, recorren la \textbf{distribución de carga}. Las coordenadas
+sin prima son las del \textbf{punto donde se evalúa} el campo o el potencial.
+\begin{itemize}
+  \item \textbf{Integrales sobre la fuente: con prima.} Por ejemplo $\displaystyle\int\frac{\dif q'}{R}$,
+    $\displaystyle\int\frac{\vc R}{R^{3}}\dif q'$, o la carga encerrada
+    \begin{equation}\label{cf:qenc}
+      \Qenc(r)=\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^{r}\rho(r')\,r'^{2}\sen\theta'\,\dif r'\,\dif\theta'\,\dif\varphi',
+    \end{equation}
+    donde $r'$ recorre la carga y $r$ aparece solo como límite superior.
+  \item \textbf{Flujo a través de la gaussiana: sin prima.} La gaussiana es un conjunto de puntos campo. Su
+    radio es fijo e igual a $r$, la variable de la que dependerá $E(r)$:
+    \begin{equation}\label{cf:flujo}
+      \oint_S\vE\cdot\dS=\int_0^{2\pi}\!\!\int_0^{\pi}E(r)\,r^{2}\sen\theta\,\dif\theta\,\dif\varphi=4\pi r^{2}E(r).
+    \end{equation}
+\end{itemize}
+
+\subsection{Qué versores pueden salir de una integral}
+
+\begin{receta}{Idea clave}
+Un versor puede salir de la integral si \textbf{no depende de ninguna variable de integración}, es decir, de
+ninguna coordenada primada.
+\end{receta}
+\begin{itemize}
+  \item \textbf{Versores del punto campo: sí.} En el hilo infinito, $\vc R=r\,\urho-z'\,\uz$. El versor
+    $\urho=\cos\varphi\,\ux+\sen\varphi\,\uy$ depende del $\varphi$ del punto campo, que está fijo, y no de $z'$. Se
+    comporta como un vector constante. (Girando ejes para que $\varphi=0$, es simplemente $\ux$.)
+  \item \textbf{Versores curvilíneos de la fuente: no.} En el plano, $\rp=s'\,\uh{s'}$ con
+    $\uh{s'}=\cos\varphi'\,\ux+\sen\varphi'\,\uy$, que cambia de dirección con $\varphi'$. Se pasa a cartesianas
+    antes de integrar.
+\end{itemize}
+
+\section{Simetría}
+
+\subsection{El principio general}
+
+\begin{receta}{Idea clave}
+Si una transformación deja \textbf{igual la distribución} y deja \textbf{fijo el punto campo}, el campo en ese
+punto no puede cambiar. Si además la transformación invierte una componente del vector (por ejemplo, una
+reflexión invierte la componente perpendicular al espejo), esa componente es igual a su opuesta y, por tanto,
+es nula.
+\end{receta}
+\begin{itemize}
+  \item \textbf{Las transformaciones que fijan el punto campo anulan componentes.}
+  \item \textbf{Las que lo mueven} dicen de qué variables depende el campo, o relacionan su valor en puntos
+    distintos.
+\end{itemize}
+Es el \emph{principio de Curie}: las simetrías de las causas (las cargas) se conservan en los efectos (el campo).
+
+\subsection{Hilo infinito: por qué hacen falta dos reflexiones}\label{cf:sec-hilo}
+
+Con el hilo en el eje $z$ y el punto campo en $P=(r,0,0)$, donde $\urho=\ux$ y $\uph=\uy$:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  \textbf{Simetría del hilo} & \textbf{¿Fija $P$?} & \textbf{Consecuencia}\\
+  \midrule
+  Traslaciones a lo largo de $z$ & No & $\vE$ no depende de $z$\\
+  Rotaciones en torno al eje & No & $\vE$ no depende de $\varphi$\\
+  Espejo $z\to-z$ por $P$ & Sí & $E_z=-E_z=0$\\
+  Espejo $y\to-y$ (contiene al hilo y a $P$) & Sí & $E_\varphi=-E_\varphi=0$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+Las rotaciones \textbf{no} bastan para eliminar $E_\varphi$: un campo que gira, $E_\varphi(r)\,\uph$, es invariante
+frente a rotaciones. Hace falta el espejo, porque es lo único que invierte el sentido de giro. Alternativamente,
+por irrotacionalidad, $\oint\vE\cdot\dl=2\pi rE_\varphi=0$ sobre una circunferencia coaxial.
+
+\begin{nota}{Para más adelante}
+El campo magnético de un hilo con corriente \emph{sí} gira. Es porque $\vc B$ es un pseudovector y se comporta
+al revés que $\vE$ frente a las reflexiones.
+\end{nota}
+
+\subsection{Plano infinito: rotaciones y paridad}
+
+El plano $z=0$ es invariante frente a traslaciones en $x$ e $y$, frente a rotaciones en torno a \emph{cualquier}
+eje perpendicular al plano, y frente a los espejos $z\to-z$ y los que contienen la normal.
+\begin{itemize}
+  \item \textbf{Rotación en torno al eje que pasa por $P$}: fija $P$, así que la componente paralela al plano es
+    nula. En el plano, a diferencia del hilo, las rotaciones bastan.
+  \item \textbf{Espejo $z\to-z$}: lleva $P=(0,0,z)$ a $(0,0,-z)$, no lo fija. No anula $E_z$, sino que lo hace
+    \textbf{impar}:
+    \begin{equation}\label{cf:impar}
+      E_z(-z)=-E_z(z).
+    \end{equation}
+    El módulo es igual a ambos lados; la componente cambia de signo, porque es perpendicular al espejo.
+\end{itemize}
+
+\paso{Uso en Gauss}Con una caja de tapas $A$ en $\pm z$: la tapa superior aporta $E_z(z)A$ y la inferior, con
+$\dS=-\uz\,\dif S$, aporta $-E_z(-z)A=+E_z(z)A$. Las dos suman, y el flujo es $2AE_z(z)$. Si el campo fuera par,
+entraría por una tapa y saldría por la otra, el flujo total sería nulo y se contradiría $\Qenc=\sigma A\neq0$.
+
+\subsection{Disco o anillo: campo en el eje}
+
+En el eje de un disco, $E_x=E_y=0$, por tres argumentos equivalentes:
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item \textbf{Parejas.} Los elementos en $(r',\varphi')$ y $(r',\varphi'+\pi)$ están a la misma distancia; sus
+    componentes verticales se suman y las horizontales se cancelan.
+  \item \textbf{Integral.} Con $\vc R=-r'\cos\varphi'\,\ux-r'\sen\varphi'\,\uy+z\,\uz$,
+    \begin{equation}\label{cf:disco-Ex}
+      E_x=-\frac{\sigma}{4\pi\eo}\int_0^{a}\frac{r'^{2}\,\dif r'}{(z^{2}+r'^{2})^{3/2}}
+      \underbrace{\int_0^{2\pi}\cos\varphi'\,\dif\varphi'}_{=0}=0.
+    \end{equation}
+  \item \textbf{Rotación.} Las rotaciones en torno al eje fijan cualquier punto del eje y anulan la componente
+    horizontal.
+\end{enumerate}
+\paso{Solo en el eje}Fuera de él, $R$ depende de $\varphi'$ (el lado cercano está más cerca que el lejano) y
+queda una componente radial.
+
+\begin{trampa}[Por qué escribirlo en el examen]
+Si solo has calculado $\phi$ en el eje, solo conoces $\partial_z\phi$. La simetría es lo que justifica escribir
+$\vE=-\dfrac{\partial\phi}{\partial z}\,\uz$.
+\end{trampa}
+
+\subsection{Cancelación por factorización y el matiz «\texorpdfstring{$\infty\cdot0$}{inf·0}»}
+
+En el plano, $E_x\propto\displaystyle\int_0^{2\pi}\!\!\int_0^{\infty}f(s')\cos\varphi'\,\dif s'\,\dif\varphi'$ con
+$f(s')=\dfrac{s'^{2}}{(s'^{2}+z^{2})^{3/2}}$. El factor $f(s')$ no estorba, porque:
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item el integrando se factoriza en una función de $s'$ por una de $\varphi'$;
+  \item los límites no dependen de $\varphi'$.
+\end{enumerate}
+Integrando primero en $\varphi'$, el resultado es nulo para cada $s'$.
+
+\paso{Lo que no se puede hacer}es separarlo en el producto de las dos integrales, porque la radial diverge:
+\begin{equation}\label{cf:diverge}
+  \int_0^{S}\frac{s'^{2}\,\dif s'}{(s'^{2}+z^{2})^{3/2}}=\ln\frac{S+\sqrt{S^{2}+z^{2}}}{\abs z}
+  -\frac{S}{\sqrt{S^{2}+z^{2}}}\ \xrightarrow{\ S\to\infty\ }\ \infty,
+\end{equation}
+y quedaría «$\infty\cdot0$». Las dos formas rigurosas son integrar primero en $\varphi'$ o tomar un disco de
+radio $S$ finito y hacer $S\to\infty$ al final.
+
+\paso{Cuándo deja de funcionar}Si $R$ depende de $\varphi'$ (punto campo fuera del eje) o si la densidad depende
+de $\varphi'$. Por ejemplo, un anillo con $\lambda=\lambda_0\cos\varphi'$ da $\cos^{2}\varphi'$, cuya integral es
+$\pi$, y $E_x\neq0$.
+
+\section{Técnicas de integración}
+
+\subsection{Integrales inmediatas: cómo reconocerlas}
+
+Son las del tipo $\int f^{n}f'\,\dif x=\dfrac{f^{n+1}}{n+1}$. El indicio es que \textbf{el numerador lleva la
+variable con un grado menos que la que hay dentro de la raíz}:
+\begin{equation}\label{cf:inmediatas}
+  \int\frac{x\,\dif x}{(x^{2}+c^{2})^{3/2}}=-\frac{1}{\sqrt{x^{2}+c^{2}}},\qquad
+  \int\frac{x\,\dif x}{(x^{2}+c^{2})^{1/2}}=\sqrt{x^{2}+c^{2}}.
+\end{equation}
+En cambio, $\displaystyle\int\frac{\dif x}{(x^{2}+c^{2})^{3/2}}$ no es inmediata (no hay $x$ arriba): se hace con
+$x=c\tan t$ o se toma del formulario.
+
+\paso{Ejemplo: la integral radial del disco}Con $u=z^{2}+r'^{2}$, $\dif u=2r'\,\dif r'$, y cambiando también los
+límites:
+\begin{equation}\label{cf:disco-radial}
+  \int_0^{a}\frac{r'\,\dif r'}{(z^{2}+r'^{2})^{1/2}}=\frac12\int_{z^{2}}^{z^{2}+a^{2}}u^{-1/2}\,\dif u
+  =\Bigl[\sqrt u\,\Bigr]_{z^{2}}^{z^{2}+a^{2}}=\bigl(z^{2}+a^{2}\bigr)^{1/2}-\abs z.
+\end{equation}
+El límite inferior da $\sqrt{z^{2}}=\abs z$. En la corona ($a<r'<b$) el límite inferior es $r'=a\neq0$ y no
+aparece ningún módulo.
+
+\subsection{La integral del hilo y sus límites en \texorpdfstring{$\pm\infty$}{±inf}}
+
+\begin{equation}\label{cf:hilo}
+  \int_{-\infty}^{\infty}\frac{\dif z'}{(r^{2}+z'^{2})^{3/2}}=\biggl[\frac{z'}{r^{2}\sqrt{r^{2}+z'^{2}}}\biggr]_{-\infty}^{\infty}.
+\end{equation}
+Sacando $z'^{2}$ de la raíz,
+\begin{equation}\label{cf:limites}
+  \frac{z'}{\sqrt{r^{2}+z'^{2}}}=\frac{z'}{\abs{z'}}\cdot\frac{1}{\sqrt{1+r^{2}/z'^{2}}}\ \longrightarrow\
+  \begin{cases}+1, & z'\to+\infty,\\ -1, & z'\to-\infty,\end{cases}
+\end{equation}
+y la integral vale $\dfrac{1}{r^{2}}\bigl[(+1)-(-1)\bigr]=\dfrac{2}{r^{2}}$.
+
+\begin{trampa}[Error típico]
+Escribir $\sqrt{z'^{2}}=z'$ da $+1$ en ambos extremos y una integral nula, lo cual es absurdo para un integrando
+positivo.
+\end{trampa}
+\begin{itemize}
+  \item \textbf{Interpretación geométrica.} El cociente es $\sen\alpha$, con $\alpha$ el ángulo con que se ve el
+    elemento $z'$ desde la perpendicular. Es el cambio $z'=r\tan t$, con $t=\alpha$. El hilo infinito cubre
+    $\alpha\in(-\pi/2,\pi/2)$, y de ahí sale $2=1-(-1)$.
+  \item \textbf{Hilo finito.} Para un hilo de longitud $L$, el corchete vale $\dfrac{L}{\sqrt{r^{2}+L^{2}/4}}<2$ y
+    tiende a $2$ cuando $L\gg r$: la aproximación de hilo infinito vale cerca del hilo y lejos de los extremos.
+\end{itemize}
+
+\subsection{Convergencia de \texorpdfstring{$\int^{\infty}\dif r/r^{p}$}{int dr/r^p}}
+
+\begin{equation}\label{cf:convergencia}
+  \int_a^{\infty}\frac{\dif r}{r^{p}}\ \text{converge}\iff p>1,\qquad
+  \int_a^{R}\frac{\dif r}{r}=\ln\frac Ra\ \xrightarrow{\ R\to\infty\ }\ \infty.
+\end{equation}
+El caso $p=1$ es la frontera. Partiendo la integral en tramos en los que la distancia se duplica, cada uno aporta
+$\ln2$; hay infinitos tramos, así que la suma diverge.
+\begin{itemize}
+  \item \textbf{Esfera:} fuera, $E\propto1/r^{2}$ ($p=2$); la integral converge y vale $\phi(\infty)=0$.
+  \item \textbf{Cilindro o hilo:} fuera, $E\propto1/r$ ($p=1$); diverge y hace falta una referencia $r_0$ finita.
+  \item \textbf{Plano:} $E$ constante ($p=0$); diverge.
+\end{itemize}
+
+\subsection{Máximo del campo del anillo}
+
+Con $E_z=k\,z\,(a^{2}+z^{2})^{-3/2}$ y $k=Q/4\pi\eo$, por la regla del producto, sacando factor común la potencia
+más negativa:
+\begin{equation}\label{cf:derivada}
+  \frac{\dif E_z}{\dif z}=k\Bigl[(a^{2}+z^{2})^{-3/2}-3z^{2}(a^{2}+z^{2})^{-5/2}\Bigr]
+  =k\,\frac{a^{2}-2z^{2}}{(a^{2}+z^{2})^{5/2}}.
+\end{equation}
+Por la regla del cociente, con $v=(a^{2}+z^{2})^{3/2}$ y $v'=3z(a^{2}+z^{2})^{1/2}$, se llega a lo mismo tras sacar
+factor común $(a^{2}+z^{2})^{1/2}$ y cancelarlo con $v^{2}=(a^{2}+z^{2})^{3}$.
+
+Se anula en $z=\pm a/\sqrt2$: máximo de $E_z$ en $+a/\sqrt2$, mínimo en $-a/\sqrt2$, y en ambos $\abs{\vE}$ es
+máximo, con valor
+\begin{equation}\label{cf:maximo}
+  E_z\Bigl(\frac{a}{\sqrt2}\Bigr)=\frac{Q}{4\pi\eo a^{2}}\cdot\frac{2}{3\sqrt3}\approx0{,}385\,\frac{Q}{4\pi\eo a^{2}}.
+\end{equation}
