@@ -29,6 +29,24 @@ def invertir(rgb, umbral=0.07):
         ab = np.where(bad, ab*0.85, ab)
     return np.clip(_gam(np.clip(out, 0, 1)), 0, 1)
 
+def invertir_suave(rgb):
+    """Mapas de color pensados para fondo negro (negro -> azul -> crema): inversión monótona y
+    comprimida de la luminosidad (L -> 1 - 0.6 L) para que el fondo quede claro y el extremo alto
+    no se vuelva casi negro; el tono se conserva."""
+    lab = (np.cbrt(_lin(rgb) @ M1.T)) @ M2.T
+    L, ab = lab[..., :1], lab[..., 1:]
+    Ln = 1.0 - 0.6*L
+    out = None
+    for _ in range(8):
+        lin = ((np.concatenate([Ln, ab], -1) @ M2i.T)**3) @ M1i.T
+        bad = ((lin < -1e-4) | (lin > 1+1e-4)).any(-1, keepdims=True)
+        out = lin
+        if not bad.any(): break
+        ab = np.where(bad, ab*0.85, ab)
+    return np.clip(_gam(np.clip(out, 0, 1)), 0, 1)
+
+MAPAS = set()   # --mapa-suave=AxB[,CxD]: tamaños de las imágenes que son mapas de color
+
 h = lambda s: np.array([int(s[i:i+2], 16) for i in (0, 2, 4)])/255
 # ---- paleta: oscuro -> claro (Electromagnetismo I) ----
 FONDOS = {'000000': 'FFFFFF', '0E1014': 'F2F5F8'}
@@ -104,8 +122,9 @@ def imagen(obj):
     a = np.asarray(im).astype(float)/255
     if im.mode == 'L': a = np.repeat(a[..., None], 3, -1)
     flat = a.reshape(-1, 3); res = np.empty_like(flat)
+    suave = (int(obj.Width), int(obj.Height)) in MAPAS
     for i in range(0, len(flat), 400000):
-        res[i:i+400000] = invertir(flat[i:i+400000], umbral=0.16)
+        res[i:i+400000] = invertir_suave(flat[i:i+400000]) if suave else invertir(flat[i:i+400000], umbral=0.16)
     b = (res.reshape(a.shape)*255+0.5).astype(np.uint8)
     obj.write(zlib.compress(b.tobytes(), 6), filter=pikepdf.Name.FlateDecode)
     obj.ColorSpace = pikepdf.Name.DeviceRGB
@@ -113,7 +132,52 @@ def imagen(obj):
     for k in ('/DecodeParms', '/Decode'):
         if k in obj: del obj[k]
 
+def _colores_funcion(F, out):
+    t = int(F.FunctionType)
+    if t == 2:
+        out += [np.array([float(v) for v in F.get(k, [0, 0, 0] if k == '/C0' else [1, 1, 1])]) for k in ('/C0', '/C1')]
+    elif t == 3:
+        for g in F.Functions: _colores_funcion(g, out)
+
+def _mapear_funcion(F, f=None):
+    f = f or invertir
+    t = int(F.FunctionType)
+    if t == 2:
+        for k, d in (('/C0', [0, 0, 0]), ('/C1', [1, 1, 1])):
+            c = f(np.array([float(v) for v in F.get(k, d)]))
+            F[k] = pikepdf.Array([pikepdf.Object.parse(f'{v:.4f}'.encode()) for v in c])
+    elif t == 3:
+        for g in F.Functions: _mapear_funcion(g, f)
+
+def sombreado(sh):
+    """Degradados (esferas, halos): los pensados para fondo negro (oscuros en promedio) se invierten
+    para que no queden manchas oscuras con etiquetas ilegibles; los claros (esferas metálicas) se conservan."""
+    if '/Function' not in sh or sh.get('/ColorSpace') not in (pikepdf.Name.DeviceRGB,):
+        return
+    F = sh.Function
+    if isinstance(F, pikepdf.Array) or int(F.FunctionType) not in (2, 3):
+        return
+    cols = []; _colores_funcion(F, cols)
+    if not cols: return
+    L = np.cbrt(_lin(np.array(cols)) @ M1.T) @ M2.T
+    if MAPAS and int(sh.ShadingType) == 2 and L[:, 0].min() < 0.25 and L[:, 0].max() > 0.85:
+        _mapear_funcion(F, invertir_suave)       # barra de color de un mapa: igual que sus imágenes
+    elif L[:, 0].mean() < 0.45:
+        _mapear_funcion(F)
+
 def recursos(res, vistas):
+    if not res: return
+    for _, sh in res.get('/Shading', {}).items():
+        if sh.objgen == (0, 0):          # objeto directo: no compartido, se trata siempre
+            sombreado(sh)
+        elif sh.objgen not in vistas:
+            vistas.add(sh.objgen); sombreado(sh)
+    for _, pat in res.get('/Pattern', {}).items():
+        if pat.objgen in vistas: continue
+        vistas.add(pat.objgen)
+        if '/Shading' in pat and pat.Shading.objgen not in vistas:
+            vistas.add(pat.Shading.objgen); sombreado(pat.Shading)
+        if '/Resources' in pat: recursos(pat.Resources, vistas)
     for _, x in (res.get('/XObject', {}) if res else {}).items():
         if x.objgen in vistas: continue
         vistas.add(x.objgen)
@@ -134,4 +198,7 @@ def main(entrada, salida):
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     TEXTO_NEGRO = '--texto-negro' in sys.argv
+    for a in sys.argv:
+        if a.startswith('--mapa-suave='):
+            MAPAS.update(tuple(int(v) for v in t.split('x')) for t in a.split('=', 1)[1].split(','))
     main(args[0], args[1])

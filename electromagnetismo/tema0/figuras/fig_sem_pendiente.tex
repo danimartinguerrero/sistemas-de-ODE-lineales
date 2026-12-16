@@ -10,7 +10,8 @@
     \addplot[rojoteo, line width=1.1pt] {2*x*exp(-x^2)};
     \addplot[grispizarra, densely dashed, line width=0.6pt] coordinates {(0.7071,0) (0.7071,0.858)};
     \addplot[only marks, mark=*, mark size=1.3pt, rojoteo] coordinates {(0.7071,0.8578)};
-    \node[font=\scriptsize, rojoteo, anchor=west] at (axis cs:0.78,0.98) {máximo: $\sqrt2\,\eul^{-1/2}\approx0{,}858$};
+    \draw[rojoteo, line width=0.4pt] (axis cs:0.76,0.855) -- (axis cs:1.38,0.70);
+    \node[font=\scriptsize, rojoteo, anchor=north west, align=left, fill=white, inner sep=1pt] at (axis cs:1.38,0.74) {máximo:\\$\sqrt2\,\eul^{-1/2}\approx0{,}858$};
     \legend{$f(r)=\eul^{-r^{2}}$, $\norm{\nab f}=g(r)=2r\,\eul^{-r^{2}}$}
   \end{axis}
 \end{tikzpicture}\\[2pt]{\small\scshape (a)}
