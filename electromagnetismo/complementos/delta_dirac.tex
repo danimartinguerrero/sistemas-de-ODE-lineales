@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper,twoside]{article}
+% =====================================================================
+%  Electromagnetismo I — Complemento del Tema 1: divergencia y delta
+%  Recompuesto a partir del PDF original con el estilo del curso.
+% =====================================================================
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\usepackage{electro-portada}
+\usepackage{float}
+\input{notacion}
+\cabecera{Tema 1 · Divergencia y delta de Dirac}
+\hypersetup{pdftitle={Tema 1. Divergencia de u_R/R^2 y la delta de Dirac},
+  pdfauthor={Daniel Martín Guerrero}}
+\compltema{1}
+\compltitulo{Divergencia de $\uR/R^{2}$ y la delta de Dirac}
+\complsubtitulo{Por qué $\nab\cdot(\uR/R^{2})=4\pi\,\delta^{3}(\vc R)$}
+\compldescripcion{Cálculo fuera del origen, flujo a través de una esfera, regularización de la singularidad y
+conexión con la primera ecuación de Maxwell}
+
+\begin{document}
+\hacercomplemento
+
+Queremos calcular
+\begin{equation}\label{dd:obj}
+  \nab\cdot\Bigl(\frac{\uR}{R^{2}}\Bigr),\qquad \frac{\uR}{R^{2}}=\frac{\vc R}{R^{3}},
+\end{equation}
+y ver por qué el resultado es $4\pi\,\delta^{3}(\vc R)$.
+
+\section{Cálculo para \texorpdfstring{$R\neq0$}{R≠0}}
+
+En esféricas, para un campo puramente radial $\vF=F_R(R)\,\uR$:
+\begin{equation}\label{dd:divesf}
+  \nab\cdot\vF=\frac{1}{R^{2}}\frac{\partial}{\partial R}\bigl(R^{2}F_R\bigr).
+\end{equation}
+Con $F_R=1/R^{2}$:
+\begin{equation}\label{dd:cero}
+  \nab\cdot\Bigl(\frac{\uR}{R^{2}}\Bigr)=\frac{1}{R^{2}}\frac{\partial}{\partial R}\Bigl(R^{2}\cdot\frac{1}{R^{2}}\Bigr)
+  =\frac{1}{R^{2}}\frac{\partial}{\partial R}(1)=0\qquad(R\neq0).
+\end{equation}
+
+\paso{Comprobación en cartesianas}Con $\vc R=(x,y,z)$, $R=\sqrt{x^{2}+y^{2}+z^{2}}$ y $\partial R/\partial x=x/R$:
+\begin{equation}\label{dd:cart}
+  \frac{\partial}{\partial x}\Bigl(\frac{x}{R^{3}}\Bigr)=\frac{1}{R^{3}}-\frac{3x^{2}}{R^{5}}.
+\end{equation}
+Sumando las tres componentes:
+\begin{equation}\label{dd:cartsum}
+  \nab\cdot\frac{\vc R}{R^{3}}=\frac{3}{R^{3}}-\frac{3(x^{2}+y^{2}+z^{2})}{R^{5}}=\frac{3}{R^{3}}-\frac{3}{R^{3}}=0
+  \qquad(R\neq0).
+\end{equation}
+
+\section{El problema en \texorpdfstring{$R=0$}{R=0}: el flujo no es cero}
+
+Si la divergencia fuese cero en todas partes, por el teorema de Gauss el flujo a través de cualquier superficie
+cerrada sería nulo. Pero sobre una esfera de radio $a$ centrada en el origen
+($\dS=a^{2}\sen\theta\,\dif\theta\,\dif\varphi\,\uR$):
+\begin{equation}\label{dd:flujo}
+  \oint_{S_a}\frac{\uR}{R^{2}}\cdot\dS=\int_0^{2\pi}\!\!\int_0^{\pi}\frac{1}{a^{2}}\,a^{2}\sen\theta\,\dif\theta\,\dif\varphi=4\pi,
+\end{equation}
+independientemente de $a$. Es decir:
+\begin{itemize}
+  \item Fuera del origen, todo lo que entra en un volumen sale: divergencia nula.
+  \item Todo el flujo $4\pi$ «nace» en el punto $R=0$, donde el campo no está definido.
+\end{itemize}
+Para cualquier volumen $V$, el teorema de la divergencia exige
+\begin{equation}\label{dd:vol}
+  \int_V\nab\cdot\Bigl(\frac{\uR}{R^{2}}\Bigr)\dV=\begin{cases}4\pi & \text{si } 0\in V,\\ 0 & \text{si } 0\notin V,\end{cases}
+\end{equation}
+que es exactamente la propiedad definitoria de $4\pi\,\delta^{3}(\vc R)$. Por tanto:
+\begin{equation}\label{dd:res}
+  \res{\nab\cdot\Bigl(\frac{\uR}{R^{2}}\Bigr)=4\pi\,\delta^{3}(\vc R)}
+\end{equation}
+
+\section{Cálculo explícito regularizando la singularidad}
+
+Para ver la delta «aparecer» de forma constructiva, suavizamos el campo con un parámetro $\varepsilon>0$:
+\begin{equation}\label{dd:reg}
+  \vF_\varepsilon=\frac{\vc R}{(R^{2}+\varepsilon^{2})^{3/2}},\qquad \lim_{\varepsilon\to0}\vF_\varepsilon=\frac{\uR}{R^{2}}.
+\end{equation}
+Ahora el campo es regular en todo el espacio. Usando $\nab\cdot(f\vc R)=3f+\vc R\cdot\nab f$:
+\begin{equation}\label{dd:divreg}
+  \nab\cdot\vF_\varepsilon=\frac{3}{(R^{2}+\varepsilon^{2})^{3/2}}-\frac{3R^{2}}{(R^{2}+\varepsilon^{2})^{5/2}}
+  =\frac{3\varepsilon^{2}}{(R^{2}+\varepsilon^{2})^{5/2}}.
+\end{equation}
+Esta función:
+\begin{itemize}
+  \item tiende a $0$ cuando $\varepsilon\to0$ para todo $R\neq0$;
+  \item vale $3/\varepsilon^{3}\to\infty$ en $R=0$;
+  \item tiene integral fija. Con $R=\varepsilon t$ y luego $t=\tan\theta$:
+\end{itemize}
+\begin{equation}\label{dd:integral}
+  \begin{split}
+  \int_{\R^{3}}\nab\cdot\vF_\varepsilon\,\dV&=\int_0^{\infty}4\pi R^{2}\,\frac{3\varepsilon^{2}}{(R^{2}+\varepsilon^{2})^{5/2}}\,\dif R
+  =12\pi\int_0^{\infty}\frac{t^{2}\,\dif t}{(1+t^{2})^{5/2}}\\
+  &=12\pi\int_0^{\pi/2}\sen^{2}\theta\cos\theta\,\dif\theta=12\pi\cdot\frac13=4\pi.
+  \end{split}
+\end{equation}
+Una sucesión de funciones que se concentra en el origen con integral constante $4\pi$ converge a
+$4\pi\,\delta^{3}(\vc R)$, confirmando el resultado~\eqref{dd:res}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[axis lines=left, width=0.56\textwidth, height=0.28\textwidth,
+      axis line style={-{Stealth[length=5pt]},color=fg!70}, tick style={color=fg!70},
+      tick label style={font=\scriptsize}, label style={font=\small},
+      xmin=0, xmax=2.1, ymin=0, ymax=6.2, xtick={0.5,1,1.5,2}, ytick={2,4,6},
+      /pgf/number format/use comma,
+      xlabel={$R$}, ylabel={$R^{2}\,\nab\cdot\vF_\varepsilon$},
+      every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+      every axis y label/.style={at={(ticklabel* cs:1)},anchor=south},
+      legend style={draw=none, fill=none, font=\scriptsize, at={(0.97,0.95)}, anchor=north east},
+      clip=false]
+    \addplot[c5, very thick, samples=200, domain=0:2] {3*x^2*0.4^2/(x^2+0.4^2)^2.5};
+    \addplot[c3, very thick, samples=200, domain=0:2] {3*x^2*0.2^2/(x^2+0.2^2)^2.5};
+    \addplot[c0, very thick, samples=400, domain=0:2] {3*x^2*0.1^2/(x^2+0.1^2)^2.5};
+    \legend{$\varepsilon=0{,}4$, $\varepsilon=0{,}2$, $\varepsilon=0{,}1$}
+  \end{axis}
+\end{tikzpicture}
+\caption{Densidad radial $R^{2}\,\nab\cdot\vF_\varepsilon=3R^{2}\varepsilon^{2}/(R^{2}+\varepsilon^{2})^{5/2}$: al
+  reducir $\varepsilon$ se concentra junto al origen, pero el área bajo cada curva es siempre $1$, así que la
+  integral en todo el espacio vale $4\pi$ (añadido).}
+\end{figure}
+
+\section{Conexión con la 1.ª ecuación de Maxwell}
+
+El campo de una carga puntual $q$ en el origen es $\vE=\dfrac{q}{4\pi\eo}\dfrac{\uR}{R^{2}}$. Aplicando~\eqref{dd:res}:
+\begin{equation}\label{dd:maxwell}
+  \nab\cdot\vE=\frac{q}{4\pi\eo}\,4\pi\,\delta^{3}(\vc R)=\frac{q\,\delta^{3}(\vc R)}{\eo}=\frac{\rho}{\eo},
+\end{equation}
+ya que la densidad de una carga puntual es $\rho(\vc R)=q\,\delta^{3}(\vc R)$. Por superposición, vale para
+cualquier distribución de carga.
+\end{document}
