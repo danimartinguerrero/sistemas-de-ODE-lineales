@@ -100,7 +100,8 @@
 % ---------------- Complementos (guías, cuestiones, formularios) ----------------
 %  \compltema{1} \compltitulo{...} \complsubtitulo{...} \compldescripcion{...}
 %  \hacercomplemento[<con índice: true/false>]
-\newcommand\compltema[1]{\gdef\@compltema{#1}}
+\newcommand\compltema[1]{\gdef\@compltema{#1}\gdef\@complrotulo{Tema #1\enspace·\enspace Complemento}}
+\newcommand\complrotulo[1]{\gdef\@complrotulo{#1}}   % rótulo superior completo, si no es «Tema N · Complemento»
 \newcommand\compltitulo[1]{\gdef\@compltitulo{#1}}
 \newcommand\complsubtitulo[1]{\gdef\@complsubtitulo{#1}}
 \newcommand\compldescripcion[1]{\gdef\@compldescripcion{#1}}
@@ -109,7 +110,7 @@
   \thispagestyle{empty}%
   \begingroup\centering
   \vspace*{-0.4cm}%
-  {\color{muted}\footnotesize\textls[160]{\textsc{Electromagnetismo I\enspace·\enspace Tema \@compltema\enspace·\enspace Complemento}}}\par\vspace{0.45cm}
+  {\color{muted}\footnotesize\textls[160]{\textsc{Electromagnetismo I\enspace·\enspace \@complrotulo}}}\par\vspace{0.45cm}
   {\LARGE\color{fg}\@compltitulo\par}
   \ifx\@complsubtitulo\@empty\else\vspace{4pt}{\large\color{acc}\@complsubtitulo\par}\fi
   \vspace{0.35cm}{\color{acc}\rule{2.2cm}{0.8pt}}\par\vspace{0.3cm}

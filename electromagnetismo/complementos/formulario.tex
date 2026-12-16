@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper,twoside]{article}
+% =====================================================================
+%  Electromagnetismo I — Formulario de la asignatura (Temas 1–6)
+%  Recompuesto a partir del formulario original (Word) con el estilo del curso.
+% =====================================================================
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\usepackage{electro-portada}
+\usepackage{longtable}
+\usepackage{colortbl}
+\input{notacion}
+\cabecera{Formulario de la asignatura}
+\hypersetup{pdftitle={Electromagnetismo I. Formulario},
+  pdfauthor={Daniel Martín Guerrero}}
+\compltema{1--6}
+\complrotulo{Temas 1--6\enspace·\enspace Formulario}
+\compltitulo{Formulario}
+\complsubtitulo{Electrostática en el vacío y en medios materiales, Temas 1--6}
+\compldescripcion{Las expresiones del formulario oficial de la asignatura, tema a tema, con la magnitud o el
+resultado que representa cada una}
+
+% tabla de formulario: fórmula | descripción
+\newenvironment{formtabla}{%
+  \par\small\renewcommand{\arraystretch}{1}\setlength{\extrarowheight}{0pt}%
+  \begin{longtable}{@{}>{\centering\arraybackslash}m{0.53\textwidth}
+                    !{\color{rulec}\vrule}>{\centering\arraybackslash}m{0.41\textwidth}@{}}
+  \arrayrulecolor{rulec}\hline}{\end{longtable}}
+\newcommand\celdaF[1]{\vspace{6pt}$\displaystyle #1$\vspace{6pt}}
+\newcommand\fila[2]{\celdaF{#1} & \vspace{3pt}\textbf{#2}\vspace{3pt}\\ \hline}
+\newcommand\filaX[3]{\celdaF{#1} & \vspace{3pt}\textbf{#2}\par{\footnotesize\color{muted}#3}\vspace{3pt}\\ \hline}
+\newcommand\dos[2]{\begin{gathered}#1\\[2pt] #2\end{gathered}}
+\newcommand\tres[3]{\begin{gathered}#1\\[2pt] #2\\[2pt] #3\end{gathered}}
+
+\begin{document}
+\hacercomplemento
+
+\section{Tema 1. Electrostática en el vacío}
+\begin{formtabla}
+\filaX{\vF_q=\frac{q}{4\pi\eo}\sum_{i=1}^{N}\frac{q_i}{R_i^{3}}\,\vc R_i}{Ley de Coulomb y principio de superposición}{sistema de cargas puntuales}
+\fila{\vE(\vc r)=\lim_{q\to0}\frac{\vF_q}{q}}{Campo eléctrico}
+\filaX{\vE(\vc r)=\frac{1}{4\pi\eo}\int\frac{\dif q\,\vc R}{R^{3}},\qquad \vc R=\vc r-\rp}{Obtención del campo eléctrico por integración directa para distribuciones continuas de carga}{En volumen: $\dif q=\rho(\rp)\,\dVp$. En superficie: $\dif q=\sigma(\rp)\,\dSp$. En línea: $\dif q=\lambda(\rp)\,\dlp$.}
+\fila{\oint_S\vE\cdot\dS=\frac{q_{\text{enc}}}{\eo}}{Ley de Gauss (en forma integral)}
+\fila{\dos{\nab\cdot\vE=\frac{\rho}{\eo}}{\nab\times\vE=\vc0}}{Divergencia y rotacional del campo eléctrico}
+\fila{\dos{\vE(\vc r)=-\nab\phi(\vc r)}{\phi(\vc b)-\phi(\vc a)=-\int_{\vc a}^{\vc b}\vE\cdot\dl}}{Potencial eléctrico y su relación con el campo eléctrico}
+\filaX{\dos{\phi(\vc r)=\frac{1}{4\pi\eo}\sum_{i=1}^{N}\frac{q_i}{R_i}+\cte}{\phi(\vc r)=\frac{1}{4\pi\eo}\int\frac{\dif q}{R}+\cte}}{Obtención del potencial por integración directa}{Sistema de cargas puntuales y distribución continua de carga ($\dif q=\rho(\rp)\,\dVp$, $\sigma(\rp)\,\dSp$, $\lambda(\rp)\,\dlp$)}
+\fila{\Lap\phi(\vc r)=-\frac{\rho(\vc r)}{\eo}}{Ecuación de Poisson}
+\fila{\dos{F_{2n}-F_{1n}=\lim_{h\to0}\bigl(h\,\nab\cdot\vF\bigr)}{\vF_{2t}-\vF_{1t}=\lim_{h\to0}\bigl[h\,(\nab\times\vF)\times\un\bigr]}}{Condiciones de frontera en una superficie de discontinuidad para un campo vectorial cualquiera}
+\fila{\tres{E_{2n}-E_{1n}=\frac{\sigma}{\eo}}{\vE_{2t}-\vE_{1t}=\vc0}{\phi_2-\phi_1=0}}{Condiciones de frontera en una superficie de discontinuidad para $\vE$}
+\end{formtabla}
+
+\section{Tema 2. Multipolos eléctricos}
+\begin{formtabla}
+\fila{\vc p=\lim_{q\to\infty,\ \ell\to0}q\,\vc\ell}{Dipolo eléctrico (puntual)}
+\fila{\tres{\phi(\vc r)=\frac{\vc p\cdot\ur}{4\pi\eo r^{2}}}{\vE(\vc r)=\frac{p}{4\pi\eo r^{3}}\bigl(2\cos\theta\,\ur+\sen\theta\,\uth\bigr)}{\vE(\vc r)=\frac{1}{4\pi\eo r^{3}}\bigl[3(\vc p\cdot\ur)\,\ur-\vc p\bigr]}}{Potencial y campo eléctrico creados por un dipolo}
+\fila{\vc P(\rp)=\frac{\dif\vc p(\rp)}{\dVp}}{Polarización (densidad de momento dipolar)}
+\fila{\dos{\rho_P(\rp)=-\nab\cdot\vc P(\rp)}{\sigma_P(\rp)=\vc P(\rp)\cdot\un}}{Densidades de carga de polarización}
+\fila{\phi(\vc r)=\frac{1}{4\pi\eo}\sum_{\ell=0}^{\infty}\frac{1}{r^{\ell+1}}\int_{V'}r'^{\,\ell}\rho(\rp)\,P_\ell(\cos\theta')\,\dVp}{Desarrollo multipolar del potencial\textsuperscript{\,a}}
+\fila{\phi_0(\vc r)=\frac{Q}{4\pi\eo r},\qquad Q=\int_{V'}\rho(\rp)\,\dVp}{Término monopolar ($\ell=0$)}
+\fila{\phi_1(\vc r)=\frac{\vc p\cdot\ur}{4\pi\eo r^{2}},\qquad \vc p=\int_{V'}\rp\,\rho(\rp)\,\dVp}{Término dipolar ($\ell=1$)\textsuperscript{\,a}}
+\fila{\vc p_{O'}=\vc p_O-Q\,\overrightarrow{OO'}}{Efecto de la elección del origen de coordenadas en el momento dipolar}
+\fila{\dos{\phi_2(\vc r)=\frac{1}{8\pi\eo r^{3}}\sum_{j,k}Q_{jk}\,\ell_j\ell_k}{Q_{jk}=\int_{V'}\rho(\rp)\bigl(3x'_jx'_k-\delta_{jk}r'^{2}\bigr)\dVp}}{Término cuadrupolar ($\ell=2$)\textsuperscript{\,a}}
+\fila{\phi_2(\vc r)=\frac{Q_{zz}}{16\pi\eo r^{3}}\bigl(3\cos^{2}\theta-1\bigr)}{Término cuadrupolar para sistemas con simetría de revolución}
+\filaX{\frac{\phi_n(\vc r)}{\phi_0(\vc r)}<\Bigl(\frac ar\Bigr)^{n}}{Estimación del error al truncar el desarrollo a orden $n$}{en sistemas con carga neta no nula y toda del mismo signo}
+\end{formtabla}
+{\footnotesize\color{muted}\textsuperscript{a}\,Corregido respecto al original: en el desarrollo multipolar y en $\vc p$ la
+densidad y el vector de posición son los del punto fuente, $\rho(\rp)$ y $\rp$; en $Q_{jk}$ el integrando es
+$3x'_jx'_k-\delta_{jk}r'^{2}$ (el original escribe $3jk-\delta_{jk}r^{2}$). Los $\ell_j$ son los cosenos directores
+de $\ur$.\par}
+
+\section{Tema 3. Conductores en equilibrio}
+\begin{formtabla}
+\fila{\vE=\frac{\sigma}{\eo}\,\un}{Campo en la superficie de un conductor}
+\fila{P=\frac{\sigma^{2}}{2\eo}}{Presión electrostática en la superficie de un conductor}
+\fila{C=\frac{Q}{\phi}}{Capacidad de un conductor aislado}
+\fila{\phi_i=\sum_{j=1}^{N}p_{ij}Q_j,\qquad p_{ij}=\frac{\phi_i}{Q_j}\bigg|_{\substack{Q_k=0\\k\neq j}}}{Coeficientes de potencial}
+\fila{Q_i=\sum_{j=1}^{N}c_{ij}\phi_j,\qquad c_{ij}=\frac{Q_i}{\phi_j}\bigg|_{\substack{\phi_k=0\\k\neq j}}}{Coeficientes de capacidad e influencia\textsuperscript{\,b}}
+\fila{C=\frac{Q}{\phi_1-\phi_2}=\frac{1}{p_{11}+p_{22}-2p_{12}}}{Capacidad de un condensador}
+\fila{C=\eo\,\frac Ad}{Capacidad de un condensador plano}
+\end{formtabla}
+{\footnotesize\color{muted}\textsuperscript{b}\,Corregido respecto al original, que escribe la condición $Q_k=0$: los coeficientes
+de capacidad se definen con los demás conductores a potencial nulo, $\phi_k=0$.\par}
+
+\section{Tema 4. Dieléctricos}
+\begin{formtabla}
+\fila{\dos{\rho_P(\vc r)=-\nab\cdot\vc P(\vc r)}{\sigma_P(\vc r)=\vc P(\vc r)\cdot\un}}{Densidades de carga de polarización}
+\fila{\vc D=\eo\vE+\vc P}{Desplazamiento eléctrico}
+\fila{\nab\cdot\vc D=\rho_f}{Divergencia de $\vc D$}
+\fila{\oint_S\vc D\cdot\dS=Q_{f,\text{enc}}}{Ley de Gauss para $\vc D$}
+\fila{\dos{\vc P=\eo\chi\,\vE}{\vc D=\varepsilon\,\vE=\eo(1+\chi)\,\vE}}{Dieléctricos lineales, homogéneos e isótropos: susceptibilidad ($\chi$) y permitividad ($\varepsilon$)}
+\fila{\dos{D_{2n}-D_{1n}=\sigma_f}{\vE_{2t}-\vE_{1t}=\vc0}}{Condiciones en la frontera entre dos medios}
+\end{formtabla}
+
+\section{Tema 5. Energía y fuerzas}
+\begin{formtabla}
+\fila{U_e=\frac12\sum_{i=1}^{N}q_i\phi_i}{Energía de interacción de un sistema de cargas puntuales}
+\fila{U_e=\frac12\int_V\rho(\vc r)\,\phi(\vc r)\,\dV}{Energía electrostática de una distribución continua de carga en volumen}
+\fila{u_e=\frac12\eo E^{2}}{Densidad de energía electrostática en el vacío}
+\fila{U_e=\frac12\sum_{i=1}^{N}Q_i\phi_i}{Energía de un sistema de conductores}
+\fila{U_e=\frac12QV=\frac12CV^{2}=\frac12\frac{Q^{2}}{C}}{Energía de un condensador}
+\fila{u_e=\frac12\vE\cdot\vc D}{Densidad de energía electrostática con medios dieléctricos L.H.I.}
+\fila{\vF_{e,k}=-\frac{\partial U_e}{\partial\vc R_k}\bigg|_{Q,\vc R'}}{Fuerza electrostática en un sistema aislado}
+\fila{\vF_{e,k}=\frac{\partial U_e}{\partial\vc R_k}\bigg|_{\phi,\vc R'}}{Fuerza electrostática en un sistema de conductores a potencial constante}
+\fila{\vF_e\simeq\frac12\,\Delta\varepsilon\,V\,\nab E_0^{2}}{Fuerza sobre un dieléctrico en una región donde existe un campo $\vE_0$}
+\end{formtabla}
+
+\section{Tema 6. Teoría del potencial}
+\begin{formtabla}
+\fila{\nab\cdot\bigl(\varepsilon\,\nab\phi\bigr)=-\rho_f}{Ecuación de Poisson (medios L.H.I.)}
+\fila{\Lap\phi=-\frac{\rho}{\eo}}{Ecuación de Poisson en el vacío}
+\fila{\phi(\vc r)\quad\text{o}\quad\frac{\partial\phi(\vc r)}{\partial n}\qquad\forall\,\vc r\in S}{Condiciones en la frontera que garantizan la unicidad de la solución}
+\fila{\dos{q'=-q\,\frac ad}{d'=\frac{a^{2}}{d}}}{Método de las imágenes: carga puntual y esfera conductora (a tierra)}
+\fila{\dos{\lambda'=-\lambda}{d'=\frac{a^{2}}{d}}}{Método de las imágenes: hilo cargado y cilindro conductor (a tierra)}
+\end{formtabla}
+\end{document}
