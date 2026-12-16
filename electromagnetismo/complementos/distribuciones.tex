@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper,twoside]{article}
+% =====================================================================
+%  Electromagnetismo I — Complemento del Tema 1: distribuciones básicas
+%  Recompuesto a partir del PDF original con el estilo del curso.
+% =====================================================================
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\usepackage{electro-portada}
+\usepackage{float}
+\input{notacion}
+\cabecera{Tema 1 · Distribuciones básicas}
+\hypersetup{pdftitle={Tema 1. Distribuciones básicas: resolución breve},
+  pdfauthor={Daniel Martín Guerrero}}
+\compltema{1}
+\compltitulo{Distribuciones básicas}
+\complsubtitulo{Resolución breve: anillo, disco, esfera, cáscara y cilindro}
+\compldescripcion{Cinco distribuciones resueltas con el método que les corresponde, con sus comprobaciones y
+las gráficas adimensionales del potencial y del campo}
+
+% título de sección con el método alineado a la derecha
+\newcommand\metodo[1]{\par\nobreak\vspace{-1.1ex}\hfill{\small\color{muted}#1}\par\nobreak\vspace{0.4ex}}
+
+\pgfplotsset{dbeje/.style={axis lines=middle, width=0.41\textwidth, height=0.27\textwidth,
+  axis line style={-{Stealth[length=5pt]},color=fg!70}, tick style={color=fg!70},
+  tick label style={font=\scriptsize}, /pgf/number format/use comma,
+  yticklabel style={xshift=-2pt}, label style={font=\small},
+  every axis x label/.style={at={(ticklabel* cs:1)},anchor=west},
+  every axis y label/.style={at={(ticklabel* cs:1)},anchor=south}, clip=false},
+  dbpot/.style={gold, very thick, samples=121},
+  dbcam/.style={acc, very thick, samples=121}}
+\newcommand\abierto[2]{\draw[acc, thick, fill=white] (axis cs:#1,#2) circle (1.8pt);}
+
+\begin{document}
+\hacercomplemento
+
+Cinco distribuciones resueltas con el método que les corresponde, en formato breve.
+\begin{itemize}
+  \item \textbf{Anillo y disco}: solo el eje es accesible, así que se usa el \textbf{método II} (potencial por
+    integración directa y $\vE=-\nab\phi$).
+  \item \textbf{Esfera, cáscara y cilindro}: con simetría completa, se usan el \textbf{método III} (Gauss) para el
+    campo y el \textbf{método IV} para el potencial.
+\end{itemize}
+Las gráficas usan variables adimensionales: $u=z/a$ o $u=r/a$, y cada magnitud se divide por la constante que se
+indica.
+
+% ---------------------------------------------------------------------
+\section[Anillo de radio $a$ y carga $Q$]{Anillo de radio $a$ y carga $Q$ (densidad lineal $\lambda$)}
+\metodo{Método II}
+
+\paso{1) Planteamiento}Anillo en el plano $z=0$, centrado en el origen, con $\lambda=\dfrac{Q}{2\pi a}$. Punto
+campo en el eje, $\vc r=z\,\uz$.
+\begin{equation}\label{db:anillo}
+  \rp=a\cos\varphi'\,\ux+a\sen\varphi'\,\uy,\qquad \dif q'=\lambda\,a\,\dif\varphi',\qquad R=\bigl(a^{2}+z^{2}\bigr)^{1/2}.
+\end{equation}
+Todos los puntos del anillo están a la misma distancia del punto campo: $R$ no depende de $\varphi'$.
+
+\paso{2) Potencial}La carga es finita, así que vale la referencia $\phi(\infty)=0$, implícita en la fórmula
+integral:
+\begin{equation}\label{db:anilloPot}
+  \phi(z)=\frac{1}{4\pi\eo}\int_0^{2\pi}\frac{\lambda a\,\dif\varphi'}{(a^{2}+z^{2})^{1/2}}
+  =\frac{\lambda a}{2\eo\,(a^{2}+z^{2})^{1/2}}=\frac{Q}{4\pi\eo\,(a^{2}+z^{2})^{1/2}}.
+\end{equation}
+
+\paso{3) Campo}Solo conocemos $\phi$ sobre el eje, así que solo podemos derivar respecto de $z$. Basta, porque en
+el eje $E_x=E_y=0$ por simetría (los elementos diametralmente opuestos se cancelan):
+\begin{equation}\label{db:anilloE}
+  \vE(z)=-\frac{\partial\phi}{\partial z}\,\uz=\frac{Qz}{4\pi\eo\,(a^{2}+z^{2})^{3/2}}\,\uz.
+\end{equation}
+\[
+  \res{\phi(z)=\frac{Q}{4\pi\eo\,(a^{2}+z^{2})^{1/2}},\qquad \vE(z)=\frac{Qz}{4\pi\eo\,(a^{2}+z^{2})^{3/2}}\,\uz}
+\]
+
+\begin{nota}{Comprobaciones}
+\begin{itemize}
+  \item \textbf{Lejos} ($\abs z\gg a$): $\phi\to\dfrac{Q}{4\pi\eo\abs z}$ y $E_z\to\dfrac{Q}{4\pi\eo z^{2}}\dfrac{z}{\abs z}$,
+    como una carga puntual.
+  \item \textbf{En el centro}: $\vE(0)=\vc0$ por cancelación, y $\phi(0)=\dfrac{Q}{4\pi\eo a}$ es el máximo.
+  \item \textbf{Máximo del campo}: $\dfrac{\dif E_z}{\dif z}=0\Rightarrow a^{2}+z^{2}=3z^{2}\Rightarrow z=\pm\dfrac{a}{\sqrt2}$.
+  \item $E_z$ es impar y \textbf{continuo} en $z=0$: no hay carga sobre el eje.
+\end{itemize}
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[dbeje, axis y line=left, xmin=-4.4, xmax=4.4, ymin=0, ymax=1.15, xtick={-4,-2,0,2,4}, ytick={0.5,1},
+      xlabel={$u=z/a$}, ylabel={$\phi/\phi_0$}]
+    \addplot[dbpot, domain=-4:4] {1/sqrt(1+x^2)};
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=-4.4, xmax=4.4, ymin=-0.5, ymax=0.5, xtick={-4,-2,2,4}, ytick={-0.4,-0.2,0.2,0.4},
+      yticklabels={{},{},$0{,}2$,$0{,}4$}, xlabel={$u=z/a$}, ylabel={$E_z/E_0$}]
+    \node[font=\scriptsize, anchor=west] at (axis cs:0.12,-0.2) {$-0{,}2$};
+    \node[font=\scriptsize, anchor=west] at (axis cs:0.12,-0.4) {$-0{,}4$};
+    \addplot[dbcam, domain=-3.7:3.7] {x/(1+x^2)^1.5};
+    \draw[densely dashed, muted] (axis cs:0.7071,0)--(axis cs:0.7071,0.385);
+    \node[font=\scriptsize, anchor=south west] at (axis cs:0.78,0.39) {$u=1/\sqrt2$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Anillo: $\phi_0=\dfrac{Q}{4\pi\eo a}$, \ $E_0=\dfrac{Q}{4\pi\eo a^{2}}$.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section[Disco de radio $a$]{Disco de radio $a$ (densidad superficial $\sigma$)}
+\metodo{Método II}
+
+\paso{1) Planteamiento}Disco en el plano $z=0$; punto campo $\vc r=z\,\uz$. Es tu corona circular con radio
+interior nulo.
+\begin{equation}\label{db:disco}
+  \rp=r'\cos\varphi'\,\ux+r'\sen\varphi'\,\uy,\qquad \dif q'=\sigma\,r'\,\dif r'\,\dif\varphi',\qquad
+  R=\bigl(z^{2}+r'^{2}\bigr)^{1/2}.
+\end{equation}
+
+\paso{2) Potencial}Carga finita, así que $\phi(\infty)=0$. La integral radial es inmediata:
+\begin{equation}\label{db:discoPot}
+  \phi(z)=\frac{\sigma}{4\pi\eo}\int_0^{2\pi}\!\!\int_0^{a}\frac{r'\,\dif r'\,\dif\varphi'}{(z^{2}+r'^{2})^{1/2}}
+  =\frac{\sigma}{2\eo}\Bigl[\bigl(z^{2}+r'^{2}\bigr)^{1/2}\Bigr]_0^{a}
+  =\frac{\sigma}{2\eo}\Bigl[\bigl(z^{2}+a^{2}\bigr)^{1/2}-\abs z\Bigr].
+\end{equation}
+El límite inferior da $\sqrt{z^{2}}=\abs z$, no $z$.
+
+\paso{3) Campo}En el eje $E_x=E_y=0$ por simetría. Con $\dfrac{\dif\abs z}{\dif z}=\dfrac{z}{\abs z}$ para $z\neq0$:
+\begin{equation}\label{db:discoE}
+  \vE(z)=-\frac{\partial\phi}{\partial z}\,\uz=\frac{\sigma}{2\eo}\biggl[\frac{z}{\abs z}-\frac{z}{(z^{2}+a^{2})^{1/2}}\biggr]\uz.
+\end{equation}
+\[
+  \res{\phi(z)=\frac{\sigma}{2\eo}\Bigl[(z^{2}+a^{2})^{1/2}-\abs z\Bigr],\qquad
+  \vE(z)=\frac{\sigma}{2\eo}\biggl[\frac{z}{\abs z}-\frac{z}{(z^{2}+a^{2})^{1/2}}\biggr]\uz}
+\]
+
+\begin{nota}{Comprobaciones}
+\begin{itemize}
+  \item \textbf{Lejos}: $(z^{2}+a^{2})^{1/2}-\abs z\simeq\dfrac{a^{2}}{2\abs z}$, luego
+    $\phi\simeq\dfrac{\sigma\pi a^{2}}{4\pi\eo\abs z}=\dfrac{Q}{4\pi\eo\abs z}$ con $Q=\sigma\pi a^{2}$.
+  \item \textbf{En $z=0$}: $E_z(0^{\pm})=\pm\dfrac{\sigma}{2\eo}$, un salto de $\sigma/\eo$ porque el eje atraviesa
+    carga superficial. $\phi$ es continuo, con un pico en $\phi(0)=\dfrac{\sigma a}{2\eo}$.
+  \item \textbf{Contraste con tu corona}: allí el eje pasa por el hueco, así que no hay salto: $E_z(0)=0$ y $\phi$
+    es suave.
+  \item \textbf{Plano}: con $a\to\infty$, $\vE\to\dfrac{\sigma}{2\eo}\dfrac{z}{\abs z}\,\uz$. El potencial diverge,
+    así que hay que cambiar la referencia.
+\end{itemize}
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[dbeje, axis y line=left, xmin=-4.4, xmax=4.4, ymin=0, ymax=1.15, xtick={-4,-2,0,2,4}, ytick={0.5,1},
+      xlabel={$u=z/a$}, ylabel={$\phi/\phi_0$}]
+    \addplot[dbpot, domain=-4:0, samples=81] {sqrt(1+x^2)+x};
+    \addplot[dbpot, domain=0:4, samples=81] {sqrt(1+x^2)-x};
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=-4.4, xmax=4.4, ymin=-1.2, ymax=1.2, xtick={-4,-2,2,4}, ytick={-1,-0.5,0.5,1},
+      yticklabels={{},{},$0{,}5$,1}, xlabel={$u=z/a$}, ylabel={$E_z/E_0$}]
+    \node[font=\scriptsize, anchor=west] at (axis cs:0.15,-0.5) {$-0{,}5$};
+    \addplot[dbcam, domain=0.001:3.7] {1-x/sqrt(1+x^2)};
+    \addplot[dbcam, domain=-3.7:-0.001] {-1-x/sqrt(1+x^2)};
+    \abierto{0}{1}\abierto{0}{-1}
+    \node[font=\scriptsize, anchor=west] at (axis cs:0.15,-1) {$-1$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Disco: $\phi_0=\dfrac{\sigma a}{2\eo}$, \ $E_0=\dfrac{\sigma}{2\eo}$.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section[Esfera maciza de radio $a$ y carga $Q$]{Esfera maciza de radio $a$ y carga $Q$ (densidad $\rho$)}
+\metodo{Métodos III y IV}
+
+\paso{1) Simetría}La distribución es invariante frente a cualquier rotación en torno al centro. Las rotaciones en
+torno al eje que une el centro con el punto campo $P$ dejan fijo $P$ y anulan las componentes tangenciales; el resto
+de rotaciones implican que el campo solo depende de $r$. Por tanto, $\vE=E(r)\,\ur$, con $\rho=\dfrac{3Q}{4\pi a^{3}}$.
+
+\paso{2) Gauss}Superficie esférica de radio $r$: $\displaystyle\oint\vE\cdot\dS=4\pi r^{2}E(r)=\frac{\Qenc(r)}{\eo}$, con
+\begin{equation}\label{db:esferaE}
+  \Qenc(r)=\begin{cases}Q\,\dfrac{r^{3}}{a^{3}}, & r<a,\\[6pt] Q, & r\ge a,\end{cases}
+  \qquad\Longrightarrow\qquad
+  \vE=\begin{cases}\dfrac{Qr}{4\pi\eo a^{3}}\,\ur, & r<a,\\[8pt] \dfrac{Q}{4\pi\eo r^{2}}\,\ur, & r\ge a.\end{cases}
+\end{equation}
+
+\paso{3) Potencial}Carga finita, así que $\phi(\infty)=0$. Primero el exterior; después el interior, con $\phi(a)$
+como nuevo origen:
+\begin{align}
+  \phi(r)&=-\int_\infty^{r}\frac{Q\,\dif r'}{4\pi\eo r'^{2}}=\frac{Q}{4\pi\eo r}\qquad(r\ge a),\label{db:esferaExt}\\
+  \phi(r)&=\phi(a)-\int_a^{r}\frac{Qr'\,\dif r'}{4\pi\eo a^{3}}=\frac{Q}{4\pi\eo a}+\frac{Q\,(a^{2}-r^{2})}{8\pi\eo a^{3}}
+  =\frac{Q}{8\pi\eo a}\Bigl(3-\frac{r^{2}}{a^{2}}\Bigr)\qquad(r\le a).\label{db:esferaInt}
+\end{align}
+\[
+  \res{\vE=\begin{cases}\dfrac{Qr}{4\pi\eo a^{3}}\,\ur & r<a\\[8pt] \dfrac{Q}{4\pi\eo r^{2}}\,\ur & r\ge a\end{cases}
+  \qquad
+  \phi=\begin{cases}\dfrac{Q}{8\pi\eo a}\Bigl(3-\dfrac{r^{2}}{a^{2}}\Bigr) & r\le a\\[8pt] \dfrac{Q}{4\pi\eo r} & r\ge a\end{cases}}
+\]
+
+\begin{nota}{Comprobaciones}
+\begin{itemize}
+  \item \textbf{$E$ continuo en $r=a$}: no hay carga superficial. Es máximo en la superficie.
+  \item \textbf{$\phi$ continuo y suave}: es una parábola dentro y $1/r$ fuera. El máximo es $\phi(0)=\frac32\,\phi(a)$.
+  \item \textbf{Poisson dentro}: $\dfrac{1}{r^{2}}\dfrac{\dif}{\dif r}\Bigl(r^{2}\dfrac{\dif\phi}{\dif r}\Bigr)=-\dfrac{3Q}{4\pi\eo a^{3}}=-\dfrac{\rho}{\eo}$.
+\end{itemize}
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=0, xmax=4.4, ymin=0, ymax=1.65, xtick={1,2,3,4}, ytick={0.5,1,1.5},
+      xlabel={$u=r/a$}, ylabel={$\phi/\phi_0$}]
+    \addplot[dbpot, domain=0:1, samples=41] {(3-x^2)/2};
+    \addplot[dbpot, domain=1:4] {1/x};
+    \draw[densely dashed, muted] (axis cs:1,0)--(axis cs:1,1);
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=0, xmax=4.4, ymin=0, ymax=1.15, xtick={1,2,3,4}, ytick={0.5,1},
+      xlabel={$u=r/a$}, ylabel={$E/E_0$}]
+    \addplot[dbcam, domain=0:1, samples=2] {x};
+    \addplot[dbcam, domain=1:4] {1/x^2};
+    \draw[densely dashed, muted] (axis cs:1,0)--(axis cs:1,1);
+  \end{axis}
+\end{tikzpicture}
+\caption{Esfera maciza: $\phi_0=\dfrac{Q}{4\pi\eo a}$, \ $E_0=\dfrac{Q}{4\pi\eo a^{2}}$.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section[Cáscara esférica de radio $a$ y carga $Q$]{Cáscara esférica de radio $a$ y carga $Q$ (densidad $\sigma$)}
+\metodo{Métodos III y IV}
+
+\paso{1) Simetría}Es la misma que la de la esfera maciza: $\vE=E(r)\,\ur$, con $\sigma=\dfrac{Q}{4\pi a^{2}}$.
+
+\paso{2) Gauss}Superficie esférica de radio $r$:
+\begin{equation}\label{db:cascaraE}
+  \Qenc(r)=\begin{cases}0, & r<a,\\ Q, & r>a,\end{cases}
+  \qquad\Longrightarrow\qquad
+  \vE=\begin{cases}\vc0, & r<a,\\[4pt] \dfrac{Q}{4\pi\eo r^{2}}\,\ur, & r>a.\end{cases}
+\end{equation}
+
+\paso{3) Potencial}Con $\phi(\infty)=0$, el exterior es como el de una carga puntual. En el interior, como el
+campo es nulo, no hay nada que integrar desde el borde:
+\begin{equation}\label{db:cascaraPot}
+  \phi(r)=\frac{Q}{4\pi\eo r}\quad(r\ge a),\qquad
+  \phi(r)=\phi(a)-\int_a^{r}0\,\dif r'=\frac{Q}{4\pi\eo a}\quad(r\le a).
+\end{equation}
+\[
+  \res{\vE=\begin{cases}\vc0 & r<a\\[4pt] \dfrac{Q}{4\pi\eo r^{2}}\,\ur & r>a\end{cases}
+  \qquad
+  \phi=\begin{cases}\dfrac{Q}{4\pi\eo a} & r\le a\\[8pt] \dfrac{Q}{4\pi\eo r} & r\ge a\end{cases}}
+\]
+
+\begin{nota}{Comprobaciones}
+\begin{itemize}
+  \item \textbf{Salto en $r=a$}: $E(a^{+})-E(a^{-})=\dfrac{Q}{4\pi\eo a^{2}}=\dfrac{\sigma}{\eo}$, que es la condición de
+    contorno.
+  \item \textbf{$\phi$ dentro es constante, no nulo}: campo nulo implica potencial constante, no potencial cero. En
+    $r=a$ tiene un pico (cambio brusco de pendiente).
+  \item \textbf{Integración directa}: es la integral del problema~1.1 con $r'=a$ fijo. Da $\vc0$ para $z<a$, como capa
+    exterior al punto campo.
+\end{itemize}
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=0, xmax=4.4, ymin=0, ymax=1.15, xtick={1,2,3,4}, ytick={0.5,1},
+      xlabel={$u=r/a$}, ylabel={$\phi/\phi_0$}]
+    \addplot[dbpot, domain=0:1, samples=2] {1};
+    \addplot[dbpot, domain=1:4] {1/x};
+    \draw[densely dashed, muted] (axis cs:1,0)--(axis cs:1,1);
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=0, xmax=4.4, ymin=0, ymax=1.15, xtick={1,2,3,4}, ytick={0.5,1},
+      xlabel={$u=r/a$}, ylabel={$E/E_0$}]
+    \addplot[dbcam, domain=0:1, samples=2] {0.004};
+    \addplot[dbcam, domain=1:4] {1/x^2};
+    \draw[densely dashed, muted] (axis cs:1,0)--(axis cs:1,1);
+    \abierto{1}{1}\abierto{1}{0.004}
+  \end{axis}
+\end{tikzpicture}
+\caption{Cáscara esférica: $\phi_0=\dfrac{Q}{4\pi\eo a}$, \ $E_0=\dfrac{Q}{4\pi\eo a^{2}}=\dfrac{\sigma}{\eo}$.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section[Cilindro infinito de radio $a$]{Cilindro infinito de radio $a$ (densidad volúmica $\rho$)}
+\metodo{Métodos III y IV}
+
+\paso{1) Simetría}El cilindro es invariante frente a traslaciones a lo largo del eje y rotaciones en torno a él,
+por lo que el campo solo depende de $r$. El espejo perpendicular al eje que pasa por $P$ anula $E_z$, y el espejo que
+contiene al eje y a $P$ anula $E_\varphi$. Por tanto, $\vE=E(r)\,\urho$.
+
+\paso{2) Gauss}Cilindro coaxial de radio $r$ y longitud $\ell$. Las tapas no aportan flujo, y por la lateral el
+flujo es $2\pi r\ell\,E(r)$:
+\begin{equation}\label{db:cilE}
+  \Qenc=\begin{cases}\rho\,\pi r^{2}\ell, & r<a,\\ \rho\,\pi a^{2}\ell, & r\ge a,\end{cases}
+  \qquad\Longrightarrow\qquad
+  \vE=\begin{cases}\dfrac{\rho r}{2\eo}\,\urho, & r<a,\\[8pt] \dfrac{\rho a^{2}}{2\eo r}\,\urho, & r\ge a.\end{cases}
+\end{equation}
+Fuera, el campo es el de un hilo con $\lambda=\rho\pi a^{2}$.
+
+\paso{3) Potencial}La carga llega al infinito, y $\int^{\infty}\frac{\dif r}{r}$ diverge, así que no vale
+$\phi(\infty)=0$. Tomamos $\phi(r_0)=0$ con $r_0\ge a$. Primero el exterior, y después el interior desde $\phi(a)$:
+\begin{align}
+  \phi(r)&=-\int_{r_0}^{r}\frac{\rho a^{2}}{2\eo r'}\,\dif r'=\frac{\rho a^{2}}{2\eo}\ln\frac{r_0}{r}\qquad(r\ge a),\label{db:cilExt}\\
+  \phi(r)&=\phi(a)-\int_a^{r}\frac{\rho r'}{2\eo}\,\dif r'=\frac{\rho a^{2}}{2\eo}\ln\frac{r_0}{a}+\frac{\rho\,(a^{2}-r^{2})}{4\eo}
+  \qquad(r\le a).\label{db:cilInt}
+\end{align}
+\[
+  \res{\vE=\begin{cases}\dfrac{\rho r}{2\eo}\,\urho & r<a\\[8pt] \dfrac{\rho a^{2}}{2\eo r}\,\urho & r\ge a\end{cases}
+  \qquad
+  \phi=\begin{cases}\dfrac{\rho a^{2}}{2\eo}\ln\dfrac{r_0}{a}+\dfrac{\rho(a^{2}-r^{2})}{4\eo} & r\le a\\[8pt]
+  \dfrac{\rho a^{2}}{2\eo}\ln\dfrac{r_0}{r} & r\ge a\end{cases}}
+\]
+
+\begin{nota}{Comprobaciones}
+\begin{itemize}
+  \item \textbf{Diferencia eje--superficie}: $\phi(0)-\phi(a)=\dfrac{\rho a^{2}}{4\eo}$, independiente de $r_0$, como
+    debe ser una diferencia de potencial.
+  \item \textbf{Continuidad}: $E$ y $\phi$ son continuos en $r=a$, porque no hay carga superficial.
+  \item \textbf{Poisson dentro}: $\dfrac1r\dfrac{\dif}{\dif r}\Bigl(r\dfrac{\dif\phi}{\dif r}\Bigr)
+    =\dfrac1r\dfrac{\dif}{\dif r}\Bigl(-\dfrac{\rho r^{2}}{2\eo}\Bigr)=-\dfrac{\rho}{\eo}$.
+\end{itemize}
+\end{nota}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=0, xmax=4.4, ymin=-1.5, ymax=0.75, xtick={1,2,3,4}, ytick={-1,-0.5,0.5},
+      yticklabels={$-1$,$-0{,}5$,$0{,}5$}, xticklabel style={anchor=south, yshift=3pt},
+      xlabel={$u=r/a$}, ylabel={$\phi/\phi_0$}]
+    \addplot[dbpot, domain=0:1, samples=41] {(1-x^2)/2};
+    \addplot[dbpot, domain=1:4] {-ln(x)};
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[dbeje, xmin=0, xmax=4.4, ymin=0, ymax=1.15, xtick={1,2,3,4}, ytick={0.5,1},
+      xlabel={$u=r/a$}, ylabel={$E/E_0$}]
+    \addplot[dbcam, domain=0:1, samples=2] {x};
+    \addplot[dbcam, domain=1:4] {1/x};
+    \draw[densely dashed, muted] (axis cs:1,0)--(axis cs:1,1);
+  \end{axis}
+\end{tikzpicture}
+\caption{Cilindro: $\phi_0=\dfrac{\rho a^{2}}{2\eo}$ (con $r_0=a$, es decir, $\phi(a)=0$), \ $E_0=\dfrac{\rho a}{2\eo}$.}
+\end{figure}
+\end{document}
