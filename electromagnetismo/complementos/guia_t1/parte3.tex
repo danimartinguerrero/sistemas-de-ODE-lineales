@@ -1,0 +1,168 @@
+% Guía T1 · secciones 11–12 (fichas de los problemas y lista de control)
+\newcommand\ficha[3]{\subsection*{Problema #1. #2\quad{\normalfont\small\color{muted}#3}}}
+\newcommand\trampaficha[1]{\par\noindent{\color{rojo}\itshape Trampa}: #1\par}
+
+\section{Fichas de los doce problemas}\label{g1:fichas}
+
+Cada ficha recoge el método, los pasos que no pueden faltar, el resultado y la trampa principal. Las
+resoluciones completas están en los apuntes del tema.
+
+\ficha{1.1}{Esfera maciza, exterior}{Método I}
+\begin{itemize}
+  \item $\vc r=z\uz$ ($z>a$) por simetría de rotación; $\rp$ en esféricas; $\rho=\frac{3Q}{4\pi a^{3}}$.
+  \item $\varphi'$ anula $E_x$, $E_y$; $\mu=\cos\theta'$; integral \eqref{g1:int3}; $I(r')=2/z^{2}$ porque
+    $\abs{r'-z}=z-r'$.
+  \item $E_z=\frac{\rho}{2\eo}\int_0^{a}\frac{2r'^{2}}{z^{2}}\dif r'=\frac{\rho a^{3}}{3\eo z^{2}}$.
+\end{itemize}
+\[\res{\vE(\vc r)=\frac{Q}{4\pi\eo r^{2}}\,\ur\quad(r>a)}\]
+\trampaficha{el módulo $\abs{r'-z}$ y el cambio de límites en $\mu$.}
+
+\ficha{1.2}{Esfera maciza, todo el espacio}{Métodos III, IV y VI}
+\begin{itemize}
+  \item Simetría esférica, gaussiana esférica: $4\pi r^{2}E=\Qenc/\eo$ con $\Qenc=Q\frac{r^{3}}{a^{3}}$
+    ($r<a$) o $Q$ ($r\ge a$).
+  \item Potencial por tramos desde $\infty$ (método~IV).
+  \item Gráficas: $E$ lineal hasta $E(a)$ y luego $\propto1/r^{2}$; $\phi$ parabólico con máximo
+    $\phi(0)=\frac{3Q}{8\pi\eo a}=\frac32\phi(a)$ y luego $\propto1/r$.
+  \item Tarea de Maxwell: tablas del método~VI.
+\end{itemize}
+\[\res{\vE=\begin{cases}\dfrac{Qr}{4\pi\eo a^{3}}\,\ur & r<a\\[1.5ex] \dfrac{Q}{4\pi\eo r^{2}}\,\ur & r\ge a\end{cases}
+\qquad
+\phi=\begin{cases}\dfrac{Q}{8\pi\eo a}\Bigl(3-\dfrac{r^{2}}{a^{2}}\Bigr) & r\le a\\[1.5ex] \dfrac{Q}{4\pi\eo r} & r\ge a\end{cases}}\]
+\trampaficha{el factor $r$ del interior (errata de la hoja) y no integrar desde $\infty$ de una vez.}
+
+\ficha{1.3}{Hilo infinito, integración directa}{Métodos I y IV}
+\begin{itemize}
+  \item $\vc r=r\urho$, $\rp=z'\uz$, $R=(r^{2}+z'^{2})^{1/2}$, $\dif q'=\lambda\,\dif z'$.
+  \item $E_z\propto\int_{-\infty}^{\infty}\frac{z'\dif z'}{(r^{2}+z'^{2})^{3/2}}=0$ (integrando impar).
+  \item $E_r=\frac{\lambda r}{4\pi\eo}\Bigl[\frac{z'}{r^{2}\sqrt{r^{2}+z'^{2}}}\Bigr]_{-\infty}^{\infty}
+    =\frac{\lambda}{4\pi\eo r}\cdot2$.
+  \item Potencial: $\phi(r_0)=0$ e integrar $E$ (o, con más rigor, hilo finito y diferencia,
+    \S\ref{g1:metII}).
+\end{itemize}
+\[\res{\vE=\frac{\lambda}{2\pi\eo r}\,\urho,\qquad \phi(r)=\frac{\lambda}{2\pi\eo}\ln\frac{r_0}{r}}\]
+\trampaficha{$\phi(\infty)=0$ no vale. Aquí $\urho$ \emph{sí} puede salir de la integral, porque el punto
+campo está fijo y $\urho$ es su versor (no depende de $z'$).}
+
+\ficha{1.4}{Hilo infinito, Gauss}{Método III}
+\begin{itemize}
+  \item Simetría cilíndrica, $\vE=E(r)\,\urho$; cilindro coaxial de radio $r$ y longitud $\ell$.
+  \item Tapas: $\vE\perp\dS$; lateral: $2\pi r\ell E=\lambda\ell/\eo$.
+\end{itemize}
+\[\res{\vE=\frac{\lambda}{2\pi\eo r}\,\urho}\]
+
+\ficha{1.5}{Plano infinito, integración directa}{Método I}
+\begin{itemize}
+  \item $\vc r=z\uz$ (invariancia por traslaciones); polares $(s',\varphi')$ con $\dSp=s'\dif s'\dif\varphi'$.
+  \item $\varphi'$ anula $E_x$, $E_y$; $E_z=\frac{\sigma z}{4\pi\eo}2\pi\int_0^{\infty}\frac{s'\dif s'}{(s'^{2}+z^{2})^{3/2}}
+    =\frac{\sigma z}{2\eo}\frac{1}{\sqrt{z^{2}}}$.
+\end{itemize}
+\[\res{\vE=\frac{\sigma}{2\eo}\frac{z}{\abs z}\,\uz}\]
+\trampaficha{$\sqrt{z^{2}}=\abs z$, no $z$; de ahí el cambio de sentido y el salto $\sigma/\eo$.}
+
+\ficha{1.6}{Plano infinito, Gauss}{Método III}
+\begin{itemize}
+  \item Simetría plana y especular; cilindro con tapas $A$ en $\pm z$; lateral sin flujo.
+  \item $2AE=\sigma A/\eo$.
+\end{itemize}
+\[\res{\vE=\frac{\sigma}{2\eo}\frac{z}{\abs z}\,\uz}\]
+
+\ficha{1.7}{Anillo, disco y plano en el eje}{Métodos I, II y V}
+\begin{itemize}
+  \item Anillo: $R$ constante; $\phi$ directo; $E_z=-\dif\phi/\dif z$ (o directo con $\cos\alpha=z/R$).
+  \item Disco: anillos $\dif q'=\sigma2\pi r'\dif r'$; integrales \eqref{g1:int1} y \eqref{g1:int2}.
+  \item Plano: $a\to\infty$; el campo converge, el potencial diverge con una constante $\sigma a/2\eo$ que
+    se elimina cambiando la referencia.
+  \item Máximo del campo del anillo en $z=a/\sqrt2$; salto $\sigma/\eo$ del disco en $z=0$.
+\end{itemize}
+\[\res{\begin{aligned}
+  \phi_{\text{anillo}}&=\frac{Q}{4\pi\eo(a^{2}+z^{2})^{1/2}}, &
+  \vE_{\text{anillo}}&=\frac{Qz}{4\pi\eo(a^{2}+z^{2})^{3/2}}\,\uz\\
+  \phi_{\text{disco}}&=\frac{\sigma}{2\eo}\bigl((a^{2}+z^{2})^{1/2}-\abs z\bigr), &
+  \vE_{\text{disco}}&=\frac{\sigma}{2\eo}\Bigl(\frac{z}{\abs z}-\frac{z}{(a^{2}+z^{2})^{1/2}}\Bigr)\uz\\
+  \phi_{\text{plano}}&=\frac{\sigma}{2\eo}\bigl(z_0-\abs z\bigr), &
+  \vE_{\text{plano}}&=\frac{\sigma}{2\eo}\frac{z}{\abs z}\,\uz
+\end{aligned}}\]
+\trampaficha{en el disco, el extremo inferior $r'=0$ da $\sqrt{z^{2}}=\abs z$.}
+
+\ficha{1.8}{Lámina con densidad volúmica}{Método III}
+\begin{itemize}
+  \item Simetría plana; cilindro de tapas $A$ simétricas en $\pm z$; flujo $2AE$.
+  \item $\abs z>a/2$: $\Qenc=\rho Aa$. $\abs z<a/2$: $\Qenc=\rho A\cdot2\abs z$.
+\end{itemize}
+\[\res{\vE=\begin{cases}\dfrac{\rho z}{\eo}\,\uz & \abs z<a/2\\[1.5ex]
+  \dfrac{\rho a}{2\eo}\dfrac{z}{\abs z}\,\uz & \abs z>a/2\end{cases}}\]
+\trampaficha{errata de la hoja (falta $z$). Fuera equivale a un plano con $\sigma=\rho a$; $E$ es continuo en
+las caras porque no hay $\sigma$.}
+
+\ficha{1.9}{Cáscara esférica}{Métodos III y IV}
+\begin{itemize}
+  \item Gaussiana esférica: $\Qenc=0$ ($r<a$), $Q$ ($r>a$).
+  \item Potencial: exterior desde $\infty$; interior constante porque $E=0$.
+  \item Salto de $E$ en $r=a$: $Q/(4\pi\eo a^{2})=\sigma/\eo$; $\phi$ continuo con pico.
+\end{itemize}
+\[\res{\vE=\begin{cases}\vc0 & r<a\\[1ex] \dfrac{Q}{4\pi\eo r^{2}}\,\ur & r>a\end{cases}
+\qquad
+\phi=\begin{cases}\dfrac{Q}{4\pi\eo a} & r\le a\\[1.5ex] \dfrac{Q}{4\pi\eo r} & r\ge a\end{cases}}\]
+\trampaficha{decir que $\phi=0$ dentro porque $E=0$; es constante, no nulo.}
+
+\ficha{1.10}{Cilindro con densidad volúmica}{Métodos III y IV}
+\begin{itemize}
+  \item Gaussiana cilíndrica: $2\pi rhE=\rho\pi r^{2}h/\eo$ ($r<a$) o $\rho\pi a^{2}h/\eo$ ($r>a$).
+  \item Potencial con $\phi(r_0)=0$, $r_0>a$; exterior primero, interior desde $\phi(a)$.
+  \item Diferencia eje--borde: $\phi(0)-\phi(a)=\int_0^{a}E\,\dif r=\int_0^{a}\frac{\rho r}{2\eo}\dif r$,
+    independiente de $r_0$.
+\end{itemize}
+\[\res{\vE=\begin{cases}\dfrac{\rho r}{2\eo}\,\urho & r<a\\[1.5ex] \dfrac{\rho a^{2}}{2\eo r}\,\urho & r>a\end{cases}
+\quad
+\phi=\begin{cases}-\dfrac{\rho}{4\eo}\Bigl[r^{2}-a^{2}-2a^{2}\ln\dfrac{r_0}{a}\Bigr] & r\le a\\[1.5ex]
+  \dfrac{\rho a^{2}}{2\eo}\ln\dfrac{r_0}{r} & r\ge a\end{cases}
+\quad
+\phi(0)-\phi(a)=\frac{\rho a^{2}}{4\eo}}\]
+\trampaficha{$\phi(\infty)=0$; y en el signo de la diferencia: $\phi(0)>\phi(a)$ si $\rho>0$, porque el
+campo apunta hacia fuera.}
+
+\ficha{1.11}{Tres planos ortogonales}{Método V}
+\begin{itemize}
+  \item Superposición de tres planos (1.5): cada uno aporta su componente con su signo.
+  \item Ocho octantes, campo uniforme en cada uno; con $\sigma_a=\sigma_b=\sigma_c=\sigma$, módulo
+    $\sqrt3\,\sigma/2\eo$.
+\end{itemize}
+\[\res{\vE=\frac{1}{2\eo}\Bigl(\sigma_a\frac{x}{\abs x}\,\ux+\sigma_b\frac{y}{\abs y}\,\uy
+  +\sigma_c\frac{z}{\abs z}\,\uz\Bigr)}\]
+\par\noindent{\itshape Comprobación}: al cruzar el plano $x=0$ solo salta $E_x$, en $\sigma_a/\eo$; las
+tangenciales son continuas.
+
+\ficha{1.12}{Semicáscara esférica, campo en el centro}{Métodos I y V}
+\begin{itemize}
+  \item Semicáscara en $z<0$, $\theta'\in[\pi/2,\pi]$; $\sigma=\frac{Q}{2\pi a^{2}}$; $\vc r=\vc0$,
+    $\vc R=-\rp$, $R=a$.
+  \item $\varphi'$ anula $E_x$, $E_y$:
+    $E_z=\frac{\sigma}{4\pi\eo}\int_{\pi/2}^{\pi}\!\int_0^{2\pi}\frac{-a\cos\theta'}{a^{3}}a^{2}\sen\theta'
+    \dif\varphi'\dif\theta'=-\frac{\sigma}{2\eo}\Bigl[\frac12\sen^{2}\theta'\Bigr]_{\pi/2}^{\pi}$.
+  \item Comprobación: sentido $+\uz$ (se aleja de la carga); la otra mitad daría el opuesto (cáscara
+    completa: $\vc0$).
+\end{itemize}
+\[\res{\vE_0=\frac{\sigma}{4\eo}\,\uz=\frac{Q}{8\pi\eo a^{2}}\,\uz}\]
+\trampaficha{usar $\sigma=Q/4\pi a^{2}$ (área de la esfera completa) en lugar de $Q/2\pi a^{2}$; o
+equivocarse en los límites de $\theta'$ (si la semicáscara está en $z>0$, $\theta'\in[0,\pi/2]$ y el campo
+sale en $-\uz$).}
+
+\section{Lista de control antes de entregar}
+
+\begin{nota}{Lista de control}
+\begin{itemize}
+  \item ¿He \textbf{justificado la simetría} (qué componentes se anulan y de qué variable depende $\vE$)?
+  \item ¿He escrito $\vc r$, $\rp$, $\vc R$, $R$ y $\dif q'$ con su \textbf{jacobiano} y sus \textbf{límites}?
+  \item ¿He pasado los versores variables a \textbf{cartesianas} antes de integrar?
+  \item ¿He respetado los \textbf{módulos} ($\sqrt{z^{2}}=\abs z$, $\abs{r'-z}$)?
+  \item En Gauss, ¿he separado el \textbf{flujo por partes} y calculado $\Qenc$ \textbf{por regiones}?
+  \item ¿He elegido una \textbf{referencia} de potencial válida y he integrado \textbf{por tramos}?
+  \item ¿El resultado es un \textbf{vector} (módulo, dirección y sentido) y, si el punto campo estaba en el
+    eje, lo he generalizado?
+  \item ¿Cumple \textbf{continuidad o salto} $\sigma/\eo$ en las fronteras y el \textbf{límite de carga
+    puntual} lejos?
+  \item ¿Tienen las \textbf{dimensiones} correctas ($\sigma/\eo$, $\lambda/\eo r$, $\rho r/\eo$,
+    $Q/\eo r^{2}$)?
+\end{itemize}
+\end{nota}

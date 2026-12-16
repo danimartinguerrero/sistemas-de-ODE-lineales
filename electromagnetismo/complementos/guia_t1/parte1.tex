@@ -1,0 +1,201 @@
+% Guía T1 · secciones 1–4 (formulario, resultados y mapa de decisión)
+\section{Formulario: leyes y definiciones}
+
+\subsection{Coulomb, campo y potencial}
+
+\paso{1) Ley de Coulomb y superposición}Para cargas puntuales $q_i$ que actúan sobre $q$:
+\begin{equation}\label{g1:coulomb}
+  \vF_q=\frac{q}{4\pi\eo}\sum_{i=1}^{N}\frac{q_i}{R_i^{3}}\,\vc R_i,\qquad
+  \vc R_i=\vc r-\vc r_i\,',\qquad \frac{1}{4\pi\eo}=8{,}988\cdot10^{9}\ \mathrm{N\,m^{2}/C^{2}}.
+\end{equation}
+
+\paso{2) Campo eléctrico}Definición y forma integral para distribuciones continuas:
+\begin{equation}\label{g1:campo}
+  \vE(\vc r)=\lim_{q\to0}\frac{\vF_q}{q}=\frac{1}{4\pi\eo}\int\frac{\vc R}{R^{3}}\,\dif q',\qquad
+  \dif q'=\begin{cases}\rho(\rp)\,\dVp & \text{volumen}\\ \sigma(\rp)\,\dSp & \text{superficie}\\
+  \lambda(\rp)\,\dlp & \text{línea}\end{cases}
+\end{equation}
+
+\paso{3) Potencial}Relación con el campo, diferencia de potencial e integración directa:
+\begin{gather}
+  \vE=-\nab\phi,\qquad \phi(\vc b)-\phi(\vc a)=-\int_{\vc a}^{\vc b}\vE\cdot\dl,\label{g1:pot-campo}\\
+  \phi(\vc r)=\frac{1}{4\pi\eo}\sum_i\frac{q_i}{R_i}+\cte,\qquad
+  \phi(\vc r)=\frac{1}{4\pi\eo}\int\frac{\dif q'}{R}+\cte.\label{g1:pot-int}
+\end{gather}
+La constante se anula con $\phi(\infty)=0$ \emph{solo si la carga está localizada}. Trabajo para llevar
+$q$ de $A$ a $B$: $W_{AB}=q\,[\phi(B)-\phi(A)]$.
+
+\subsection{Ley de Gauss, rotacional y Poisson}
+
+\paso{4) Ley de Gauss}(integral y diferencial) e irrotacionalidad:
+\begin{equation}\label{g1:gauss}
+  \oint_S\vE\cdot\dS=\frac{\Qenc}{\eo},\qquad \nab\cdot\vE=\frac{\rho}{\eo},\qquad
+  \nab\times\vE=\vc 0,\qquad \oint_C\vE\cdot\dl=0.
+\end{equation}
+
+\paso{5) Poisson y Laplace}
+\begin{equation}\label{g1:poisson}
+  \Lap\phi=-\frac{\rho}{\eo}\quad(\text{con carga}),\qquad \Lap\phi=0\quad(\rho=0).
+\end{equation}
+
+\paso{6) Condiciones de contorno}($\un$ apunta del medio~1 al~2, $\sigma$ en la superficie):
+\begin{equation}\label{g1:contorno}
+  E_{2n}-E_{1n}=\frac{\sigma}{\eo},\qquad \vE_{2t}=\vE_{1t},\qquad \phi_2=\phi_1.
+\end{equation}
+Si solo hay densidad volúmica (sin $\sigma$), $\vE$ es continuo. El potencial es siempre continuo; lo que
+salta, si hay $\sigma$, es su derivada normal: $\partial_n\phi|_2-\partial_n\phi|_1=-\sigma/\eo$.
+
+\section{Formulario: geometría y operadores}
+
+\subsection{Elementos diferenciales}
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  & \textbf{Cartesianas} & \textbf{Cilíndricas} $(r,\varphi,z)$ & \textbf{Esféricas} $(r,\theta,\varphi)$\\
+  \midrule
+  $\vc r$ & $x\ux+y\uy+z\uz$ & $r\,\urho+z\,\uz$ & $r\,\ur$\\
+  $\dl$ & $\dif x\,\ux+\dif y\,\uy+\dif z\,\uz$ & $\dif r\,\urho+r\,\dif\varphi\,\uph+\dif z\,\uz$ &
+    $\dif r\,\ur+r\,\dif\theta\,\uth+r\sen\theta\,\dif\varphi\,\uph$\\
+  $\dif S$ & $\dif x\,\dif y$ (plano $z=\cte$) & $r\,\dif\varphi\,\dif z$ (lateral); $r\,\dif r\,\dif\varphi$ (tapa) &
+    $r^{2}\sen\theta\,\dif\theta\,\dif\varphi$ (esfera)\\
+  $\dif V$ & $\dif x\,\dif y\,\dif z$ & $r\,\dif r\,\dif\varphi\,\dif z$ & $r^{2}\sen\theta\,\dif r\,\dif\theta\,\dif\varphi$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Versores que hay que descomponer}Los versores curvilíneos dependen del punto, así que
+\emph{nunca} se sacan de una integral sobre la fuente. Antes de integrar se pasan a cartesianas:
+\begin{gather}
+  \urho=\cos\varphi\,\ux+\sen\varphi\,\uy,\qquad
+  \ur=\sen\theta\cos\varphi\,\ux+\sen\theta\sen\varphi\,\uy+\cos\theta\,\uz,\label{g1:versores}\\
+  \int_0^{2\pi}\cos\varphi'\,\dif\varphi'=\int_0^{2\pi}\sen\varphi'\,\dif\varphi'=0.\label{g1:anula}
+\end{gather}
+La ecuación~\eqref{g1:anula} es la que, en todos los problemas con simetría de revolución, anula las
+componentes $x$ e $y$ del campo.
+
+\subsection{Operadores diferenciales}
+
+\paso{Cilíndricas}
+\begin{gather*}
+  \nab f=\pd{f}{r}\urho+\frac1r\pd{f}{\varphi}\uph+\pd{f}{z}\uz,\qquad
+  \nab\cdot\vF=\frac1r\pd{(rF_r)}{r}+\frac1r\pd{F_\varphi}{\varphi}+\pd{F_z}{z},\\
+  \nab\times\vF=\Bigl(\frac1r\pd{F_z}{\varphi}-\pd{F_\varphi}{z}\Bigr)\urho
+  +\Bigl(\pd{F_r}{z}-\pd{F_z}{r}\Bigr)\uph+\frac1r\Bigl(\pd{(rF_\varphi)}{r}-\pd{F_r}{\varphi}\Bigr)\uz,\\
+  \Lap f=\frac1r\pd{}{r}\Bigl(r\pd{f}{r}\Bigr)+\frac{1}{r^{2}}\frac{\partial^{2}f}{\partial\varphi^{2}}
+  +\frac{\partial^{2}f}{\partial z^{2}}.
+\end{gather*}
+
+\paso{Esféricas}
+\begin{gather*}
+  \nab f=\pd{f}{r}\ur+\frac1r\pd{f}{\theta}\uth+\frac{1}{r\sen\theta}\pd{f}{\varphi}\uph,\\
+  \nab\cdot\vF=\frac{1}{r^{2}}\pd{(r^{2}F_r)}{r}+\frac{1}{r\sen\theta}\pd{(F_\theta\sen\theta)}{\theta}
+  +\frac{1}{r\sen\theta}\pd{F_\varphi}{\varphi},\\
+  \Lap f=\frac{1}{r^{2}}\pd{}{r}\Bigl(r^{2}\pd{f}{r}\Bigr)+\frac{1}{r^{2}\sen\theta}\pd{}{\theta}
+  \Bigl(\sen\theta\pd{f}{\theta}\Bigr)+\frac{1}{r^{2}\sen^{2}\theta}\frac{\partial^{2}f}{\partial\varphi^{2}}.
+\end{gather*}
+
+\begin{receta}{Las únicas formas que usa este tema}
+Con las simetrías de la lista, el campo solo tiene una componente y depende de una variable. Basta con:
+\begin{equation}\label{g1:formas}
+\begin{array}{lll}
+  \text{Plana: }\vE=E_z(z)\,\uz: & \nab\cdot\vE=\dfrac{\dif E_z}{\dif z}, & \Lap\phi=\dfrac{\dif^{2}\phi}{\dif z^{2}},\\[2ex]
+  \text{Cilíndrica: }\vE=E_r(r)\,\urho: & \nab\cdot\vE=\dfrac1r\dfrac{\dif(rE_r)}{\dif r}, &
+    \Lap\phi=\dfrac1r\dfrac{\dif}{\dif r}\Bigl(r\dfrac{\dif\phi}{\dif r}\Bigr),\\[2ex]
+  \text{Esférica: }\vE=E_r(r)\,\ur: & \nab\cdot\vE=\dfrac{1}{r^{2}}\dfrac{\dif(r^{2}E_r)}{\dif r}, &
+    \Lap\phi=\dfrac{1}{r^{2}}\dfrac{\dif}{\dif r}\Bigl(r^{2}\dfrac{\dif\phi}{\dif r}\Bigr).
+\end{array}
+\end{equation}
+En los tres casos $\nab\times\vE=\vc0$ de forma inmediata: la única componente depende solo de su
+propia coordenada.
+\end{receta}
+
+\subsection{Funciones de la posición relativa}
+
+Con $\vc R=\vc r-\rp$ y derivando respecto del punto campo:
+\begin{gather}
+  \nab(R^{n})=nR^{n-1}\uR,\qquad \nab\Bigl(\frac1R\Bigr)=-\frac{\vc R}{R^{3}},\qquad
+  \nab\times(R^{n}\uR)=\vc0,\label{g1:posrel1}\\
+  \nab\cdot\Bigl(\frac{\uR}{R^{2}}\Bigr)=4\pi\,\delta^{3}(\vc R),\qquad
+  \Lap\Bigl(\frac1R\Bigr)=-4\pi\,\delta^{3}(\vc R),\label{g1:posrel2}\\
+  \nab\cdot(R^{n}\uR)=(n+2)R^{n-1}\quad(n\neq-2).\label{g1:posrel3}
+\end{gather}
+
+\subsection{Integrales que aparecen en los problemas}
+
+\begin{gather}
+  \int\frac{\dif x}{(x^{2}+c^{2})^{3/2}}=\frac{x}{c^{2}\sqrt{x^{2}+c^{2}}},\qquad
+  \int\frac{x\,\dif x}{(x^{2}+c^{2})^{3/2}}=-\frac{1}{\sqrt{x^{2}+c^{2}}},\label{g1:int1}\\
+  \int\frac{\dif x}{\sqrt{x^{2}+c^{2}}}=\ln\bigl(x+\sqrt{x^{2}+c^{2}}\bigr),\qquad
+  \int\frac{x\,\dif x}{\sqrt{x^{2}+c^{2}}}=\sqrt{x^{2}+c^{2}},\label{g1:int2}\\
+  \int\frac{ax-b}{(a^{2}+b^{2}-2abx)^{3/2}}\,\dif x=\frac{a-bx}{b^{2}\,(a^{2}+b^{2}-2abx)^{1/2}},\label{g1:int3}\\
+  \int\cos\theta\sen\theta\,\dif\theta=\tfrac12\sen^{2}\theta,\qquad
+  \int_0^{\pi}\sen\theta\,\dif\theta=2,\qquad \int_0^{2\pi}\dif\varphi=2\pi.\label{g1:int4}
+\end{gather}
+La \eqref{g1:int3} es la del problema~1.1 (se comprueba derivando). Las \eqref{g1:int1} cubren el hilo,
+el plano, el anillo y el disco; las \eqref{g1:int2}, los potenciales del disco y del hilo finito.
+
+\section{Resultados que conviene saber}\label{g1:resultados}
+
+{\small\setlength{\extrarowheight}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+  \toprule
+  \textbf{Distribución} & \textbf{Campo} $\vE$ & \textbf{Potencial} $\phi$\\
+  \midrule\endhead
+  Carga puntual $q$ & $\dfrac{q}{4\pi\eo r^{2}}\,\ur$ & $\dfrac{q}{4\pi\eo r}$\\[2ex]
+  Esfera maciza $Q,a$ (1.1, 1.2) & $\dfrac{Qr}{4\pi\eo a^{3}}\,\ur\ (r<a)$\par\vspace{4pt}$\dfrac{Q}{4\pi\eo r^{2}}\,\ur\ (r>a)$ &
+    $\dfrac{Q}{8\pi\eo a}\Bigl(3-\dfrac{r^{2}}{a^{2}}\Bigr)\ (r\le a)$\par\vspace{4pt}$\dfrac{Q}{4\pi\eo r}\ (r\ge a)$\\[2ex]
+  Cáscara esférica $Q,a$ (1.9) & $\vc0\ (r<a)$\par\vspace{4pt}$\dfrac{Q}{4\pi\eo r^{2}}\,\ur\ (r>a)$ &
+    $\dfrac{Q}{4\pi\eo a}\ (r\le a)$\par\vspace{4pt}$\dfrac{Q}{4\pi\eo r}\ (r\ge a)$\\[2ex]
+  Hilo infinito $\lambda$ (1.3, 1.4) & $\dfrac{\lambda}{2\pi\eo r}\,\urho$ & $\dfrac{\lambda}{2\pi\eo}\ln\dfrac{r_0}{r}$\\[2ex]
+  Cilindro $\rho,a$ (1.10) & $\dfrac{\rho r}{2\eo}\,\urho\ (r<a)$\par\vspace{4pt}$\dfrac{\rho a^{2}}{2\eo r}\,\urho\ (r>a)$ &
+    $\phi(0)-\phi(a)=\dfrac{\rho a^{2}}{4\eo}$\\[2ex]
+  Plano $\sigma$ (1.5, 1.6) & $\dfrac{\sigma}{2\eo}\dfrac{z}{\abs z}\,\uz$ & $\dfrac{\sigma}{2\eo}\bigl(z_0-\abs z\bigr)$\\[2ex]
+  Lámina $\rho$, espesor $a$ (1.8) & $\dfrac{\rho z}{\eo}\,\uz\ (\abs z<\tfrac a2)$;\enspace
+    $\dfrac{\rho a}{2\eo}\dfrac{z}{\abs z}\,\uz\ (\abs z>\tfrac a2)$ & ver \eqref{g1:lamina}\\[2ex]
+  Anillo $Q,a$, eje (1.7) & $\dfrac{Qz}{4\pi\eo(a^{2}+z^{2})^{3/2}}\,\uz$ & $\dfrac{Q}{4\pi\eo(a^{2}+z^{2})^{1/2}}$\\[2ex]
+  Disco $\sigma,a$, eje (1.7) & $\dfrac{\sigma}{2\eo}\Bigl(\dfrac{z}{\abs z}-\dfrac{z}{(a^{2}+z^{2})^{1/2}}\Bigr)\uz$ &
+    $\dfrac{\sigma}{2\eo}\bigl((a^{2}+z^{2})^{1/2}-\abs z\bigr)$\\[2ex]
+  Tres planos (1.11) & $\dfrac{1}{2\eo}\Bigl(\sigma_a\dfrac{x}{\abs x}\ux+\sigma_b\dfrac{y}{\abs y}\uy+\sigma_c\dfrac{z}{\abs z}\uz\Bigr)$ & ---\\[2ex]
+  Semicáscara, centro (1.12) & $\dfrac{Q}{8\pi\eo a^{2}}\,\uz=\dfrac{\sigma}{4\eo}\,\uz$ & ---\\
+  \bottomrule
+\end{longtable}}
+
+\begin{trampa}[Erratas en las soluciones de la hoja de problemas]
+\begin{itemize}
+  \item \textbf{1.2}, $r<a$: la hoja escribe $Q/(4\pi\eo a^{3})\,\ur$; falta el factor $r$. Correcto:
+    $\vE=Qr/(4\pi\eo a^{3})\,\ur$.
+  \item \textbf{1.8}, $\abs z<a/2$: la hoja escribe $\rho/\eo\,\uz$; falta el factor $z$. Correcto:
+    $\vE=\rho z/\eo\,\uz$ (dimensionalmente, $\rho/\eo$ no es un campo).
+  \item \textbf{Figuras, 1.3}: la aproximación de hilo infinito aparece como $\lambda/(4\pi\eo r)$; el
+    factor correcto es $2\pi$.
+\end{itemize}
+\end{trampa}
+
+\section{Mapa de decisión: qué método usar}\label{g1:mapa}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+  \toprule
+  \textbf{Lo que pide el enunciado} & \textbf{Método}\\
+  \midrule\endhead
+  «Por integración directa», o campo en un punto concreto (eje, centro) de una distribución \emph{sin}
+  simetría esférica, cilíndrica o plana completa &
+  \textbf{I.} Integración directa de $\vE$ (\S\ref{g1:metI}). Problemas 1.1, 1.3, 1.5, 1.7, 1.12.\\
+  Potencial en el eje de anillos, discos o hilos finitos &
+  \textbf{II.} Integración directa de $\phi$ y luego $\vE=-\nab\phi$ (\S\ref{g1:metII}). Problema 1.7.\\
+  «Mediante el teorema de Gauss», o campo en todo el espacio con simetría esférica, cilíndrica o plana &
+  \textbf{III.} Ley de Gauss (\S\ref{g1:metIII}). Problemas 1.2, 1.4, 1.6, 1.8, 1.9, 1.10.\\
+  Potencial cuando ya se conoce $\vE$ en todo el espacio &
+  \textbf{IV.} Integrar el campo por tramos (\S\ref{g1:metIV}). Problemas 1.2, 1.3, 1.9, 1.10.\\
+  Varias distribuciones, o una que se descompone en piezas conocidas &
+  \textbf{V.} Superposición (\S\ref{g1:metV}). Problemas 1.7 (disco $=$ anillos), 1.11, comprobación de 1.12.\\
+  «Comprueba las ecuaciones de Maxwell», representa, interpreta &
+  \textbf{VI.} Comprobaciones (\S\ref{g1:metVI}): divergencia, rotacional, Poisson, contorno, límites.\\
+  \bottomrule
+\end{longtable}}
+
+\paso{Regla práctica}Si hay simetría completa (esfera, cilindro infinito, plano infinito), Gauss es
+siempre más corto aunque pidan el campo «en todo el espacio». Si la distribución es finita y no esférica
+(anillo, disco, semiesfera, hilo finito), Gauss es \emph{válido pero inútil}: no se puede sacar $E$ de la
+integral, y hay que integrar directamente.

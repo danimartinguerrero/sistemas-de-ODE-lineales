@@ -12,6 +12,10 @@ mkdir -p build/temas
 python3 herramientas/claro.py --texto-negro "$E/Tema 4. Materiales dieléctricos (oscuro).pdf" build/temas/T4.pdf
 python3 herramientas/claro.py --texto-negro "$E/Tema 5. Energía y fuerzas parte 1 oscuro (2).pdf" build/temas/T5_p1.pdf
 python3 herramientas/claro.py --texto-negro "$E/Tema6_TeoriaPotencial_ParteI.pdf" build/temas/T6_p1.pdf
+# los azules de la paleta oscura pasan al azul petróleo del curso
+for t in T4 T5_p1 T6_p1; do
+  python3 herramientas/tono.py build/temas/$t.pdf build/temas/${t}_t.pdf && mv build/temas/${t}_t.pdf build/temas/$t.pdf
+done
 python3 - <<'PY'
 from pypdf import PdfWriter
 for t, partes in {"T5": ["build/temas/T5_p1.pdf", "build/Tema5_parte2.pdf"],

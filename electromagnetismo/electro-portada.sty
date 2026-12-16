@@ -12,6 +12,7 @@
 % =====================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{electro-portada}[2026/12/16 portadas de tema, Electromagnetismo I]
+\RequirePackage{ifthen}
 
 \newcommand\temanum[1]{\gdef\@temanum{#1}}
 \newcommand\tematitulo[1]{\gdef\@tematitulo{#1}}
@@ -96,4 +97,30 @@
   \@starttoc{toc}
   \clearpage\endgroup
   \pagenumbering{arabic}\setcounter{page}{1}}
+% ---------------- Complementos (guías, cuestiones, formularios) ----------------
+%  \compltema{1} \compltitulo{...} \complsubtitulo{...} \compldescripcion{...}
+%  \hacercomplemento[<con índice: true/false>]
+\newcommand\compltema[1]{\gdef\@compltema{#1}}
+\newcommand\compltitulo[1]{\gdef\@compltitulo{#1}}
+\newcommand\complsubtitulo[1]{\gdef\@complsubtitulo{#1}}
+\newcommand\compldescripcion[1]{\gdef\@compldescripcion{#1}}
+\compltema{}\complsubtitulo{}\compldescripcion{}
+\NewDocumentCommand\hacercomplemento{O{false}}{%
+  \thispagestyle{empty}%
+  \begingroup\centering
+  \vspace*{-0.4cm}%
+  {\color{muted}\footnotesize\textls[160]{\textsc{Electromagnetismo I\enspace·\enspace Tema \@compltema\enspace·\enspace Complemento}}}\par\vspace{0.45cm}
+  {\LARGE\color{fg}\@compltitulo\par}
+  \ifx\@complsubtitulo\@empty\else\vspace{4pt}{\large\color{acc}\@complsubtitulo\par}\fi
+  \vspace{0.35cm}{\color{acc}\rule{2.2cm}{0.8pt}}\par\vspace{0.3cm}
+  \ifx\@compldescripcion\@empty\else
+    {\small\itshape\color{muted}\begin{minipage}{0.86\textwidth}\centering\@compldescripcion\end{minipage}\par}\vspace{0.2cm}
+  \fi
+  {\footnotesize\color{muted}\textls[120]{\textsc{\autor\enspace·\enspace Grado en Física\enspace·\enspace Universidad de Salamanca\enspace·\enspace Curso 2026/2027}}}\par
+  \endgroup\vspace{0.5cm}%
+  \ifthenelse{\equal{#1}{true}}{%
+    {\noindent\large\bfseries\color{fg}\contentsname\par}\vspace{1pt}
+    \noindent{\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{3pt}
+    {\small\@starttoc{toc}}\vspace{0.4cm}}{}%
+}
 \endinput

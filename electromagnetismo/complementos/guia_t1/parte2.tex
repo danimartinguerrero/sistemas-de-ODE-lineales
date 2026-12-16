@@ -1,0 +1,289 @@
+% Guía T1 · secciones 5–10 (los seis métodos)
+\section{Método I: integración directa del campo}\label{g1:metI}
+
+\begin{receta}{Receta (siete pasos)}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item \textbf{Sistema de referencia.} Origen en el centro de la distribución y eje $z$ sobre el eje de
+    simetría. Elegir el sistema de coordenadas de la \emph{fuente} (esféricas para esferas, polares para
+    planos y discos, cilíndricas para hilos).
+  \item \textbf{Punto campo $\vc r$.} Si la distribución es invariante frente a rotaciones (esfera) o
+    traslaciones (hilo, plano), se puede colocar el punto campo donde más convenga (sobre el eje $z$) y
+    generalizar al final. Hay que \emph{escribir} esa justificación.
+  \item \textbf{Punto fuente $\rp$} con versores cartesianos (ec.~\ref{g1:versores}), y su elemento
+    $\dif q'$ con los límites de integración.
+  \item \textbf{$\vc R=\vc r-\rp$ y $R=\norm{\vc R}$.} Comprobar $R$ con un caso fácil (por ejemplo,
+    $\theta'=0$).
+  \item \textbf{Simetría.} Las componentes que llevan $\cos\varphi'$ o $\sen\varphi'$ se anulan por
+    \eqref{g1:anula}. Escribir: «solo la componente $z$ es no nula».
+  \item \textbf{Integrar} la componente superviviente: primero $\varphi'$ (da $2\pi$), después la variable
+    angular (cambio $\mu=\cos\theta'$ si hace falta) y por último la radial. Tabla de integrales
+    \eqref{g1:int1}--\eqref{g1:int4}.
+  \item \textbf{Restituir el vector y comprobar}: sentido (sale de cargas positivas), límite lejano (carga
+    puntual), dimensiones, casos especiales.
+\end{enumerate}
+\end{receta}
+
+\subsection{Plantillas de geometría}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+  \toprule
+  \textbf{Fuente} & $\vc r$ \textbf{y} $\rp$ & $\vc R$ \textbf{y} $R$ & $\dif q'$\\
+  \midrule\endhead
+  Hilo en $z$ (1.3) & $\vc r=r\urho$, $\rp=z'\uz$ & $\vc R=r\urho-z'\uz$, $R=(r^{2}+z'^{2})^{1/2}$ &
+    $\lambda\,\dif z'$, $z'\in\R$\\[1ex]
+  Plano $z'=0$ (1.5) & $\vc r=z\uz$, $\rp=s'(\cos\varphi'\ux+\sen\varphi'\uy)$ &
+    $\vc R=z\uz-s'\cos\varphi'\ux-s'\sen\varphi'\uy$, $R=(s'^{2}+z^{2})^{1/2}$ & $\sigma\,s'\dif s'\dif\varphi'$\\[1ex]
+  Anillo $a$ (1.7) & $\vc r=z\uz$, $\rp=a(\cos\varphi'\ux+\sen\varphi'\uy)$ &
+    $\vc R=z\uz-a(\cos\varphi'\ux+\sen\varphi'\uy)$, $R=(a^{2}+z^{2})^{1/2}$ &
+    $\lambda a\,\dif\varphi'$, $\lambda=\frac{Q}{2\pi a}$\\[1ex]
+  Esfera maciza (1.1) & $\vc r=z\uz$, $\rp=r'\uh{r'}$ &
+    $\vc R=(z-r'\cos\theta')\uz-r'\sen\theta'(\cos\varphi'\ux+\sen\varphi'\uy)$,
+    $R=(z^{2}+r'^{2}-2zr'\cos\theta')^{1/2}$ & $\rho\,r'^{2}\sen\theta'\,\dif r'$\newline$\dif\theta'\dif\varphi'$\\[1ex]
+  Semicáscara (1.12) & $\vc r=\vc0$, $\rp=a\uh{r'}$ & $\vc R=-a\uh{r'}$, $R=a$ &
+    $\sigma a^{2}\sen\theta'\dif\theta'\dif\varphi'$, $\theta'\in[\frac\pi2,\pi]$\\
+  \bottomrule
+\end{longtable}}
+\noindent Para el plano se usa $s'$ (y no $\rho$) como radio polar, para no confundirlo con la densidad
+volúmica.
+
+\subsection{El paso difícil: la integral angular de la esfera (1.1)}
+
+Tras integrar en $\varphi'$,
+\begin{equation}\label{g1:Ez-esfera}
+  E_z=\frac{\rho}{2\eo}\int_0^{a}\!\!\int_0^{\pi}\frac{(z-r'\cos\theta')\,r'^{2}\sen\theta'}
+  {(z^{2}+r'^{2}-2zr'\cos\theta')^{3/2}}\,\dif\theta'\,\dif r'.
+\end{equation}
+Con $\mu=\cos\theta'$, $\dif\mu=-\sen\theta'\,\dif\theta'$ (los límites $0,\pi$ pasan a $1,-1$, y el signo
+menos los invierte):
+\begin{equation}\label{g1:Ir}\begin{split}
+  I(r')&\equiv\int_{-1}^{1}\frac{z-r'\mu}{(z^{2}+r'^{2}-2zr'\mu)^{3/2}}\,\dif\mu
+  =\biggl[\frac{r'-z\mu}{z^{2}\,(r'^{2}+z^{2}-2r'z\mu)^{1/2}}\biggr]_{\mu=1}^{\mu=-1}\\
+  &=\frac{1}{z^{2}}\biggl(\frac{r'+z}{\abs{r'+z}}-\frac{r'-z}{\abs{r'-z}}\biggr),
+\end{split}\end{equation}
+usando \eqref{g1:int3} con $a\to r'$, $b\to z$ (el numerador es $-(r'\mu-z)$). \textbf{Aquí está la
+física}: como $(r'^{2}+z^{2}\mp2r'z)^{1/2}=\abs{r'\mp z}$ es un \emph{módulo}, el resultado depende de si
+el punto campo está fuera o dentro de la capa de radio $r'$:
+\begin{equation}\label{g1:capa}
+  I(r')=\begin{cases}\dfrac{2}{z^{2}}, & z>r'\ \text{(capa interior al punto campo)},\\[1.5ex]
+  0, & z<r'\ \text{(capa exterior al punto campo)}.\end{cases}
+\end{equation}
+Para $z>a$ todas las capas cumplen $z>r'$ y
+$E_z=\dfrac{\rho}{2\eo}\displaystyle\int_0^{a}\frac{2r'^{2}}{z^{2}}\,\dif r'=\frac{\rho a^{3}}{3\eo z^{2}}
+=\frac{Q}{4\pi\eo z^{2}}$.
+
+\begin{nota}{Variante de examen: el campo interior por integración directa}
+El resultado \eqref{g1:capa} da gratis el interior ($z<a$): las capas con $r'>z$ no contribuyen (teorema
+de la cáscara), y $E_z=\frac{\rho}{2\eo}\int_0^{z}\frac{2r'^{2}}{z^{2}}\dif r'=\frac{\rho z}{3\eo}
+=\frac{Qz}{4\pi\eo a^{3}}$, que coincide con Gauss (1.2). Con la misma integral, para una cáscara $r'=a$
+se obtiene directamente $\vE=\vc0$ dentro (1.9).
+\end{nota}
+
+\begin{trampa}[Trampas habituales]
+\begin{itemize}
+  \item Sacar $\urho$ o $\uh{r'}$ fuera de la integral: son versores variables; hay que pasarlos a
+    cartesianas.
+  \item Olvidar el jacobiano ($r'^{2}\sen\theta'$, $s'$, $a$).
+  \item Escribir $\sqrt{(r'-z)^{2}}=r'-z$ sin módulo: es justamente lo que distingue interior de exterior.
+  \item Confundir variables: $\vc r$ está fijo; solo $\rp$ recorre la fuente.
+  \item En el cambio $\mu=\cos\theta'$, olvidar invertir los límites o el signo de $\dif\mu$.
+\end{itemize}
+\end{trampa}
+
+\section{Método II: integración directa del potencial}\label{g1:metII}
+
+\begin{receta}{Receta}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Mismos pasos 1--4 del método~I ($\vc r$, $\rp$, $R$, $\dif q'$).
+  \item Integrar el \emph{escalar} $\phi=\frac{1}{4\pi\eo}\int\dif q'/R$: no hay componentes que anular ni
+    versores que descomponer.
+  \item Obtener el campo con $\vE=-\nab\phi$. Sobre el eje de simetría, $\vE=-\frac{\dif\phi}{\dif z}\,\uz$.
+  \item Comprobar contra el método~I si se ha calculado también el campo.
+\end{enumerate}
+\end{receta}
+
+\paso{Ejemplo tipo (anillo, 1.7)}Todos los puntos del anillo están a la misma distancia
+$R=(a^{2}+z^{2})^{1/2}$, luego
+\begin{equation}\label{g1:anillo}
+  \phi(z)=\frac{1}{4\pi\eo}\frac{1}{(a^{2}+z^{2})^{1/2}}\int\dif q'=\frac{Q}{4\pi\eo(a^{2}+z^{2})^{1/2}},\qquad
+  E_z=-\frac{\dif\phi}{\dif z}=\frac{Qz}{4\pi\eo(a^{2}+z^{2})^{3/2}}.
+\end{equation}
+
+\begin{nota}{Dos advertencias de rigor}
+\begin{itemize}
+  \item \textbf{Solo en el eje.} Conocer $\phi(z)$ únicamente sobre el eje da $\partial_z\phi$, es decir
+    $E_z$; no da $\partial_x\phi$ ni $\partial_y\phi$. Es suficiente porque, por simetría, en el eje
+    $E_x=E_y=0$, y eso hay que decirlo.
+  \item \textbf{Distribuciones infinitas.} Para un hilo o un plano infinitos, $\int\dif q'/R$ diverge. Se
+    calcula para la distribución finita y se toman \emph{diferencias}. Hilo de longitud $L$, en su plano
+    medio, con \eqref{g1:int2}:
+    \begin{equation}\label{g1:hilo-finito}
+      \phi_L(r)=\frac{\lambda}{4\pi\eo}\int_{-L/2}^{L/2}\frac{\dif z'}{\sqrt{r^{2}+z'^{2}}}
+      =\frac{\lambda}{2\pi\eo}\ln\frac{L/2+\sqrt{r^{2}+L^{2}/4}}{r}\ \xrightarrow{\ L\gg r\ }\
+      \frac{\lambda}{2\pi\eo}\ln\frac{L}{r},
+    \end{equation}
+    que diverge con $L$, pero $\phi_L(r)-\phi_L(r_0)\to\frac{\lambda}{2\pi\eo}\ln\frac{r_0}{r}$, finito: es
+    el resultado de~1.3. Lo mismo ocurre con el disco cuando $a\to\infty$ (1.7).
+\end{itemize}
+\end{nota}
+
+\section{Método III: ley de Gauss}\label{g1:metIII}
+
+\begin{receta}{Receta (seis pasos)}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item \textbf{Argumento de simetría} (es la parte que más se valora y la que más se olvida). Escribir qué
+    transformaciones dejan invariante la distribución y qué implican para $\vE$:
+    \begin{itemize}
+      \item Esférica: invariante frente a rotaciones en torno al centro $\Rightarrow\vE=E(r)\,\ur$.
+      \item Cilíndrica: invariante frente a rotaciones en torno al eje, traslaciones a lo largo de él y
+        reflexión $z\to-z$ $\Rightarrow\vE=E(r)\,\urho$.
+      \item Plana: invariante frente a traslaciones en $x$, $y$ y reflexión $z\to-z$ $\Rightarrow
+        \vE=E_z(z)\,\uz$ con $E_z(-z)=-E_z(z)$.
+    \end{itemize}
+  \item \textbf{Superficie gaussiana} que pase por el punto campo y en la que $\vE$ sea, en cada parte,
+    constante y paralelo a $\dS$, o bien perpendicular.
+  \item \textbf{Flujo}, separando las partes de la superficie: donde $\vE\perp\dS$ el flujo es nulo; donde
+    $\vE\parallel\dS$ vale $E\cdot(\text{área})$.
+  \item \textbf{Carga encerrada}, por regiones: $\Qenc(r)$ cambia de expresión al cruzar el borde de la
+    distribución. Si $\rho$ no es uniforme, $\Qenc=\int\rho\,\dV$.
+  \item \textbf{Despejar} $E$ y restituir el vector.
+  \item \textbf{Comprobar} continuidad o salto en el borde según \eqref{g1:contorno}.
+\end{enumerate}
+\end{receta}
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  \textbf{Simetría} & \textbf{Superficie} & \textbf{Flujo} & \textbf{Resultado}\\
+  \midrule
+  Esférica & esfera de radio $r$ & $4\pi r^{2}E(r)$ & $E=\dfrac{\Qenc(r)}{4\pi\eo r^{2}}$\\[1.5ex]
+  Cilíndrica & cilindro coaxial $r$, altura $\ell$ & $2\pi r\ell\,E(r)$ (tapas: 0) & $E=\dfrac{\Qenc/\ell}{2\pi\eo r}$\\[1.5ex]
+  Plana & cilindro de tapas $A$ en $\pm z$ & $2A\,E(z)$ (lateral: 0) & $E=\dfrac{\Qenc/A}{2\eo}$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+Las dimensiones arbitrarias ($\ell$, $A$) siempre se cancelan; si no lo hacen, hay un error.
+
+\begin{nota}{Variante: densidad no uniforme}
+Si en la esfera $\rho(r)=\rho_0\,r/a$, el método no cambia; solo el paso~4:
+$\Qenc(r)=\int_0^{r}\rho_0\frac{r'}{a}4\pi r'^{2}\dif r'=\frac{\pi\rho_0r^{4}}{a}$ para $r<a$, y
+$E=\frac{\Qenc}{4\pi\eo r^{2}}=\frac{\rho_0r^{2}}{4\eo a}$. La simetría sigue siendo esférica porque $\rho$
+solo depende de $r$.
+\end{nota}
+
+\begin{trampa}[Trampas habituales]
+\begin{itemize}
+  \item Aplicar Gauss sin simetría suficiente (anillo, disco, semiesfera): la ley se cumple, pero $E$ no sale
+    de la integral.
+  \item Para $r<a$, poner $\Qenc=Q$ en lugar de la carga parcial.
+  \item En el plano, olvidar que el flujo sale por las \emph{dos} tapas ($2A$, no $A$).
+  \item No justificar por qué el flujo de las tapas (cilindro) o de la superficie lateral (plano) es nulo.
+\end{itemize}
+\end{trampa}
+
+\section{Método IV: el potencial a partir del campo}\label{g1:metIV}
+
+\begin{receta}{Receta}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item \textbf{Elegir la referencia.} Carga localizada (esfera, cáscara): $\phi(\infty)=0$. Carga que llega
+    al infinito (hilo, cilindro, plano, lámina): $\phi(r_0)=0$ o $\phi(z_0)=0$ a distancia finita, porque
+    $\int^{\infty}E\,\dif r$ diverge.
+  \item \textbf{Camino}: radial ($\dl=\dif r\,\ur$ o $\dif r\,\urho$) o según $z$ en el plano, de modo que
+    $\vE\cdot\dl=E\,\dif r$.
+  \item \textbf{Empezar por la región que contiene la referencia}: $\phi(r)=\phi_{\mathrm{ref}}
+    -\int_{\mathrm{ref}}^{r}E\,\dif r'$.
+  \item \textbf{Atravesar el borde por tramos}: calcular $\phi$ en el borde con la expresión exterior y
+    usarlo como nuevo origen, $\phi(r)=\phi(a)-\int_a^{r}E_{\mathrm{int}}\,\dif r'$. No se puede integrar de
+    una vez desde $\infty$ porque $E$ cambia de expresión en $r=a$.
+  \item \textbf{Comprobar} continuidad de $\phi$ en el borde y que $-\dif\phi/\dif r$ devuelve $E$.
+\end{enumerate}
+\end{receta}
+
+\paso{Ejemplo tipo (esfera maciza, 1.2)}Exterior: $\phi(r)=-\int_\infty^{r}\frac{Q}{4\pi\eo r'^{2}}\dif r'
+=\frac{Q}{4\pi\eo r}$, de donde $\phi(a)=\frac{Q}{4\pi\eo a}$. Interior:
+\begin{equation}\label{g1:esfera-pot}
+  \phi(r)=\phi(a)-\int_a^{r}\frac{Qr'}{4\pi\eo a^{3}}\dif r'=\frac{Q}{4\pi\eo a}+\frac{Q}{8\pi\eo a^{3}}(a^{2}-r^{2})
+  =\frac{Q}{8\pi\eo a}\Bigl(3-\frac{r^{2}}{a^{2}}\Bigr).
+\end{equation}
+
+\paso{Bonus (lámina, 1.8, que la hoja no pide)}Con $\phi(0)=0$:
+\begin{equation}\label{g1:lamina}
+  \phi(z)=\begin{cases}-\dfrac{\rho z^{2}}{2\eo}, & \abs z\le\frac a2,\\[1.5ex]
+  -\dfrac{\rho a\abs z}{2\eo}+\dfrac{\rho a^{2}}{8\eo}, & \abs z\ge\frac a2,\end{cases}
+\end{equation}
+continuo en $\abs z=a/2$ (ambos dan $-\rho a^{2}/8\eo$) y con $-\dif\phi/\dif z$ igual al campo de la tabla.
+
+\begin{trampa}[Trampas habituales]
+\begin{itemize}
+  \item Tomar $\phi(\infty)=0$ con un hilo, cilindro o plano infinitos.
+  \item Signo: $\phi(b)-\phi(a)=-\int_a^{b}\vE\cdot\dl$. Comprobación rápida: $\phi$ debe \emph{disminuir} en
+    el sentido del campo.
+  \item Confundir dependencias: fuera de la esfera $\phi\propto1/r$ pero $E\propto1/r^{2}$; fuera del hilo
+    $E\propto1/r$ pero $\phi\propto\ln r$.
+\end{itemize}
+\end{trampa}
+
+\section{Método V: superposición y descomposición}\label{g1:metV}
+
+\begin{receta}{Receta}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Descomponer la distribución en piezas cuyo campo (o potencial) ya se conoce: planos, anillos,
+    capas esféricas, cargas puntuales.
+  \item Escribir el campo de cada pieza \emph{en el mismo sistema de referencia}, con su versor y su signo
+    en cada región.
+  \item Sumar vectorialmente (campos) o algebraicamente (potenciales). Para un continuo de piezas, la suma
+    se convierte en integral.
+\end{enumerate}
+\end{receta}
+
+\begin{itemize}
+  \item \textbf{Disco como anillos} (1.7): un anillo de radio $r'$ y anchura $\dif r'$ lleva
+    $\dif q'=\sigma\,2\pi r'\dif r'$; se integra el resultado del anillo en $r'\in[0,a]$. \textbf{Plano
+    como disco}: límite $a\to\infty$.
+  \item \textbf{Tres planos} (1.11): suma de tres campos de plano con normales $\ux$, $\uy$, $\uz$.
+  \item \textbf{Comprobación por complemento} (1.12): una cáscara completa da $\vc0$ en el centro, luego
+    las dos semicáscaras dan campos opuestos. El mismo truco sirve para cavidades: \emph{distribución con
+    hueco} $=$ distribución llena $+$ hueco con carga de signo opuesto.
+\end{itemize}
+
+\section{Método VI: comprobaciones}\label{g1:metVI}
+
+Sirven para el apartado «comprueba las ecuaciones de Maxwell» (1.2) y para detectar errores en cualquier
+problema.
+
+\paso{1) Divergencia}Con \eqref{g1:formas}, $\nab\cdot\vE$ debe dar $\rho/\eo$ dentro de la carga y $0$
+fuera:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  \textbf{Caso} & \textbf{Interior} & \textbf{Exterior}\\
+  \midrule
+  Esfera & $\frac{1}{r^{2}}\frac{\dif}{\dif r}\Bigl(\frac{Qr^{3}}{4\pi\eo a^{3}}\Bigr)=\frac{3Q}{4\pi\eo a^{3}}=\frac{\rho}{\eo}$ &
+    $\frac{1}{r^{2}}\frac{\dif}{\dif r}\Bigl(\frac{Q}{4\pi\eo}\Bigr)=0$\\[1.5ex]
+  Cilindro & $\frac1r\frac{\dif}{\dif r}\Bigl(\frac{\rho r^{2}}{2\eo}\Bigr)=\frac{\rho}{\eo}$ &
+    $\frac1r\frac{\dif}{\dif r}\Bigl(\frac{\rho a^{2}}{2\eo}\Bigr)=0$\\[1.5ex]
+  Lámina & $\frac{\dif}{\dif z}\Bigl(\frac{\rho z}{\eo}\Bigr)=\frac{\rho}{\eo}$ &
+    $\frac{\dif}{\dif z}\Bigl(\pm\frac{\rho a}{2\eo}\Bigr)=0$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\paso{2) Rotacional}Con una sola componente que depende solo de su coordenada, todas las derivadas
+cruzadas se anulan: $\nab\times\vE=\vc0$. Alternativamente, $\vE=-\nab\phi$ implica
+$\nab\times\vE=-\nab\times(\nab\phi)=\vc0$.
+
+\paso{3) Poisson}$\Lap\phi=-\rho/\eo$ dentro y $\Lap\phi=0$ fuera. Esfera, interior:
+$\phi'=-\frac{Qr}{4\pi\eo a^{3}}$, $\frac{1}{r^{2}}\frac{\dif}{\dif r}(r^{2}\phi')=-\frac{3Q}{4\pi\eo a^{3}}
+=-\frac{\rho}{\eo}$.
+
+\paso{4) Condiciones de contorno}Continuidad o salto $\sigma/\eo$ en las fronteras:
+\begin{itemize}
+  \item Sin carga superficial (esfera maciza, cilindro, lámina): $E$ y $\phi$ continuos en el borde.
+  \item Con carga superficial (cáscara, plano, disco): $E_n$ salta $\sigma/\eo$; $\phi$ es continuo pero con
+    «pico» (derivada discontinua).
+\end{itemize}
+
+\paso{5) Límites y dimensiones}Lejos, cualquier distribución finita se ve como carga puntual: anillo y
+disco con $\abs z\gg a$ dan $Q/(4\pi\eo z^{2})$ (para el disco,
+$\frac{z}{\abs z}-\frac{z}{\sqrt{a^{2}+z^{2}}}\simeq\frac{a^{2}}{2z^{2}}$). Dimensionalmente, $\sigma/\eo$,
+$\rho r/\eo$ y $\lambda/(\eo r)$ son campos; $\rho/\eo$ no.
