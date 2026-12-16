@@ -1,0 +1,101 @@
+% !TEX program = lualatex
+% Portada e índice general del volumen de Electromagnetismo I.
+% generar.py escribe entradas.tex y, tras compilar, une este PDF con los temas.
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\input{notacion}
+\asignatura{Electromagnetismo I}
+\cabecera{Apuntes completos}
+\hypersetup{pdftitle={Electromagnetismo I. Apuntes formalizados},pdfauthor={Daniel Martín Guerrero}}
+
+% ---------- entradas del índice ----------
+\newlength\colet\setlength\colet{2.75cm}
+\newlength\sepentrada\setlength\sepentrada{5pt}
+\newcommand\puntos{\leaders\hbox to 0.75em{\hss\textcolor{rulec}{.}\hss}\hfill}
+\newcommand\entrada[6]{%
+  \par\Needspace{3\baselineskip}\vspace{\sepentrada}\ifstrequal{#1}{comp}{}{\vspace{3pt}}%
+  \noindent\begin{minipage}[t]{\colet}\raggedright
+    \ifstrequal{#1}{tema}{{\color{acc}\small\textls[160]{\textsc{#2}}}}%
+      {\ifstrequal{#1}{apen}{{\color{gold}\small\textls[160]{\textsc{#2}}}}%
+        {{\color{lav}\footnotesize\textls[60]{\textsc{#2}}}\ifstrempty{#6}{}{\\[-1pt]{\color{muted}\scriptsize\itshape al #6}}}}%
+  \end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-\colet\relax}
+    {\ifstrequal{#1}{comp}{\itshape}{\bfseries}#3}\ \puntos\ {\color{acc}#5}\par\vspace{1pt}
+    {\color{muted}\footnotesize\itshape #4\par}
+  \end{minipage}\par}
+\newcommand\subentrada[2]{%
+  \par\vspace{1.5pt}\noindent\hspace*{\colet}\begin{minipage}[t]{\dimexpr\linewidth-\colet\relax}
+    \hspace*{1.2em}{\small\color{sky}#1}\ \puntos\ {\small\color{acc}#2}
+  \end{minipage}\par}
+\newcommand\rotulo[1]{{\color{acc}\footnotesize\textls[200]{\textsc{#1}}}}
+
+\begin{document}
+\pagestyle{empty}
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{-1.5cm}
+\includegraphics[width=4.4cm]{logo_usal.png}\par
+\vspace{0.45cm}
+{\color{rulec}\rule{\textwidth}{0.5pt}}\par
+\vspace{0.45cm}
+{\color{muted}\footnotesize\textls[220]{\textsc{Facultad de Ciencias}}\enspace·\enspace\textls[220]{\textsc{Grado en Física}}}\par
+\vspace{1.0cm}
+{\color{acc}\small\textls[260]{\textsc{Apuntes formalizados}}}\par
+\vspace{0.2cm}
+{\color{muted}\footnotesize\textls[260]{\textsc{Volumen completo\enspace·\enspace Temas 0--6}}}\par
+\vspace{0.75cm}
+{\fontsize{40}{46}\selectfont\color{fg}Electromagnetismo\,{\color{acc}I}\par}
+\vspace{0.4cm}
+{\color{acc}\rule{2.6cm}{0.9pt}}\par
+\vspace{0.45cm}
+{\large\color{tinta}\itshape Electrostática en el vacío y en medios materiales\par}
+\vspace{0.4cm}
+{\color{muted}\small\itshape Herramientas matemáticas\enspace·\enspace Leyes básicas\enspace·\enspace Desarrollo multipolar\par
+Conductores\enspace·\enspace Dieléctricos\enspace·\enspace Energía y fuerzas\enspace·\enspace Teoría del potencial\par}
+\vfill
+\includegraphics[width=\textwidth]{portadas/portada_asignatura.pdf}\par
+\vspace{0.05cm}
+{\color{muted}\scriptsize\itshape Líneas de campo y equipotenciales de tres cargas puntuales, $+2q$, $-q$ y $-q$\par}
+\vfill
+{\color{fg}\small
+$\nab\cdot\vE=\dfrac{\rho}{\eo},\qquad \nab\times\vE=\vc 0,\qquad \vE=-\nab\phi,\qquad \Lap\phi=-\dfrac{\rho}{\eo},
+\qquad \nab\cdot\vc D=\rho_f,\quad \vc D=\eo\vE+\vc P$\par}
+\vspace{0.8cm}
+\noindent{\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{0.3cm}
+\noindent\begin{minipage}[t]{0.33\textwidth}\raggedright
+  \rotulo{Autor}\par\vspace{2pt}{\small Daniel Martín Guerrero}\end{minipage}%
+\begin{minipage}[t]{0.30\textwidth}\centering
+  \rotulo{Profesor}\par\vspace{2pt}{\small Luis López Díaz}\end{minipage}%
+\begin{minipage}[t]{0.37\textwidth}\raggedleft
+  \rotulo{Edición}\par\vspace{2pt}{\small Salamanca, curso 2026/2027}\\[1pt]
+  {\footnotesize\color{muted}Teoría y seminarios de problemas}\end{minipage}\par
+\vspace*{-0.6cm}
+\end{titlepage}
+
+% =====================================================================
+%  ÍNDICE GENERAL
+% =====================================================================
+\thispagestyle{empty}
+\vspace*{-1.5cm}
+\begin{center}
+{\color{acc}\footnotesize\textls[260]{\textsc{Electromagnetismo I}}}\par
+\vspace{0.2cm}
+{\LARGE\color{fg}Índice general\par}
+\vspace{0.25cm}
+{\color{rulec}\rule{\textwidth}{0.5pt}}\par
+\end{center}
+\vspace{-0.1cm}
+
+\input{entradas}
+
+\vfill
+\begin{nota}{Cómo leer este volumen}
+Cada tema se reproduce íntegro, con su portada, su índice y su numeración propios, y cada complemento sigue al tema
+que acompaña. Los números de esta página remiten a la paginación del volumen (\paginastotales\ páginas) y son enlaces.
+\end{nota}
+\end{document}

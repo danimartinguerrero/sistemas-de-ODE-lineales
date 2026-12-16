@@ -97,6 +97,12 @@ else:
             rect=(70,H-y1-2,x1+2,H-y0+2)
             w.add_annotation(1,Link(rect=rect,target_page_index=pnum-1))
             count+=1
+    # pypdf escribe el destino como número de página; se sustituye por la referencia a la página (destino válido)
+    for ip in range(1,PRE):
+        for an in w.pages[ip].get('/Annots') or []:
+            a=an.get_object(); d=a.get('/Dest')
+            if d is not None and isinstance(d[0],NumberObject):
+                a[NameObject('/Dest')]=ArrayObject([w.pages[int(d[0])].indirect_reference,NameObject('/Fit')])
     w.add_metadata({'/Title':'Ecuaciones Diferenciales Ordinarias. Apuntes formalizados','/Author':'Daniel Martín Guerrero','/Subject':'Grado en Física, Universidad de Salamanca, curso 2026/2027'})
     w.page_mode='/UseOutlines'
     out=LOC+'Ecuaciones Diferenciales Ordinarias. Apuntes completos.pdf'
