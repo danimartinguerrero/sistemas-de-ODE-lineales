@@ -66,14 +66,21 @@ FG = h('1C2028')
 def color_ops(instrs):
     nuevo = []
     negro, pila = False, []          # ¿el color de relleno original es negro?
+    actual, relleno = None, None     # color de relleno vigente y el del último relleno pintado
     for operands, op in instrs:
         o = str(op)
-        if o == 'q': pila.append(negro)
-        elif o == 'Q' and pila: negro = pila.pop()
+        if o == 'q': pila.append((negro, actual))
+        elif o == 'Q' and pila: negro, actual = pila.pop()
         elif o in ('rg', 'g', 'k', 'sc', 'scn'):
             negro = all(abs(float(x)) < 1e-4 for x in operands) if o in ('rg', 'g') else False
+            actual = ('%02X%02X%02X' % tuple(int(round(float(x)*255)) for x in operands)) if o == 'rg' and len(operands) == 3 else None
+        elif o in ('f', 'F', 'f*', 'B', 'B*', 'b', 'b*'):
+            relleno = actual
         if TEXTO_NEGRO and negro and o in ('Tj', 'TJ', "'", '"'):
-            nuevo.append(pikepdf.ContentStreamInstruction([pikepdf.Object.parse(f'{v:.4f}'.encode()) for v in FG], pikepdf.Operator('rg')))
+            # texto negro sobre la pestaña de color de una caja (su fondo acaba de pintarse con un
+            # acento): en claro la pestaña es oscura, así que el texto va en blanco
+            col = h('FFFFFF') if relleno in ACENTOS else FG
+            nuevo.append(pikepdf.ContentStreamInstruction([pikepdf.Object.parse(f'{v:.4f}'.encode()) for v in col], pikepdf.Operator('rg')))
             nuevo.append(pikepdf.ContentStreamInstruction(operands, op))
             nuevo.append(pikepdf.ContentStreamInstruction([1, 1, 1], pikepdf.Operator('rg')))
             continue
