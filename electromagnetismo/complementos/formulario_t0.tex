@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper,twoside]{article}
+% =====================================================================
+%  Electromagnetismo I — Complemento del Tema 0: expresiones matemáticas
+%  Recompuesto a partir del formulario original (Word) con el estilo del curso.
+%  Los dibujos 3D se reutilizan de las figuras del propio Tema 0.
+% =====================================================================
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\usepackage{electro-portada}
+\input{notacion}
+\input{tema0/figuras/estilos}
+\cabecera{Tema 0 · Expresiones matemáticas}
+\hypersetup{pdftitle={Tema 0. Formulario: expresiones matemáticas},
+  pdfauthor={Daniel Martín Guerrero}}
+\compltema{0}
+\compltitulo{Expresiones matemáticas}
+\complsubtitulo{Formulario de la asignatura: coordenadas, operadores, identidades e integrales}
+\compldescripcion{Sistemas de coordenadas y sus elementos diferenciales, operadores en las tres bases, funciones
+de la posición relativa, identidades vectoriales, teoremas integrales, integrales frecuentes, delta de Dirac y
+polinomios de Legendre}
+
+\newcommand\bloquefig[3][0.37]{%
+  \par\noindent
+  \begin{minipage}[c]{#1\textwidth}\centering #2\end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr0.98\textwidth-#1\textwidth\relax}\small #3\end{minipage}\par\medskip}
+\newcommand\ddx[2]{\frac{\partial #1}{\partial #2}}
+
+\begin{document}
+\hacercomplemento
+
+\section{Coordenadas cartesianas}
+\bloquefig[0.44]{\input{formulario_t0/fig_cart}}{%
+$\begin{array}{@{}l@{\qquad}l@{}}
+  \vc r=x\,\ux+y\,\uy+z\,\uz & \dl=\dif x\,\ux+\dif y\,\uy+\dif z\,\uz\\[10pt]
+  \dif S_x=\dif y\,\dif z & \\
+  \dif S_y=\dif x\,\dif z & \dV=\dif x\,\dif y\,\dif z\\
+  \dif S_z=\dif x\,\dif y &
+\end{array}$}
+
+\section{Coordenadas cilíndricas}
+\bloquefig[0.44]{\input{formulario_t0/fig_cil}}{%
+$\begin{array}{@{}l@{\qquad}l@{}}
+  x=r\cos\varphi & \ux=\cos\varphi\,\ur-\sen\varphi\,\uph\\
+  y=r\sen\varphi & \uy=\sen\varphi\,\ur+\cos\varphi\,\uph\\
+  z=z & \uz=\uz\\[8pt]
+  r=\sqrt{x^{2}+y^{2}} & \ur=\cos\varphi\,\ux+\sen\varphi\,\uy\\
+  \varphi=\tan^{-1}(y/x) & \uph=-\sen\varphi\,\ux+\cos\varphi\,\uy\\
+  z=z & \uz=\uz\\[8pt]
+  \vc r=r\,\ur+z\,\uz & \dl=\dif r\,\ur+r\,\dif\varphi\,\uph+\dif z\,\uz\\[8pt]
+  \dif S_r=r\,\dif\varphi\,\dif z & \\
+  \dif S_\varphi=\dif r\,\dif z & \dV=r\,\dif r\,\dif\varphi\,\dif z\\
+  \dif S_z=r\,\dif r\,\dif\varphi &
+\end{array}$}
+
+\section{Coordenadas esféricas}
+\begin{center}\input{formulario_t0/fig_esf}\end{center}
+{\small\centering%
+$\begin{array}{@{}l@{\qquad}l@{}}
+  x=r\sen\theta\cos\varphi & \ux=\sen\theta\cos\varphi\,\ur+\cos\theta\cos\varphi\,\uth-\sen\varphi\,\uph\\
+  y=r\sen\theta\sen\varphi & \uy=\sen\theta\sen\varphi\,\ur+\cos\theta\sen\varphi\,\uth+\cos\varphi\,\uph\\
+  z=r\cos\theta & \uz=\cos\theta\,\ur-\sen\theta\,\uth\\[8pt]
+  r=\sqrt{x^{2}+y^{2}+z^{2}} & \ur=\sen\theta\cos\varphi\,\ux+\sen\theta\sen\varphi\,\uy+\cos\theta\,\uz\\
+  \theta=\tan^{-1}\Bigl(\sqrt{x^{2}+y^{2}}\big/z\Bigr) & \uth=\cos\theta\cos\varphi\,\ux+\cos\theta\sen\varphi\,\uy-\sen\theta\,\uz\\
+  \varphi=\tan^{-1}(y/x) & \uph=-\sen\varphi\,\ux+\cos\varphi\,\uy\\[8pt]
+  \vc r=r\,\ur & \dl=\dif r\,\ur+r\,\dif\theta\,\uth+r\sen\theta\,\dif\varphi\,\uph\\[8pt]
+  \dif S_r=r^{2}\sen\theta\,\dif\theta\,\dif\varphi & \\
+  \dif S_\theta=r\sen\theta\,\dif r\,\dif\varphi & \dV=r^{2}\sen\theta\,\dif r\,\dif\theta\,\dif\varphi\\
+  \dif S_\varphi=r\,\dif r\,\dif\theta &
+\end{array}$\par}
+\medskip
+
+\section{Operadores diferenciales}
+
+\subsection*{Coordenadas cartesianas}\vspace{-1.2ex}
+\begin{align*}
+  \nab f&=\ddx fx\,\ux+\ddx fy\,\uy+\ddx fz\,\uz, &
+  \nab\cdot\vF&=\ddx{F_x}x+\ddx{F_y}y+\ddx{F_z}z,\\
+  \nab\times\vF&=\Bigl(\ddx{F_z}y-\ddx{F_y}z\Bigr)\ux+\Bigl(\ddx{F_x}z-\ddx{F_z}x\Bigr)\uy+\Bigl(\ddx{F_y}x-\ddx{F_x}y\Bigr)\uz, \hspace{-12em}&&\\
+  \Lap f&=\frac{\partial^{2}f}{\partial x^{2}}+\frac{\partial^{2}f}{\partial y^{2}}+\frac{\partial^{2}f}{\partial z^{2}}. &&
+\end{align*}
+
+\subsection*{Coordenadas cilíndricas}\vspace{-1.2ex}
+\begin{align*}
+  \nab f&=\ddx fr\,\ur+\frac1r\ddx f\varphi\,\uph+\ddx fz\,\uz, &
+  \nab\cdot\vF&=\frac1r\frac{\partial(rF_r)}{\partial r}+\frac1r\ddx{F_\varphi}\varphi+\ddx{F_z}z,\\
+  \nab\times\vF&=\Bigl(\frac1r\ddx{F_z}\varphi-\ddx{F_\varphi}z\Bigr)\ur+\Bigl(\ddx{F_r}z-\ddx{F_z}r\Bigr)\uph
+  +\frac1r\Bigl(\frac{\partial(rF_\varphi)}{\partial r}-\ddx{F_r}\varphi\Bigr)\uz, \hspace{-12em}&&\\
+  \Lap f&=\frac1r\ddx{}r\Bigl(r\ddx fr\Bigr)+\frac{1}{r^{2}}\frac{\partial^{2}f}{\partial\varphi^{2}}+\frac{\partial^{2}f}{\partial z^{2}}. &&
+\end{align*}
+
+\subsection*{Coordenadas esféricas}\vspace{-1.2ex}
+\begin{align*}
+  \nab f&=\ddx fr\,\ur+\frac1r\ddx f\theta\,\uth+\frac{1}{r\sen\theta}\ddx f\varphi\,\uph,\\
+  \nab\cdot\vF&=\frac{1}{r^{2}}\frac{\partial(r^{2}F_r)}{\partial r}+\frac{1}{r\sen\theta}\frac{\partial(F_\theta\sen\theta)}{\partial\theta}
+  +\frac{1}{r\sen\theta}\ddx{F_\varphi}\varphi,\\
+  \nab\times\vF&=\frac{1}{r\sen\theta}\Bigl(\frac{\partial(F_\varphi\sen\theta)}{\partial\theta}-\ddx{F_\theta}\varphi\Bigr)\ur
+  +\frac1r\Bigl(\frac{1}{\sen\theta}\ddx{F_r}\varphi-\frac{\partial(rF_\varphi)}{\partial r}\Bigr)\uth
+  +\frac1r\Bigl(\frac{\partial(rF_\theta)}{\partial r}-\ddx{F_r}\theta\Bigr)\uph,\\
+  \Lap f&=\frac{1}{r^{2}}\ddx{}r\Bigl(r^{2}\ddx fr\Bigr)+\frac{1}{r^{2}\sen\theta}\ddx{}\theta\Bigl(\sen\theta\ddx f\theta\Bigr)
+  +\frac{1}{r^{2}\sen^{2}\theta}\frac{\partial^{2}f}{\partial\varphi^{2}}.
+\end{align*}
+
+\section{Funciones de la posición relativa y sus derivadas}
+\begin{center}\input{formulario_t0/fig_relativa}\end{center}
+\begin{gather*}
+  \vc R=\vc r-\rp=(x-x')\,\ux+(y-y')\,\uy+(z-z')\,\uz\\[4pt]
+  \nab(R^{n})=-\nabp(R^{n})=n\,R^{n-1}\,\uR\\[4pt]
+  \nab\cdot\bigl(\uR/R^{2}\bigr)=-\nabp\cdot\bigl(\uR/R^{2}\bigr)=4\pi\,\delta^{3}(\vc R)\\
+  \nab\cdot\bigl(R^{n}\,\uR\bigr)=-\nabp\cdot\bigl(R^{n}\,\uR\bigr)=(n+2)\,R^{n-1}\quad(n\neq-2)\\[4pt]
+  \nab\times\bigl(R^{n}\,\uR\bigr)=-\nabp\times\bigl(R^{n}\,\uR\bigr)=\vc0\\
+  \Lap(1/R)=\Lapp(1/R)=-4\pi\,\delta^{3}(\vc R)
+\end{gather*}
+
+\section{Doble producto de vectores}
+\begin{gather*}
+  \vc A\cdot(\vc B\times\vc C)=\vc B\cdot(\vc C\times\vc A)=\vc C\cdot(\vc A\times\vc B),\qquad
+  \vc A\times(\vc B\times\vc C)=(\vc A\cdot\vc C)\,\vc B-(\vc A\cdot\vc B)\,\vc C.
+\end{gather*}
+
+\section{Derivadas vectoriales}
+\noindent\begin{minipage}[t]{0.6\textwidth}\small
+\begin{align*}
+  \nab(fg)&=f\,\nab g+g\,\nab f\\
+  \nab(\vc A\cdot\vc B)&=\vc A\times(\nab\times\vc B)+\vc B\times(\nab\times\vc A)\\
+  &\quad+(\vc A\cdot\nab)\,\vc B+(\vc B\cdot\nab)\,\vc A\\
+  \nab\cdot(f\vc A)&=f\,\nab\cdot\vc A+\vc A\cdot\nab f\\
+  \nab\cdot(\vc A\times\vc B)&=\vc B\cdot(\nab\times\vc A)-\vc A\cdot(\nab\times\vc B)\\
+  \nab\times(f\vc A)&=\nab f\times\vc A+f\,(\nab\times\vc A)\\
+  \nab\times(\vc A\times\vc B)&=(\nab\cdot\vc B)\,\vc A-(\nab\cdot\vc A)\,\vc B\\
+  &\quad+(\vc B\cdot\nab)\,\vc A-(\vc A\cdot\nab)\,\vc B
+\end{align*}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\small
+\begin{align*}
+  \nab\cdot(\nab f)&=\Lap f\\
+  \nab\cdot(\nab\times\vc A)&=0\\
+  \nab\times(\nab f)&=\vc0\\
+  \nab\times(\nab\times\vc A)&=\nab(\nab\cdot\vc A)-\Lap\vc A
+\end{align*}
+\end{minipage}
+
+\section{Teoremas integrales}
+\begin{center}
+\renewcommand{\arraystretch}{2.4}
+\begin{tabular}{@{}l@{\qquad}l@{}}
+  $\displaystyle\int_{\vc a}^{\vc b}\nab f\cdot\dl=f(\vc b)-f(\vc a)$ & Teorema del gradiente\\
+  $\displaystyle\int_V\nab\cdot\vc A\,\dV=\oint_S\vc A\cdot\dS$ & Teorema de la divergencia (Gauss)\\
+  $\displaystyle\int_S(\nab\times\vc A)\cdot\dS=\oint_L\vc A\cdot\dl$ & Teorema del rotacional (Stokes)
+\end{tabular}
+\end{center}
+
+\section{Integrales que aparecen con frecuencia}
+\begin{align*}
+  \int\frac{\dif x}{(x^{2}+a^{2})^{1/2}}&=\ln\Bigl(x+\sqrt{x^{2}+a^{2}}\Bigr), &
+  \int\frac{x\,\dif x}{(x^{2}+a^{2})^{1/2}}&=\sqrt{x^{2}+a^{2}},\\[8pt]
+  \int\frac{\dif x}{x^{2}+a^{2}}&=\frac1a\arctan(x/a), &
+  \int\frac{x\,\dif x}{x^{2}+a^{2}}&=\frac12\ln\bigl(x^{2}+a^{2}\bigr),\\[8pt]
+  \int\frac{\dif x}{(x^{2}+a^{2})^{3/2}}&=\frac{x}{a^{2}\sqrt{x^{2}+a^{2}}}, &
+  \int\frac{x\,\dif x}{(x^{2}+a^{2})^{3/2}}&=-\frac{1}{\sqrt{x^{2}+a^{2}}}.
+\end{align*}
+
+\section{Función \texorpdfstring{$\delta$}{delta} de Dirac}
+\begin{align*}
+  \delta(x)&=\begin{cases}0, & x\neq0\\ \infty, & x=0\end{cases} &
+  \int_{-\infty}^{\infty}\delta(x)\,\dif x&=1 &
+  \int_{-\infty}^{\infty}f(x)\,\delta(x-a)\,\dif x&=f(a)\\[4pt]
+  \delta^{3}(\vc r)&=\begin{cases}0, & \vc r\neq\vc0\\ \infty, & \vc r=\vc0\end{cases} &
+  \int_{V_\infty}\delta^{3}(\vc r)\,\dV&=1 &
+  \int_{V_\infty}f(\vc r)\,\delta^{3}(\vc r-\vc a)\,\dV&=f(\vc a)
+\end{align*}
+
+\section{Polinomios de Legendre}
+\noindent\begin{minipage}[c]{0.58\textwidth}
+\[
+  \frac{1}{\abs{\vc r-\rp}}=\frac1r\sum_{n=0}^{\infty}\Bigl(\frac{r'}{r}\Bigr)^{n}P_n(\cos\theta')
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}\small
+\begin{align*}
+  P_0(x)&=1\\
+  P_1(x)&=x\\
+  P_2(x)&=\tfrac12\bigl(3x^{2}-1\bigr)\\
+  P_3(x)&=\tfrac12\bigl(5x^{3}-3x\bigr)
+\end{align*}
+\end{minipage}
+\end{document}
