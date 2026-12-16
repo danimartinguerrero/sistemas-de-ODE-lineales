@@ -287,10 +287,95 @@ def mini_t2():
     guardar(fig, "resumen_t2.pdf")
 
 
+# ---------------------------------------------------------------------
+#  Tema 3: esfera conductora en un campo uniforme (líneas en 3D, σ ∝ cos θ)
+# ---------------------------------------------------------------------
+def tema3():
+    elev, azim = 20, -62
+    fig, ax = lienzo3d(7.0, 7.0, elev=elev, azim=azim, zoom=1.18)
+    ax.computed_zorder = False
+    a = 1.0
+    cam = np.array([np.cos(np.radians(elev)) * np.cos(np.radians(azim)),
+                    np.cos(np.radians(elev)) * np.sin(np.radians(azim)), np.sin(np.radians(elev))])
+    # función de corriente de Stokes: Ψ = sen²θ (r²/2 + a³/r), θ medido desde el eje x
+    X, P = np.meshgrid(np.linspace(-2.6, 2.6, 900), np.linspace(1e-3, 1.75, 500))
+    Rr = np.hypot(X, P)
+    Psi = (P / Rr) ** 2 * (Rr ** 2 / 2 + a ** 3 / Rr)
+    Psi = np.where(Rr < a, np.nan, Psi)
+    rho_inf = np.array([0.5, 0.78, 1.04, 1.28, 1.5])
+    f2 = plt.figure(); cs = plt.contour(X, P, Psi, levels=np.sort(rho_inf ** 2 / 2)); plt.close(f2)
+    caminos = [seg for segs in cs.allsegs for seg in segs if len(seg) > 20]
+    # planos meridianos girados de modo que ninguno quede de canto ante la cámara
+    f0 = np.arctan2(cam[2], cam[1])
+    fases = f0 + np.pi / 10 + np.linspace(0, 2 * np.pi, 10, endpoint=False)
+    for k, seg in enumerate(caminos):
+        for f in fases:
+            pts = np.column_stack([seg[:, 0], seg[:, 1] * np.cos(f), seg[:, 1] * np.sin(f)])
+            prof = pts @ cam
+            lat = np.linalg.norm(pts - np.outer(prof, cam), axis=1)
+            oculto = (prof < 0) & (lat < a * 1.01)
+            t = np.clip(np.max(np.abs(seg[:, 1])) / 1.8, 0, 1)
+            col = GRAD(0.05 + 0.55 * t)
+            for msk, z, al in [(oculto, 1, 0.22), (~oculto, 3, 0.9)]:
+                q = np.where(msk, 1.0, np.nan)[:, None] * pts
+                ax.plot(q[:, 0], q[:, 1], q[:, 2], color=col, lw=0.75, alpha=al, zorder=z)
+            # flecha a la salida (x > 0), solo en la parte visible
+            i = np.argmin(np.abs(seg[:, 0] - 1.95))
+            if not oculto[i] and abs(seg[i, 0] - 1.95) < 0.05:
+                d = pts[min(i + 4, len(pts) - 1)] - pts[i]
+                ax.quiver(*pts[i], *(d / np.linalg.norm(d) * 0.16), color=col, lw=0.7,
+                          arrow_length_ratio=0.6, zorder=4)
+    # esfera coloreada por la densidad inducida σ ∝ cos θ
+    u, v = np.mgrid[0:2 * np.pi:120j, 0:np.pi:60j]
+    xs, ys, zs = a * np.cos(v), a * np.sin(v) * np.cos(u), a * np.sin(v) * np.sin(u)
+    nrm = np.stack([xs, ys, zs], -1) / a
+    luz = np.array([0.35, -0.75, 0.6]); luz /= np.linalg.norm(luz)
+    k = np.clip(nrm @ luz, 0, 1)[..., None]
+    base = np.array([DIVERG(0.5 + 0.5 * c)[:3] for c in xs.ravel()]).reshape(xs.shape + (3,))
+    col = np.clip(base * (0.5 + 0.6 * k) + 0.32 * k ** 14, 0, 1)
+    ax.plot_surface(xs, ys, zs, facecolors=col, linewidth=0, shade=False, antialiased=True,
+                    rasterized=True, zorder=2)
+    # flecha del campo aplicado
+    ax.quiver(-2.3, 0, 1.68, 1.0, 0, 0, color=FG, lw=1.3, arrow_length_ratio=0.18, zorder=5)
+    L = 1.75
+    ax.set_xlim(-2.4, 2.4); ax.set_ylim(-L, L); ax.set_zlim(-L, L)
+    ax.set_box_aspect((2.4, 1.75, 1.75), zoom=ZOOM)
+    guardar(fig, "portada_t3.pdf")
+
+
+def mini_t3():
+    fig, ax = lienzo2d()
+    a = 0.8
+    X, Y = np.meshgrid(np.linspace(-2, 2, 500), np.linspace(-2, 2, 500))
+    R = np.hypot(X, Y)
+    Psi = (Y / R) ** 2 * (R ** 2 / 2 + a ** 3 / R)
+    Psi = np.where(R < a, np.nan, np.sign(Y) * Psi)
+    lv = np.array([0.15, 0.4, 0.7, 1.0, 1.3, 1.6, 1.9]) ** 2 / 2
+    ax.contour(X, Y, Psi, levels=np.concatenate([-lv[::-1], lv]), colors=ACC, linewidths=0.6)
+    phi = -(R - a ** 3 / R ** 2) * X / R
+    phi = np.where(R < a, np.nan, phi)
+    ax.contour(X, Y, phi, levels=np.linspace(-1.8, 1.8, 9), colors=COBRE, linewidths=0.45,
+               linestyles=[(0, (3, 2))])
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax.add_patch(plt.Circle((0, 0), a, fc="#DCE6EC", ec=FG, lw=0.8, zorder=4))
+    for ang in np.linspace(0, 2 * np.pi, 14, endpoint=False):
+        c = np.cos(ang)
+        if abs(c) > 0.3:
+            ax.text(1.12 * a * np.cos(ang), 1.12 * a * np.sin(ang), "+" if c > 0 else "\u2212",
+                    color=ROJO if c > 0 else AZUL, ha="center", va="center", fontsize=6, zorder=5)
+    circ = plt.Circle((0, 0), 1.95, transform=ax.transData)
+    for c in ax.collections:
+        c.set_clip_path(circ)
+    ax.add_patch(plt.Circle((0, 0), 1.95, fill=False, ec=ACC, lw=0.8))
+    ax.set_xlim(-2, 2); ax.set_ylim(-2, 2)
+    guardar(fig, "resumen_t3.pdf")
+
+
 if __name__ == "__main__":
     import sys
-    quien = sys.argv[1:] or ["t0", "t1", "t2", "m"]
+    quien = sys.argv[1:] or ["t0", "t1", "t2", "t3", "m"]
     if "t0" in quien: tema0()
     if "t1" in quien: tema1()
     if "t2" in quien: tema2()
-    if "m" in quien: mini_t0(); mini_t1(); mini_t2()
+    if "t3" in quien: tema3()
+    if "m" in quien: mini_t0(); mini_t1(); mini_t2(); mini_t3()

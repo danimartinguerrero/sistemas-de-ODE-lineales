@@ -1,0 +1,696 @@
+% =====================================================================
+\section{Seminarios prácticos}\label{sec:seminarios}
+% =====================================================================
+
+Esta sección resuelve, con todo detalle, los siete problemas de la relación del
+tema~\cite{PROBLEMAS-T3}, más un ejemplo modelo del método de los coeficientes de
+potencial~\cite{GUIAS-T3}. Cada problema sigue la misma estructura que en los temas anteriores: el
+\emph{enunciado}, la \emph{idea} que guía la resolución, la \emph{resolución} paso a paso y un
+comentario sobre la \emph{interpretación} del resultado y sus comprobaciones. Salvo que se diga lo
+contrario, $\phi(\infty)=0$ y $k=1/(4\pi\eo)$.
+
+\subsection{Cómo plantear un problema de conductores}
+
+Todo problema de conductores se reduce a un sistema lineal: \emph{cada conductor aporta una
+ecuación y una incógnita}, porque de cada uno se conoce o su carga o su potencial. La primera
+tarea es, pues, traducir el enunciado (\cref{tab:traduccion}); la segunda, escoger el método
+(\cref{tab:mapa}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Traducción de la situación física a ecuaciones.}\label{tab:traduccion}
+  \small
+  \begin{tabular}{@{}p{0.25\linewidth}p{0.4\linewidth}p{0.27\linewidth}@{}}
+    \toprule
+    Situación & Dato & Incógnita\\
+    \midrule
+    Aislado & $Q_{i}$ conocida (se conserva) & $\phi_{i}$\\
+    Conectado a tierra & $\phi_{i}=0$ & $Q_{i}$ (fluye carga desde o hacia tierra)\\
+    Unido a $j$ por un hilo fino & $\phi_{i}=\phi_{j}$ y $Q_{i}+Q_{j}$ conservada &
+      el reparto $Q_{i}$, $Q_{j}$\\
+    Batería $V_{0}$ entre $i$ y $j$ & $\phi_{i}-\phi_{j}=V_{0}$ y $Q_{i}+Q_{j}$ conservada &
+      $Q_{i}$ (y $Q_{j}=-Q_{i}$ si eran neutros)\\
+    Se conecta y se desconecta & tras desconectar, la carga queda congelada &
+      la carga de cada etapa\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mapa de decisión: qué método conviene según lo que pide el enunciado.}\label{tab:mapa}
+  \small
+  \begin{tabular}{@{}p{0.46\linewidth}p{0.33\linewidth}c@{}}
+    \toprule
+    Lo que pide el enunciado & Método & Problemas\\
+    \midrule
+    Potencial o campo de un conductor aislado; ruptura dieléctrica; efecto punta &
+      M1. Conductor aislado & 3.1\\
+    Esferas o cilindros concéntricos con cargas, tierras o baterías &
+      M2. Cadena de Gauss y potenciales & 3.2, 3.4\\
+    «Calcula los coeficientes de capacidad e influencia» & M3. Coeficientes (caminos A y B) & 3.3\\
+    Placas planas paralelas; cargas en cada cara & M4. Superposición de planos & 3.5\\
+    Esferas pequeñas y lejanas ($d\gg R$); tierras sucesivas &
+      M5. Esferas lejanas con $p_{ij}$ aproximados & 3.6, 3.7\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{receta}{Los cinco métodos}
+\begin{description}[leftmargin=2.2em,labelindent=0pt,style=sameline,font=\color{acc}\bfseries]
+  \item[M1.] \emph{Conductor aislado.} $\phi=kQ/R$, $E_{\mathrm{sup}}=\sigma/\eo=\phi/R$ (esfera).
+  \item[M2.] \emph{Concéntricos.} (1) Cargas en cada cara con la regla de las caras
+  (\cref{prop:caras}); (2) Gauss en cada hueco: $E=kQ_{\mathrm{enc}}/r^{2}$ (o
+  $\lambda_{\mathrm{enc}}/2\pi\eo r$), con $Q_{\mathrm{enc}}$ la suma de las cargas netas
+  interiores, y $\vE=\vc{0}$ dentro del metal; (3) potencial del más externo,
+  $\phi_{N}=kQ_{\mathrm{total}}/R_{N}$; (4) cadena hacia dentro,
+  $\phi_{k}-\phi_{k+1}=kQ_{\mathrm{enc}}\bigl(\frac{1}{R_{k}}-\frac{1}{R_{k+1}}\bigr)$;
+  (5) imponer tierras, baterías y aislamientos.
+  \item[M3.] \emph{Coeficientes.} Camino A (directo): $\phi_{j}=1$, los demás a tierra; las cargas
+  obtenidas son la columna $j$ de $\mC$. Camino B: $Q_{j}=1$, los demás descargados; los
+  potenciales son la columna $j$ de $\mP$; luego se invierte.
+  \item[M4.] \emph{Placas paralelas.} Cada cara es un plano que crea $\pm\sigma/2\eo$; se impone
+  conservación de carga y $\vE=\vc{0}$ dentro de cada placa.
+  \item[M5.] \emph{Esferas lejanas.} $p_{ii}\simeq k/R_{i}$, $p_{ij}\simeq k/d_{ij}$; en procesos
+  por etapas, solo cambia la carga de la esfera conectada.
+\end{description}
+\end{receta}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 3.1. Globo conductor y campo de ruptura}\label{sec:p31}
+
+\begin{problema}{3.1}[Potencial máximo de un globo]\label{prob:31}
+Supongamos un globo esférico de radio $5\ \mathrm{cm}$ recubierto por una fina película
+conductora. Si el campo electrostático de ruptura en la atmósfera es de
+$3\cdot10^{6}\ \mathrm{V/m}$, calcula el máximo potencial al que puede conectarse el globo.
+\end{problema}
+
+\begin{resolucion}
+\textbf{Idea.} La \emph{ruptura dieléctrica} es el fenómeno por el que un aislante (aquí el aire)
+se ioniza y se convierte en un medio conductor cuando el campo supera un valor crítico
+$E_{\mathrm{rup}}$: el globo empezaría a descargarse a través del aire. Como el campo es máximo
+justo en la superficie del conductor, la condición de ruptura hay que imponerla allí. Es el
+método M1.
+
+\paso{Paso 1: campo y potencial del globo} La película conductora es una esfera conductora de
+radio $R$. Con carga $Q$, la carga se reparte uniformemente y, por Gauss, el campo exterior es el
+de una carga puntual en el centro:
+\[
+  \vE(\vc{r})=\frac{1}{4\pi\eo}\frac{Q}{r^{2}}\,\ur\quad(r>R),\qquad
+  E(R)=\frac{1}{4\pi\eo}\frac{Q}{R^{2}},\qquad \phi=\frac{1}{4\pi\eo}\frac{Q}{R}.
+\]
+
+\paso{Paso 2: relación entre campo superficial y potencial} Dividiendo $E(R)$ entre $\phi$
+desaparecen la carga y la constante:
+\[
+  \frac{E(R)}{\phi}=\frac{kQ/R^{2}}{kQ/R}=\frac{R}{R^{2}}=\frac{1}{R}
+  \quad\Longrightarrow\quad \res{\phi=E(R)\,R.}
+\]
+
+\paso{Paso 3: condición de ruptura} Como $E(r)$ decrece fuera del globo, el campo más intenso
+está en la superficie. Si $E(R)$ supera $E_{\mathrm{rup}}$, el aire se ioniza y el globo se
+descarga. Por tanto,
+\[
+  \phi_{\text{máx}}=E_{\mathrm{rup}}\,R=3\cdot10^{6}\ \frac{\mathrm{V}}{\mathrm{m}}\cdot
+  5\cdot10^{-2}\ \mathrm{m}=1{,}5\cdot10^{5}\ \mathrm{V}
+  \quad\Longrightarrow\quad \res{\phi_{\text{máx}}=150\ \mathrm{kV}}
+\]
+\end{resolucion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig16.pdf}
+  \caption{\Cref{prob:31}. (a) Campo y potencial de una esfera conductora cargada justo en el
+  umbral de ruptura: el campo es máximo en la superficie y decae como $1/r^{2}$, de modo que la
+  ruptura empieza allí. (b) Potencial máximo frente al radio: cuanto más pequeño es el conductor,
+  antes se descarga (efecto punta). El punto marca el globo del enunciado.}\label{fig:p31}
+\end{figure}
+
+\begin{observacion}[Interpretación y órdenes de magnitud]\label{obs:p31}
+La carga máxima es
+$Q_{\text{máx}}=4\pi\eo R^{2}E_{\mathrm{rup}}=\frac{(5\cdot10^{-2})^{2}\cdot3\cdot10^{6}}
+{8{,}988\cdot10^{9}}\ \mathrm{C}\simeq0{,}83\ \mathrm{\mu C}$, con densidad
+$\sigma_{\text{máx}}=\eo E_{\mathrm{rup}}\simeq2{,}7\cdot10^{-5}\ \mathrm{C/m^{2}}$ y presión
+electrostática $\mathcal{P}=\eo E_{\mathrm{rup}}^{2}/2\simeq40\ \mathrm{Pa}$. La relación
+$\phi_{\text{máx}}=E_{\mathrm{rup}}R$ explica por qué los conductores pequeños o con puntas se
+descargan antes (\cref{fig:p31}\,(b)): a igual potencial, cuanto menor es $R$, mayor es el campo
+en la superficie. Una esfera de $1\ \mathrm{mm}$ no soporta más de $3\ \mathrm{kV}$; por eso los
+generadores de Van de Graaff tienen cúpulas grandes y lisas, y los pararrayos, puntas finas
+(\cref{obs:pararrayos}).
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 3.2. Cuatro esferas concéntricas con una batería}\label{sec:p32}
+
+\begin{problema}{3.2}[Cuatro superficies esféricas concéntricas]\label{prob:32}
+Sean cuatro superficies conductoras esféricas concéntricas $S_{1}$, $S_{2}$, $S_{3}$ y $S_{4}$ de
+radios $R_{1}<R_{2}<R_{3}<R_{4}$. Suponiendo que son inicialmente neutras y aplicando una
+diferencia de potencial $V_{0}$ entre $S_{1}$ y $S_{4}$ ($V_{0}=\phi_{1}-\phi_{4}$), calcula los
+potenciales de las esferas $S_{2}$ y $S_{3}$ así como la carga que adquiere $S_{1}$.
+\end{problema}
+
+\begin{resolucion}
+\textbf{Idea.} La batería, conectada entre $S_{1}$ y $S_{4}$ (a través de pequeños orificios en
+$S_{2}$ y $S_{3}$, cuyo efecto se desprecia), traslada carga de una a otra: como estaban neutras,
+$Q_{4}=-Q_{1}$. Las esferas $S_{2}$ y $S_{3}$ siguen aisladas y neutras. Lo resolvemos de dos
+formas: con coeficientes de potencial (M3, camino B) y con la cadena de Gauss (M2).
+
+\paso{Método 1: coeficientes de potencial} Por la regla~\eqref{eq:regla-concentricas},
+$p_{ij}=k/\max(R_{i},R_{j})$. Si ponemos una carga $Q$ en la esfera $S_{j}$, para la esfera
+$S_{i}$ hay dos posibilidades: si está dentro ($R_{i}<R_{j}$), está en el interior de la capa
+cargada y su potencial es $kQ/R_{j}$; si está fuera ($R_{i}>R_{j}$), ve la carga como puntual y
+su potencial es $kQ/R_{i}$. Con $Q_{2}=Q_{3}=0$ y $Q_{4}=-Q_{1}$:
+\[
+  \phi_{4}=p_{41}Q_{1}+p_{44}Q_{4}=\frac{k}{R_{4}}\bigl(Q_{1}+Q_{4}\bigr)=0,
+\]
+así que la esfera exterior queda al mismo potencial que el infinito (la carga total es nula). La
+condición de la batería da
+\[
+  V_{0}=\phi_{1}-\phi_{4}=\bigl(p_{11}-p_{14}\bigr)Q_{1}
+  =\frac{Q_{1}}{4\pi\eo}\Bigl(\frac{1}{R_{1}}-\frac{1}{R_{4}}\Bigr)
+  =\frac{Q_{1}}{4\pi\eo}\,\frac{R_{4}-R_{1}}{R_{1}R_{4}},
+\]
+de donde
+\[
+  \res{Q_{1}=4\pi\eo V_{0}\,\frac{R_{1}R_{4}}{R_{4}-R_{1}}.}
+\]
+Para las esferas intermedias,
+\[
+\begin{aligned}
+  \phi_{2}&=p_{21}Q_{1}+p_{24}Q_{4}=\bigl(p_{21}-p_{24}\bigr)Q_{1}
+  =\frac{Q_{1}}{4\pi\eo}\Bigl(\frac{1}{R_{2}}-\frac{1}{R_{4}}\Bigr)
+  =V_{0}\,\frac{R_{1}}{R_{2}}\,\frac{R_{4}-R_{2}}{R_{4}-R_{1}},\\
+  \phi_{3}&=\bigl(p_{31}-p_{34}\bigr)Q_{1}
+  =\frac{Q_{1}}{4\pi\eo}\Bigl(\frac{1}{R_{3}}-\frac{1}{R_{4}}\Bigr)
+  =V_{0}\,\frac{R_{1}}{R_{3}}\,\frac{R_{4}-R_{3}}{R_{4}-R_{1}}.
+\end{aligned}
+\]
+
+\paso{Método 2: cadena de Gauss} Las esferas neutras $S_{2}$ y $S_{3}$ llevan $\mp Q_{1}$ en sus
+caras interior y exterior, ambas en el mismo radio, y no modifican el campo. Por Gauss con esferas
+concéntricas,
+\[
+  \vE(\vc{r})=\begin{cases}
+    \vc{0}, & r>R_{4}\quad(Q_{\mathrm{enc}}=Q_{1}+Q_{4}=0),\\[1ex]
+    \dfrac{Q_{1}}{4\pi\eo r^{2}}\,\ur, & R_{1}<r<R_{4},\\[2ex]
+    \vc{0}, & r<R_{1},
+  \end{cases}
+\]
+y, como $\phi(r)-\phi(R_{4})=\int_{r}^{R_{4}}E\,\dif r'$ con $\phi(R_{4})=0$,
+\[
+  \phi(r)=\begin{cases}
+    0, & r\ge R_{4},\\[1ex]
+    \dfrac{Q_{1}}{4\pi\eo}\Bigl(\dfrac{1}{r}-\dfrac{1}{R_{4}}\Bigr), & R_{1}\le r\le R_{4},\\[2ex]
+    \dfrac{Q_{1}}{4\pi\eo}\Bigl(\dfrac{1}{R_{1}}-\dfrac{1}{R_{4}}\Bigr)=V_{0}, & r\le R_{1}.
+  \end{cases}
+\]
+Evaluando en $R_{2}$ y $R_{3}$ se recuperan $\phi_{2}$ y $\phi_{3}$, y la última línea reproduce
+$Q_{1}$.
+\end{resolucion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig17.pdf}
+  \caption{\Cref{prob:32}. (a) Cuatro esferas concéntricas; la batería conecta $S_{1}$ y $S_{4}$
+  a través de pequeños orificios en $S_{2}$ y $S_{3}$. (b) Potencial con $R_{i}=i$: entre $R_{1}$
+  y $R_{4}$ es el de la carga $Q_{1}$ y fuera de $S_{4}$ es nulo; las esferas neutras $S_{2}$ y
+  $S_{3}$ solo toman el valor del potencial en su radio.}\label{fig:p32}
+\end{figure}
+
+\begin{observacion}[Interpretación]\label{obs:p32}
+Las esferas $S_{1}$ y $S_{4}$ están en influencia total: forman un condensador esférico de
+capacidad $C=Q_{1}/V_{0}=4\pi\eo R_{1}R_{4}/(R_{4}-R_{1})$, que no depende de la presencia de
+$S_{2}$ y $S_{3}$. Es un error frecuente pensar que estas modifican el campo: al ser neutras y
+delgadas, solo adoptan el potencial del radio en el que están, $V_{0}>\phi_{2}>\phi_{3}>0$
+(\cref{fig:p32}\,(b)).
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 3.3. Condensador esférico: coeficientes}\label{sec:p33}
+
+\begin{problema}{3.3}[Coeficientes de un condensador esférico]\label{prob:33}
+Sea un condensador esférico formado por una esfera conductora de radio $a$ rodeada
+concéntricamente por otra esfera conductora de radio $b$. Calcula los coeficientes de capacidad e
+influencia y la capacidad del condensador.
+\end{problema}
+
+\begin{resolucion}
+\textbf{Idea.} Hay dos caminos (método M3). Con conductores concéntricos y cargas fijas, el
+camino B (coeficientes de potencial y luego inversión) es muy rápido; el camino A (potenciales
+impuestos) sirve de comprobación.
+
+\paso{Camino B: coeficientes de potencial} Estado $Q_{1}=1$, $Q_{2}=0$: la esfera exterior queda
+neutra, con $-1$ y $+1$ en sus caras; fuera de la esfera interior el campo es el de una carga
+unidad en el centro, luego $\phi_{1}=k/a$ y $\phi_{2}=k/b$: $p_{11}=k/a$, $p_{21}=k/b$. Estado
+$Q_{1}=0$, $Q_{2}=1$: el campo dentro de la esfera exterior es nulo, y $\phi_{1}=\phi_{2}=k/b$:
+$p_{12}=p_{22}=k/b$. Así,
+\[
+  \mP=k\begin{pmatrix}1/a&1/b\\1/b&1/b\end{pmatrix},\qquad
+  \det\mP=k^{2}\Bigl(\frac{1}{ab}-\frac{1}{b^{2}}\Bigr)=k^{2}\,\frac{b-a}{ab^{2}},
+\]
+\[
+  \mC=\mP^{-1}=\frac{1}{\det\mP}\begin{pmatrix}p_{22}&-p_{12}\\-p_{12}&p_{11}\end{pmatrix}
+  =\frac{ab^{2}}{k(b-a)}\begin{pmatrix}1/b&-1/b\\-1/b&1/a\end{pmatrix}.
+\]
+
+\paso{Camino A: potenciales impuestos} Estado $\phi_{1}=1$, $\phi_{2}=0$: entre las esferas el
+campo es el de $Q_{1}$ en el centro, y $\phi_{1}-\phi_{2}=kQ_{1}\bigl(\frac{1}{a}-\frac{1}{b}\bigr)=1$,
+de donde $c_{11}=Q_{1}=4\pi\eo\frac{ab}{b-a}$. La exterior está a tierra, así que fuera el
+potencial es nulo y la carga total también: $c_{21}=Q_{2}=-Q_{1}=-c_{11}$. Estado $\phi_{1}=0$,
+$\phi_{2}=1$: ahora $\phi_{1}-\phi_{2}=kQ_{1}\bigl(\frac{1}{a}-\frac{1}{b}\bigr)=-1$ da
+$c_{12}=Q_{1}=-4\pi\eo\frac{ab}{b-a}$; y $\phi_{2}=k(Q_{1}+Q_{2})/b=1$ da
+$Q_{1}+Q_{2}=4\pi\eo b$, es decir, $c_{22}=4\pi\eo b-c_{12}$ (\cref{fig:p33}). Ambos caminos
+coinciden:
+\[
+  \res{c_{11}=4\pi\eo\frac{ab}{b-a},\quad c_{12}=c_{21}=-4\pi\eo\frac{ab}{b-a},\quad
+  c_{22}=4\pi\eo\frac{b^{2}}{b-a},\quad C=4\pi\eo\frac{ab}{b-a}.}
+\]
+La capacidad sale de la \cref{eq:C-coef}, $C=1/(p_{11}+p_{22}-2p_{12})=1/[k(1/a-1/b)]$, o del
+\cref{cor:encerrado}, $C=c_{11}$.
+\end{resolucion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig18.pdf}
+  \caption{\Cref{prob:33}, camino A ($b=2a$). En cada estado se fija el potencial de un
+  conductor a la unidad y el otro a tierra; las cargas que aparecen son una columna de la matriz
+  de coeficientes de capacidad e influencia. (a) La esfera interior a potencial unidad: todo su
+  flujo acaba en la exterior. (b) La esfera exterior a potencial unidad: parte de su flujo va al
+  infinito y parte induce carga negativa en la interior, a tierra.}\label{fig:p33}
+\end{figure}
+
+\begin{observacion}[Comprobaciones obligatorias]\label{obs:p33}
+(i)~\emph{Simetría:} $c_{12}=c_{21}$. (ii)~\emph{Signos:} $c_{11},c_{22}>0$ y $c_{12}<0$.
+(iii)~\emph{Influencia:} $c_{11}=-c_{21}$, porque la esfera interior está en influencia total; y
+$c_{22}+c_{12}=4\pi\eo b>0$, porque parte de las líneas de la exterior van al infinito.
+(iv)~\emph{Límites:} si $b=a+d$ con $d\ll a$, $C\simeq\eo4\pi a^{2}/d$ (condensador plano); si
+$b\to\infty$, $C\to4\pi\eo a$, la capacidad de la esfera aislada. (v)~\emph{Unidades:} $\eo$ por
+una longitud, es decir, faradios.
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 3.4. Condensador cilíndrico}\label{sec:p34}
+
+\begin{problema}{3.4}[Capacidad por unidad de longitud]\label{prob:34}
+Un condensador cilíndrico se compone de dos cilindros conductores coaxiales de radio interno $a$ y
+externo $b$. Calcula la capacidad por unidad de longitud del condensador.
+\end{problema}
+
+\begin{resolucion}
+\textbf{Idea.} Trabajamos con cilindros de longitud $\ell\gg b$ y despreciamos los efectos de
+borde, de modo que hay simetría cilíndrica. Cargamos las armaduras con $\pm Q$, es decir,
+$\pm\lambda=\pm Q/\ell$ por unidad de longitud, y seguimos los cinco pasos del método directo
+(M2).
+
+\paso{Paso 1: campo entre armaduras} Por la simetría, $\vE=E(r)\,\urho$. Con una superficie
+gaussiana cilíndrica coaxial de radio $a<r<b$ y longitud $\ell$, las tapas no aportan flujo y solo
+se encierra la carga de la armadura interior:
+\[
+  2\pi r\ell\,E=\frac{\lambda\ell}{\eo}\quad\Longrightarrow\quad
+  \vE=\frac{\lambda}{2\pi\eo r}\,\urho\qquad(a<r<b),
+\]
+y el campo es nulo dentro del cilindro interior y fuera del exterior (la carga encerrada es
+$\lambda-\lambda=0$).
+
+\paso{Paso 2: diferencia de potencial} Integrando de la armadura positiva a la negativa,
+\[
+  \Delta V=\phi_{a}-\phi_{b}=-\int_{b}^{a}\vE\cdot\dl=\int_{a}^{b}\frac{\lambda}{2\pi\eo r}\,\dif r
+  =\frac{\lambda}{2\pi\eo}\ln\frac{b}{a}.
+\]
+
+\paso{Paso 3: capacidad}
+\[
+  C=\frac{Q}{\Delta V}=\frac{\lambda\ell}{\frac{\lambda}{2\pi\eo}\ln(b/a)}
+  \quad\Longrightarrow\quad \res{\frac{C}{\ell}=\frac{2\pi\eo}{\ln(b/a)}.}
+\]
+
+\paso{Con coeficientes de potencial} Para un cilindro indefinido no se puede tomar
+$\phi(\infty)=0$: el potencial de un hilo cargado diverge logarítmicamente. Tomamos el origen de
+potenciales a una distancia arbitraria $r_{0}$ del eje. Un cilindro de radio $R$ con carga $Q$ en
+una longitud $\ell$ crea entonces (\cref{fig:p34}\,(b))
+\[
+  \phi(r)=\begin{cases}
+    \dfrac{Q}{2\pi\eo\ell}\ln\dfrac{r_{0}}{r}, & r\ge R,\\[2ex]
+    \dfrac{Q}{2\pi\eo\ell}\ln\dfrac{r_{0}}{R}, & r\le R,
+  \end{cases}
+\]
+y, razonando como en el caso esférico,
+\[
+  \mP=\frac{1}{2\pi\eo\ell}\begin{pmatrix}\ln(r_{0}/a)&\ln(r_{0}/b)\\
+  \ln(r_{0}/b)&\ln(r_{0}/b)\end{pmatrix}.
+\]
+Como $p_{22}=p_{12}$, $p_{11}+p_{22}-2p_{12}=p_{11}-p_{12}$ y
+\[
+  C=\bigl(p_{11}-p_{12}\bigr)^{-1}=2\pi\eo\ell\Bigl[\ln\frac{r_{0}}{a}-\ln\frac{r_{0}}{b}\Bigr]^{-1}
+  =\frac{2\pi\eo\ell}{\ln(b/a)},
+\]
+que no depende de $r_{0}$, como debe ser. Elegir $r_{0}=b$ simplifica mucho el problema, porque
+entonces $\ln(r_{0}/b)=\ln1=0$.
+\end{resolucion}
+
+\begin{observacion}[Interpretación]\label{obs:p34}
+Con placas próximas, $b=a+d$ y $d\ll a$, $\ln(1+d/a)\simeq d/a$ y
+$C/\ell\simeq2\pi\eo a/d=\eo(A/\ell)/d$, con $A/\ell=2\pi a$: de nuevo el condensador plano. Los
+coeficientes de potencial respecto de $r_{0}$ ya no cumplen todas las propiedades del
+\cref{teo:prop-pij} (si $r_{0}<b$, $p_{22}<0$), porque estas usaban $\phi(\infty)=0$; las
+diferencias de potencial y la capacidad, en cambio, son independientes de la referencia.
+\end{observacion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig19.pdf}
+  \caption{\Cref{prob:34}. (a) Sección transversal del condensador cilíndrico (longitud $\ell$),
+  con las caras de corte rayadas; el esquema en perspectiva indica el plano de corte. La
+  gaussiana coaxial de radio $a<r<b$ solo encierra la carga de la armadura interior.
+  (b) Potencial de un cilindro cargado de radio $R$: como diverge en el infinito, se refiere a una
+  distancia arbitraria $r_{0}$; las diferencias de potencial, y por tanto la capacidad, no
+  dependen de esa elección.}\label{fig:p34}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 3.5. Placas planas paralelas}\label{sec:p35}
+
+\begin{problema}{3.5}[Condensador plano y reparto de carga por caras]\label{prob:35}
+Sean dos conductores planos paralelos de superficie $A$ y separados una distancia $d$.
+Despreciando el efecto de bordes, calcula la capacidad del condensador. Si la carga de cada
+conductor es $Q_{1}$ y $Q_{2}$, calcula las cargas en cada una de las caras de los conductores.
+\end{problema}
+
+\begin{resolucion}
+\textbf{Idea.} Si las dimensiones de las placas son grandes frente a $d$, cada cara se comporta
+como un plano indefinido cargado, que crea un campo $\sigma/2\eo$ a cada lado, dirigido hacia
+fuera del plano si $\sigma>0$ (método M4). Con dos placas hay cuatro caras, con cargas $q_{1}$,
+$q_{2}$, $q_{3}$, $q_{4}$ de izquierda a derecha (\cref{fig:p35}).
+
+\paso{Paso 1: condensador ($Q_{1}=Q$, $Q_{2}=-Q$)} Las cargas $\pm Q$ se sitúan en las caras
+enfrentadas, con densidades $\pm\sigma=\pm Q/A$. El campo entre las placas puede obtenerse de dos
+formas. \emph{Por superposición:} entre las placas los campos de ambas se suman,
+$\sigma/2\eo+\sigma/2\eo=\sigma/\eo$, y fuera se anulan. \emph{Por Gauss}, con una caja que tiene
+una tapa dentro del metal ($\vE=\vc{0}$) y otra entre las placas:
+\[
+  E\,A_{\mathrm{caja}}=\frac{\sigma A_{\mathrm{caja}}}{\eo}\quad\Longrightarrow\quad
+  E=\frac{\sigma}{\eo}=\frac{Q}{\eo A}.
+\]
+El campo es uniforme, de modo que $\Delta V=E\,d=\frac{Qd}{\eo A}$ y
+\[
+  \res{C=\frac{Q}{\Delta V}=\eo\,\frac{A}{d}.}
+\]
+
+\paso{Paso 2: cargas cualesquiera $Q_{1}$ y $Q_{2}$} Tomamos como positivo el sentido hacia la
+derecha. Un punto interior a la placa 1 está a la derecha de la cara $q_{1}$ y a la izquierda de
+$q_{2}$, $q_{3}$ y $q_{4}$; uno interior a la placa 2, a la derecha de $q_{1}$, $q_{2}$, $q_{3}$ y
+a la izquierda de $q_{4}$. Imponiendo $\vE=\vc{0}$ en ambos y la conservación de la carga en cada
+placa:
+\[
+\begin{aligned}
+  q_{1}-q_{2}-q_{3}-q_{4}&=0 &&\text{(campo nulo en la placa 1)},\\
+  q_{1}+q_{2}+q_{3}-q_{4}&=0 &&\text{(campo nulo en la placa 2)},\\
+  q_{1}+q_{2}=Q_{1},\qquad q_{3}+q_{4}&=Q_{2} &&\text{(conservación de la carga)}.
+\end{aligned}
+\]
+Restando las dos primeras, $2(q_{2}+q_{3})=0$, es decir, $q_{3}=-q_{2}$; sumándolas,
+$2(q_{1}-q_{4})=0$, es decir, $q_{1}=q_{4}$. Con la conservación, $q_{1}+q_{2}=Q_{1}$ y
+$q_{1}-q_{2}=Q_{2}$, de donde
+\[
+  \res{q_{1}=q_{4}=\frac{Q_{1}+Q_{2}}{2}\ \text{(caras exteriores)},\qquad
+  q_{2}=-q_{3}=\frac{Q_{1}-Q_{2}}{2}\ \text{(caras interiores)}.}
+\]
+\end{resolucion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig20.pdf}
+  \caption{\Cref{prob:35}. (a) Condensador plano ideal: la carga está en las caras enfrentadas
+  y el campo, uniforme, solo existe entre las placas; la caja de Gauss con una tapa dentro del
+  metal da $E=\sigma/\eo$. (b) Placas con cargas cualesquiera: las caras exteriores se reparten la
+  carga total y las interiores llevan cargas opuestas; se indica el campo en cada región (para
+  $Q_{1}>Q_{2}$ y $Q_{1}+Q_{2}>0$).}\label{fig:p35}
+\end{figure}
+
+\begin{observacion}[Interpretación]\label{obs:p35}
+Las caras exteriores comparten la carga total a partes iguales, y las enfrentadas llevan cargas
+opuestas: solo estas forman el condensador. El campo es $\frac{Q_{1}-Q_{2}}{2\eo A}$ entre las
+placas y $\frac{Q_{1}+Q_{2}}{2\eo A}$ fuera, hacia fuera a cada lado (\cref{tab:placas}). Con
+$Q_{1}=Q$ y $Q_{2}=-Q$ se recupera el condensador ideal: caras exteriores descargadas y campo nulo
+fuera. Si, por ejemplo, $Q_{2}=0$, cada cara de la placa neutra lleva $\mp Q_{1}/2$: la placa
+neutra «parte» el campo pero no lo anula.
+\end{observacion}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Campo de cada placa del condensador plano ideal ($\pm\sigma$) en las tres regiones
+  (positivo hacia la derecha).}\label{tab:placas}
+  \renewcommand{\arraystretch}{1.9}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    & Izquierda & Entre placas & Derecha\\
+    \midrule
+    Placa $+\sigma$ & $-\dfrac{\sigma}{2\eo}$ & $+\dfrac{\sigma}{2\eo}$ & $+\dfrac{\sigma}{2\eo}$\\
+    Placa $-\sigma$ & $+\dfrac{\sigma}{2\eo}$ & $+\dfrac{\sigma}{2\eo}$ & $-\dfrac{\sigma}{2\eo}$\\
+    Total & $0$ & $\dfrac{\sigma}{\eo}$ & $0$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 3.6. Tres esferas alineadas}\label{sec:p36}
+
+\begin{problema}{3.6}[Tres esferas alineadas, laterales a tierra]\label{prob:36}
+Tres esferas conductoras de radio $R$ se sitúan alineadas con sus centros separados entre sí $d$
+($d\gg R$). Las laterales se conectan a tierra y a la central se le suministra una carga $Q$.
+Halla el potencial de esta última.
+\end{problema}
+
+\begin{resolucion}
+\textbf{Idea.} Como $d\gg R$, aplicamos el método M5: las esferas se ven entre sí como cargas
+puntuales y los coeficientes de potencial son los de la regla~\eqref{eq:regla-lejanas}. Numeramos
+1 (izquierda), 2 (central) y 3 (derecha), con $d_{12}=d_{23}=d$ y $d_{13}=2d$.
+
+\paso{Paso 1: matriz de coeficientes de potencial}
+\[
+  \mP=k\begin{pmatrix}1/R&1/d&1/(2d)\\1/d&1/R&1/d\\1/(2d)&1/d&1/R\end{pmatrix}.
+\]
+
+\paso{Paso 2: clasificación} Las esferas 1 y 3 tienen como dato $\phi=0$ y como incógnita su
+carga; la 2 tiene como dato $Q_{2}=Q$ y como incógnita $\phi_{2}$. Por simetría,
+$Q_{1}=Q_{3}\equiv q$.
+
+\paso{Paso 3: esferas a tierra}
+\[
+  0=\phi_{1}=k\Bigl(\frac{q}{R}+\frac{Q}{d}+\frac{q}{2d}\Bigr)\quad\Longrightarrow\quad
+  q\,\frac{2d+R}{2dR}=-\frac{Q}{d}\quad\Longrightarrow\quad q=-\frac{2QR}{2d+R}.
+\]
+
+\paso{Paso 4: potencial buscado}
+\[
+  \phi_{2}=k\Bigl(\frac{Q}{R}+\frac{2q}{d}\Bigr)
+  =\frac{Q}{4\pi\eo}\Bigl[\frac{1}{R}-\frac{4R}{d(2d+R)}\Bigr]
+  \quad\Longrightarrow\quad
+  \res{\phi_{2}=\frac{Q}{4\pi\eo}\,\frac{2d^{2}+Rd-4R^{2}}{Rd\,(2d+R)}.}
+\]
+\end{resolucion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig21.pdf}
+  \caption{\Cref{prob:36}. (a) Esfera central con carga $Q$ entre dos esferas a tierra.
+  (b) Potencial de la esfera central normalizado al de una esfera aislada: las cargas negativas
+  inducidas en las laterales lo rebajan en una cantidad de orden $(R/d)^{2}$.}\label{fig:p36}
+\end{figure}
+
+\begin{observacion}[Interpretación y orden de la aproximación]\label{obs:p36}
+Las esferas a tierra adquieren carga negativa, $q\simeq-QR/d$, que rebaja el potencial de la
+central respecto del de una esfera aislada, $kQ/R$:
+\[
+  \phi_{2}=\frac{Q}{4\pi\eo R}\Bigl[1-\frac{4R^{2}}{d(2d+R)}\Bigr]
+  \simeq\frac{Q}{4\pi\eo R}\Bigl(1-\frac{2R^{2}}{d^{2}}\Bigr).
+\]
+La corrección es pequeña, de orden $(R/d)^{2}$ (\cref{fig:p36}\,(b)). El resultado solo tiene
+sentido al orden más bajo en $R/d$: los términos de orden superior (como el $R^{3}/d^{3}$ que
+aparece al desarrollar la expresión exacta) no son significativos dentro de la aproximación de
+esferas lejanas, porque se han despreciado efectos del mismo orden (la deformación de la carga de
+cada esfera por las vecinas).
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 3.7. Tres esferas en triángulo, a tierra por etapas}\label{sec:p37}
+
+\begin{problema}{3.7}[Tres esferas a tierra una a una]\label{prob:37}
+Sean tres esferas conductoras de radio $a$ situadas en los vértices de un triángulo equilátero de
+lado $b$ ($b\gg a$). Las tres esferas tienen carga $q$. Sucesivamente, una a una se llevan a
+potencial de tierra mediante una conexión con un hilo conductor muy delgado hasta que se alcanza
+el equilibrio electrostático, desconectándolas posteriormente. Calcula las cargas $q_{1}$, $q_{2}$
+y $q_{3}$ de las esferas al final del proceso.
+\end{problema}
+
+\begin{resolucion}
+\textbf{Idea.} Método M5 por etapas (\cref{fig:p37}). En cada etapa, solo la esfera conectada a
+tierra tiene su carga como incógnita; las demás están aisladas y conservan la carga que tenían,
+incluidas las ya desconectadas: \emph{lo que se congela es la carga, no el potencial}.
+
+\paso{Paso 1: matriz de coeficientes de potencial} Como $b\gg a$, cada esfera se ve desde las
+otras como una carga puntual. El coeficiente propio es el potencial de una esfera aislada con
+carga unidad, $p_{ii}\simeq k/a$, y el mutuo, el que crea una carga unidad a distancia $b$,
+$p_{ij}\simeq k/b$; por la simetría del triángulo, los tres mutuos son iguales:
+\[
+  \mP=k\begin{pmatrix}1/a&1/b&1/b\\1/b&1/a&1/b\\1/b&1/b&1/a\end{pmatrix},\qquad
+  \phi_{i}=k\Bigl(\frac{Q_{i}}{a}+\frac{Q_{j}+Q_{l}}{b}\Bigr),
+\]
+con $j$ y $l$ las otras dos esferas.
+
+\paso{Paso 2: clasificación, etapa por etapa} En la etapa 1 la esfera 1 está a tierra y
+$Q_{2}=Q_{3}=q$; en la etapa 2, la esfera 2 está a tierra, $Q_{1}=q_{1}$ (congelada) y $Q_{3}=q$;
+en la etapa 3, la esfera 3 está a tierra y $Q_{1}=q_{1}$, $Q_{2}=q_{2}$ (congeladas).
+
+\paso{Paso 3: una ecuación por etapa} Solo se usa la ecuación de la esfera a tierra:
+\[
+\begin{aligned}
+  &\text{Etapa 1:}\quad 0=\phi_{1}=k\Bigl(\frac{q_{1}}{a}+\frac{q+q}{b}\Bigr)
+  \;\Longrightarrow\; q_{1}=-\frac{2qa}{b},\\
+  &\text{Etapa 2:}\quad 0=\phi_{2}=k\Bigl(\frac{q_{2}}{a}+\frac{q_{1}+q}{b}\Bigr)
+  \;\Longrightarrow\; q_{2}=-\frac{a}{b}\bigl(q+q_{1}\bigr)=-\frac{qa}{b}\Bigl(1-\frac{2a}{b}\Bigr)
+  =-\frac{qa\,(b-2a)}{b^{2}},\\
+  &\text{Etapa 3:}\quad 0=\phi_{3}=k\Bigl(\frac{q_{3}}{a}+\frac{q_{1}+q_{2}}{b}\Bigr)
+  \;\Longrightarrow\; q_{3}=-\frac{a}{b}\bigl(q_{1}+q_{2}\bigr)\\
+  &\phantom{\text{Etapa 3:}\quad 0=\phi_{3}}\;=\frac{a}{b}\,\frac{qa}{b^{2}}\bigl[2b+(b-2a)\bigr]=\frac{qa^{2}(3b-2a)}{b^{3}}.
+\end{aligned}
+\]
+En resumen,
+\[
+  \res{q_{1}=-\frac{2qa}{b},\qquad q_{2}=-\frac{qa\,(b-2a)}{b^{2}},\qquad
+  q_{3}=\frac{qa^{2}(3b-2a)}{b^{3}}.}
+\]
+\end{resolucion}
+
+\begin{observacion}[Comprobaciones e interpretación]\label{obs:p37}
+\emph{Patrón común:} la esfera que se conecta a tierra adquiere $-a/b$ veces la suma de las
+cargas actuales de las otras dos, $Q_{i}^{\mathrm{final}}=-\frac{a}{b}(Q_{j}+Q_{l})$.
+\emph{Signos:} $q_{1}<0$ porque las otras dos son positivas; $q_{2}<0$ porque
+$q+q_{1}=q(1-2a/b)>0$ al ser $b\gg a$; y $q_{3}>0$ porque las otras dos son ya negativas.
+\emph{Tamaños:} $\abs{q_{1}},\abs{q_{2}}\sim qa/b$ y $q_{3}\sim qa^{2}/b^{2}$: cada esfera
+conectada a tierra pierde casi toda su carga, y lo que le queda es lo que inducen las vecinas
+lejanas. \emph{Lo que se congela es la carga:} al terminar la etapa 2, la esfera 1 ya no está a
+potencial cero,
+\[
+  \phi_{1}=k\Bigl(\frac{q_{1}}{a}+\frac{q_{2}+q}{b}\Bigr)=k\,\frac{q_{2}-q}{b}\neq0:
+\]
+al conectar la esfera 2 su carga cambia y eso modifica el potencial de la 1, pero como la 1 está
+aislada su carga no puede variar. Por último, los términos como $2a/b$ dentro de $q_{2}$ y $q_{3}$
+provienen de propagar la aproximación de una etapa a la siguiente, y coinciden con la solución de
+la relación.
+\end{observacion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig22.pdf}
+  \caption{\Cref{prob:37}. (a) Esquema del proceso: en cada etapa se conecta a tierra una esfera
+  (sombreada) y después se desconecta; las demás conservan su carga. (b) Cargas de las tres
+  esferas tras cada etapa para $a/b=0{,}1$: cada esfera conectada a tierra pierde casi toda su
+  carga, y la última acaba con una pequeña carga positiva porque sus vecinas ya son
+  negativas.}\label{fig:p37}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Ejemplo modelo: tres esferas concéntricas, la interior a tierra}\label{sec:modelo}
+
+\begin{problema}{3.8}[Método de los coeficientes de potencial]\label{prob:38}
+Tres esferas conductoras concéntricas de radios $a$, $b=2a$ y $c=3a$ tienen cargas $q_{a}=q$,
+$q_{b}=2q$ y $q_{c}=3q$. ¿Cuánto varía el potencial de la esfera externa cuando la interna se
+conecta a tierra?
+\end{problema}
+
+\begin{resolucion}
+\paso{Paso 1: matriz} Con la regla~\eqref{eq:regla-concentricas},
+\[
+  \mP=\frac{k}{a}\begin{pmatrix}1&1/2&1/3\\1/2&1/2&1/3\\1/3&1/3&1/3\end{pmatrix}.
+\]
+
+\paso{Paso 2: estado inicial} Todas aisladas, con cargas conocidas:
+$\phi_{c}=p_{ca}q_{a}+p_{cb}q_{b}+p_{cc}q_{c}=\frac{k}{3a}(q+2q+3q)=\frac{2kq}{a}$.
+
+\paso{Paso 3: clasificación tras conectar} Para $a$, el dato es $\phi_{a}=0$ y la incógnita
+$q_{a}'$; las esferas $b$ y $c$ siguen aisladas, con $q_{b}=2q$ y $q_{c}=3q$.
+
+\paso{Paso 4: ecuación de la esfera a tierra}
+\[
+  0=\phi_{a}=p_{aa}q_{a}'+p_{ab}q_{b}+p_{ac}q_{c}
+  =k\Bigl(\frac{q_{a}'}{a}+\frac{2q}{2a}+\frac{3q}{3a}\Bigr)
+  \quad\Longrightarrow\quad q_{a}'=-2q.
+\]
+Por el hilo pasa a tierra una carga $q_{a}-q_{a}'=3q$.
+
+\paso{Paso 5: variación del potencial} Como $\mP$ solo depende de la geometría, si en un proceso
+cambian algunas cargas, $\Delta\phi_{i}=\sum_{j}p_{ij}\,\Delta Q_{j}$, y solo hay que sumar sobre
+los conductores cuya carga cambia:
+\[
+  \Delta\phi_{c}=p_{ca}\bigl(q_{a}'-q_{a}\bigr)=\frac{k}{3a}(-2q-q)
+  \quad\Longrightarrow\quad \res{\Delta\phi_{c}=-\frac{q}{4\pi\eo a}.}
+\]
+\end{resolucion}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figuras/fig23.pdf}
+  \caption{Ejemplo modelo. (a) Tres esferas concéntricas de radios $a$, $2a$ y $3a$; la interior
+  se conecta a tierra. (b) Potencial antes y después de la conexión: la esfera interior pasa de
+  $q$ a $-2q$, el potencial de la externa baja de $2kq/a$ a $kq/a$ y, entre $2a$ y $3a$, el campo
+  se anula porque la carga encerrada es $-2q+2q=0$.}\label{fig:modelo}
+\end{figure}
+
+\begin{observacion}[Comprobación con Gauss]\label{obs:modelo}
+Fuera de todo, la carga total pasa de $6q$ a $3q$, así que $\phi_{c}=kQ_{\mathrm{tot}}/c$ pasa de
+$k\,6q/3a=2kq/a$ a $k\,3q/3a=kq/a$: coincide. También se comprueba $\phi_{a}'=0$ con la cadena de
+Gauss (\cref{fig:modelo}\,(b)):
+$\phi_{a}'=\phi_{c}'+kq_{a}'\bigl(\frac{1}{a}-\frac{1}{b}\bigr)
++k(q_{a}'+q_{b})\bigl(\frac{1}{b}-\frac{1}{c}\bigr)
+=\frac{kq}{a}-\frac{2kq}{a}\cdot\frac{1}{2}+0=0$.
+\end{observacion}
+
+\begin{trampa}
+Al conectar a tierra cambia la carga del conductor conectado, no la de los aislados; pero cambian
+todos los potenciales.
+\end{trampa}
+
+% ---------------------------------------------------------------------
+\subsection{Resumen de resultados y lista de control}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resultados de los seminarios del Tema 3.}\label{tab:resultados3}
+  \renewcommand{\arraystretch}{2.0}
+  \small
+  \begin{tabular}{@{}clc@{}}
+    \toprule
+    Problema & Resultado & Método\\
+    \midrule
+    3.1 & $\phi_{\text{máx}}=E_{\mathrm{rup}}R=150\ \mathrm{kV}$ & M1\\
+    3.2 & $Q_{1}=4\pi\eo V_{0}\dfrac{R_{1}R_{4}}{R_{4}-R_{1}}$,\quad
+      $\phi_{2,3}=\dfrac{Q_{1}}{4\pi\eo}\Bigl(\dfrac{1}{R_{2,3}}-\dfrac{1}{R_{4}}\Bigr)$ & M2, M3\\
+    3.3 & $c_{11}=-c_{12}=4\pi\eo\dfrac{ab}{b-a}$,\quad $c_{22}=4\pi\eo\dfrac{b^{2}}{b-a}$,\quad
+      $C=4\pi\eo\dfrac{ab}{b-a}$ & M3\\
+    3.4 & $C/\ell=2\pi\eo/\ln(b/a)$ & M2\\
+    3.5 & $C=\eo A/d$;\quad caras: $q_{1}=q_{4}=\frac{1}{2}(Q_{1}+Q_{2})$,
+      $q_{2}=-q_{3}=\frac{1}{2}(Q_{1}-Q_{2})$ & M4\\
+    3.6 & $\phi_{2}=\dfrac{Q}{4\pi\eo}\,\dfrac{2d^{2}+Rd-4R^{2}}{Rd\,(2d+R)}$ & M5\\
+    3.7 & $q_{1}=-\dfrac{2qa}{b}$,\quad $q_{2}=-\dfrac{qa(b-2a)}{b^{2}}$,\quad
+      $q_{3}=\dfrac{qa^{2}(3b-2a)}{b^{3}}$ & M5\\
+    Modelo & $\Delta\phi_{c}=-q/(4\pi\eo a)$ & M3\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{receta}{Lista de control}
+\begin{itemize}
+  \item ¿He asignado la carga de cada cara con la regla de las caras?
+  \item ¿He distinguido \emph{a tierra} ($\phi=0$, pero $Q\neq0$ en general) de
+  \emph{descargado} ($Q=0$, pero $\phi\neq0$ en general)?
+  \item En los $p_{ij}$, ¿los demás conductores están \emph{descargados}? En los $c_{ij}$, ¿están
+  \emph{a tierra}?
+  \item ¿Son simétricas las matrices? ¿Tienen los signos correctos ($p_{ij}>0$, $c_{ii}>0$,
+  $c_{ij}<0$)?
+  \item ¿Se cumple $c_{jj}\ge-\sum_{i\neq j}c_{ij}$, con igualdad en influencia total?
+  \item ¿Coincide la capacidad calculada directamente con $1/(p_{11}+p_{22}-2p_{12})$?
+  \item En procesos por etapas, ¿he congelado la carga de los conductores ya desconectados?
+  \item Un hilo fino solo iguala potenciales: ¿he despreciado su carga y su influencia?
+\end{itemize}
+\end{receta}

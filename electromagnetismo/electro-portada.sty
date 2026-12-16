@@ -54,8 +54,8 @@
   \vfill
   {\color{fg}\small\@temaformulas\par}
   \vspace{0.85cm}
-  {\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{0.3cm}
-  \begin{minipage}[t]{0.33\textwidth}\raggedright
+  \noindent{\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{0.3cm}
+  \noindent\begin{minipage}[t]{0.33\textwidth}\raggedright
     \@rotulo{Autor}\par\vspace{2pt}{\small\autor}\end{minipage}%
   \begin{minipage}[t]{0.30\textwidth}\centering
     \@rotulo{Profesor}\par\vspace{2pt}{\small\profesor}\end{minipage}%
@@ -92,7 +92,7 @@
   % ---------------- Índice ----------------
   \begingroup\pagestyle{empty}\thispagestyle{empty}
   {\noindent\Large\bfseries\color{fg}\contentsname\par}\vspace{2pt}
-  {\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{6pt}
+  \noindent{\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{6pt}
   \@starttoc{toc}
   \clearpage\endgroup
   \pagenumbering{arabic}\setcounter{page}{1}}

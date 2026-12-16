@@ -1,0 +1,53 @@
+\documentclass[11pt,a4paper,twoside]{article}
+% =====================================================================
+%  Electromagnetismo I — Tema 3: Conductores en equilibrio electrostático
+%  Recompuesto a partir del PDF original (no había fuentes) con el estilo
+%  del curso. Compilar con: ../herramientas/compilar-tema.sh tema3
+% =====================================================================
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\usepackage{electro-portada}
+\usepackage{longtable}
+\addbibresource{referencias.bib}
+\input{notacion}
+\cabecera{Tema 3 · Conductores en equilibrio}
+\hypersetup{pdftitle={Tema 3. Conductores en equilibrio electrostático},
+  pdfauthor={Daniel Martín Guerrero}}
+
+\temanum{3}
+\tematitulo{Conductores en equilibrio\\electrostático}
+\tematitulolinea{Conductores en equilibrio electrostático}
+\temasubtitulo{Propiedades del conductor perfecto, efecto punta, presión electrostática, cavidades y\\
+apantallamiento; coeficientes de potencial, de capacidad e influencia, y condensadores}
+\temailustracion[0.62\textwidth]{figuras/portadas/portada_t3.pdf}
+\temaformulas{$\displaystyle\vE_{S^{+}}=\frac{\sigma}{\eo}\,\un,\qquad\mathcal{P}=\frac{\sigma^{2}}{2\eo},\qquad\phi_i=\sum_{j}p_{ij}Q_j,\qquad Q_i=\sum_{j}c_{ij}\phi_j,\qquad C=\frac{1}{p_{11}+p_{22}-2p_{12}}$}
+\temaformulastitulo{$\displaystyle\vE_{S^{+}}=\frac{\sigma}{\eo}\,\un,\quad\mathcal{P}=\frac{\sigma^{2}}{2\eo},\quad\phi_i=\sum_{j}p_{ij}Q_j,\quad Q_i=\sum_{j}c_{ij}\phi_j,\quad C=\frac{1}{p_{11}+p_{22}-2p_{12}}$}
+\temaresumen{Estudiamos la electrostática en presencia de conductores. A partir de la definición de
+conductor perfecto y de la condición de equilibrio deducimos sus propiedades: campo nulo en el
+interior, volumen equipotencial, carga confinada en la superficie y campo exterior normal de módulo
+$\sigma/\eo$. De ellas se siguen el efecto punta, la presión electrostática $\sigma^{2}/2\eo$, el
+apantallamiento de las cavidades y la capacidad de un conductor aislado. Para un sistema de $N$
+conductores, la linealidad de las ecuaciones de Laplace y Poisson define los coeficientes de
+potencial $p_{ij}$ y los de capacidad e influencia $c_{ij}$, cuya simetría, signo e inversión
+demostramos; la influencia total conduce al condensador. Los seminarios resuelven los siete
+problemas del tema.}
+\temafigresumen{\includegraphics[width=0.86\linewidth]{figuras/portadas/resumen_t3.pdf}}
+  {Líneas de campo (petróleo) y equipotenciales (cobre) de una esfera conductora en un campo
+  uniforme; los signos indican la carga inducida.}
+\temaclaves{conductor perfecto · equilibrio electrostático · efecto punta · presión electrostática · jaula de Faraday · coeficientes de potencial · coeficientes de capacidad e influencia · influencia total · condensador}
+\temapacs{41.20.Cv (electrostática; ecuaciones de Poisson y Laplace, problemas de contorno)}
+
+\begin{document}
+\hacerportada
+
+\input{secciones/01_introduccion}
+\input{secciones/02_propiedades}
+\input{secciones/03_presion}
+\input{secciones/04_laplace}
+\input{secciones/05_sistemas}
+\input{secciones/06_condensadores}
+\input{secciones/07_seminarios}
+\input{secciones/08_formulario}
+
+\printbibliography[heading=referencias]
+\end{document}

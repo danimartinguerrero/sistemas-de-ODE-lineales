@@ -1,0 +1,57 @@
+% =====================================================================
+\clearpage
+\appendix
+\section{Formulario del Tema 3}\label{app:formulario}
+% =====================================================================
+
+La \cref{tab:formulario3} reúne las expresiones centrales del tema, con la referencia al enunciado
+en que se demuestran.
+
+{\small\renewcommand{\arraystretch}{1.75}
+\begin{longtable}{@{}p{0.3\linewidth}>{\centering\arraybackslash}p{0.43\linewidth}>{\raggedleft\arraybackslash}p{0.2\linewidth}@{}}
+  \caption{Formulario del Tema 3. Conductores en equilibrio electrostático ($k=1/4\pi\eo$,
+  $\phi(\infty)=0$).}\label{tab:formulario3}\\
+  \toprule
+  Magnitud o resultado & Expresión & Referencia\\
+  \midrule
+  \endfirsthead
+  \toprule
+  Magnitud o resultado & Expresión & Referencia\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \multicolumn{3}{@{}l}{\color{acc}\bfseries Conductor en equilibrio}\\
+  Interior & $\vE=\vc{0}$, $\phi=\cte$, $\rho=0$ & \cref{teo:propiedades}\\
+  Campo junto a la superficie & $\vE=\dfrac{\sigma}{\eo}\,\un$ & \cref{eq:campo-superficie}\\
+  Esferas unidas por un hilo & $\sigma_{1}R_{1}=\sigma_{2}R_{2}$ & \cref{prop:esferas-hilo}\\
+  Campo del resto de la carga & $\vE_{\mathrm{resto}}=\dfrac{\sigma}{2\eo}\,\un
+    =\frac{1}{2}(\vE_{1}+\vE_{2})$ & \cref{lem:resto}\\
+  Presión electrostática & $\mathcal{P}=\dfrac{\sigma^{2}}{2\eo}=\dfrac{\eo}{2}E^{2}$ (hacia
+    fuera) & \cref{teo:presion}\\
+  Ecuaciones de Poisson y Laplace & $\Lap\phi=-\rho/\eo$,\quad $\Lap\phi=0$ & \cref{prop:poisson}\\
+  Cavidad vacía & $\vE_{\mathrm{cav}}=\vc{0}$ & \cref{teo:faraday}\\
+  Regla de las caras & $Q_{\inter}=-q$,\quad $Q_{\ext}=Q+q$ & \cref{prop:caras}\\
+  Capacidad de un conductor aislado & $C=Q/\phi$,\quad $C_{\text{esfera}}=4\pi\eo R$ &
+    \cref{teo:capacidad}\\
+  \midrule
+  \multicolumn{3}{@{}l}{\color{acc}\bfseries Sistemas de conductores}\\
+  Coeficientes de potencial & $\phi_{i}=\sum_{j}p_{ij}Q_{j}$,\quad
+    $p_{ij}=\dfrac{\phi_{i}}{Q_{j}}\Big|_{Q_{k\neq j}=0}$ & \cref{teo:coef-potencial}\\
+  Propiedades & $p_{ij}=p_{ji}$,\quad $p_{jj}\ge p_{ij}\ge0$ & \cref{teo:prop-pij}\\
+  Esferas concéntricas delgadas & $p_{ij}=k/\max(R_{i},R_{j})$ & \cref{prop:reglas}\\
+  Esferas lejanas & $p_{ii}\simeq k/R_{i}$,\quad $p_{ij}\simeq k/d_{ij}$ & \cref{prop:reglas}\\
+  Coeficientes de capacidad e influencia & $Q_{i}=\sum_{j}c_{ij}\phi_{j}$,\quad $\mC=\mP^{-1}$,\quad
+    $c_{ij}=\dfrac{Q_{i}}{\phi_{j}}\Big|_{\phi_{k\neq j}=0}$ & \cref{def:cij}\\
+  Propiedades & $c_{ij}=c_{ji}$,\quad $c_{jj}>0$,\quad $c_{ij}\le0$ & \cref{teo:prop-cij}\\
+  Desigualdad de influencia & $c_{jj}\ge-\sum_{i\neq j}c_{ij}$ (igualdad: influencia total) &
+    \cref{teo:influencia}\\
+  Inversa $2\times2$ & $\mC=\dfrac{1}{p_{11}p_{22}-p_{12}^{2}}
+    \begin{pmatrix}p_{22}&-p_{12}\\-p_{12}&p_{11}\end{pmatrix}$ & \cref{ej:cond-esferico}\\
+  \midrule
+  \multicolumn{3}{@{}l}{\color{acc}\bfseries Condensadores}\\
+  Capacidad & $\begin{aligned}[t]C&=\dfrac{Q}{\Delta V}=\dfrac{1}{p_{11}+p_{22}-2p_{12}}\\
+    &=\dfrac{c_{11}c_{22}-c_{12}^{2}}{c_{11}+c_{22}+2c_{12}}\end{aligned}$ & \cref{teo:C-coef}\\
+  Armadura encerrada & $C=c_{11}=-c_{12}$ & \cref{cor:encerrado}\\
+  Esférico, cilíndrico, plano & $4\pi\eo\dfrac{ab}{b-a},\ \ \dfrac{2\pi\eo\ell}{\ln(b/a)},\ \ \eo\dfrac{A}{d}$ & \cref{tab:canonicos}\\
+\end{longtable}}
