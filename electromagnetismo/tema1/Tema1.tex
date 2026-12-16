@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper,twoside]{article}
+% =====================================================================
+%  Electromagnetismo I — Tema 1: Leyes básicas de la electrostática
+%  Fuentes originales (secciones/, figuras/) con el estilo del curso.
+%  Compilar con: ../herramientas/compilar-tema.sh tema1
+% =====================================================================
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\usepackage{electro-portada}
+\addbibresource{referencias.bib}
+\input{notacion}
+\input{figuras/estilos}
+\cabecera{Tema 1 · Leyes básicas de la electrostática}
+\hypersetup{pdftitle={Tema 1. Leyes básicas de la electrostática en el vacío},
+  pdfauthor={Daniel Martín Guerrero}}
+
+\temanum{1}
+\tematitulo{Leyes básicas\\de la electrostática}
+\tematitulolinea{Leyes básicas de la electrostática en el vacío}
+\temasubtitulo{Ley de Coulomb, campo eléctrico, ley de Gauss,\\potencial y condiciones de contorno}
+\temailustracion[0.62\textwidth]{figuras/portadas/portada_t1.pdf}
+\temaformulas{$\displaystyle\vc{F}_{12}=\frac{1}{4\pi\eo}\,\frac{q_1q_2}{R_{12}^{2}}\,\uR,\qquad\oiint_{S}\vc{E}\cdot\dS=\frac{Q_{\mathrm{enc}}}{\eo},\qquad\vc{E}=-\nab\phi$}
+\temaformulastitulo{$\displaystyle\nab\cdot\vE=\frac{\rho}{\eo},\qquad\nab\times\vE=\vc{0},\qquad\Lap\phi=-\frac{\rho}{\eo},\qquad E_{2n}-E_{1n}=\frac{\sigma}{\eo}$}
+\temaresumen{Formalizamos las leyes básicas de la electrostática en el vacío a partir de
+dos datos experimentales: la ley de Coulomb y el principio de superposición.
+Tras situar el problema en su contexto histórico y en el marco de las teorías
+de campos, definimos el campo eléctrico de distribuciones discretas y continuas
+de carga, demostramos la ley de Gauss mediante el ángulo sólido, la expresamos
+en forma diferencial con ayuda de la delta de Dirac, y probamos que el campo
+electrostático es irrotacional, lo que permite introducir el potencial y las
+ecuaciones de Poisson y de Laplace. El tema se cierra con las condiciones de
+contorno de los campos al atravesar una superficie cargada. Cada resultado se
+enuncia con rigor, se demuestra o se justifica geométricamente, y se acompaña de
+diagramas y gráficas; los seminarios finales resuelven, con todo detalle,
+los doce problemas de la lista del tema.}
+\temafigresumen{\includegraphics[width=0.86\linewidth]{figuras/portadas/resumen_t1.pdf}}
+  {Carga puntual y una superficie gaussiana esférica.}
+\temaclaves{ley de Coulomb · principio de superposición · campo eléctrico · distribuciones de carga · ángulo sólido · ley de Gauss · delta de Dirac · potencial electrostático · ecuaciones de Poisson y Laplace · condiciones de contorno}
+\temapacs{41.20.Cv (electrostática; ecuaciones de Poisson y Laplace, problemas de contorno) · 02.30.Jr (ecuaciones en derivadas parciales) · 01.65.$+$g (historia de la ciencia)}
+
+\begin{document}
+\hacerportada
+
+\input{secciones/01_introduccion}
+\input{secciones/02_coulomb}
+\input{secciones/03_campo}
+\input{secciones/04_gauss}
+\input{secciones/05_potencial}
+\input{secciones/06_contorno}
+\input{secciones/07_seminarios}
+\input{secciones/08_apendice}
+
+\printbibliography[heading=referencias]
+\end{document}

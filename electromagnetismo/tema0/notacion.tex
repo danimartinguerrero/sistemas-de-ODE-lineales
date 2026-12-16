@@ -1,0 +1,52 @@
+%               NOTACIÓN Y MACROS DE USO FRECUENTE
+% =========================================================================
+% --- Diferencial, derivadas parciales y números -----------------------------
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^{2} #1}{\partial #2^{2}}}
+\newcommand{\pdm}[3]{\frac{\partial^{2} #1}{\partial #2\,\partial #3}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eul}{\mathrm{e}}
+
+% --- Vectores, versores y operador nabla ---------------------------------
+\newcommand{\vc}[1]{\vec{#1}}                       % vector con flecha
+\newcommand{\uh}[1]{\hat{u}_{#1}}                   % versor û_#1
+\newcommand{\ux}{\uh{x}}\newcommand{\uy}{\uh{y}}\newcommand{\uz}{\uh{z}}
+\newcommand{\ur}{\uh{r}}\newcommand{\uth}{\uh{\theta}}\newcommand{\uph}{\uh{\varphi}}
+\newcommand{\urho}{\uh{\rho}}\newcommand{\uR}{\uh{R}}\newcommand{\un}{\hat{n}}
+\newcommand{\nab}{\vec{\nabla}}                     % ∇⃗
+\newcommand{\nabp}{\vec{\nabla}'}                   % ∇⃗′ (coordenadas fuente)
+\newcommand{\Lap}{\nabla^{2}}                       % laplaciano
+\newcommand{\Lapp}{\nabla'^{2}}                      % laplaciano en coordenadas fuente
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\prodesc}[2]{\langle #1,#2\rangle}
+\newcommand{\rp}{\vc{r}\,'}                         % r⃗′ punto fuente
+\newcommand{\dl}{\dif\vc{\ell}}                     % elemento de línea dirigido
+\newcommand{\dS}{\dif\vc{S}}                        % elemento de área dirigido
+\newcommand{\dsc}{\dif S}                           % elemento de área escalar
+\newcommand{\dV}{\dif V}                            % elemento de volumen
+\newcommand{\defeq}{\mathrel{\overset{\mathrm{def}}{=}}}
+\newcommand{\bordeS}{\partial S}
+\newcommand{\bordeV}{\partial V}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\dive}{div}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\senh}{senh}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+\renewcommand{\sin}{\sen}                            % «sen» en todo el texto
+
+% Integrales cerradas de superficie (∯) y de volumen cerrado (∰): paquete esint, como en L. Navas
+
+% Tensor de Levi-Civita y delta de Kronecker
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpart}[1]{\partial_{#1}}
+
+% Texto de relleno discreto para datos pendientes
+\newcommand{\pend}[1]{\textcolor{grispizarra}{\colorbox{grisclaro}{\strut\,#1\,}}}
+
+% =========================================================================

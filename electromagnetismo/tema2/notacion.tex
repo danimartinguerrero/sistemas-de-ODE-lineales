@@ -1,0 +1,85 @@
+%               NOTACIÓN Y MACROS DE USO FRECUENTE
+% =========================================================================
+% --- Diferencial, derivadas parciales y números -----------------------------
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^{2} #1}{\partial #2^{2}}}
+\newcommand{\pdm}[3]{\frac{\partial^{2} #1}{\partial #2\,\partial #3}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eul}{\mathrm{e}}
+
+% --- Vectores, versores y operador nabla ---------------------------------
+\newcommand{\vc}[1]{\vec{#1}}                       % vector con flecha
+\newcommand{\uh}[1]{\hat{u}_{#1}}                   % versor û_#1
+\newcommand{\ux}{\uh{x}}\newcommand{\uy}{\uh{y}}\newcommand{\uz}{\uh{z}}
+\newcommand{\ur}{\uh{r}}\newcommand{\uth}{\uh{\theta}}\newcommand{\uph}{\uh{\varphi}}
+\newcommand{\urho}{\uh{\rho}}\newcommand{\uR}{\uh{R}}\newcommand{\un}{\hat{n}}
+\newcommand{\nab}{\vec{\nabla}}                     % ∇⃗
+\newcommand{\nabp}{\vec{\nabla}'}                   % ∇⃗′ (coordenadas fuente)
+\newcommand{\Lap}{\nabla^{2}}                       % laplaciano
+\newcommand{\Lapp}{\nabla'^{2}}                     % laplaciano en coordenadas fuente
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\prodesc}[2]{\langle #1,#2\rangle}
+\newcommand{\rp}{\vc{r}\,'}                         % r⃗′ punto fuente
+\newcommand{\dl}{\dif\vc{\ell}}                     % elemento de línea dirigido
+\newcommand{\dS}{\dif\vc{S}}                        % elemento de área dirigido
+\newcommand{\dsc}{\dif S}                           % elemento de área escalar
+\newcommand{\dV}{\dif V}                            % elemento de volumen
+\newcommand{\defeq}{\mathrel{\overset{\mathrm{def}}{=}}}
+\newcommand{\bordeS}{\partial S}
+\newcommand{\bordeV}{\partial V}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\dive}{div}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\senh}{senh}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+\renewcommand{\sin}{\sen}                            % «sen» en todo el texto
+% Tensor de Levi-Civita y delta de Kronecker
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpart}[1]{\partial_{#1}}
+
+% --- Notación de electrostática (Tema 1) -------------------------------------
+\newcommand{\eo}{\varepsilon_{0}}                    % permitividad del vacío
+\newcommand{\qp}{q\,'}                              % carga fuente q'
+\newcommand{\pot}{\phi}                              % potencial electrostático
+\newcommand{\Qenc}{Q_{\mathrm{enc}}}                 % carga encerrada
+\newcommand{\Ke}{\frac{1}{4\pi\eo}}                  % constante de Coulomb 1/(4 pi eps0)
+\newcommand{\vE}{\vc{E}}
+\newcommand{\vF}{\vc{F}}
+\newcommand{\dlp}{\dif \ell\,'}                     % elemento de longitud fuente
+\newcommand{\dSp}{\dif S\,'}                        % elemento de superficie fuente
+\newcommand{\dVp}{\dif V\,'}                        % elemento de volumen fuente
+\newcommand{\ent}[1]{\bigl\lvert #1\bigr\rvert}    % módulo grande
+
+% --- Notación específica del Tema 2 (desarrollo multipolar) ------------------
+\newcommand{\vp}{\vc{p}}                             % momento dipolar
+\newcommand{\vl}{\vc{\ell}}                          % separación del dipolo (de -q a +q)
+\newcommand{\vP}{\vc{P}}                             % polarización
+\newcommand{\rhoP}{\rho_{P}}                         % densidad volúmica de polarización
+\newcommand{\sigP}{\sigma_{P}}                       % densidad superficial de polarización
+\newcommand{\Pl}[1]{P_{#1}}                          % polinomio de Legendre P_ℓ
+\newcommand{\cosp}{\cos\theta'}                      % coseno del ángulo entre r⃗ y r⃗′
+\newcommand{\Qt}{\mathsf{Q}}                         % tensor cuadrupolar (matriz)
+\newcommand{\Qjk}{Q_{jk}}                            % componentes del tensor cuadrupolar
+\newcommand{\cd}[1]{\ell_{#1}}                       % cosenos directores ℓ_x, ℓ_y, ℓ_z
+\newcommand{\phimul}[1]{\phi_{#1}}                   % término ℓ-ésimo del desarrollo
+\newcommand{\OOp}{\overrightarrow{OO'}}              % traslación del origen
+\newcommand{\delt}[2]{\delta_{#1#2}}                 % delta de Kronecker
+\newcommand{\ord}{\mathcal{O}}                       % símbolo de orden de Landau
+
+% Estilos de cargas puntuales para los diagramas
+\tikzset{
+  cargapos/.style={circle, fill=rojoteo, draw=magprof, line width=0.4pt, inner sep=0pt,
+                   minimum size=9pt, text=white, font=\scriptsize\bfseries},
+  carganeg/.style={circle, fill=pizarra, draw=pizarra!70!black, line width=0.4pt, inner sep=0pt,
+                   minimum size=9pt, text=white, font=\scriptsize\bfseries},
+  cargapru/.style={circle, fill=white, draw=magprof, line width=0.6pt, inner sep=0pt,
+                   minimum size=9pt, text=magprof, font=\scriptsize\bfseries},
+}
+
+% =========================================================================

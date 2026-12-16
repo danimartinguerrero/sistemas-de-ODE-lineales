@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper,twoside]{article}
+% =====================================================================
+%  Electromagnetismo I — Tema 0: Herramientas matemáticas
+%  Fuentes originales (secciones/, figuras/) con el estilo del curso.
+%  Compilar con: ../herramientas/compilar-tema.sh tema0
+% =====================================================================
+\usepackage{apuntes-electro}
+\usepackage{electro-fuentes}
+\usepackage{electro-portada}
+\addbibresource{referencias.bib}
+\input{notacion}
+\input{figuras/estilos}
+\cabecera{Tema 0 · Herramientas matemáticas}
+\hypersetup{pdftitle={Tema 0. Herramientas matemáticas para el electromagnetismo},
+  pdfauthor={Daniel Martín Guerrero}}
+
+\temanum{0}
+\tematitulo{Herramientas\\matemáticas}
+\tematitulolinea{Herramientas matemáticas para el electromagnetismo}
+\temasubtitulo{Cálculo vectorial, sistemas de coordenadas\\y teoremas integrales}
+\temailustracion[0.9\textwidth]{figuras/portadas/portada_t0.pdf}
+\temaformulas{$\displaystyle\int_{\vc{a}}^{\vc{b}}\nab f\cdot\dl=f(\vc{b})-f(\vc{a}),\qquad
+  \iint_{S}(\nab\times\vc{A})\cdot\dS=\oint_{\partial S}\vc{A}\cdot\dl,\qquad
+  \oiint_{\partial V}\vc{A}\cdot\dS=\iiint_{V}\nab\cdot\vc{A}\,\dV$}
+\temaformulastitulo{$\displaystyle\Lap\frac{1}{R}=-4\pi\,\delta^{3}(\vc{R}),\qquad
+  \nab\frac{1}{R}=-\frac{\vc{R}}{R^{3}},\qquad
+  \nab\cdot\frac{\vc{R}}{R^{3}}=4\pi\,\delta^{3}(\vc{R})$}
+\temaresumen{Recopilamos y formalizamos las herramientas matemáticas que sustentan el
+curso de Electromagnetismo~I: campos escalares y vectoriales, el operador
+gradiente y las derivadas vectoriales de primer y segundo orden, los tres
+teoremas integrales fundamentales del cálculo vectorial (gradiente, Stokes
+y Gauss), los sistemas de coordenadas cartesianas, cilíndricas y esféricas
+con los operadores diferenciales en cada uno de ellos, y las funciones de
+la posición relativa $\vc{R}=\vc{r}-\vc{r}\,'$ junto con la delta de Dirac.
+Cada resultado se enuncia con rigor y se acompaña de su demostración o de
+una justificación geométrica; los seminarios finales resuelven los
+ejercicios de verificación de los teoremas, incluida la demostración
+de identidades vectoriales con el tensor de Levi-Civita.}
+\temafigresumen{\includegraphics[width=0.86\linewidth]{figuras/portadas/resumen_t0.pdf}}
+  {Líneas de un campo con divergencia y rotacional no nulos.}
+\temaclaves{campo escalar · campo vectorial · gradiente · divergencia · rotacional ·
+  laplaciano · teorema de Stokes · teorema de Gauss · coordenadas curvilíneas ·
+  posición relativa · delta de Dirac · tensor de Levi-Civita}
+\temapacs{02.30.Cj (medida e integración) · 02.40.Hw (geometría diferencial clásica) ·
+  41.20.Cv (electrostática; ecuaciones de Poisson y Laplace)}
+
+\begin{document}
+\hacerportada
+
+\input{secciones/01_introduccion}
+\input{secciones/02_campos}
+\input{secciones/03_operadores}
+\input{secciones/04_integral}
+\input{secciones/05_coordenadas}
+\input{secciones/06_posicion_relativa}
+\input{secciones/07_seminarios}
+\input{secciones/08_apendice}
+
+\printbibliography[heading=referencias]
+\end{document}

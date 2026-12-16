@@ -1,0 +1,76 @@
+%               NOTACIÓN Y MACROS DE USO FRECUENTE
+% =========================================================================
+% --- Diferencial, derivadas parciales y números -----------------------------
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^{2} #1}{\partial #2^{2}}}
+\newcommand{\pdm}[3]{\frac{\partial^{2} #1}{\partial #2\,\partial #3}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\eul}{\mathrm{e}}
+
+% --- Vectores, versores y operador nabla ---------------------------------
+\newcommand{\vc}[1]{\vec{#1}}                       % vector con flecha
+\newcommand{\uh}[1]{\hat{u}_{#1}}                   % versor û_#1
+\newcommand{\ux}{\uh{x}}\newcommand{\uy}{\uh{y}}\newcommand{\uz}{\uh{z}}
+\newcommand{\ur}{\uh{r}}\newcommand{\uth}{\uh{\theta}}\newcommand{\uph}{\uh{\varphi}}
+\newcommand{\urho}{\uh{\rho}}\newcommand{\uR}{\uh{R}}\newcommand{\un}{\hat{n}}
+\newcommand{\nab}{\vec{\nabla}}                     % ∇⃗
+\newcommand{\nabp}{\vec{\nabla}'}                   % ∇⃗′ (coordenadas fuente)
+\newcommand{\Lap}{\nabla^{2}}                       % laplaciano
+\newcommand{\Lapp}{\nabla'^{2}}                      % laplaciano en coordenadas fuente
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\prodesc}[2]{\langle #1,#2\rangle}
+\newcommand{\rp}{\vc{r}\,'}                         % r⃗′ punto fuente
+\newcommand{\dl}{\dif\vc{\ell}}                     % elemento de línea dirigido
+\newcommand{\dS}{\dif\vc{S}}                        % elemento de área dirigido
+\newcommand{\dsc}{\dif S}                           % elemento de área escalar
+\newcommand{\dV}{\dif V}                            % elemento de volumen
+\newcommand{\defeq}{\mathrel{\overset{\mathrm{def}}{=}}}
+\newcommand{\bordeS}{\partial S}
+\newcommand{\bordeV}{\partial V}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\dive}{div}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\senh}{senh}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Tr}{Tr}
+\renewcommand{\sin}{\sen}                            % «sen» en todo el texto
+
+% Integrales cerradas de superficie (∯) y de volumen cerrado (∰): paquete esint, como en L. Navas
+
+% Tensor de Levi-Civita y delta de Kronecker
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dpart}[1]{\partial_{#1}}
+
+% --- Notación específica del Tema 1 (electrostática) -------------------------
+\newcommand{\eo}{\varepsilon_{0}}                    % permitividad del vacío
+\newcommand{\qp}{q\,'}                              % carga fuente q'
+\newcommand{\pot}{\phi}                              % potencial electrostático
+\newcommand{\flujo}{\Phi_{\!E}}                      % flujo eléctrico
+\newcommand{\dOm}{\dif\Omega}                       % elemento de ángulo sólido
+\newcommand{\Qenc}{Q_{\mathrm{enc}}}                 % carga encerrada
+\newcommand{\Ke}{\frac{1}{4\pi\eo}}                  % constante de Coulomb 1/(4 pi eps0)
+\newcommand{\vE}{\vc{E}}
+\newcommand{\vF}{\vc{F}}
+\newcommand{\dlp}{\dif l\,'}                        % elemento de longitud fuente
+\newcommand{\dSp}{\dif S\,'}                        % elemento de superficie fuente
+\newcommand{\dVp}{\dif V\,'}                        % elemento de volumen fuente
+\newcommand{\ent}[1]{\bigl\lvert #1\bigr\rvert}    % módulo grande
+% Estilos de cargas puntuales para los diagramas
+\tikzset{
+  cargapos/.style={circle, fill=azulacero, draw=azulprof, line width=0.4pt, inner sep=0pt,
+                   minimum size=9pt, text=white, font=\scriptsize\bfseries},
+  carganeg/.style={circle, fill=acento, draw=acento!70!black, line width=0.4pt, inner sep=0pt,
+                   minimum size=9pt, text=white, font=\scriptsize\bfseries},
+  cargapru/.style={circle, fill=white, draw=azulprof, line width=0.6pt, inner sep=0pt,
+                   minimum size=9pt, text=azulprof, font=\scriptsize\bfseries},
+}
+
+% Texto de relleno discreto para datos pendientes
+\newcommand{\pend}[1]{\textcolor{grispizarra}{\colorbox{grisclaro}{\strut\,#1\,}}}
+
+% =========================================================================

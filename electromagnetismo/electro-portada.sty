@@ -1,0 +1,99 @@
+% =====================================================================
+%  electro-portada.sty · Portada, página de título e índice de un tema
+%  (réplica en claro de las portadas de los Temas 4, 5 y 6).
+%  Uso en el documento:
+%    \temanum{1} \tematitulo{Leyes básicas\\de la electrostática}
+%    \tematitulolinea{Leyes básicas de la electrostática en el vacío}
+%    \temasubtitulo{...} \temailustracion{figuras/portada.pdf}
+%    \temaformulas{$...$} \temaformulastitulo{$...$}
+%    \temaresumen{...} \temafigresumen{<código>}{<pie>}
+%    \temaclaves{...} \temapacs{...}
+%    \hacerportada
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{electro-portada}[2026/12/16 portadas de tema, Electromagnetismo I]
+
+\newcommand\temanum[1]{\gdef\@temanum{#1}}
+\newcommand\tematitulo[1]{\gdef\@tematitulo{#1}}
+\newcommand\tematitulolinea[1]{\gdef\@tematitulolinea{#1}}
+\newcommand\temasubtitulo[1]{\gdef\@temasubtitulo{#1}}
+\newcommand\temaparte[1]{\gdef\@temaparte{#1}}
+\newcommand\temailustracion[2][0.94\textwidth]{\gdef\@temailustracion{\includegraphics[width=#1]{#2}}}
+\newcommand\temaformulas[1]{\gdef\@temaformulas{#1}}
+\newcommand\temaformulastitulo[1]{\gdef\@temaformulastitulo{#1}}
+\newcommand\temaresumen[1]{\long\gdef\@temaresumen{#1}}
+\newcommand\temafigresumen[2]{\long\gdef\@temafigresumen{#1}\gdef\@temapieresumen{#2}}
+\newcommand\temaclaves[1]{\gdef\@temaclaves{#1}}
+\newcommand\temapacs[1]{\gdef\@temapacs{#1}}
+\temaparte{}\temaformulastitulo{}\temafigresumen{}{}
+\newcommand\autor{Daniel Martín Guerrero}
+\newcommand\profesor{Luis López Díaz}
+\newcommand\curso{Salamanca, curso 2026/2027}
+
+\newcommand\@rotulo[1]{{\color{acc}\footnotesize\textls[180]{\textsc{#1}}}}
+
+\newcommand\hacerportada{%
+  \pagenumbering{alph}%
+  % ---------------- Portada ----------------
+  \begin{titlepage}
+  \thispagestyle{empty}\centering
+  \vspace*{-1.4cm}
+  \includegraphics[width=4.3cm]{logo_usal.png}\par\vspace{0.42cm}
+  {\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{0.42cm}
+  {\color{muted}\footnotesize\textls[160]{\textsc{Facultad de Ciencias\enspace·\enspace Grado en Física}}}\par
+  \vspace{1.15cm}
+  {\color{acc}\small\textls[200]{\textsc{Electromagnetismo I}}}\par\vspace{0.22cm}
+  {\color{muted}\footnotesize\textls[160]{\textsc{Tema \@temanum\ifx\@temaparte\@empty\else\enspace·\enspace\@temaparte\fi}}}\par
+  \vspace{0.75cm}
+  {\fontsize{31}{37}\selectfont\color{fg}\@tematitulo\par}
+  \vspace{0.42cm}
+  {\color{acc}\rule{2.6cm}{0.9pt}}\par\vspace{0.5cm}
+  {\color{tinta}\itshape\small\@temasubtitulo\par}
+  \vfill
+  \@temailustracion\par
+  \vfill
+  {\color{fg}\small\@temaformulas\par}
+  \vspace{0.85cm}
+  {\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{0.3cm}
+  \begin{minipage}[t]{0.33\textwidth}\raggedright
+    \@rotulo{Autor}\par\vspace{2pt}{\small\autor}\end{minipage}%
+  \begin{minipage}[t]{0.30\textwidth}\centering
+    \@rotulo{Profesor}\par\vspace{2pt}{\small\profesor}\end{minipage}%
+  \begin{minipage}[t]{0.37\textwidth}\raggedleft
+    \@rotulo{Apuntes formalizados}\par\vspace{2pt}{\small\curso}\end{minipage}\par
+  \vspace*{-0.6cm}
+  \end{titlepage}
+  % ---------------- Página de título ----------------
+  \thispagestyle{empty}
+  \begin{center}
+  {\color{muted}\footnotesize\textls[160]{\textsc{Electromagnetismo I\enspace·\enspace Tema \@temanum}}}\par\vspace{0.5cm}
+  {\LARGE\color{fg}\@tematitulolinea\par}
+  \ifx\@temaparte\@empty\else\vspace{3pt}{\color{acc}\itshape\@temaparte\par}\fi
+  \vspace{0.42cm}{\color{acc}\rule{2.2cm}{0.8pt}}\par\vspace{0.5cm}
+  {\autor\par}\vspace{3pt}
+  {\color{acc}\itshape\small Grado en Física, Facultad de Ciencias, Universidad de Salamanca\par}
+  \end{center}
+  \vspace{0.6cm}
+  \ifx\@temafigresumen\@empty
+    \noindent{\small\@rotulo{Resumen.}\enspace\@temaresumen\par}%
+  \else
+    \noindent\begin{minipage}[t]{0.64\textwidth}\small\@rotulo{Resumen.}\enspace\@temaresumen\end{minipage}%
+    \hfill\begin{minipage}[t]{0.32\textwidth}\vspace{2pt}\centering\@temafigresumen\par\vspace{3pt}
+      {\color{muted}\itshape\scriptsize\@temapieresumen\par}\end{minipage}\par
+  \fi
+  \vspace{0.45cm}
+  \noindent{\small\@rotulo{Palabras clave.}\enspace\@temaclaves\par}\vspace{0.3cm}
+  \noindent{\small\@rotulo{Clasificación PACS.}\enspace\@temapacs\par}
+  \vfill
+  \ifx\@temaformulastitulo\@empty\else
+    \begin{center}\color{fg}\small\@temaformulastitulo\end{center}\vspace*{0.4cm}
+  \fi
+  \clearpage
+  % ---------------- Índice ----------------
+  \begingroup\pagestyle{empty}\thispagestyle{empty}
+  {\noindent\Large\bfseries\color{fg}\contentsname\par}\vspace{2pt}
+  {\color{rulec}\rule{\textwidth}{0.5pt}}\par\vspace{6pt}
+  \@starttoc{toc}
+  \clearpage\endgroup
+  \pagenumbering{arabic}\setcounter{page}{1}}
+\endinput

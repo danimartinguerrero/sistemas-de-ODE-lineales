@@ -1,0 +1,172 @@
+% =====================================================================
+%  electro-fuentes.sty · Capa de compatibilidad para los Temas 0, 1 y 2
+%  Permite compilar sus fuentes originales (escritas para amsart y
+%  pdfLaTeX) con apuntes-electro.sty sin tocar el contenido: traduce la
+%  paleta antigua a la del curso, recrea los entornos (ejercicio, proof,
+%  resolucion con rótulo), configura cleveref y la bibliografía.
+%  Opción [violeta]: traducción de la paleta magenta del Tema 2.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{electro-fuentes}[2026/12/16 compatibilidad de fuentes, Electromagnetismo I]
+\newif\if@violeta
+\DeclareOption{violeta}{\@violetatrue}
+\ProcessOptions\relax
+
+\RequirePackage{mathrsfs}
+\RequirePackage{tikz-3dplot}
+\usetikzlibrary{babel,patterns,intersections,spy}
+\RequirePackage{multirow}
+\usepgfplotslibrary{patchplots}
+\RequirePackage{csquotes}
+
+% ---------------------------------------------------------------------
+%  Paleta antigua -> paleta del curso
+% ---------------------------------------------------------------------
+\definecolor{azulprof}{HTML}{164B5A}    % petróleo profundo
+\colorlet{azulacero}{acc}
+\definecolor{azulclaro}{HTML}{86BAC6}
+\colorlet{azulfondo}{boxbg}
+\colorlet{grispizarra}{muted}
+\colorlet{grisclaro}{rulec}
+\colorlet{acento}{gold}
+\colorlet{rojoteo}{gold}
+\colorlet{verdeteo}{verde}
+\definecolor{ocreteo}{HTML}{9CC7D1}
+\definecolor{pizarra}{HTML}{3F4C6B}
+\if@violeta
+  \definecolor{magprof}{HTML}{3E2478}
+  \colorlet{magacero}{lav}
+  \definecolor{magclaro}{HTML}{B9A8E2}
+  \colorlet{magfondo}{boxbg}
+  \definecolor{rosaclaro}{HTML}{E6DEF6}
+  \colorlet{rojoclaro}{gold}
+  \colorlet{rojoteo}{c3}
+  \colorlet{ocreteo}{rosaclaro}
+  \colorlet{acento}{gold}
+\fi
+% Colores de las figuras clonadas de Mathematica (se conservan)
+\definecolor{mmafondo}{HTML}{E6EEF8}
+\definecolor{mmamarco}{HTML}{5B7DB8}
+\definecolor{mmalinea}{HTML}{1E1E9A}
+\definecolor{mmaequi}{HTML}{4A4A4A}
+\definecolor{mmarojo}{HTML}{C00000}
+\definecolor{mmaazul}{HTML}{3E7CB1}
+\definecolor{mmanaranja}{HTML}{E1A027}
+\definecolor{mmaverde}{HTML}{8FA93C}
+\definecolor{mmarojizo}{HTML}{E0644A}
+\definecolor{mmavioleta}{HTML}{8A7DB8}
+% Escala de magnitudes (índigo -> ámbar), la de los originales
+\definecolor{cm0}{RGB}{38,30,112}
+\definecolor{cm1}{RGB}{112,36,140}
+\definecolor{cm2}{RGB}{190,52,118}
+\definecolor{cm3}{RGB}{236,104,66}
+\definecolor{cm4}{RGB}{252,184,42}
+\pgfplotsset{colormap={campo}{
+  rgb255=(38,30,112) rgb255=(112,36,140) rgb255=(190,52,118)
+  rgb255=(236,104,66) rgb255=(252,184,42) rgb255=(255,226,110)}}
+\pgfplotsset{colormap={campoclaro}{
+  rgb255=(232,238,240) rgb255=(160,203,212) rgb255=(11,111,130) rgb255=(22,75,90)}}
+\pgfplotsset{colormap={magenta}{
+  rgb255=(246,243,251) rgb255=(185,168,226) rgb255=(91,59,176) rgb255=(62,36,120)}}
+\pgfplotsset{lua backend=false}
+\pgfplotsset{colormap={verdeamarillo}{
+  rgb255=(236,244,246) rgb255=(134,186,198) rgb255=(11,111,130) rgb255=(22,75,90)}}
+
+% ---------------------------------------------------------------------
+%  Macros de apuntes-electro que las fuentes definen a su manera:
+%  se liberan para que el bloque de notación original las defina.
+% ---------------------------------------------------------------------
+\let\pd\relax \let\R\relax \let\norm\relax \let\defeq\relax \let\nab\relax
+\let\dS\relax \let\dV\relax \let\eo\relax \let\vE\relax \let\vF\relax
+\let\vP\relax \let\sen\relax
+\newcommand\liberasen{\let\sen\relax\let\senh\relax\let\sgn\relax\let\Tr\relax
+  \let\grad\relax\let\dive\relax\let\rot\relax}
+\liberasen
+
+% Números de figuras y tablas correlativos (como en los originales)
+\counterwithout{figure}{section}
+\counterwithout{table}{section}
+
+% ---------------------------------------------------------------------
+%  Entornos que faltan o cambian de firma
+% ---------------------------------------------------------------------
+\NewDocumentEnvironment{ejercicio}{O{}}
+  {\refstepcounter{entorno}\begin{tcolorbox}[caja=gold,colback=white,title={\@titulo{gold}{Ejercicio}{#1}}]\upshape}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{proof}{o}
+  {\par\addvspace{6pt}\Needspace{4\baselineskip}\noindent
+   {\color{acc}\bfseries\itshape\IfNoValueTF{#1}{Demostración}{#1}.}\ \ignorespaces}
+  {\par\nobreak\vspace{-2pt}\noindent\hfill\textcolor{muted}{\small$\blacksquare$}\par\addvspace{8pt}}
+\RenewDocumentEnvironment{resolucion}{O{Resolución}}
+  {\par\addvspace{4pt}\noindent{\color{acc}\bfseries\itshape #1.}\ \ignorespaces}
+  {\par\nobreak\vspace{-2pt}\noindent\hfill\textcolor{muted}{\small$\blacksquare$}\par\addvspace{8pt}}
+\providecommand\qedhere{}
+\providecommand\qedsymbol{\ensuremath{\blacksquare}}
+
+% ---------------------------------------------------------------------
+%  Referencias cruzadas
+% ---------------------------------------------------------------------
+\RequirePackage[spanish,nameinlink]{cleveref}
+\newcommand\@aliasentorno[1]{\AtBeginEnvironment{#1}{\crefalias{entorno}{#1}}}
+\@aliasentorno{definicion}\@aliasentorno{proposicion}\@aliasentorno{teorema}
+\@aliasentorno{lema}\@aliasentorno{corolario}\@aliasentorno{notacion}
+\@aliasentorno{ejemplo}\@aliasentorno{ejercicio}\@aliasentorno{observacion}
+\@aliasentorno{principio}\@aliasentorno{ampliacion}
+\crefname{proposicion}{proposición}{proposiciones}
+\Crefname{proposicion}{Proposición}{Proposiciones}
+\crefname{teorema}{teorema}{teoremas}
+\Crefname{teorema}{Teorema}{Teoremas}
+\crefname{lema}{lema}{lemas}
+\Crefname{lema}{Lema}{Lemas}
+\crefname{corolario}{corolario}{corolarios}
+\Crefname{corolario}{Corolario}{Corolarios}
+\crefname{definicion}{definición}{definiciones}
+\Crefname{definicion}{Definición}{Definiciones}
+\crefname{notacion}{notación}{notaciones}
+\Crefname{notacion}{Notación}{Notaciones}
+\crefname{ejemplo}{ejemplo}{ejemplos}
+\Crefname{ejemplo}{Ejemplo}{Ejemplos}
+\crefname{ejercicio}{ejercicio}{ejercicios}
+\Crefname{ejercicio}{Ejercicio}{Ejercicios}
+\crefname{observacion}{observación}{observaciones}
+\Crefname{observacion}{Observación}{Observaciones}
+\crefname{principio}{principio}{principios}
+\crefname{ampliacion}{ampliación}{ampliaciones}
+\crefname{entorno}{enunciado}{enunciados}
+\crefname{section}{sección}{secciones}
+\Crefname{section}{Sección}{Secciones}
+\crefname{subsection}{sección}{secciones}
+\Crefname{subsection}{Sección}{Secciones}
+\crefname{subsubsection}{sección}{secciones}
+\crefname{appendix}{apéndice}{apéndices}
+\Crefname{appendix}{Apéndice}{Apéndices}
+\crefname{table}{tabla}{tablas}
+\Crefname{table}{Tabla}{Tablas}
+\crefname{figure}{figura}{figuras}
+\Crefname{figure}{Figura}{Figuras}
+\crefname{equation}{ecuación}{ecuaciones}
+\Crefname{equation}{Ecuación}{Ecuaciones}
+\crefformat{equation}{ecuación~(#2#1#3)}
+\Crefformat{equation}{Ecuación~(#2#1#3)}
+\crefrangeformat{equation}{ecuaciones~(#3#1#4)--(#5#2#6)}
+\crefmultiformat{equation}{ecuaciones~(#2#1#3)}{ y~(#2#1#3)}{, (#2#1#3)}{ y~(#2#1#3)}
+
+% Referencia a un panel de figura: «figura 5\,(b)», enlazada en bloque
+\newcommand{\figpanel}[2]{\hyperref[#1]{figura~\ref*{#1}\,\textup{(#2)}}}
+\newcommand{\Figpanel}[2]{\hyperref[#1]{Figura~\ref*{#1}\,\textup{(#2)}}}
+
+% ---------------------------------------------------------------------
+%  Bibliografía (biblatex + biber, como en los originales)
+% ---------------------------------------------------------------------
+\RequirePackage[backend=biber,style=numeric,sorting=none,giveninits=true,
+  maxbibnames=6,minbibnames=3,doi=true,url=true,isbn=false]{biblatex}
+\DeclareFieldFormat[article,techreport,unpublished,book]{title}{#1\isdot}
+\DeclareFieldFormat{url}{\url{#1}}
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{3pt}
+\defbibheading{referencias}[Referencias]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+
+% Las listas de los originales
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt,topsep=4pt}
+\endinput

@@ -1,0 +1,90 @@
+% Figura (Problema 1.7): anillo y disco; campos y potenciales sobre el eje.
+\begin{figure}[ht]
+\centering
+\tdplotsetmaincoords{60}{125}
+\begin{minipage}[t]{0.48\textwidth}\centering
+\begin{tikzpicture}[tdplot_main_coords, scale=0.95, baseline=(current bounding box.north)]
+  \def\aa{1.9}
+  \draw[eje] (0,0,0) -- (3.0,0,0) node[below left] {\small $x$};
+  \draw[eje] (0,0,0) -- (0,3.0,0) node[right] {\small $y$};
+  % anillo: mitad frontal gruesa, trasera discontinua
+  \tdCirc[azulprof, line width=2.2pt]{\aa}{0}
+  \draw[eje] (0,0,0) -- (0,0,4.4) node[above] {\small $z$};
+  \coordinate (P) at (0,0,2.5);
+  \coordinate (S1) at ({\aa*cos(80)},{\aa*sin(80)},0);
+  \coordinate (S2) at ({\aa*cos(260)},{\aa*sin(260)},0);
+  \fill[acento] (S1) circle (2pt); \fill[acento] (S2) circle (2pt);
+  \node[font=\small, text=acento, anchor=north west] at ($(S1)+(0.05,0.05,-0.08)$) {$\dif q'$};
+  \draw[vect, azulclaro!70!azulacero, line width=0.8pt] (S1) -- (P);
+  \draw[vect, azulclaro!70!azulacero, line width=0.8pt] (S2) -- (P);
+  \node[font=\small, text=azulprof, anchor=east] at ($(S2)!0.5!(P)+(-0.06,0,0)$) {$\vc{R}$};
+  % campos elementales: componente axial suma, la perpendicular se cancela
+  \draw[vectrojo, line width=0.9pt] (P) -- ++(-0.094,-0.534,0.714);
+  \draw[vectrojo, line width=0.9pt] (P) -- ++(0.094,0.534,0.714) node[right=1pt, font=\scriptsize, text=acento] {$\dif\vE$};
+  \draw[acento, densely dashed, line width=0.5pt] ($(P)+(-0.094,-0.534,0.714)$) -- ++(0.094,0.534,0) ($(P)+(0.094,0.534,0.714)$) -- ++(-0.094,-0.534,0);
+  \draw[vectrojo, line width=1.7pt] (P) -- (0,0,3.6);
+  \node[font=\small, text=acento, anchor=east] at (0,-0.75,3.7) {$\vE_{\mathrm{anillo}}$};
+  \fill[azulprof] (P) circle (1.5pt) node[below right=1pt, font=\small] {$P$};
+  \draw[grispizarra, densely dotted, line width=0.5pt] (0,0,0) -- (S1);
+  \node[font=\scriptsize, text=azulprof, anchor=north east] at ($(0,0,0)!0.55!(S1)$) {$a$};
+  \node[font=\small, text=azulprof] at ({2.35*cos(125)},{2.35*sin(125)},0) {$Q$};
+\end{tikzpicture}\\[2pt]{\small\scshape (a)\; anillo}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering
+\begin{tikzpicture}[tdplot_main_coords, scale=0.95, baseline=(current bounding box.north)]
+  \def\aa{2.1}\def\rp{1.2}\def\rq{1.45}
+  \draw[eje] (0,0,0) -- (3.0,0,0) node[below left] {\small $x$};
+  \draw[eje] (0,0,0) -- (0,3.0,0) node[right] {\small $y$};
+  \draw[azulprof, line width=0.8pt, fill=grisclaro!75, domain=0:360, samples=70, variable=\tdt] plot ({\aa*cos(\tdt)},{\aa*sin(\tdt)},0) -- cycle;
+  % anillo elemental entre r' y r'+dr' (relleno ámbar)
+  \fill[acento!45, even odd rule] plot[domain=0:360, samples=70, variable=\tdt] ({\rq*cos(\tdt)},{\rq*sin(\tdt)},0) plot[domain=0:360, samples=70, variable=\tdt] ({\rp*cos(\tdt)},{\rp*sin(\tdt)},0);
+  \draw[acento, line width=0.6pt, domain=0:360, samples=70, variable=\tdt] plot ({\rp*cos(\tdt)},{\rp*sin(\tdt)},0) -- cycle;
+  \draw[acento, line width=0.6pt, domain=0:360, samples=70, variable=\tdt] plot ({\rq*cos(\tdt)},{\rq*sin(\tdt)},0) -- cycle;
+  \draw[eje] (0,0,0) -- (0,0,4.4) node[above] {\small $z$};
+  \coordinate (P) at (0,0,2.5);
+  \draw[vectrojo, line width=1.7pt] (P) -- (0,0,3.5);
+  \node[font=\small, text=acento, anchor=east] at (0,-0.15,3.45) {$\vE_{\mathrm{disco}}$};
+  \fill[azulprof] (P) circle (1.5pt) node[below right=1pt, font=\small] {$P$};
+  % radios r', dr' y a
+  \draw[grispizarra, ->, line width=0.45pt] (0,0,0) -- ({\aa*cos(-30)},{\aa*sin(-30)},0);
+  \node[font=\scriptsize, text=azulprof, anchor=south] at ({1.8*cos(-30)},{1.8*sin(-30)},0.02) {$a$};
+  \draw[verdeteo, ->, line width=0.55pt] (0,0,0) -- ({\rp*cos(160)},{\rp*sin(160)},0);
+  \node[font=\scriptsize, text=verdeteo, anchor=north] at ({0.55*cos(160)},{0.55*sin(160)},-0.04) {$r'$};
+  \draw[grispizarra, line width=0.3pt] ({(\rp+\rq)/2*cos(60)},{(\rp+\rq)/2*sin(60)},0) -- ({2.55*cos(60)},{2.55*sin(60)},0);
+  \node[font=\scriptsize, text=acento, anchor=north west] at ({2.55*cos(60)},{2.55*sin(60)},0) {$\dif r'$};
+  \node[font=\small, text=azulprof] at ({2.5*cos(140)},{2.5*sin(140)},0) {$\sigma$};
+\end{tikzpicture}\\[2pt]{\small\scshape (b)\; disco}
+\end{minipage}\\[8pt]
+\pgfplotsset{anax/.style={tema, width=0.40\textwidth, height=3.6cm, xlabel={$z/a$}, domain=-6:6, samples=140}}
+\begin{tikzpicture}
+  \begin{axis}[anax, name=A, xmin=-6, xmax=6, ymin=-1.1, ymax=1.1, ytick={-1,-0.5,0,0.5,1}, title={\scriptsize anillo},
+      legend style={at={(0.98,0.04)}, anchor=south east, font=\tiny}]
+    \addplot[azulprof, line width=1.0pt] {x/(1+x^2)^1.5/0.3849};
+    \addplot[acento, line width=1.0pt, densely dashed] {1/sqrt(1+x^2)};
+    \legend{$E_z/E_{\max}$, $\phi/\phi(0)$}
+  \end{axis}
+  \begin{axis}[anax, at={(A.east)}, anchor=west, xshift=1.3cm, name=B, xmin=-6, xmax=6, ymin=-1.3, ymax=1.3, ytick={-1,0,1}, title={\scriptsize disco y plano}, legend style={at={(0.98,0.04)}, anchor=south east, font=\tiny}]
+    \addplot[azulacero, line width=1.0pt, domain=-6:-0.003] {sign(x)-x/sqrt(1+x^2)};
+    \addplot[azulacero, line width=1.0pt, domain=0.003:6] {sign(x)-x/sqrt(1+x^2)};
+    \addplot[acento, line width=0.9pt, densely dashed, domain=-6:-0.003] {-1};
+    \addplot[acento, line width=0.9pt, densely dashed, domain=0.003:6] {1};
+    \legend{$E_{\mathrm{disco}}$,,$E_{\mathrm{plano}}$}
+  \end{axis}
+  \begin{axis}[anax, at={(A.south)}, anchor=north, yshift=-2.1cm, name=C, xmin=-0.1, xmax=0.1, ymin=-1.3, ymax=1.3, ytick={-1,0,1}, xtick={-0.1,0,0.1}, title={\scriptsize ampliación en $z\approx0$}, domain=-0.1:0.1]
+    \addplot[azulacero, line width=1.0pt, domain=-0.1:-0.0005, samples=60] {sign(x)-x/sqrt(1+x^2)};
+    \addplot[azulacero, line width=1.0pt, domain=0.0005:0.1, samples=60] {sign(x)-x/sqrt(1+x^2)};
+    \addplot[acento, line width=0.9pt, densely dashed, domain=-0.1:-0.0005, samples=2] {-1};
+    \addplot[acento, line width=0.9pt, densely dashed, domain=0.0005:0.1, samples=2] {1};
+  \end{axis}
+  \begin{axis}[anax, at={(B.south)}, anchor=north, yshift=-2.1cm, xmin=-6, xmax=6, ymin=-6.5, ymax=0.2, ytick={-6,-4,-2,0}, title={\scriptsize potencial}, legend style={at={(0.5,0.04)}, anchor=south, font=\tiny}]
+    \addplot[azulacero, line width=1.0pt] {sqrt(1+x^2)-1-abs(x)};
+    \addplot[acento, line width=0.9pt, densely dashed] {-abs(x)};
+    \legend{$\phi_{\mathrm{disco}}$,$\phi_{\mathrm{plano}}$}
+  \end{axis}
+\end{tikzpicture}\\[2pt]{\small\scshape (c)}
+\caption{Problema 1.7. (a)~Anillo de radio $a$ y carga $Q$: las componentes perpendiculares al eje se anulan por simetría y solo queda $E_z$. (b)~El disco
+se descompone en anillos de radio $r'$ y anchura $\dif r'$. (c)~Sobre el eje: campo (normalizado a su máximo $Q/(4\pi\eo a^{2})\cdot2/(3\sqrt3)$ en $z=a/\sqrt2$) y
+potencial del anillo; campo del disco, que tiende al del plano ($\sigma/2\eo$) y presenta un salto $\sigma/\eo$ en $z=0$ (ampliación); potenciales
+(en unidades de $\sigma a/2\eo$ y con $\phi(0)=0$ para el plano).}
+\label{fig:sem-anillo}
+\end{figure}

@@ -1,0 +1,114 @@
+% Figura: ángulo sólido (reproduce la figura del material del curso).
+% (a) esferas concéntricas; (b) superficie cerrada S que contiene a O; (c) O exterior a S.
+\begin{figure}[ht]
+\centering
+\tikzset{
+  lazul/.style={azulacero, line width=0.8pt},
+  lverde/.style={verdeteo, line width=0.8pt},
+  cono/.style={azulacero, line width=0.4pt},
+  pazul/.style={draw=azulprof, line width=0.7pt, fill=azulclaro!75, fill opacity=0.85},
+  pverde/.style={draw=verdeteo, line width=0.7pt, fill=verdeteo!22, fill opacity=0.75},
+  fv/.style={-{Stealth[length=5pt,width=4.5pt]}, line width=1.1pt, verdeteo},
+  fa/.style={-{Stealth[length=5pt,width=4.5pt]}, line width=1.1pt, azulacero},
+  et/.style={font=\small}}
+% ---------------------------------------------------------------- (a)
+\begin{minipage}[b]{0.46\textwidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (O) at (0,0);
+  \draw[azulprof, line width=0.8pt] (O) circle (2.05);
+  \draw[azulprof, line width=0.8pt] (O) circle (0.78);
+  % ecuadores (anillos ámbar)
+  \draw[acento, line width=1.0pt] (O) ellipse (2.05 and 0.24);
+  \draw[acento, line width=1.0pt] (O) ellipse (0.78 and 0.1);
+  % cono hacia arriba a la derecha
+  \def\dd{52}
+  \draw[cono] (O) -- ($(O)+(\dd+6:1.75)$);
+  \draw[cono] (O) -- ($(O)+(\dd-6:1.75)$);
+  \begin{scope}[shift={(\dd:0.82)}, rotate=\dd+90] \path[pazul] (0,0) ellipse (0.10 and 0.055); \end{scope}
+  \begin{scope}[shift={(\dd:1.72)}, rotate=\dd+90] \path[pazul] (0,0) ellipse (0.22 and 0.11); \end{scope}
+  \node[et, anchor=east] at ($(\dd:0.82)+(-0.3,0.22)$) {$\dif S_1$};
+  \node[et, anchor=south east] at ($(\dd:1.72)+(-0.18,0.18)$) {$\dif S_2$};
+  % radios sobre el plano ecuatorial
+  \draw[fv, line width=0.9pt] (O) -- (-0.7,0.05);
+  \draw[fv, line width=0.9pt] (O) -- (-1.95,-0.12);
+  \node[font=\scriptsize, anchor=south] at (-0.42,0.06) {$r_1$};
+  \node[font=\scriptsize, anchor=south] at (-1.45,-0.02) {$r_2$};
+  \node[et, anchor=north] at (0,-0.14) {$O$};
+\end{tikzpicture}\\[2pt]{\small\scshape (a)}
+\end{minipage}\hfill
+% ---------------------------------------------------------------- (b)
+\begin{minipage}[b]{0.52\textwidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (O) at (0,0);
+  % superficie cerrada S
+  \draw[lverde] plot[smooth cycle, tension=0.7] coordinates
+    {(-2.3,1.0) (-1.1,2.6) (0.6,2.95) (2.1,2.75) (2.55,1.6) (2.12,0.3) (2.0,-1.3) (1.9,-2.7) (0.4,-2.4) (-1.4,-1.5) (-2.35,-0.3)};
+  \node[font=\small, text=verdeteo] at (1.3,-2.15) {$S$};
+  % esfera unidad
+  \draw[lazul] (O) circle (1.0);
+  \draw[fv, line width=0.8pt] (O) -- (0,1.0);
+  \node[et, anchor=east] at (0,0.55) {$1$};
+  \node[et, anchor=north] at (0,-0.08) {$O$};
+  % esfera S' de radio R (arco)
+  \def\RR{2.35}
+  \draw[azulacero, line width=1.3pt] (82:\RR) arc (82:-12:\RR);
+  \draw[azulacero, line width=1.3pt, dashed] (100:\RR) arc (100:82:\RR);
+  \draw[azulacero, line width=1.3pt, dashed] (-12:\RR) arc (-12:-35:\RR);
+  \node[font=\small, text=azulacero] at (88:2.0) {$S'$};
+  % cono
+  \def\dd{27}
+  \draw[cono] (O) -- (\dd+12:\RR+0.05);
+  \draw[cono] (O) -- (\dd-12:\RR+0.05);
+  \draw[verdeteo, densely dashed, line width=0.5pt] (O) -- (\dd:\RR);
+  \begin{scope}[shift={(\dd:1.0)}, rotate=\dd+90] \path[pazul] (0,0) ellipse (0.22 and 0.08); \end{scope}
+  % dS' (sobre S') y dS (inclinado)
+  \begin{scope}[shift={(\dd:\RR)}, rotate=\dd+90] \path[pazul] (0,0) ellipse (0.55 and 0.2); \end{scope}
+  \begin{scope}[shift={(\dd:\RR)}, rotate=\dd+90-28] \path[pverde] (0,0) ellipse (0.62 and 0.26); \end{scope}
+  \draw[fa] (\dd:\RR) -- ++(\dd:0.9);
+  \node[et, text=azulacero, anchor=south west] at ($(\dd:\RR)+(\dd:0.92)$) {$\dif\vc{S}'$};
+  \draw[fv] (\dd:\RR) -- ++(\dd-28:0.9);
+  \node[et, text=verdeteo, anchor=north west] at ($(\dd:\RR)+(\dd-28:0.92)$) {$\dif\vc{S}$};
+  \draw[azulacero, line width=0.5pt] ($(\dd:\RR)+(\dd-28:0.62)$) arc (\dd-28:\dd:0.62);
+  \node[font=\small] at ($(\dd:\RR)+(\dd-14:0.95)$) {$\theta$};
+\end{tikzpicture}\\[2pt]{\small\scshape (b)}
+\end{minipage}\\[12pt]
+% ---------------------------------------------------------------- (c)
+\begin{minipage}{0.9\textwidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (O) at (0,0);
+  \def\ang{6.2}
+  % superficie S
+  \draw[azulprof, line width=0.8pt] plot[smooth cycle, tension=0.8] coordinates
+    {(3.9,0.55) (4.6,1.15) (5.9,1.15) (6.9,0.9) (7.2,0.0) (7.1,-1.0) (6.4,-1.45) (4.9,-1.35) (3.9,-0.8)};
+  % cono y eje
+  \draw[cono] (O) -- (7.1,{7.1*tan(\ang)});
+  \draw[cono] (O) -- (7.1,{-7.1*tan(\ang)});
+  \draw[azulprof, densely dashed, line width=0.8pt] (O) -- (6.35,0);
+  \draw[-{Stealth[length=5pt]}, azulprof, line width=0.8pt] (6.25,0) -- (6.38,0);
+  \draw[-{Stealth[length=5pt]}, azulprof, line width=0.8pt] (4.6,0) -- (4.72,0);
+  % elemento de la esfera unidad y flecha "1"
+  \begin{scope}[shift={(1.45,0)}] \path[pazul] (0,0) ellipse (0.05 and 0.14); \end{scope}
+  \draw[fv, line width=0.8pt] (O) -- (1.38,0.13);
+  \node[et, anchor=south] at (1.05,0.18) {$1$};
+  \node[et, anchor=east] at (-0.08,0.05) {$O$};
+  % dS2 (entrada, verde) y dS1 (salida, azul)
+  \begin{scope}[shift={(4.7,0)}, rotate=-25] \path[pverde] (0,0) ellipse (0.2 and 0.45); \end{scope}
+  \begin{scope}[shift={(6.4,0)}, rotate=-12] \path[pazul] (0,0) ellipse (0.24 and 0.72); \end{scope}
+  \draw[fv] (4.7,0) -- ++(130:0.95);
+  \node[et, text=verdeteo, anchor=south east] at ($(4.7,0)+(130:0.95)$) {$\dif\vc{S}_2$};
+  \draw[fa] (6.4,0) -- ++(32:0.9);
+  \node[et, text=azulacero, anchor=south west] at ($(6.4,0)+(32:0.9)$) {$\dif\vc{S}_1$};
+  \draw[verdeteo, line width=0.6pt, -{Stealth[length=3.5pt]}] (5.35,0) arc (0:130:0.65);
+  \node[et] at (5.1,0.82) {$\theta_2$};
+  \draw[azulacero, line width=0.6pt] (6.9,0) -- (7.95,0);
+  \draw[azulacero, line width=0.6pt, -{Stealth[length=3.5pt]}] (7.25,0) arc (0:32:0.85);
+  \node[et, anchor=west] at (7.3,0.3) {$\theta_1$};
+  \node[et, anchor=south] at (2.8,0.02) {$\vc{R}_2$};
+  \node[et, anchor=north] at (5.55,-0.05) {$\vc{R}_1$};
+\end{tikzpicture}\\[2pt]{\small\scshape (c)}
+\end{minipage}
+\caption{Ángulo sólido. (a)~Dos elementos de esferas concéntricas, $\dif S_1$ y $\dif S_2$, recortados por el mismo cono de vértice $O$: $\dif S_1/r_1^{2}=\dif S_2/r_2^{2}=\dOm$.
+(b)~Para un elemento $\dS$ cualquiera de una superficie cerrada $S$ que rodea a $O$ basta proyectarlo sobre la esfera $S'$ de radio $R$: $\dif S'=\dsc\cos\theta$ y $\dOm=\dif S'/R^{2}$.
+(c)~Si $O$ queda fuera de $S$, el mismo cono recorta dos elementos en lados opuestos de $S$; el de entrada ($\theta_2>\pi/2$) aporta $-\dOm$ y el de salida ($\theta_1<\pi/2$) aporta $+\dOm$, y se anulan.}
+\label{fig:angulo}
+\end{figure}

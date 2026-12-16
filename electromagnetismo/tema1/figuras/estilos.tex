@@ -1,0 +1,233 @@
+% =========================================================================
+%  Estilos y macros gráficas comunes
+%  - \mapcolor{t}: escala cromática «campo» (t en [0,1]); define el color mapc
+%  - \flechas{u}{v}{lista x}{lista y}{escala}{|F|max}: campo vectorial 2D
+%  - \flechasIII{u}{v}{w}{...}: campo vectorial 3D (con tikz-3dplot)
+% =========================================================================
+
+% --- Escala cromática (5 tramos entre cm0 y cm4) ------------------------
+\newcommand{\mapcolor}[1]{%
+  \pgfmathsetmacro{\mt}{min(max(#1,0),0.9999)*4}%
+  \pgfmathtruncatemacro{\mi}{floor(\mt)}%
+  \pgfmathtruncatemacro{\mj}{\mi+1}%
+  \pgfmathsetmacro{\mf}{100*(\mt-\mi)}%
+  \colorlet{mapc}{cm\mj!\mf!cm\mi}}
+
+% --- Estilos TikZ generales ------------------------------------------------
+\tikzset{
+  >=Stealth,
+  eje/.style={->, line width=0.6pt, grispizarra},
+  ejeprof/.style={->, line width=0.7pt, azulprof},
+  vect/.style={->, line width=1pt, azulprof},
+  vectrojo/.style={->, line width=1pt, rojoteo},
+  vectverde/.style={->, line width=1pt, verdeteo},
+  fino/.style={line width=0.4pt, grispizarra},
+  punteado/.style={densely dotted, line width=0.5pt, grispizarra},
+  etiq/.style={font=\small, text=black!85},
+  cuadro/.style={draw=grispizarra!60, line width=0.4pt, fill=white, inner sep=2pt},
+  trayecto/.style={line width=1.1pt, rojoteo},
+  orienta/.style={decoration={markings, mark=at position 0.55 with {\arrow{Stealth[length=5pt]}}}, postaction={decorate}},
+}
+
+% --- Marco con marcas para gráficas de campos 2D ---------------------------
+% \marco2D{xmin}{xmax}{ymin}{ymax}{xticks}{yticks}  (unidades TikZ = unidades del campo)
+\newcommand{\marcoD}[6]{%
+  \draw[grispizarra, line width=0.5pt] (#1,#3) rectangle (#2,#4);
+  \foreach \t in {#5}{%
+     \draw[grispizarra, line width=0.4pt] (\t,#3) -- ++(0,0.08);
+     \draw[grispizarra, line width=0.4pt] (\t,#4) -- ++(0,-0.08);
+     \node[below=1pt, font=\scriptsize] at (\t,#3) {\pgfmathprintnumber[fixed,precision=1,use comma,zerofill=false]{\t}};}%
+  \foreach \t in {#6}{%
+     \draw[grispizarra, line width=0.4pt] (#1,\t) -- ++(0.08,0);
+     \draw[grispizarra, line width=0.4pt] (#2,\t) -- ++(-0.08,0);
+     \node[left=1pt, font=\scriptsize] at (#1,\t) {\pgfmathprintnumber[fixed,precision=1,use comma,zerofill=false]{\t}};}%
+}
+
+% --- Campo vectorial plano: flechas centradas en cada nudo de la malla ---
+% #1,#2: componentes u(x,y), v(x,y) (en términos de \x e \y)
+% #3,#4: listas de abscisas y ordenadas; #5: factor de escala de longitud
+% #6: módulo máximo (normaliza el color)
+\newcommand{\flechas}[6]{%
+  \foreach \x in {#3}{\foreach \y in {#4}{%
+    \pgfmathsetmacro{\fu}{#1}\pgfmathsetmacro{\fv}{#2}%
+    \pgfmathsetmacro{\fm}{sqrt(\fu*\fu+\fv*\fv)}%
+    \pgfmathsetmacro{\ft}{\fm/(#6)}%
+    \mapcolor{\ft}%
+    \ifdim\fm pt>0.001pt
+      \pgfmathsetmacro{\hl}{2.2+4.2*\ft}%
+      \pgfmathsetmacro{\lw}{0.35+0.5*\ft}%
+      \draw[-{Stealth[length=\hl pt,width=\hl pt]}, line width=\lw pt, mapc]
+        (\x-0.5*#5*\fu,\y-0.5*#5*\fv) -- ++(#5*\fu,#5*\fv);
+    \else
+      \fill[mapc] (\x,\y) circle (0.7pt);
+    \fi}}}
+
+% --- Campo vectorial espacial (tikz-3dplot): lo mismo en 3D ----------------
+\newcommand{\flechasIII}[8]{%
+  \foreach \x in {#4}{\foreach \y in {#5}{\foreach \z in {#6}{%
+    \pgfmathsetmacro{\fu}{#1}\pgfmathsetmacro{\fv}{#2}\pgfmathsetmacro{\fw}{#3}%
+    \pgfmathsetmacro{\fm}{sqrt(\fu*\fu+\fv*\fv+\fw*\fw)}%
+    \pgfmathsetmacro{\ft}{\fm/(#8)}%
+    \mapcolor{\ft}%
+    \ifdim\fm pt>0.001pt
+      \pgfmathsetmacro{\hl}{2.0+3.6*\ft}%
+      \pgfmathsetmacro{\lw}{0.35+0.5*\ft}%
+      \draw[-{Stealth[length=\hl pt,width=\hl pt]}, line width=\lw pt, mapc]
+        (\x-0.5*#7*\fu,\y-0.5*#7*\fv,\z-0.5*#7*\fw) -- ++(#7*\fu,#7*\fv,#7*\fw);
+    \else
+      \fill[mapc] (\x,\y,\z) circle (0.7pt);
+    \fi}}}}
+
+% --- Estilo base de ejes pgfplots (como en la figura del efecto Doppler) --
+\pgfplotsset{
+  tema/.style={
+    tick label style={font=\scriptsize}, label style={font=\small},
+    axis lines=left, axis line style={grispizarra},
+    grid=major, grid style={grisclaro, line width=0.4pt},
+    every tick/.style={grispizarra},
+    legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85,
+                  text opacity=1},
+    /pgf/number format/use comma,
+  },
+  mapa/.style={
+    tick label style={font=\scriptsize}, label style={font=\small},
+    axis line style={grispizarra}, every tick/.style={grispizarra},
+    /pgf/number format/use comma,
+    colormap name=campo,
+  },
+  superficie/.style={
+    tick label style={font=\scriptsize}, label style={font=\small},
+    axis line style={grispizarra}, every tick/.style={grispizarra},
+    grid=none, /pgf/number format/use comma,
+    colormap name=campo,
+  },
+}
+
+% Rótulos de ejes para marcoD:  \ejesD{xmin}{xmax}{ymin}{ymax}
+\newcommand{\ejesD}[4]{%
+  \node[font=\small, anchor=north] at ($({(#1+#2)/2},#3)+(0,-13pt)$) {$x$ (u.\,arb.)};
+  \node[font=\small, rotate=90, anchor=south] at ($(#1,{(#3+#4)/2})+(-17pt,0)$) {$y$ (u.\,arb.)};}
+
+% Recorta el contenido #5 al rectángulo [#1,#2]x[#3,#4]
+\newcommand{\clipD}[5]{\begin{scope}\clip (#1,#3) rectangle (#2,#4); #5 \end{scope}}
+
+% Versor dibujado en el punto (#1,#2,#3) con desplazamiento #4 (coordenadas 3D)
+\newcommand{\uvect}[5]{%  versor en P: origen (#1,#2,#3), dirección (#4) y rótulo (#5)
+  \draw[-{Stealth[length=4.5pt,width=4pt]}, rojoteo, line width=1.1pt] (#1,#2,#3) -- ++#4 node[#5] {};}
+
+% Mapa de calor de f=exp(-r^2) (anillos concéntricos) con curvas de nivel y marco; #1 = extras
+\newcommand{\mapaGauss}[1]{%
+  \begin{scope}
+    \clip (-2,-2) rectangle (2,2);
+    \foreach \k in {0,...,90}{%
+      \pgfmathsetmacro{\rk}{3.0*(1-\k/91)}%
+      \pgfmathsetmacro{\fk}{exp(-\rk*\rk)}%
+      \mapcolor{\fk}%
+      \fill[mapc] (0,0) circle (\rk);}
+    \foreach \lv in {0.9,0.8,0.7,0.6,0.5,0.4,0.3,0.2,0.1}{%
+      \pgfmathsetmacro{\rl}{sqrt(-ln(\lv))}%
+      \draw[black!75, line width=0.45pt] (0,0) circle (\rl);}
+    #1
+  \end{scope}
+  \marcoD{-2}{2}{-2}{2}{-2,-1,0,1,2}{-2,-1,0,1,2}
+  \ejesD{-2}{2}{-2}{2}}
+
+
+% =========================================================================
+%  Trazado de líneas de campo y equipotenciales de dos cargas puntuales
+%  en el plano meridiano (campo con simetría axial), sin datos externos.
+%  Cargas: +1 en (-1,0) y \qs en (1,0) (\qs=-1 dipolo, \qs=1 cargas iguales).
+%  \FE{x}{y} fija \ex,\ey (campo) y \pv (potencial); se usan inversas de la distancia
+%  para no desbordar la aritmética de pgfmath.
+% =========================================================================
+\def\qs{-1}
+\newcommand{\FE}[2]{%
+  \pgfmathsetmacro{\dxa}{#1+1}\pgfmathsetmacro{\dxb}{#1-1}\pgfmathsetmacro{\yy}{#2}%
+  \pgfmathsetmacro{\ia}{1/sqrt(\dxa*\dxa+\yy*\yy)}%
+  \pgfmathsetmacro{\ib}{1/sqrt(\dxb*\dxb+\yy*\yy)}%
+  \pgfmathsetmacro{\ex}{\dxa*\ia*\ia*\ia+\qs*\dxb*\ib*\ib*\ib}%
+  \pgfmathsetmacro{\ey}{\yy*\ia*\ia*\ia+\qs*\yy*\ib*\ib*\ib}%
+  \pgfmathsetmacro{\pv}{\ia+\qs*\ib}}
+% condición de parada de las líneas de campo: cerca de una carga o fuera de la ventana
+\def\STOP{(((\px+1)*(\px+1)+\py*\py)<0.016||((\px-1)*(\px-1)+\py*\py)<0.016||abs(\px)>3.0||abs(\py)>3.0)?1:0}
+% \lineaC{x0}{y0}{paso}{n pasos}{sentido}  ->  \ruta (directa) y \rutainv (invertida)
+\newcommand{\lineaC}[5]{%
+  \pgfmathsetmacro{\px}{#1}\pgfmathsetmacro{\py}{#2}%
+  \xdef\ruta{(\px,\py)}\xdef\rutainv{(\px,\py)}\gdef\parar{0}%
+  \foreach \i in {1,...,#4}{%
+   \ifnum\parar=0
+    \FE{\px}{\py}%
+    \pgfmathsetmacro{\mm}{#5*#3/sqrt(\ex*\ex+\ey*\ey)}%
+    \pgfmathsetmacro{\mx}{\px+0.5*\mm*\ex}\pgfmathsetmacro{\my}{\py+0.5*\mm*\ey}%
+    \FE{\mx}{\my}%
+    \pgfmathsetmacro{\mm}{#5*#3/sqrt(\ex*\ex+\ey*\ey)}%
+    \pgfmathsetmacro{\nx}{\px+\mm*\ex}\pgfmathsetmacro{\ny}{\py+\mm*\ey}%
+    \xdef\px{\nx}\xdef\py{\ny}%
+    \xdef\ruta{\ruta -- (\px,\py)}%
+    \xdef\rutainv{(\px,\py) -- \rutainv}%
+    \pgfmathtruncatemacro{\fin}{\STOP}%
+    \xdef\parar{\fin}%
+   \fi}}
+% \equipC{x0}{y0}{paso}{n pasos}{sentido}: contorno de nivel del potencial por el punto semilla;
+% termina al cruzar de nuevo el eje (y<0) o al salir de la ventana  ->  \ruta
+\newcommand{\equipC}[5]{%
+  \pgfmathsetmacro{\px}{#1}\pgfmathsetmacro{\py}{#2}%
+  \FE{\px}{\py}\xdef\Vlev{\pv}%
+  \xdef\ruta{(\px,\py)}\gdef\parar{0}%
+  \foreach \i in {1,...,#4}{%
+   \ifnum\parar=0
+    \FE{\px}{\py}%
+    \pgfmathsetmacro{\mm}{#5*#3/sqrt(\ex*\ex+\ey*\ey)}%
+    \pgfmathsetmacro{\mx}{\px-0.5*\mm*\ey}\pgfmathsetmacro{\my}{\py+0.5*\mm*\ex}%
+    \FE{\mx}{\my}%
+    \pgfmathsetmacro{\mm}{#5*#3/sqrt(\ex*\ex+\ey*\ey)}%
+    \pgfmathsetmacro{\nx}{\px-\mm*\ey}\pgfmathsetmacro{\ny}{\py+\mm*\ex}%
+    \FE{\nx}{\ny}%
+    \pgfmathsetmacro{\cc}{(\pv-\Vlev)/(\ex*\ex+\ey*\ey)}%
+    \pgfmathsetmacro{\nx}{\nx+\cc*\ex}\pgfmathsetmacro{\ny}{\ny+\cc*\ey}%
+    \xdef\px{\nx}\xdef\py{\ny}%
+    \xdef\ruta{\ruta -- (\px,\py)}%
+    \pgfmathtruncatemacro{\fin}{(\py<-0.0001||abs(\px)>3.1||abs(\py)>3.1)?1:0}%
+    \xdef\parar{\fin}%
+   \fi}}
+
+% =========================================================================
+%  Primitivas 3D para tdplot (vista fija: tdplotsetmaincoords{70}{125}).
+%  Convención: para un acimut de vista \VA, la mitad «frontal» de un círculo horizontal
+%  son los ángulos [\VA+90,\VA+270] (trazo continuo) y la «trasera» [\VA-90,\VA+90] (a trazos).
+% =========================================================================
+\def\VA{125}
+% \tdCirc[opciones]{radio}{z}   (mitad frontal = visible desde arriba, [\VA-180,\VA]; trasera a trazos)
+\newcommand{\tdCirc}[3][]{%
+  \draw[#1, domain=\VA-180:\VA, samples=36, variable=\tdt]
+    plot ({#2*cos(\tdt)},{#2*sin(\tdt)},{#3});
+  \draw[#1, densely dashed, domain=\VA:\VA+180, samples=36, variable=\tdt]
+    plot ({#2*cos(\tdt)},{#2*sin(\tdt)},{#3});}
+% \tdCilindro[relleno]{radio}{z0}{z1}{color de trazo}{anchura}
+\newcommand{\tdCilindro}[6][]{%
+  \fill[#1] plot[domain=\VA-180:\VA, samples=36, variable=\tdt] ({#2*cos(\tdt)},{#2*sin(\tdt)},{#3})
+    -- plot[domain=\VA:\VA+180, samples=36, variable=\tdt] ({#2*cos(\tdt)},{#2*sin(\tdt)},{#4}) -- cycle;
+  \draw[#5, line width=#6] ({#2*cos(\VA)},{#2*sin(\VA)},{#3}) -- ({#2*cos(\VA)},{#2*sin(\VA)},{#4})
+                           ({#2*cos(\VA+180)},{#2*sin(\VA+180)},{#3}) -- ({#2*cos(\VA+180)},{#2*sin(\VA+180)},{#4});
+  \tdCirc[#5, line width=#6]{#2}{#3}
+  \draw[#5, line width=#6, fill=#5, fill opacity=0.10, domain=0:360, samples=48, variable=\tdt]
+    plot ({#2*cos(\tdt)},{#2*sin(\tdt)},{#4}) -- cycle;}
+% \tdEsfera{radio}{color}  (esfera sombreada con ecuador)
+\newcommand{\tdEsfera}[2]{%
+  \begin{scope}[tdplot_screen_coords]
+    \shade[ball color=azulclaro!55, opacity=0.40] (0,0) circle (#1);
+    \draw[#2, line width=0.7pt] (0,0) circle (#1);
+  \end{scope}
+  \tdCirc[#2!60, line width=0.4pt]{#1}{0}}
+% \tdPlano[opciones]{semilado}{z}
+\newcommand{\tdPlano}[3][]{%
+  \fill[#1] (-#2,-#2,#3) -- (#2,-#2,#3) -- (#2,#2,#3) -- (-#2,#2,#3) -- cycle;}
+% \tdParche[opciones]{cx,cy,cz}{ux,uy,uz}{vx,vy,vz}: elipse con centro c y semiejes u, v
+\def\tdSplitC#1,#2,#3\relax{\def\pcx{#1}\def\pcy{#2}\def\pcz{#3}}
+\def\tdSplitU#1,#2,#3\relax{\def\pux{#1}\def\puy{#2}\def\puz{#3}}
+\def\tdSplitV#1,#2,#3\relax{\def\pvx{#1}\def\pvy{#2}\def\pvz{#3}}
+\newcommand{\tdParche}[4][]{%
+  \tdSplitC#2\relax\tdSplitU#3\relax\tdSplitV#4\relax
+  \draw[#1, domain=0:360, samples=40, variable=\tdt]
+    plot ({\pcx+cos(\tdt)*\pux+sin(\tdt)*\pvx},{\pcy+cos(\tdt)*\puy+sin(\tdt)*\pvy},{\pcz+cos(\tdt)*\puz+sin(\tdt)*\pvz}) -- cycle;}
+% Arco de ángulo en 3D entre dos direcciones (en un plano): \tdArcoAng... (se hace a mano en cada figura)

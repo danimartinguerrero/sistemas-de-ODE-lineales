@@ -1,0 +1,69 @@
+% Figura: carga fuente, punto campo y distribuciones continuas de carga.
+\begin{figure}[ht]
+\centering
+\begin{minipage}{0.99\textwidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \draw[eje] (0,0) -- (0,3.0) node[above] {\small $z$};
+  \draw[eje] (0,0) -- (3.4,-0.45) node[right] {\small $y$};
+  \draw[eje] (0,0) -- (-1.35,-1.0) node[below left] {\small $x$};
+  \coordinate (S) at (-0.9,1.0);
+  \coordinate (P) at (2.3,2.1);
+  \draw[->, azulclaro!80!azulacero, line width=0.7pt] (0,0) -- (S);
+  \node[font=\small, text=azulprof, anchor=east] at ($(0,0)!0.5!(S)+(-0.08,0)$) {$\vc{r}\,'$};
+  \draw[->, azulclaro!80!azulacero, line width=0.7pt] (0,0) -- (P);
+  \node[font=\small, text=azulprof, anchor=north west] at ($(0,0)!0.55!(P)+(0.05,0)$) {$\vc{r}$};
+  \draw[vect, azulprof, line width=1.2pt] (S) -- ($(S)!0.93!(P)$);
+  \node[font=\small, text=azulprof, anchor=south] at ($(S)!0.62!(P)+(0,0.08)$) {$\vc{R}$};
+  \draw[vectrojo, line width=1.3pt] (P) -- ($(P)!-0.3!(S)$);
+  \node[font=\small, text=acento, anchor=west] at ($(P)!-0.3!(S)+(0.05,0)$) {$\vE(\vc{r})$};
+  \node[cargapos] at (S) {$+$};
+  \node[font=\small, anchor=south] at ($(S)+(0,0.15)$) {$\qp$};
+  \node[cargapru] at (P) {$q$};
+\end{tikzpicture}\\[2pt]{\small\scshape (a)\; carga fuente y punto campo}
+\end{minipage}\\[10pt]
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % volumen V' de forma arbitraria con un elemento dV' diminuto
+  \draw[azulprof, line width=0.8pt, fill=azulfondo]
+    plot[smooth cycle, tension=0.75] coordinates {(0,0) (1.2,-0.35) (2.5,0.05) (2.85,1.0) (2.2,1.75) (1.0,1.6) (0.25,1.15)};
+  \node[font=\small, text=azulprof] at (0.55,0.35) {$V'$};
+  % cubo diminuto en proyección oblicua (lado 0.18)
+  \def\cx{1.75}\def\cy{0.85}\def\cl{0.18}\def\co{0.08}
+  \fill[azulacero!60] (\cx,\cy) rectangle ++(\cl,\cl);
+  \fill[azulclaro] (\cx,\cy+\cl) -- ++(\co,\co) -- ++(\cl,0) -- ++(-\co,-\co) -- cycle;
+  \fill[azulacero!85] (\cx+\cl,\cy) -- ++(\co,\co) -- ++(0,\cl) -- ++(-\co,-\co) -- cycle;
+  \draw[azulprof, line width=0.35pt] (\cx,\cy) rectangle ++(\cl,\cl) (\cx,\cy+\cl) -- ++(\co,\co) -- ++(\cl,0) -- ++(-\co,-\co) (\cx+\cl+\co,\cy+\cl+\co) -- ++(0,-\cl) -- ++(-\co,-\co);
+  \draw[grispizarra, line width=0.3pt] (\cx+0.28,\cy+0.1) -- (3.25,0.55);
+  \node[font=\small, text=azulprof, anchor=west] at (3.25,0.55) {$\dV'$};
+\end{tikzpicture}\\[2pt]{\small\scshape (b)\; $\dif q'=\rho\,\dV'$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % superficie S' (lámina curva en perspectiva) con un parche dS'
+  \draw[azulprof, line width=0.8pt, fill=azulfondo]
+    (0,0.2) .. controls (1.0,-0.15) and (1.8,0.35) .. (2.7,0.1) -- (3.2,1.45) .. controls (2.3,1.75) and (1.5,1.25) .. (0.5,1.6) -- cycle;
+  \node[font=\small, text=azulprof] at (0.55,0.55) {$S'$};
+  \fill[azulacero!70] (1.55,0.7) -- (1.83,0.71) -- (1.88,0.94) -- (1.6,0.93) -- cycle;
+  \draw[azulprof, line width=0.35pt] (1.55,0.7) -- (1.83,0.71) -- (1.88,0.94) -- (1.6,0.93) -- cycle;
+  \draw[grispizarra, line width=0.3pt] (1.86,0.8) -- (3.35,0.55);
+  \node[font=\small, text=azulprof, anchor=west] at (3.35,0.55) {$\dSp$};
+\end{tikzpicture}\\[2pt]{\small\scshape (c)\; $\dif q'=\sigma\,\dSp$}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % curva l' y el intervalo dl' sobre ella (mismo grosor, en ámbar)
+  \draw[azulprof, line width=0.9pt, domain=0:1, samples=80, variable=\tt] plot ({3.2*\tt},{0.3+1.1*\tt+0.6*sin(430*\tt)});
+  \draw[acento, line width=0.9pt, domain=0.36:0.46, samples=12, variable=\tt] plot ({3.2*\tt},{0.3+1.1*\tt+0.6*sin(430*\tt)});
+  \pgfmathsetmacro{\xa}{3.2*0.36}\pgfmathsetmacro{\ya}{0.3+1.1*0.36+0.6*sin(430*0.36)}
+  \pgfmathsetmacro{\xb}{3.2*0.46}\pgfmathsetmacro{\yb}{0.3+1.1*0.46+0.6*sin(430*0.46)}
+  \fill[acento] (\xa,\ya) circle (0.9pt); \fill[acento] (\xb,\yb) circle (0.9pt);
+  \node[font=\small, text=acento, anchor=north] at ($(\xa,\ya)!0.5!(\xb,\yb)+(0.12,-0.25)$) {$\dlp$};
+  \node[font=\small, text=azulprof, anchor=east] at (-0.05,0.3) {$l'$};
+\end{tikzpicture}\\[2pt]{\small\scshape (d)\; $\dif q'=\lambda\,\dlp$}
+\end{minipage}
+\caption{(a)~Carga fuente $\qp$ en $\vc{r}\,'$ y carga de prueba $q$ en el punto campo $\vc{r}$; $\vc{R}=\vc{r}-\vc{r}\,'$ va de la fuente al punto
+campo, y el campo $\vE(\vc{r})$ de una fuente positiva apunta en su dirección. (b--d)~Distribuciones continuas: cada elemento ---un paralelepípedo
+$\dV'$ del volumen $V'$, un parche $\dSp$ de la superficie $S'$ o un intervalo $\dlp$ de la curva $l'$--- se comporta como una carga puntual
+$\dif q'$ en su propia posición $\vc{r}\,'$.}
+\label{fig:campo}
+\end{figure}
