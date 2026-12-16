@@ -1,0 +1,3112 @@
+                                      Universidad de Salamanca
+                                  Facultad de Ciencias · Grado en Física
+
+
+
+Electromagnetismo I · Tema 3
+
+
+Conductores en equilibrio
+electrostático
+Propiedades del conductor perfecto, efecto punta, presión electrostática, cavidades y
+apantallamiento; coeficientes de potencial, de capacidad e influencia, y condensadores
+Autor                                                            Profesor
+                                  a
+Daniel Martín Guerrero                                           Luis López Díaz a
+a
+ Grado en Física, Facultad de Ciencias, Universidad de Salamanca, Plaza de la Merced s/n, 37008 Salamanca,
+España
+
+    R es ume n
+    Estudiamos la electrostática en presencia de conductores. A partir
+    de la definición de conductor perfecto y de la condición de equilibrio
+    deducimos sus propiedades: campo nulo en el interior, volumen
+    equipotencial, carga confinada en la superficie y campo exterior
+    normal de módulo σ/ε0 . De ellas se siguen el efecto punta, la
+    presión electrostática σ 2 /2ε0 , el apantallamiento de las cavidades
+    y la capacidad de un conductor aislado. Para un sistema de N
+    conductores, la linealidad de las ecuaciones de Laplace y Poisson
+    define los coeficientes de potencial pij y los de capacidad e influencia
+    cij , cuya simetría, signo e inversión demostramos; la influencia                    Líneas de campo y equipotencia-
+                                                                                         les de un conductor cargado con
+    total conduce al condensador. Los seminarios resuelven los siete
+                                                                                          punta; el color del contorno in-
+    problemas del tema.                                                                    dica la densidad superficial σ.
+
+
+Palabras clave conductor perfecto · equilibrio electrostático · efecto punta · presión electrostática
+· jaula de Faraday · coeficientes de potencial · coeficientes de capacidad e influencia · influencia total ·
+condensador
+Clasificación PACS 41.20.Cv (Electrostática; ecuaciones de Poisson y Laplace, problemas de
+contorno)
+
+
+    ⃗ + = σ n̂                  σ2                N                            N
+                                                                                                              1
+                         P =               ϕi =                     Qi =                        C =
+                                                  X                            X
+    E                                                   pij Qj                       cij ϕj
+      S   ε0                    2ε0               j=1                          j=1
+                                                                                                       p11 + p22 − 2p12
+
+
+
+
+              A p u n t e s f o r m a l i z a d o s c o n s e m i n a r i o s p r ác t i c o s
+                                       Salamanca, curso 2026/2027
+Índice
+
+1.   Introducción: el conductor perfecto                                                            2
+     1.1.   Conductor perfecto y equilibrio electrostático . . . . . . . . . . . . . . . . . .      2
+     1.2.   Notación y convenios . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      3
+2.   Propiedades del conductor en equilibrio                                                        4
+     2.1.   Propiedades básicas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     4
+     2.2.   Efecto punta . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    6
+3.   Presión electrostática                                                                         8
+     3.1.   Un argumento ingenuo y su fallo . . . . . . . . . . . . . . . . . . . . . . . . .       8
+     3.2.   El campo que actúa sobre la carga superficial . . . . . . . . . . . . . . . . . .       8
+     3.3.   La presión electrostática. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    9
+4.   Ecuación de Laplace, cavidades y capacidad                                                    10
+     4.1.   Ecuaciones de Poisson y Laplace . . . . . . . . . . . . . . . . . . . . . . . . .      10
+     4.2.   Conductores con cavidades . . . . . . . . . . . . . . . . . . . . . . . . . . . .      12
+     4.3.   Capacidad de un conductor aislado . . . . . . . . . . . . . . . . . . . . . . . .      14
+5.   Sistemas de conductores                                                                       15
+     5.1.   Coeficientes de potencial . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    15
+     5.2.   Ejemplo: dos esferas concéntricas . . . . . . . . . . . . . . . . . . . . . . . . .    17
+     5.3.   Coeficientes de capacidad e influencia. . . . . . . . . . . . . . . . . . . . . . .    20
+     5.4.   Influencia total . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   21
+6.   Condensadores                                                                                 23
+     6.1.   Definición y capacidad. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    23
+     6.2.   Ejemplo: condensador esférico. . . . . . . . . . . . . . . . . . . . . . . . . . .     24
+     6.3.   Ejemplo: condensador esférico con armadura exterior gruesa . . . . . . . . . .         26
+     6.4.   Los tres condensadores canónicos . . . . . . . . . . . . . . . . . . . . . . . . .     27
+7.   Seminarios prácticos                                                                          27
+     7.1.   Cómo plantear un problema de conductores . . . . . . . . . . . . . . . . . . .         28
+     7.2.   Problema 3.1. Globo conductor y campo de ruptura . . . . . . . . . . . . . . .         29
+     7.3.   Problema 3.2. Cuatro esferas concéntricas con una batería. . . . . . . . . . . .       29
+     7.4.   Problema 3.3. Condensador esférico: coeficientes . . . . . . . . . . . . . . . . .     31
+     7.5.   Problema 3.4. Condensador cilíndrico. . . . . . . . . . . . . . . . . . . . . . .      32
+     7.6.   Problema 3.5. Placas planas paralelas . . . . . . . . . . . . . . . . . . . . . .      33
+     7.7.   Problema 3.6. Tres esferas alineadas . . . . . . . . . . . . . . . . . . . . . . .     35
+     7.8.   Problema 3.7. Tres esferas en triángulo, a tierra por etapas . . . . . . . . . . .     36
+     7.9.   Ejemplo modelo: tres esferas concéntricas, la interior a tierra . . . . . . . . . .    38
+     7.10. Resumen de resultados y lista de control . . . . . . . . . . . . . . . . . . . . .      39
+A. Formulario del Tema 3                                                                           40
+     Referencias                                                                                   41
+
+
+
+                                                  1
+Electromagnetismo I · Tema 3                               Introducción: el conductor perfecto
+
+
+1. Introducción: el conductor perfecto
+
+    Hasta ahora todo nuestro estudio se ha desarrollado en el vacío: dadas las cargas, la ley de
+Coulomb, la ley de Gauss y el potencial permiten calcular el campo [1], y el desarrollo multipolar
+permite aproximarlo a grandes distancias [2]. En este tema damos el primer paso hacia la materia.
+Los materiales se dividen, a efectos electrostáticos, en conductores y dieléctricos; aquí estudiamos
+los primeros. La novedad es profunda: en un conductor la distribución de carga no es un dato,
+sino una incógnita que se ajusta sola hasta alcanzar el equilibrio. Veremos que esa autorregulación
+impone condiciones tan fuertes que, paradójicamente, simplifica el problema: basta conocer la
+geometría y unas pocas cargas o potenciales para determinarlo todo.
+    Seguimos la estructura de los apuntes manuscritos y de teoría de la asignatura [3], cuyas
+figuras [4] hemos recalculado y redibujado; para ampliar, pueden consultarse los textos clásicos [5,
+6, 7, 8, 9].
+
+1.1. Conductor perfecto y equilibrio electrostático
+    De forma genérica, un material conductor es un cuerpo en el que las cargas eléctricas pueden
+moverse libremente bajo la acción de un campo eléctrico. El ejemplo más común son los metales
+(cobre, plata, oro, aluminio. . . ): en el cobre hay aproximadamente un electrón libre por átomo.
+Pero no son los únicos: en el agua salada, por ejemplo, lo que se desplaza son los iones.
+
+   Definición 1.1 (Conductor perfecto). Un conductor perfecto es un cuerpo material, que
+   ocupa una región cerrada y acotada V ⊂ R3 de frontera S = ∂V, que cumple:
+   (i) las cargas libres se mueven por su interior sin oposición alguna (se desprecia la agitación
+       térmica);
+   (ii) admite un número ilimitado de cargas libres: dispone de una reserva inagotable de
+        carga de ambos signos.
+
+Observación 1.2 (Una idealización excelente). Ningún conductor real es perfecto: los metales
+tienen una resistividad no nula y una densidad de electrones libres finita (n ≃ 8,5 · 1028 m−3
+en el cobre). Sin embargo, la aproximación funciona extraordinariamente bien en electrostática,
+donde solo interesa el estado final de equilibrio. Las cargas que hay que redistribuir para anular
+un campo externo típico son una fracción insignificante de las disponibles, y la redistribución
+es prácticamente instantánea: en un conductor óhmico de conductividad σc cualquier exceso de
+carga en el interior decae como e−t/τ , con τ = ε0 /σc , que para el cobre (σc ≃ 5,96 · 107 S/m) vale
+τ ≃ 1,5 · 10−19 s [5].
+
+   Definición 1.3 (Equilibrio electrostático). Un conductor está en equilibrio electrostático
+   cuando sus cargas libres están en reposo a escala macroscópica, es decir, elemento de
+   volumen a elemento de volumen: no hay ningún flujo neto de carga en su interior ni sobre
+   su superficie.
+
+Proposición 1.4 (Campo nulo en el interior). En un conductor perfecto en equilibrio electrostá-
+tico el campo eléctrico es nulo en todo punto interior:
+
+                                     ⃗ r) = ⃗0
+                                     E(⃗             ∀ ⃗r ∈ V \ S.                             (1.1)
+
+
+
+                                                 2
+Electromagnetismo I · Tema 3                                    Introducción: el conductor perfecto
+
+
+                   ⃗0
+                   E                                               ⃗0
+                                                                   E
+
+                                                                          −        +
+                                   e−                                     − ⃗      +
+                                                                             Eind
+                                                                          −        +
+                                   e−
+                                                                          − ⃗      +
+                                                                            E = ⃗0
+                                   e−                                     −        +
+                                                                          − E ⃗0 +
+                                   e−                                     −        +
+                                                                          −        +
+
+                           conductor                                    σ<0         σ>0
+                      (a) Instante inicial                      (b) Equilibrio electrostático
+
+   Figura 1. Conductor neutro en un campo externo uniforme E       ⃗ 0 . (a) Al principio el campo penetra
+   en el metal (trazos) y arrastra a los electrones libres en sentido opuesto a E  ⃗ 0 . (b) En el equilibrio,
+   la carga inducida en las caras crea en el interior un campo E   ⃗ ind = −E ⃗ 0 que anula al externo: las
+   líneas terminan en la cara negativa y renacen en la positiva.
+
+
+Demostración. Supongamos que existe un punto interior ⃗r0 con E(⃗     ⃗ r0 ) ̸= ⃗0. Las cargas libres
+situadas en un entorno de ⃗r0 (que existen por la hipótesis (ii) de la definición 1.1) experimentan
+la fuerza dF⃗ = dq E,
+                   ⃗ que por la hipótesis (i) no encuentra oposición: se pondrían en movimiento,
+lo que contradice la definición 1.3. Luego E
+                                           ⃗ = ⃗0 en todo el interior.                             ■
+
+     La demostración dice qué ocurre en el equilibrio, pero no cómo se llega a él. Supongamos
+que introducimos un conductor descargado en un campo externo uniforme E          ⃗ 0 (figura 1). En los
+primeros instantes el campo penetra en el material y empuja a los electrones libres en sentido
+opuesto a E ⃗ 0 : se acumulan en la cara por la que entran las líneas, que queda con carga negativa,
+mientras que la cara opuesta, que pierde electrones, queda con carga positiva. Esta carga inducida
+crea, en el interior, un campo E ⃗ ind dirigido de la carga positiva a la negativa, es decir, opuesto a
+⃗ 0 . La redistribución continúa mientras quede campo neto en el interior, y se detiene exactamente
+E
+cuando
+                                ⃗ =E
+                                E     ⃗0 + E ⃗ ind = ⃗0   en el interior.
+La clave es, pues, que el campo creado por la redistribución de carga inducida por el campo
+externo se opone a dicho campo y acaba cancelándolo. Fuera del conductor, en cambio, el campo
+inducido no cancela al externo: lo deforma, de modo que las líneas de campo terminan en las
+cargas negativas y vuelven a nacer en las positivas.
+    La figura 2 muestra el resultado de ese proceso para dos conductores neutros: una esfera,
+cuya solución es analítica, y un conductor de forma irregular, que hemos resuelto numéricamente.
+En ambos casos el campo exterior se deforma para llegar perpendicularmente a la superficie, la
+carga inducida se concentra en las zonas más curvadas y el interior queda libre de campo. Las
+secciones siguientes demuestran cada uno de estos rasgos.
+
+1.2. Notación y convenios
+Notación 1.5. A lo largo del tema usamos la notación de los temas anteriores [10, 1, 2], y
+además:
+▶ V es la región (cerrada) ocupada por un conductor y S = ∂V su superficie; n̂ es la normal
+   unitaria exterior al conductor, es decir, la que apunta del metal al vacío. Si el conductor
+   tiene cavidades, S incluye sus caras interiores, y en ellas n̂ apunta hacia la cavidad.
+
+
+
+                                                       3
+Electromagnetismo I · Tema 3                           Propiedades del conductor en equilibrio
+
+
+                                                                 ⃗0
+                                                                 E
+
+
+
+
+                           −   +
+                       −            +
+                      −                 +                             −    + +
+                                         +                      −−            +
+                     −                   +                     −               +
+                     −     ⃗ = ⃗0
+                           E             +                     −               +
+                     −                                          −    E = 0 ++
+                                                                     ⃗   ⃗
+                      −                  +                       −
+                       −                +                          −       +
+                                    +
+                           −                                        −    +
+
+
+
+
+                   (a) Esfera conductora                    (b) Conductor irregular
+
+
+   Figura 2. Conductores neutros en un campo uniforme E         ⃗ 0 (de izquierda a derecha). Líneas
+   de campo   (continuas) y equipotenciales (trazos). (a) Esfera: la solución exacta, ϕ = −E0 r −
+   a3 /r2 cos θ, induce σ = 3ε0 E0 cos θ. (b) Conductor de forma arbitraria, calculado numéricamente
+         
+
+   resolviendo ∇2 ϕ = 0 con la condición de carga neta nula. En ambos casos las líneas llegan
+   perpendiculares a la superficie y el campo interior es nulo.
+
+
+    r) es la densidad superficial de carga sobre S, y Qint , Qext las cargas de las caras interior y
+▶ σ(⃗
+   exterior de un conductor hueco.
+▶ En un sistema de N conductores, Qi y ϕi son la carga total y el potencial del conductor i; los
+   agrupamos en los vectores columna Q = (Q1 , . . . , QN )T y ϕ = (ϕ1 , . . . , ϕN )T . Las matrices
+   de coeficientes de potencial y de capacidad e influencia son P = (pij ) y C = (cij ).
+▶ Mientras no se diga lo contrario, el origen de potenciales está en el infinito, ϕ(∞) = 0, y
+   escribimos k ≡ 1/(4πε0 ) ≃ 8,988 · 109 N m2 C−2 [11].
+▶ «A tierra» significa ϕ = 0 (la Tierra es un conductor tan grande que su potencial no cambia al
+   intercambiar carga con el sistema); «aislado» significa que la carga del conductor se conserva.
+
+
+2. Propiedades del conductor en equilibrio
+
+    La proposición 1.4 es la semilla de todo el tema. Combinada con las leyes de la electrostática
+del vacío (la ley de Gauss en forma diferencial e integral, el carácter conservativo del campo y
+las condiciones de contorno [1]), da lugar a un conjunto de propiedades que caracterizan por
+completo al conductor en equilibrio.
+
+2.1. Propiedades básicas
+
+  Teorema 2.1 (Propiedades del conductor en equilibrio electrostático). Sea un conductor
+  perfecto V, de superficie S, en equilibrio electrostático. Entonces:
+   (i) el campo eléctrico es nulo en su interior, E⃗ = ⃗0;
+
+  (ii) el conductor es un volumen equipotencial: ϕ(⃗r) = ϕV = cte para todo ⃗r ∈ V, y su
+       superficie S es una superficie equipotencial;
+ (iii) la densidad volúmica de carga es nula en el interior, ρ(⃗r) = 0;
+
+
+                                                  4
+Electromagnetismo I · Tema 3                                                Propiedades del conductor en equilibrio
+
+
+                                                                                          ⃗ = E n̂
+                                                                                          E
+                                                            ⃗ = σ n̂
+                                                            E
+                      +       +             +       +           ε0                                      n̂
+                                  +   +
+                  +                                     +
+                                     B                                         vacío                    A
+                 +     A                 +
+
+                      + E = 0, ϕ = cte +
+                        ⃗ ⃗                                                    + + + + + + + + + +
+
+                          +                     +
+                              +            +
+                                  + +                                           ⃗ = ⃗0
+                                                                                E                    conductor
+
+                                      ˆ B
+                                                                                            ⃗ = EA = σA
+                                                                                 ‹
+                ϕB − ϕA = −                 ⃗ · d⃗
+                                            E    ℓ=0                                   ⃗ · dS
+                                                                                       E
+                                       A                                                             ε0
+                                  (a)                                                       (b)
+
+   Figura 3. Propiedades básicas del conductor en equilibrio. (a) Conductor cargado: el interior es
+   un volumen equipotencial sin campo (camino de A a B por dentro del metal), la carga está en la
+   superficie y el campo exterior es normal a ella, de módulo σ/ε0 . (b) Cálculo del campo superficial
+   con un cilindro de Gauss: solo la base exterior contribuye al flujo.
+
+
+ (iv) si el conductor está cargado, toda su carga se sitúa en su superficie: Q =                                 S σ dS;
+                                                                                                             ‚
+
+  (v) el campo en el exterior e inmediatamente próximo a la superficie es normal a ella y vale
+
+                                                                  ⃗ + = σ n̂.
+                                                                  E                                                        (2.1)
+                                                                    S   ε0
+
+Demostración. (i) Es la proposición 1.4.
+    (ii) Sean A y B dos puntos cualesquiera del conductor y Γ una curva que los une por dentro
+del material (que existe, pues V es conexo; véase la figura 3). Como el campo electrostático es
+conservativo, E⃗ = −∇ϕ,
+                    ⃗ y la diferencia de potencial no depende del camino [10]:
+                                           ˆ              ˆ
+                          ϕ(B) − ϕ(A) = − E · dℓ = − ⃗0 · d⃗ℓ = 0.
+                                              ⃗    ⃗
+                                                                   Γ               Γ
+
+Por continuidad del potencial, la igualdad se extiende a los puntos de S.
+   (iii) Por la ley de Gauss en forma diferencial, en todo punto interior
+
+                             ⃗ = ρ
+                          ⃗ ·E
+                          ∇                             y    ⃗ = ⃗0
+                                                             E         =⇒      ρ(⃗r) = ε0 ∇
+                                                                                          ⃗ · ⃗0 = 0.
+                                 ε0
+Equivalentemente, en forma integral: para cualquier superficie gaussiana SG contenida en el
+interior del conductor, SG E⃗ · dS
+                                 ⃗ = 0 = Qenc /ε0 , luego Qenc = 0; como SG es arbitraria, no hay
+                       ‚
+
+carga en ningún volumen interior.
+    (iv) Si la carga no puede estar en el interior, el único lugar que le queda es la superficie,
+donde E ⃗ puede ser discontinuo y la ley de Gauss diferencial deja de aplicarse.
+    (v) Aplicamos las condiciones de contorno del campo electrostático [1, §6] en un punto de S,
+con el medio 1 el conductor, el medio 2 el vacío y n̂ la normal del 1 al 2 (la exterior):
+
+                                                  ⃗ 1t = ⃗0,                             σ
+                                           ⃗ 2t − E
+                                           E                               E2n − E1n =      .
+                                                                                         ε0
+
+Como dentro E  ⃗ 1 = ⃗0, queda E
+                               ⃗ 2t = ⃗0 y E2n = σ/ε0 : el campo exterior no tiene componente
+tangencial y su componente normal es σ/ε0 , que es ecuación (2.1).                         ■
+
+
+
+
+                                                                       5
+Electromagnetismo I · Tema 3                         Propiedades del conductor en equilibrio
+
+
+Observación 2.2 (Comprobación directa con un cilindro de Gauss). El resultado (v) se obtiene
+también con un pequeño cilindro de bases A, una dentro y otra fuera del conductor, perpendicular
+                                       ⃗ = ⃗0; en la pared lateral, que puede hacerse tan corta como
+a la superficie (figura 3 (b)). Dentro E
+se quiera, el flujo es despreciable; y en la base exterior E  ⃗ = E n̂ es normal. Así ΦE = E A =
+Qenc /ε0 = σA/ε0 , es decir, E = σ/ε0 .
+
+Corolario 2.3 (Líneas de campo y conductores). (a) Las líneas de campo nacen o mueren per-
+   pendicularmente en la superficie de los conductores: salen de las zonas con σ > 0 y llegan a
+   las zonas con σ < 0.
+(b) Ninguna línea de campo puede salir de un conductor y volver a él.
+(c) El potencial decrece estrictamente a lo largo de una línea de campo, en el sentido de E.
+                                                                                          ⃗
+
+Demostración. (a) es consecuencia directa de ecuación (2.1). (c) Si Γ es un arco de línea de
+campo recorrido en el sentido de E,
+                                 ⃗ el vector d⃗ℓ es paralelo a E
+                                                               ⃗ y ϕ(B) − ϕ(A) = − E  ⃗ · d⃗ℓ =
+                                                                                  ´
+                                                                                    Γ
+     ⃗ dℓ < 0. (b) Si una línea saliese del conductor en A y volviese a él en B, por (c) sería
+  ´
+− Γ ∥E∥
+ϕ(B) < ϕ(A), lo que contradice que el conductor es equipotencial.                             ■
+
+Observación 2.4 (Por qué la carga va a la superficie: el teorema de Thomson). Hay una forma
+intuitiva de entender (iv): las cargas libres del mismo signo se repelen con fuerzas que decaen
+como 1/R2 , y cada una intenta alejarse lo más posible de las demás; el sitio más alejado al que
+pueden llegar sin abandonar el conductor es su superficie. El teorema de Thomson (lord Kelvin)
+da a esta idea una forma precisa: entre todas las distribuciones de una carga dada sobre un
+conductor, la de equilibrio es la que hace mínima la energía electrostática del sistema [12]. Lo
+demostraremos cuando estudiemos la energía.
+
+2.2. Efecto punta
+    La densidad superficial de carga de un conductor en equilibrio no tiene por qué ser constante:
+aunque todo el conductor está al mismo potencial, la carga se acumula de forma preferente en
+las zonas de la superficie con menor radio de curvatura. Es el llamado efecto punta. Podemos
+demostrarlo de manera sencilla en una geometría favorable.
+
+Proposición 2.5 (Esferas lejanas unidas por un hilo). Sean dos esferas conductoras de radios
+R1 y R2 , unidas por un hilo conductor muy fino y separadas una distancia mucho mayor que sus
+radios, con carga total Q = Q1 + Q2 . Entonces, en el equilibrio,
+                       Q1   Q2
+                          =    ,        σ1 R1 = σ2 R2 ,      E1 R1 = E2 R2 ,                   (2.2)
+                       R1   R2
+donde σi = Qi /(4πRi2 ) y Ei = σi /ε0 son la densidad de carga y el campo en la superficie de cada
+esfera. En particular, la esfera más pequeña tiene mayor densidad de carga y mayor campo en su
+superficie.
+
+Demostración. Al estar muy alejadas, la influencia de una esfera sobre la otra es despreciable:
+la carga de cada una se reparte uniformemente sobre su superficie y su potencial es el de una
+esfera aislada, ϕi = kQi /Ri (la carga del hilo también se desprecia). Como están unidas por un
+conductor, forman un único volumen equipotencial (teorema 2.1 (ii)), luego
+                1 Q1      1 Q2      σ1 4πR12   σ2 4πR22
+                       =         =⇒          =          =⇒ σ1 R1 = σ2 R2 .
+               4πε0 R1   4πε0 R2       R1         R2
+Multiplicando por 1/ε0 se obtiene la relación entre los campos. Si R1 > R2 , entonces σ2 =
+σ1 R1 /R2 > σ1 .                                                                         ■
+
+                                                 6
+Electromagnetismo I · Tema 3                             Propiedades del conductor en equilibrio
+
+
+                              hilo                                                                    ⃗n
+                                                                                                      F
+                                                             ⃗n                                                    ⃗
+                                                                                                                   F
+                                                             F
+              R1                                                                   ⃗
+                                                                                   F                 P
+                                                        N     P                    ⃗t
+                                                                                   F                              ⃗t
+                                                                                                                  F
+                                                                                                N
+                                       R2
+                                      Q2 , σ2           radio R grande                          radio R pequeño
+            Q1 , σ1
+             Q1         Q2
+                    =         =⇒ σ1 R1 = σ2 R2
+           4πε0 R1    4πε0 R2
+                            (a)                              (b)                                      (c)
+
+    Figura 4. Efecto punta. (a) Dos esferas lejanas unidas por un hilo conductor están al mismo
+    potencial, de modo que la pequeña tiene mayor densidad de carga. (b, c) Repulsión F⃗ que una
+    carga vecina N , situada a la misma distancia sobre la superficie, ejerce sobre una carga P : su
+    componente tangencial F⃗t , que tiende a separar las cargas a lo largo de la superficie, pesa menos
+    cuanto menor es el radio de curvatura.
+
+
+
+                                                                             3,5                                  punta →
+
+                                                                              3
+
+                   ϕ = ϕ0                                                    2,5
+                                                                   σ/σmı́n
+                                                                                        cuerpo redondeado
+                                                                              2
+
+                                                                             1,5
+
+                                                                              1
+
+ σ menor                                 mayor                                     −1,5 −1 −0,5       0     0,5        1   1,5
+                                                                                                       x
+                        (a)                                                                          (b)
+
+    Figura 5. Efecto punta en un conductor cargado con forma de pera (sección de un conductor
+    cilíndrico indefinido, resuelta numéricamente con ∇2 ϕ = 0). (a) Líneas de campo trazadas con
+    el mismo flujo entre dos consecutivas, equipotenciales (trazos) y superficie coloreada según σ: el
+    campo y la carga se concentran en la punta. (b) Densidad superficial a lo largo del contorno: es
+    mínima en la zona cóncava de unión y crece bruscamente al acercarse a la punta.
+
+
+Observación 2.6 (Interpretación: la componente tangencial de la repulsión). La proposición 2.5
+no es una mera curiosidad de dos esferas: una superficie arbitraria se comporta, localmente,
+como una esfera de radio igual a su radio de curvatura. Hay una forma mecánica de verlo
+(figura 4 (b, c)). Sobre una carga de la superficie, la repulsión F⃗ del resto de cargas se descompone
+en una componente normal F⃗n , que la empuja a salir del conductor y que el material equilibra,
+y una componente tangencial F⃗t , que la desplaza a lo largo de la superficie. En una zona muy
+curvada (radio de curvatura pequeño) las cargas vecinas quedan «por debajo» de la tangente, y
+su repulsión es casi normal: F⃗t disminuye con el radio de curvatura. Por eso las cargas pueden
+apiñarse en las puntas sin que la componente tangencial las disperse.
+
+    La figura 5 muestra el efecto en un conductor con forma de pera, resuelto numéricamente. Las
+líneas de campo, trazadas de forma que entre dos consecutivas salga el mismo flujo, se agolpan en
+la punta; y la densidad de carga calculada sobre el contorno crece monótonamente al acercarse a
+ella.
+
+Observación 2.7 (El pararrayos y las descargas en punta). El efecto punta es el fundamento del
+
+
+                                                    7
+Electromagnetismo I · Tema 3                                               Presión electrostática
+
+
+pararrayos de Franklin. Como el campo en la superficie es E = σ/ε0 , una punta afilada conectada
+a tierra alcanza campos enormes con potenciales moderados: el aire a su alrededor se ioniza
+(descarga en corona) y se crea un camino conductor que guía la descarga de la nube hacia tierra
+a través del pararrayos, y no a través del edificio. El mismo razonamiento explica por qué los
+conductores con aristas o puntas pierden carga antes, y por qué en los equipos de alta tensión
+todas las superficies se redondean (sección 7.2).
+
+
+3. Presión electrostática
+
+   Si el conductor está cargado, su carga reside en la superficie y cada elemento de carga es
+repelido por todos los demás. Aparece así una fuerza por unidad de área que tiende a expulsar la
+carga hacia el exterior: la presión electrostática. Calcularla exige un poco de cuidado, porque el
+campo en la superficie es discontinuo: vale σ/ε0 justo fuera y 0 justo dentro. ¿Cuál de los dos
+actúa sobre la carga?
+
+3.1. Un argumento ingenuo y su fallo
+   Una primera idea sería multiplicar la carga de un elemento ∆S por el campo exterior:
+
+                               ?   F    ∆q E   σ ∆S (σ/ε0 )   σ2
+                            P=        =      =              =    .
+                                   ∆S   ∆S        ∆S          ε0
+El razonamiento tiene un fallo: el campo σ/ε0 incluye el que crea la propia carga ∆q, y una
+distribución de carga no ejerce fuerza neta sobre sí misma (por la tercera ley de Newton, las
+fuerzas internas se cancelan dos a dos), igual que nadie puede levantarse a sí mismo tirando de
+sus propias manos hacia arriba. Hay que separar el campo en la contribución del elemento y la
+del resto de la carga.
+
+3.2. El campo que actúa sobre la carga superficial
+Lema 3.1 (Campo del resto de la carga). Sea ∆S un elemento de la superficie de un conductor
+                                                           ⃗ resto el campo creado en ∆S por toda
+en equilibrio, tan pequeño que σ es constante en él, y sea E
+la carga del sistema excepto la de ∆S. Entonces
+
+                                   ⃗ resto = 1 E    ⃗ 2 = σ n̂,
+                                               ⃗1 + E                                        (3.1)
+                                                       
+                                   E
+                                             2           2ε0
+
+      ⃗1 y E
+donde E    ⃗ 2 son los campos totales justo fuera y justo dentro del conductor, respectivamente.
+
+Demostración. Descomponemos el campo total en dos puntos muy próximos a ∆S, uno fuera
+(1) y otro dentro (2), como suma del campo del disco ∆S y del campo del resto (figura 6 (a)):
+E⃗ =E ⃗ disco + E
+                ⃗ resto .
+    El campo del resto es continuo en ∆S: es el campo que crea en un punto del vacío una
+distribución de carga (la de S ′ − ∆S) que no tiene carga en ese punto, de modo que no presenta
+ninguna discontinuidad allí; toma el mismo valor E ⃗ resto en 1 y en 2.
+    El campo del disco es discontinuo. En puntos suficientemente próximos a ∆S, el disco se
+ve como un plano indefinido con densidad σ, cuyo campo es σ/(2ε0 ), perpendicular al plano y
+dirigido hacia fuera de él a ambos lados [1]:
+
+                           ⃗ disco,1 = + σ n̂,
+                           E                         ⃗ disco,2 = − σ n̂.
+                                                     E
+                                        2ε0                       2ε0
+
+                                                 8
+Electromagnetismo I · Tema 3                                                        Presión electrostática
+
+
+                                                                            campo del disco Edisco
+                                                                            campo del resto Eresto
+                                                                            campo total E = Edisco + Eresto
+
+                 ⃗ resto                                          σ
+                 E                                                ε0
+                           ⃗ disco
+                           E         n̂
+                                              fuera               σ
+                                                  1              2ε0
+
+
+
+
+                                                          En
+                 ∆S                               2
+             ′                               dentro                    0
+         S
+                                          ∆S de canto
+                                                               − 2εσ
+                                                                   0
+                                                                            conductor          vacío
+                                                                                        0
+                                                                           ξ (normal a la superficie)
+                            (a)                                                      (b)
+
+   Figura 6. Presión electrostática. (a) El campo en un elemento ∆S de la superficie (a la derecha,
+   ampliado y visto de canto, con los puntos 1 y 2) es la suma del campo del propio disco, discontinuo
+   (±σ/2ε0 a cada lado), y del campo E  ⃗ resto del resto de la carga, continuo. (b) Componente normal
+   de cada contribución frente a la coordenada ξ perpendicular a la superficie: E ⃗ resto duplica el campo
+   fuera y lo anula dentro, y es el único que actúa sobre la carga de ∆S.
+
+
+Por tanto, usando ecuación (2.1) y ecuación (1.1),
+
+                           E    ⃗ resto + σ n̂ = σ n̂
+                           ⃗1 = E                              (punto 1, fuera),
+                                          2ε0       ε0
+                           ⃗2 = E          σ
+                           E    ⃗ resto −     n̂ = ⃗0          (punto 2, dentro).
+                                          2ε0
+
+Sumando miembro a miembro ambas igualdades, E
+                                            ⃗1 + E
+                                                 ⃗2 = 2 E
+                                                        ⃗ resto , de donde
+
+                             ⃗ resto = 1 E    ⃗ 2 = 1 σ n̂ + ⃗0 = σ n̂.
+                                         ⃗1 + E
+                                                             
+                             E
+                                       2            2 ε0         2ε0
+                                                                                                                  ■
+
+Observación 3.2 (Lectura del resultado). El campo del resto de la carga vale exactamente la
+mitad del campo exterior, y es el promedio de los campos a ambos lados de la superficie. Su papel
+es doble (figura 6 (b)): fuera, se suma al del disco y duplica la intensidad hasta σ/ε0 ; dentro, se
+opone a él y lo cancela por completo. El equilibrio del conductor es, desde este punto de vista,
+un ajuste fino entre la carga de cada elemento y la de todos los demás.
+
+3.3. La presión electrostática
+
+  Teorema 3.3 (Presión electrostática). Sobre la superficie de un conductor en equilibrio
+  actúa una fuerza por unidad de área
+
+                                      dF   σ2    ε0 2                  dF⃗   σ2
+                                P=       =     =   E ,                     =     n̂,                          (3.2)
+                                      dS   2ε0   2                     dS    2ε0
+
+  dirigida siempre hacia el exterior del conductor, cualquiera que sea el signo de σ; aquí
+  E = |σ|/ε0 es el campo justo fuera de la superficie.
+
+
+
+
+                                                      9
+Electromagnetismo I · Tema 3                      Ecuación de Laplace, cavidades y capacidad
+
+
+Demostración. La fuerza sobre la carga ∆q = σ ∆S del elemento la ejerce solo el resto de la
+carga, de modo que, por el lema 3.1,
+
+                             ⃗ resto = σ ∆S σ n̂                   ∆F   σ2
+                    ∆F⃗ = ∆q E                         =⇒     P=      =     .
+                                           2ε0                     ∆S   2ε0
+
+Como σ 2 ≥ 0, la fuerza tiene siempre el sentido de n̂, hacia fuera. Por último, σ 2 /(2ε0 ) =
+         2  ε0 2
+2 (σ/ε0 ) = 2 E .
+ε0
+                                                                                             ■
+
+Observación 3.4 (Presión y densidad de energía). La expresión P = ε20 E 2 coincide con la densidad
+de energía del campo electrostático, u = ε20 E 2 , que estudiaremos más adelante. No es casual: si
+un elemento de superficie se desplaza hacia fuera una distancia dξ, el volumen dS dξ, en el que
+antes había un campo E, pasa a formar parte del metal y queda sin campo; el trabajo de la
+fuerza electrostática, P dS dξ, es igual a la energía u dS dξ que desaparece.
+
+Ejemplo 3.5 (Fuerza entre los dos hemisferios de una esfera cargada). Una esfera conductora
+de radio R tiene carga Q. ¿Con qué fuerza se repelen sus dos hemisferios?
+    Resolución. La carga se reparte uniformemente, σ = Q/(4πR2 ), y la presión P = σ 2 /(2ε0 ) es
+la misma en toda la superficie. Por simetría, la fuerza sobre el hemisferio norte apunta según ûz ,
+y solo contribuye la componente n̂ · ûz = cos θ:
+                                                     ˆ 2πˆ π/2
+                                                 σ2
+                       ¨
+                 Fz =              P cos θ dS =                cos θ R2 sen θ dθ dφ
+                        hemisferio              2ε 0  0   0
+                      σ2           1   σ 2 πR2       Q 2
+                    =     2πR2 =               =           .
+                      2ε0          2     2ε0     32πε0 R2
+El resultado tiene una lectura geométrica: es la presión por el área de la proyección del hemisferio
+sobre el plano ecuatorial, πR2 .
+
+Observación 3.6 (Órdenes de magnitud). El campo máximo que soporta el aire seco antes de
+ionizarse es Erup ≃ 3 · 106 V/m (sección 7.2); a ese campo, P = ε20 Erup
+                                                                     2 ≃ 40 Pa, unas 2500 veces
+
+menor que la presión atmosférica. La presión electrostática es pequeña, pero perceptible en
+membranas ligeras: una pompa de jabón cargada se hincha ligeramente.
+
+
+4. Ecuación de Laplace, cavidades y capacidad
+
+    Las propiedades anteriores son locales. Para tratar conductores con cavidades, o sistemas de
+varios conductores, necesitamos una herramienta global: la formulación del problema electrostático
+como un problema de contorno para el potencial, y los teoremas que garantizan que su solución
+es única.
+
+4.1. Ecuaciones de Poisson y Laplace
+Proposición 4.1 (Ecuaciones de Poisson y Laplace). En electrostática, el potencial satisface la
+ecuación de Poisson
+                                                ρ
+                                      ∇2 ϕ = − ,                                          (4.1)
+                                               ε0
+
+y, en las regiones sin carga (ρ = 0), la ecuación de Laplace, ∇2 ϕ = 0. Las funciones de clase C 2
+que satisfacen la ecuación de Laplace en un abierto se llaman armónicas.
+
+
+                                                10
+Electromagnetismo I · Tema 3                        Ecuación de Laplace, cavidades y capacidad
+
+
+Demostración. Basta sustituir E
+                              ⃗ = −∇ϕ
+                                   ⃗ en la ley de Gauss diferencial, ∇·
+                                                                     ⃗ E⃗ = ρ/ε0 : ∇·(−
+                                                                                   ⃗    ⃗ =
+                                                                                       ∇ϕ)
+−∇2 ϕ = ρ/ε0 [10, 1].                                                                      ■
+
+   En presencia de conductores, el espacio vacío Ω = R3 \ i Vi es una región en la que (si
+                                                                    S
+
+no hay cargas libres en el vacío) ϕ es armónica, y sobre cuya frontera, las superficies Si de los
+conductores, el potencial es constante. El problema electrostático se convierte en un problema de
+contorno. Dos propiedades de las funciones armónicas son las que hacen tratable este problema.
+
+Lema 4.2 (Principio del máximo). Sea ϕ armónica en una región acotada Ω y continua en su
+cierre. Entonces ϕ alcanza su máximo y su mínimo sobre la frontera ∂Ω, y no tiene extremos
+locales en el interior salvo que sea constante. Si Ω es exterior a unos conductores, el resultado se
+mantiene contando el infinito como parte de la frontera.
+
+Demostración. Las funciones armónicas cumplen la propiedad del valor medio: ϕ(⃗r0 ) es igual
+al promedio de ϕ sobre cualquier esfera centrada en ⃗r0 y contenida en Ω [5, 13]. Si ϕ tuviese
+un máximo local estricto en ⃗r0 , en una esfera pequeña alrededor de ⃗r0 todos los valores serían
+menores que ϕ(⃗r0 ) y su promedio también, lo que es absurdo. El caso de un máximo no estricto
+se reduce al anterior por un argumento de conexión [13].                                        ■
+
+  Teorema 4.3 (Teoremas de unicidad). Sea Ω la región exterior a un conjunto de conductores
+  V1 , . . . , VN , con una densidad de carga ρ dada en Ω y la condición ϕ → 0 en el infinito. La
+  solución de la ecuación de Poisson en Ω es única si se conoce, para cada conductor:
+   (a) su potencial ϕi ( primer teorema de unicidad, problema de Dirichlet), o bien
+   (b) su carga total Qi ( segundo teorema de unicidad),
+  o una combinación de ambos datos (el potencial para unos conductores y la carga para los
+  demás).
+
+Demostración. Sean ϕa y ϕb dos soluciones y ψ = ϕa − ϕb . Entonces ∇2 ψ = 0 en Ω, ψ → 0 en el
+infinito y ψ es constante, de valor ψi , sobre cada Si . Aplicamos el teorema de la divergencia al
+campo ψ ∇ψ,
+          ⃗ cuya divergencia es ∇·(ψ
+                                  ⃗     ⃗
+                                        ∇ψ)      ⃗ 2 +ψ∇2 ψ = ∥∇ψ∥
+                                             = ∥∇ψ∥                ⃗ 2 , en la región comprendida
+entre los conductores y una esfera de radio R → ∞ (en la que el integrando decae como R−3 y
+su contribución se anula):
+                ˚                    N     ‹                      N          ‹
+                        ⃗ 2 dV = −                ⃗ · n̂ dS = −                   ⃗ · n̂ dS,
+                                     X                            X
+                       ∥∇ψ∥                     ψ ∇ψ                    ψi        ∇ψ
+                   Ω                 i=1   Si                     i=1        Si
+
+donde n̂ es la normal exterior a cada conductor; el signo menos aparece porque la normal exterior
+a la región Ω sobre Si es −n̂. Ahora bien: (a) si los potenciales coinciden, ψi = 0; (b) si las
+cargas coinciden, como Qi = ε0 Si E     ⃗ · n̂ dS = −ε0
+                                                         Si ∇ϕ · n̂ dS por ecuación (2.1), se tiene
+                                                            ⃗
+                                   ‚                    ‚
+
+                    1   (a)     (b)
+  Si ∇ψ · n̂ dS = − ε0 Qi − Qi        = 0. En cualquiera de los dos casos, y en las combinaciones,
+     ⃗
+‚                                   
+
+cada sumando se anula, de modo que Ω ∥∇ψ∥    ⃗ 2 = 0, ∇ψ
+                                                       ⃗ = ⃗0 y ψ es constante; como ψ → 0 en el
+                                        ´
+
+infinito, ψ ≡ 0.                                                                                 ■
+
+Observación 4.4 (El significado práctico de la unicidad). La unicidad legitima el método de
+«adivinar y comprobar»: cualquier función que cumpla la ecuación y las condiciones de contorno
+es la solución. Es la base del método de las imágenes, que usaremos en la figura 8, y del principio
+de superposición para conductores, que da lugar a los coeficientes de potencial (sección 5).
+
+
+
+
+                                                   11
+Electromagnetismo I · Tema 3                        Ecuación de Laplace, cavidades y capacidad
+
+
+4.2. Conductores con cavidades
+   Consideramos un conductor con una cavidad interior (una región vacía completamente rodeada
+de metal). Su superficie tiene dos partes: la cara exterior y la cara interior, que limita la cavidad.
+
+  Teorema 4.5 (Cavidad vacía: jaula de Faraday). Si una cavidad de un conductor en equilibrio
+  no contiene carga, el campo en su interior es nulo y la cara interior no tiene carga en ningún
+  punto, cualesquiera que sean las cargas exteriores y la carga del conductor:
+
+                                  ⃗ cav = ⃗0,
+                                  E                σ cara interior = 0.                            (4.2)
+
+Demostración. En la cavidad ϕ es armónica, y en su frontera (la cara interior) vale la constante
+ϕV , el potencial del conductor. La función constante ϕ ≡ ϕV cumple la ecuación y la condición
+de contorno; por el primer teorema de unicidad (o, directamente, por el principio del máximo: el
+máximo y el mínimo en la cavidad se alcanzan en la frontera, donde valen lo mismo) es la única
+solución. Por tanto E ⃗ cav = −∇ϕ
+                               ⃗ = ⃗0, y por ecuación (2.1) σ = ε0 E⃗ · n̂ = 0 en la cara interior.
+    Argumento alternativo con líneas de campo. Si hubiese campo en la cavidad, sus líneas
+tendrían que nacer y morir en la cara interior (no hay cargas dentro de la cavidad), es decir,
+saldrían del conductor y volverían a él, lo que prohíbe el corolario 2.3.                         ■
+
+Proposición 4.6 (Regla de las caras). Sea un conductor de carga total Q con una cavidad que
+contiene una carga total q. Entonces, en el equilibrio,
+
+                                   Qint = −q,        Qext = Q + q.                                  (4.3)
+
+Demostración. Tomamos una superficie gaussiana SG contenida por completo en el metal y que
+rodee la cavidad (curvas a trazos de la figura 7). Sobre ella E
+                                                              ⃗ = ⃗0, luego Qenc = ε0
+                                                                                       SG E · dS = 0.
+                                                                                          ⃗ ⃗
+                                                                                      ‚
+
+La carga encerrada es la de la cavidad más la de la cara interior, q + Qint = 0, de donde Qint = −q.
+Como el metal no tiene carga en volumen (teorema 2.1), la carga del conductor se reparte entre
+sus dos caras, Q = Qint + Qext , y Qext = Q − Qint = Q + q.                                       ■
+
+   La tabla 1 resume los cuatro casos posibles, que la figura 7 representa.
+
+   Tabla 1. Carga de cada cara y campo en la cavidad y en el exterior de un conductor hueco
+   aislado, sin más cargas que las indicadas.
+
+          Situación                             Cara interior    Cara exterior   ⃗ cav
+                                                                                 E        ⃗ ext
+                                                                                          E
+
+          Neutro, cavidad vacía                         0                 0       ⃗0        ⃗0
+          Carga Q, cavidad vacía                        0                 Q       ⃗0      ̸= ⃗0
+          Neutro, carga q en la cavidad              −q                   +q     ̸= ⃗0    ̸= ⃗0
+          Carga Q, carga q en la cavidad             −q              Q+q          ̸= ⃗0    ̸= ⃗0
+
+
+  Teorema 4.7 (Apantallamiento en los dos sentidos). Sea un conductor hueco cerrado, con
+  cargas en su cavidad y en el exterior.
+  (a) El campo en la cavidad depende solo de las cargas de la cavidad y de la forma de la cara
+      interior: no se ve afectado por las cargas exteriores (salvo por una constante aditiva en
+      el potencial).
+  (b) El campo exterior depende solo de las cargas exteriores, de la forma de la cara exterior
+
+
+                                                   12
+Electromagnetismo I · Tema 3                                                Ecuación de Laplace, cavidades y capacidad
+
+
+             (a) Neutro, cavidad vacía                                                     (b) Carga Q, cavidad vacía
+
+                                                                                                        +
+                                                                                            +
+                                                                                                                +
+
+                                                 Qint = 0                               +                               +       Qint = 0
+                                                 Qext = 0                                                                       Qext = Q
+                                                                                       +                                    +
+                                                 ⃗ cav = ⃗0
+                                                 E                                                                              ⃗ cav = ⃗0
+                                                                                                                                E
+                                                 ⃗ ext = ⃗0
+                                                 E                                     +                                +       ⃗ ext ̸= ⃗0
+                                                                                                                                E
+                                                                                                                +
+                     ⃗ = ⃗0
+                     E                                                                      +
+                                                                                                    ⃗+= ⃗0
+                                                                                                    E
+
+
+        (c) Neutro, carga q en la cavidad                                           (d) Carga Q, carga q en la cavidad
+
+                         +                                                                              +
+             +                                                                              +
+                                 +                                                                              +
+
+         +           −   −               +       Qint = −q                              +           −   −               +       Qint = −q
+             −                   −                                                          −                   −
+                         q                       Qext = +q                                              q                       Qext = Q + q
+         + −             +           −       +                                         + −              +           −       +
+                                                 ⃗ cav ̸= ⃗0
+                                                 E                                                                              ⃗ cav ̸= ⃗0
+                                                                                                                                E
+                 −               −                                                              −               −
+         +           −       −           +       ⃗ ext ̸= ⃗0
+                                                 E                                     +            −       −           +       ⃗ ext ̸= ⃗0
+                                                                                                                                E
+                                 +                                                                              +
+             +
+                     ⃗+= ⃗0
+                     E                                                                      +
+                                                                                                    ⃗+= ⃗0
+                                                                                                    E
+
+
+                                                               superficie de Gauss (cerrada) dentro del metal
+
+   Figura 7. Conductores huecos en equilibrio. La superficie de Gauss trazada dentro del metal,
+         ⃗ = ⃗0, encierra carga nula: la cara interior lleva siempre la carga opuesta a la de la cavidad,
+   donde E
+   y la exterior el resto de la carga del conductor. Una cavidad vacía no tiene campo.
+
+
+       y de la carga total Qext = Q + q de esta cara: no depende de cómo estén colocadas las
+       cargas dentro de la cavidad.
+
+Demostración. (a) En la cavidad, ϕ − ϕV cumple la ecuación de Poisson con las cargas de la
+cavidad y se anula sobre la cara interior: por el primer teorema de unicidad está determinada sin
+referencia alguna al exterior. (b) En el exterior, ϕ cumple la ecuación de Poisson con las cargas
+exteriores, tiende a cero en el infinito, es constante sobre la cara exterior y la carga de esa cara es
+Qext = Q + q (proposición 4.6): por el segundo teorema de unicidad el problema exterior queda
+determinado, y en sus datos solo interviene el valor q, no la posición de la carga.                  ■
+
+    La figura 8 ilustra el teorema con una corteza esférica gruesa, que puede resolverse exactamente
+por el método de las imágenes [12]. Con una carga q en el centro (a) todo tiene simetría esférica.
+Al desplazar la carga (b), las líneas de la cavidad se deforman, pero fuera de la corteza el campo
+sigue siendo exactamente el de una carga q en el centro: la cara exterior «no se entera». Al añadir
+una carga exterior (c), el campo exterior se deforma, pero el de la cavidad es idéntico al de (b).
+Por último, sin carga en la cavidad (d), el interior queda completamente apantallado: es la jaula
+de Faraday.
+
+Observación 4.8 (Aplicaciones del apantallamiento). Una caja metálica cerrada protege su interior
+de cualquier campo electrostático exterior: es el principio de las jaulas de Faraday, de los cables
+coaxiales con malla exterior y de la protección de los ocupantes de un coche o un avión alcanzado
+por un rayo. En la práctica, una malla con aberturas pequeñas frente a la escala de variación del
+campo funciona casi igual que una superficie continua. Recíprocamente, conectando el conductor
+a tierra (ϕV = 0, Qext = 0) también se impide que las cargas de la cavidad creen campo fuera.
+
+
+
+
+                                                                          13
+Electromagnetismo I · Tema 3                                 Ecuación de Laplace, cavidades y capacidad
+
+
+
+                              +       +                                                    +       +
+                      +                     +                                          +                 +
+
+                 +         − − −                +                                  +
+                                                                                               −   −         +
+                          −      −                                                                  −
+                                                                                                    −
+                              +                                                                      −
+                                                                                                   + −
+                          −      −                                                                  −
+                                                                                                    −
+                 +          − − −               +                                  +               −         +
+                                                                                               −
+                      +                     +                                          +                 +
+                              +       +                                                    +       +
+
+
+
+            (a) Carga q en el centro                                          (b) Carga q desplazada
+
+
+
+                                  +    +                                                   +        +
+                          +
+                                            +
+                                                                                    −                    +
+                  −                             +
+                                  −   −                                           −
+       Qe        −                     −        +                        Qe
+                                                                                  −                          +
+                 −                     −
+        +        −                    + −
+                                        −                                +        −        ⃗ cav = ⃗0
+                                                                                           E
+                 −
+                 −
+                                       −
+                                       −        +                                 −                          +
+                                  −   −                                           −
+                  −                             +
+                                                                                    −                    +
+                                            +
+                          +            +                                                            +
+                                  +
+
+
+
+  (c) Carga q desplazada y carga exterior Qe                         (d) Cavidad vacía y carga exterior Qe
+
+   Figura 8. Corteza esférica conductora neutra (radios interior R1 y exterior R2 = 2R1 ), resuelta
+   exactamente por el método de las imágenes. (a) Carga q en el centro: simetría esférica. (b) Al
+   desplazar q cambia el campo de la cavidad, pero el exterior sigue siendo el de una carga q en
+   el centro. (c) Una carga exterior Qe deforma el campo exterior, pero no altera el de la cavidad.
+   (d) Sin carga en la cavidad, el interior queda apantallado (jaula de Faraday). Se indican los signos
+   de la carga inducida en cada cara.
+
+
+4.3. Capacidad de un conductor aislado
+   Sea un conductor aislado, cargado con carga Q, en equilibrio. El potencial que crea en un
+punto exterior es, por la ley de Coulomb para distribuciones superficiales [1],
+
+                                           1       σ(⃗r ′ )
+                                              ‹
+                                  ϕ(⃗r) =                     dS ′ ,                    (4.4)
+                                          4πε0 S ∥⃗r − ⃗r ′ ∥
+y, si ⃗r ∈ S, se obtiene el potencial del propio conductor, ϕV .
+
+  Teorema 4.9 (Capacidad). Para un conductor aislado, el cociente entre su carga y su
+  potencial no depende de Q:
+                                                         Q   Q′
+                                                    C=      = ′ = cte,                                           (4.5)
+                                                         ϕV  ϕV
+
+  y solo depende de la geometría del conductor (y del medio). Se llama capacidad del conductor;
+  su unidad en el SI es el faradio, 1 F = 1 C/V.
+
+Demostración. Sea σ la densidad de equilibrio cuando la carga es Q, con potencial ϕV . Si la carga
+pasa a ser Q′ = λQ, la densidad λσ tiene carga total λQ y, por la linealidad de ecuación (4.4),
+crea un potencial λϕ, que es constante (λϕV ) sobre el conductor y nulo en el infinito. Por el
+
+                                                            14
+Electromagnetismo I · Tema 3                                               Sistemas de conductores
+
+
+segundo teorema de unicidad es la solución de equilibrio: la geometría no cambia, luego la forma
+en que se distribuye la carga tampoco, y solo se reescala. Así ϕ′V = λϕV y Q′ /ϕ′V = Q/ϕV . ■
+
+Ejemplo 4.10 (Esfera conductora aislada). Para una esfera de radio R, la carga se reparte
+uniformemente y el potencial es el de una carga puntual en el centro evaluado en r = R, ϕ = kQ/R.
+Así
+                                         Cesfera = 4πε0 R.                                   (4.6)
+El faradio es una unidad enorme: la propia Tierra, tratada como una esfera conductora de radio
+6,37 · 106 m, tiene una capacidad de solo C ≃ 7,1 · 10−4 F ≃ 709 µF. En la práctica se usan sus
+submúltiplos: 1 µF = 10−6 F, 1 nF = 10−9 F y 1 pF = 10−12 F.
+
+
+5. Sistemas de conductores
+
+    Si en lugar de un conductor tenemos un sistema de N conductores finitos situados a distancias
+finitas, cada uno influye en todos los demás: la carga de uno induce cargas en los otros, que
+a su vez modifican su potencial. Lo que nos interesa es la relación entre los potenciales ϕi de
+los conductores y sus cargas Qi . Veremos que es lineal y que sus coeficientes, introducidos por
+Maxwell en su Tratado [14], dependen solo de la geometría.
+
+5.1. Coeficientes de potencial
+
+La idea subyacente. Supongamos que solo el conductor j está cargado, Qj ̸= 0 y Qk = 0 para
+k ̸= j. Aparecen densidades de carga σ(⃗r ′ ) en todos los conductores (inducidas en los neutros,
+con carga neta nula), tales que E⃗ = ⃗0 en el interior de cada uno, y con ellas un potencial ϕ(⃗r) y
+un campo E(⃗⃗ r) en todo el espacio. Nos interesan los potenciales de los conductores, ϕ(j) , que son
+                                                                                        i
+constantes. Si multiplicamos Qj por un factor, la densidad de carga en todos los conductores se
+multiplica por el mismo factor (la distribución es única, teorema 4.3, y es lineal en Qj ), y con
+                                           (j)
+ella el potencial y el campo. Por tanto ϕi = pij Qj , con un coeficiente de proporcionalidad pij
+que tiene que ver solo con la geometría del conjunto. Si ahora todas las cargas son no nulas, las
+distribuciones inducidas por cada una son independientes y, por la linealidad de las ecuaciones,
+se superponen.
+
+  Teorema 5.1 (Coeficientes de potencial). En un sistema de N conductores, el potencial de
+  cada uno depende linealmente de las cargas de todos, incluida la suya:
+
+                          N
+                   ϕi =                    i = 1, . . . , N,                ϕ = P Q,          (5.1)
+                          X
+                                pij Qj ,                       es decir,
+                          j=1
+
+
+  donde los coeficientes de potencial pij dependen solo de la geometría del sistema (y del medio)
+  y admiten la interpretación
+                                              ϕi
+                                        pij =               :                               (5.2)
+                                              Qj Q =0, k̸=j
+                                                           k
+
+  pij es el potencial que adquiere el conductor i por cada unidad de carga que ponemos en el
+  conductor j, con todos los demás descargados. Su unidad es [pij ] = V/C = F−1 .
+
+Demostración. Para cada j, sea u(j) (⃗r) el potencial del estado elemental j: el conductor j con
+carga unidad y los demás aislados y descargados, con u(j) → 0 en el infinito. Existe y es único
+
+                                                      15
+Electromagnetismo I · Tema 3                                                                       Sistemas de conductores
+
+
+
+                                 Sj′                  σj (⃗r ′j )                                   QN
+                                                                                 P
+                                                Qj          ⃗j
+                                                            R
+
+                          z                                         ⃗r
+                                                                          ⃗ ij
+                                                                          R
+                               ⃗r ′j                                                                    Si′
+
+                                           y
+                           O                                ⃗ri
+                                                                                               Qi
+                     x
+
+
+   Figura 9. Sistema de conductores finitos a distancias finitas. El conductor j tiene carga Qj
+   repartida con densidad σj sobre su superficie Sj′ ; R ⃗ j = ⃗r − ⃗r ′ va de un punto fuente al punto de
+                                                                       j
+   observación P , y R
+                     ⃗ ij = ⃗ri − ⃗r ′ , de un punto fuente de j a un punto del conductor i.
+                                     j
+
+
+
+(teorema 4.3 (b)). Definimos pij como el valor (constante) de u(j) sobre el conductor i. Dadas
+cargas arbitrarias Q1 , . . . , QN , consideremos
+                                                            N
+                                                  ϕ(⃗r) =            Qj u(j) (⃗r).
+                                                            X
+
+                                                            j=1
+
+Esta función es armónica fuera de los conductores (combinación lineal de armónicas), se anula
+en el infinito, es constante sobre cada conductor i, con valor j Qj pij , y la carga que determina
+                                                              P
+
+sobre el conductor i es, por linealidad del flujo, j Qj δij = Qi . Cumple, por tanto, todas las
+                                                    P
+
+condiciones del problema con cargas Qi , y por el segundo teorema de unicidad es su solución.
+Evaluándola sobre el conductor i se obtiene ecuación (5.1). Como cada u(j) solo depende de la
+forma y posición de los conductores, lo mismo ocurre con los pij ; tomando Qk = 0 para k ̸= j en
+ecuación (5.1) queda ϕi = pij Qj , que es ecuación (5.2).                                       ■
+
+Observación 5.2 (Expresión integral). Es instructivo escribir explícitamente la dependencia en la
+geometría (figura 9). El potencial en un punto cualquiera, en particular sobre el conductor i, es
+la suma de las contribuciones de las cargas superficiales de todos los conductores,
+
+                          1 X  N
+                                          σj (⃗r ′j )                              1 X  N
+                                                                                                  σj (⃗r ′j )
+                                       ‹                                                     ‹
+                 ϕ(⃗r) =                              dSj′ ,                 ϕi =                             dSj′ ,
+                         4πε0 j=1       ′
+                                       Sj   R  j                                  4πε0 j=1      ′
+                                                                                               Sj  R   ij
+
+
+con Rij = ∥⃗ri − ⃗r ′j ∥. Multiplicando por σi e integrando sobre Si′ , y usando que ϕi es constante
+sobre Si′ , S ′ ϕi σi dSi′ = ϕi Qi , de modo que
+           ‚
+             i
+
+                                 N
+                                                1    1
+                                       "                                                       #
+                                                                                 σi σj
+                                                            ‹ ‹
+                          ϕi =                                                         dSj′ dSi′ Qj ,
+                                 X
+
+                                 j=1
+                                               4πε0 Qi Qj           Si′      Sj′ Rij
+
+y el corchete hace el papel de pij . Si Qi o Qj varían, σi o σj lo hacen en la misma proporción, y
+el corchete queda inalterado. Esta lectura es exacta cuando se aplica al estado elemental j (con
+σi , σj las densidades de ese estado); el teorema 5.1 le da forma rigurosa sin necesidad de conocer
+las densidades.
+
+Observación 5.3 (Cómo se calculan en la práctica). En general, los pij no se calculan con su
+expresión integral, sino a través de su interpretación ecuación (5.2): se carga un conductor, se
+dejan los demás descargados y se calculan los potenciales de todos. Un sistema de N conductores
+tiene N 2 coeficientes de potencial, aunque, como vamos a ver, solo N (N +1)/2 son independientes.
+
+                                                                  16
+Electromagnetismo I · Tema 3                                              Sistemas de conductores
+
+
+Propiedades. Para demostrarlas necesitamos un resultado clásico de Green [15].
+
+Lema 5.4 (Teorema de reciprocidad de Green). Sean dos estados de equilibrio del mismo sistema
+de conductores, con cargas Qi y potenciales ϕi en el primero, y Q′i y ϕ′i en el segundo. Entonces
+                                        N                N
+                                              Qi ϕ′i =         Q′i ϕi .                            (5.3)
+                                        X                X
+
+                                        i=1              i=1
+
+Demostración. Sean σ y σ ′ las densidades superficiales de ambos estados. Como ϕ′ es constante
+sobre cada conductor,
+
+                                                     1         σ(⃗r) σ ′ (⃗r ′ )
+                             ‹                           ‹ ‹
+                 Qi ϕi =
+                     ′
+                                  σ(⃗r) ϕ (⃗r) dS =
+                                         ′
+                                                                                 dS ′ dS,
+              X          X
+
+               i          i    Si                   4πε0  S  S  ∥⃗r −  ⃗
+                                                                       r   ′∥
+
+
+donde S = i Si y hemos sustituido ϕ′ por su expresión de Coulomb. El integrando es simétrico
+            S
+
+al intercambiar (⃗r, σ) con (⃗r ′ , σ ′ ), de modo que la integral doble es también igual a i Q′i ϕi . ■
+                                                                                           P
+
+
+  Teorema 5.5 (Propiedades de los coeficientes de potencial). (a) Solo dependen de la geo-
+     metría del conjunto de conductores y del medio.
+  (b) Son simétricos: pij = pji . Si una carga Q en el conductor j lleva al conductor i a un
+      potencial ϕ, la misma carga Q colocada en i lleva a j al mismo potencial ϕ.
+   (c) Son no negativos y el diagonal domina en su columna: pjj ≥ pij ≥ 0, y pjj > 0.
+
+Demostración. (a) Es parte del teorema 5.1.
+    (b) Aplicamos el lema 5.4 al estado elemental j (Qk = δkj , ϕk = pkj ) y al estado elemental i
+(Q′k = δki , ϕ′k = pki ): k δkj pki = k δki pkj , es decir, pji = pij .
+                         P           P
+
+    (c) En el estado elemental j, el conductor j tiene carga positiva y los demás son neutros.
+Por el lema 4.2, el máximo y el mínimo del potencial se alcanzan sobre algún conductor o en
+el infinito, donde ϕ = 0. Sea m el conductor (o el infinito) con el potencial máximo. Ninguna
+línea de campo puede llegar a él (vendría de un potencial mayor, corolario 2.3), luego σ ≥ 0 en
+toda su superficie. Si m ̸= j fuese un conductor neutro, la carga total nula con σ ≥ 0 obligaría a
+que σ ≡ 0, es decir, a que ∂ϕ/∂n = 0 en toda su superficie, lo que es imposible en el máximo de
+una función armónica no constante (lema de Hopf [13]). Así, el máximo se alcanza en j (quizá
+compartido con algún otro conductor, si está encerrado por j) y pjj ≥ pij . Análogamente, en el
+conductor con el potencial mínimo no puede nacer ninguna línea, luego σ ≤ 0 en él, y no puede
+ser ni j, que tiene carga positiva, ni un conductor neutro, por el mismo argumento: el mínimo se
+alcanza en el infinito, y pij ≥ 0. Por último, de j salen líneas, que acaban a menor potencial,
+luego pjj > 0.                                                                                  ■
+
+Observación 5.6 (Lectura física del signo). Si todas las cargas son positivas, todos los potenciales
+son positivos. Las líneas de campo que salen del conductor cargado llegan a los demás o al
+infinito; un conductor neutro que recibe líneas por una cara las reemite por la otra (figura 10),
+y como el potencial decrece a lo largo de las líneas, ϕj > ϕi̸=j > ϕ∞ = 0. El potencial de un
+conductor no es solo «suyo»: depende de la carga de todo el sistema, incluida la propia.
+
+
+5.2. Ejemplo: dos esferas concéntricas
+Ejemplo 5.7 (Esfera y cáscara esférica concéntricas). Una esfera conductora de radio R1
+(conductor 1) está rodeada por una cáscara esférica conductora delgada y concéntrica de radio
+R2 > R1 (conductor 2). Calculemos sus coeficientes de potencial.
+
+                                                    17
+Electromagnetismo I · Tema 3                                                                Sistemas de conductores
+
+
+
+
+                                                        +
+                                                                           D
+                                               +        B              ϕ = 0,41
+                                                   ϕ = 0,20 −           +      +
+                                                                     −− −      +
+                                                            −      +++
+                                                                 +    +
+                                                                 +
+                                                                  ++ +
+                                                                     + (Q > 0)
+                                                                − − +C
+                                                                 −
+                                                                      ϕ = 1,00
+                                           A
+                                   ϕ = 0,23
+                                       +
+                                                    +
+                                       +
+                                               +                     caja a tierra, ϕ = 0
+
+
+   Figura 10. Estado «un conductor cargado, los demás neutros», que define la columna C de los
+   coeficientes de potencial (sección de conductores cilíndricos, calculado numéricamente; potenciales
+   normalizados a ϕC = 1). Las líneas salen del disco cargado; los conductores neutros reciben líneas
+   por la cara próxima, donde se induce carga negativa, y las reemiten por la opuesta. Todos los
+   potenciales son positivos y el del conductor cargado es el mayor: ϕC > ϕi > 0.
+
+
+    Estado Q1 ̸= 0, Q2 = 0. La cáscara neutra adquiere −Q1 en su cara interior y +Q1 en la
+exterior, ambas en el mismo radio, de modo que no modifica el campo. Por Gauss, el campo es el
+de una carga Q1 en el centro para r > R1 , y el potencial (figura 11 (b))
+
+                         Q1                                                     ϕ1          1
+                                                                          p11 =         =
+                       
+                            ,              r ≥ R1 ,                                              ,
+                           4πε0 r                                               Q1 Q2 =0 4πε0 R1
+                       
+                       
+              ϕ(r) =                                            =⇒
+                       
+                             Q1                                                 ϕ2          1
+                                                                          p21 =         =
+                       
+                                  ,       r ≤ R1 ,                                              .
+                           4πε0 R1                                              Q1 Q2 =0 4πε0 R2
+                       
+
+
+Estado Q2 ̸= 0, Q1 = 0. La carga de la cáscara crea campo solo fuera de ella, y dentro el potencial
+es constante (figura 11 (c)):
+                   
+                     Q2
+                        ,          r ≥ R2 ,
+                     4πε0 r                                                                1
+                   
+                                                                               ϕ1
+                   
+          ϕ(r) =                                            =⇒        p12 =            =        = p22 .
+                   
+
+                    Q2 ,
+                                                                              Q2 Q1 =0 4πε0 R2
+                                   r ≤ R2 ,
+                     4πε0 R2
+                   
+
+
+En resumen,                                                                   
+                                               1 1/R1 1/R2 
+                                           P=                 ,                                                (5.4)
+                                              4πε0 1/R2 1/R2
+
+que es simétrica (p12 = p21 ), de elementos positivos, y con p11 > p21 y p22 = p12 : la igualdad del
+teorema 5.5 (c) se alcanza porque la esfera interior está encerrada por la cáscara y comparte su
+potencial cuando solo esta está cargada.
+
+   El ejemplo se generaliza de inmediato, y da dos reglas muy útiles para los seminarios.
+
+Proposición 5.8 (Reglas prácticas para esferas). (a) Esferas concéntricas delgadas de radios
+   R1 < R2 < · · · < RN :
+                                           1        1
+                                   pij =                     .                          (5.5)
+                                         4πε0 máx(Ri , Rj )
+
+
+
+
+                                                                18
+Electromagnetismo I · Tema 3                                                                         Sistemas de conductores
+
+
+                                                                                       2
+
+
+                                                                R1     1
+                                                                                      R2
+
+
+
+
+                                                                     (a)
+
+                                  Q1 = Q, Q2 = 0                                                    Q1 = 0, Q2 = Q
+                                  p11
+                     1                                                                1
+     ϕ / (kQ/R1 )
+
+
+
+
+                                                                      ϕ / (kQ/R1 )
+                                             p21                                               p12           p22
+                    0,5                                                              0,5
+
+
+
+                     0                                                                0
+                          0   1          2          3       4                              0    1        2         3   4
+                                        r/R1                                                            r/R1
+                                         (b)                                                              (c)
+
+   Figura 11. Coeficientes de potencial de una esfera y una cáscara concéntricas (R2 = 2R1 ). (a)
+   Geometría. (b) Con la esfera cargada y la cáscara neutra, el potencial decae como 1/r desde R1 .
+   (c) Con la cáscara cargada, el interior queda a potencial constante, kQ/R2 , de modo que p12 = p22 .
+
+
+(b) Esferas lejanas de radios Ri con distancias entre centros dij ≫ Ri , Rj : al orden más bajo en
+    R/d,
+                                     1                   1
+                             pii ≃         ,    pij ≃            (i ̸= j).                    (5.6)
+                                   4πε0 Ri            4πε0 dij
+
+Demostración. (a) En el estado elemental j, las cáscaras neutras llevan cargas opuestas en sus
+dos caras (en el mismo radio) y no modifican el campo; por Gauss, este vale k/r2 fuera de Rj y
+es nulo dentro. El potencial es k/r para r ≥ Rj y constante, k/Rj , para r ≤ Rj . El conductor i,
+en el radio Ri , tiene potencial k/Ri si Ri ≥ Rj y k/Rj si Ri ≤ Rj , es decir, k/ máx(Ri , Rj ).
+    (b) En el estado elemental j, la carga de la esfera j apenas se ve perturbada por las demás,
+que están muy lejos: se reparte casi uniformemente y su potencial es el de una esfera aislada,
+k/Rj . Vista desde la esfera i, a distancia dij , es una carga puntual que crea un potencial k/dij ;
+la esfera i, neutra, solo adquiere una distribución inducida de carga neta nula (dipolar), cuya
+contribución a los potenciales es de orden superior en R/d.                                       ■
+
+   La regla (a) se recuerda así: cada carga «se ve» desde su propio radio hacia dentro con el
+potencial de su superficie, y desde fuera como una carga puntual. Con tres esferas,
+
+                                                         1/R1 1/R2 1/R3
+                                                                                          
+
+                                                   P = k
+                                                        1/R2 1/R2 1/R3  :
+                                                                                          
+                                                                        
+
+                                                         1/R3 1/R3 1/R3
+
+cada fila contiene el inverso del radio propio y los inversos de los radios mayores.
+
+
+
+
+                                                                19
+Electromagnetismo I · Tema 3                                                       Sistemas de conductores
+
+
+5.3. Coeficientes de capacidad e influencia
+   Normalmente lo que se puede fijar es el potencial de un conductor (conectándolo a tierra o a
+una batería), y lo que se pregunta es qué carga adquiere. Este es el fundamento de los coeficientes
+de capacidad e influencia: hay que invertir ecuación (5.1).
+
+Lema 5.9 (La matriz de coeficientes de potencial es definida positiva). Para todo vector de
+cargas Q ̸= ⃗0,                                        ˚
+                Q PQ =        Qi pij Qj =   Qi ϕi = ε0       ⃗ 2 dV > 0.               (5.7)
+                         X                X
+                 T
+                                                            ∥E∥
+                                     i,j            i                     Ω
+
+En consecuencia, P es invertible, det P > 0, y su inversa es también simétrica y definida positiva.
+
+Demostración. Con las notaciones de la demostración del teorema 4.3, aplicando el teorema de
+                  ⃗ en la región exterior Ω, en la que ∇2 ϕ = 0,
+la divergencia a ϕ∇ϕ
+                      ˚                          ‹
+                               2
+                         ∥∇ϕ∥ dV = −ε0
+                           ⃗                         ⃗ · n̂ dS =
+                                          X                      X
+                   ε0                         ϕi     ∇ϕ            ϕi Qi .
+                                Ω               i              Si              i
+
+El primer miembro es positivo salvo que E   ⃗ = −∇ϕ
+                                                  ⃗ sea idénticamente nulo, en cuyo caso todas las
+cargas (los flujos) son nulas. Una matriz simétrica y definida positiva tiene todos sus autovalores
+positivos: su determinante es positivo y su inversa es simétrica y definida positiva. (La cantidad
+1P
+2   i Qi ϕi resultará ser la energía electrostática del sistema.)                                ■
+
+  Definición 5.10 (Coeficientes de capacidad e influencia). Se llama matriz de coeficientes
+  de capacidad e influencia a C = (cij ) = P−1 , de modo que
+
+               N
+                                                             Qi
+        Qi =                        Q = C ϕ,   cij =                           [cij ] = C/V = F.    (5.8)
+               X
+                     cij ϕj ,                                              ,
+               j=1
+                                                             ϕj ϕ =0, k̸=j
+                                                                    k
+
+
+
+  Los elementos diagonales cii se llaman coeficientes de capacidad, y los no diagonales cij
+  (i ̸= j), coeficientes de influencia (o de inducción).
+
+    La columna j de C tiene una lectura inmediata: son las cargas de todos los conductores
+cuando el j está a potencial unidad y todos los demás están a tierra. Así, cjj es la carga del
+propio conductor j en ese estado, y cij la carga que aparece en el conductor i (a tierra) por
+influencia del j.
+
+  Teorema 5.11 (Propiedades de los coeficientes de capacidad e influencia). (a) Solo                  de-
+     penden de la geometría y del medio, y son simétricos: cij = cji .
+  (b) Los coeficientes de capacidad son positivos, cjj > 0, y los de influencia negativos o nulos,
+      cij ≤ 0 para i ̸= j.
+  (c) cjj no es la capacidad del conductor j con los demás descargados, 1/pjj : es la carga de j
+      por unidad de potencial cuando todos los demás están a tierra, y cjj ≥ 1/pjj .
+
+Demostración. (a) C = P−1 , y la inversa de una matriz simétrica es simétrica. Que C solo depende
+de la geometría se hereda de P.
+   (b) Consideremos el estado ϕj = 1, ϕk = 0 (k ̸= j), con ϕ = 0 también en el infinito. Por el
+principio del máximo, 0 ≤ ϕ ≤ 1 en todo el espacio. En la superficie de j, el potencial máximo,
+ninguna línea de campo puede llegar (vendría de un potencial mayor): σ ≥ 0 en todo Sj , y no
+
+                                                        20
+Electromagnetismo I · Tema 3                                                                         Sistemas de conductores
+
+
+                                                                                                    ϕj = 1
+
+                                   i                    ⃗   dS
+                                                             ⃗                                 j
+                                                        E
+                                       ⃗ = ⃗0
+                                       E            −                           +          ⃗ = ⃗0
+                                                                                           E
+                                                    −                           +
+
+
+                                            B1                           Slat          B2
+
+                                           ϕi = 0           superficie gaussiana S = Slat ∪ B1 ∪ B2
+
+
+   Figura 12. Influencia total. La superficie cerrada S formada por un tubo de líneas de campo
+   (pared lateral Slat , donde E
+                               ⃗ ⊥ dS)
+                                     ⃗ y por dos tapas B1 y B2 dentro de los conductores (donde
+   E = ⃗0) tiene flujo nulo: la carga positiva de la que nace el tubo en j es igual y opuesta a la
+    ⃗
+   negativa en la que muere en i.
+
+
+es idénticamente nula (si lo fuese, ϕ sería constante e igual a 1 en todo el espacio, en contra de
+ϕ(∞) = 0). Luego cjj = Qj > 0. En la superficie de un conductor i ̸= j, al potencial mínimo 0,
+ninguna línea puede nacer (iría a un potencial menor que el mínimo): σ ≤ 0, y cij = Qi ≤ 0.
+    Argumento con los coeficientes de potencial. Con solo dos conductores, ϕi = pii Qi + pij Qj = 0
+da Qi = −(pij /pii ) Qj ; como pij , pii > 0, si ϕj > 0 (y por tanto Qj > 0), Qi < 0: la carga
+inducida tiene signo contrario.
+    (c) Con los demás descargados, ϕj = pjj Qj , y el cociente Qj /ϕj vale 1/pjj . Para la desigualdad,
+sea ej el j-ésimo vector de la base canónica. Como P es simétrica y definida positiva (lema 5.9),
+tiene raíz cuadrada P1/2 , y por la desigualdad de Cauchy–Schwarz
+                             2                                   2
+              1 = eT              = (P1/2 ej )T (P−1/2 ej )               j P ej ej P ej = pjj cjj .
+                                                                       ≤ eT       T −1
+                                                                                                      
+                   j ej
+
+Físicamente: los conductores a tierra «tiran» de carga hacia el conductor j más que los conductores
+aislados.                                                                                        ■
+
+
+5.4. Influencia total
+   Pongamos el conductor j a potencial ϕj = 1 y todos los demás a tierra. Las líneas de campo,
+que van siempre hacia potenciales menores, salen de j (Qj > 0) y pueden acabar en los otros
+conductores o irse al infinito.
+  Teorema 5.12 (Desigualdad de influencia). En el estado ϕj > 0, ϕk = 0 (k ̸= j), la carga
+  inducida en los demás conductores no puede superar, en valor absoluto, a la del conductor j:
+
+                                                                                                             N
+                                                                                                                   cij ≥ 0.   (5.9)
+               X                                                                X                            X
+      Qj ≥ −          Qi ,        equivalentemente                    cjj ≥ −          cij     ⇐⇒
+               i̸=j                                                             i̸=j                         i=1
+
+
+  La igualdad se da si, y solo si, todas las líneas de campo que salen de j terminan en los otros
+  conductores y ninguna llega al infinito; se dice entonces que el sistema está en influencia
+  total. El caso típico es el de un conductor encerrado dentro de otro.
+
+Demostración. Consideremos primero dos conductores con todas las líneas de j terminando en
+i. Elegimos una superficie cerrada S formada por el tubo de líneas de campo que sale de j (su
+pared lateral, Slat ) y cerrada por dos tapas B1 y B2 dentro de los conductores i y j (figura 12).
+
+
+
+
+                                                                 21
+Electromagnetismo I · Tema 3                                                                Sistemas de conductores
+
+
+          (a) ϕA = 1                 (b) ϕB = 1                         (c) ϕC = 1                (d) ϕD = 1
+
+
+
+
+    0                  potencial ϕ                   1              débil         ⃗ (escala logarítmica)
+                                                                                 ∥E∥                       intenso
+
+
+   Figura 13. Estados elementales que definen los coeficientes de capacidad e influencia de un
+   sistema de cuatro conductores (A cuña, B rectángulo, C disco y D barra) dentro de una caja
+   a tierra, calculados numéricamente. En cada columna, el conductor j (relleno oscuro) está a
+   potencial unidad y los demás a tierra: la carga de cada conductor en ese estado es la columna j de
+   C. Arriba, el potencial; abajo, el módulo del campo, que es máximo junto a las aristas y en los
+   huecos estrechos entre conductores próximos.
+
+
+Por la ley de Gauss,
+
+                                                                                         ⃗ = 0 = Qenc ,
+                 ‹           ¨                            ¨                  ¨
+            ΦE =     ⃗ · dS
+                     E    ⃗=                    ⃗ · dS
+                                                E    ⃗+            ⃗ · dS
+                                                                   E    ⃗+          ⃗ · dS
+                                                                                    E
+                        S                Slat                 B1                 B2               ε0
+                                     |          {z   }    |        {z    }   |       {z     }
+                                         0 (E⊥d
+                                            ⃗   ⃗
+                                                S)            0 (E=
+                                                                 ⃗ ⃗0)           0 (E=
+                                                                                    ⃗ ⃗0)
+
+
+porque en la pared lateral el campo es tangente a la superficie y en las tapas, interiores a los
+conductores, es nulo. La carga encerrada es la que hay en los extremos del tubo, la de salida
+en j y la de llegada en i, luego Qj = −Qi . Con N conductores el argumento se aplica a cada
+tubo elemental: la carga positiva en el origen de cada tubo es igual y opuesta a la negativa en su
+extremo. Si todas las líneas que salen de j terminan en los demás conductores, Qj = − i̸=j Qi ;
+                                                                                           P
+
+si alguna se va al infinito, la carga que llega a los demás es menor y Qj > − i̸=j Qi . Además,
+                                                                                P
+
+como los demás están al potencial mínimo, no emiten líneas (teorema 5.11), así que no hay otras
+contribuciones. Dividiendo por ϕj y usando Qi = cij ϕj se obtiene la forma con los coeficientes. ■
+
+Observación 5.13 (Una comprobación numérica). La figura 13 muestra los cuatro estados ele-
+mentales de un sistema de cuatro conductores (una cuña, un rectángulo, un disco y una barra),
+calculados numéricamente en una caja a tierra, que hace el papel del infinito. Integrando el flujo
+alrededor de cada conductor se obtiene la matriz de la tabla 2. Se comprueban, dentro de la
+precisión numérica, todas las propiedades demostradas: simetría, cjj > 0, cij < 0 y i cij > 0
+                                                                                       P
+
+(parte de las líneas termina en la caja), así como pij > 0 y pjj ≥ pij para la matriz inversa.
+Los coeficientes de influencia más intensos son los de los pares más próximos (cuña–disco y
+disco–barra), y los más débiles, los de los pares lejanos y apantallados (cuña–barra).
+
+
+
+
+                                                          22
+Electromagnetismo I · Tema 3                                                                    Condensadores
+
+
+   Tabla 2. Coeficientes del sistema de la figura 13, calculados numéricamente (por unidad de
+   longitud): A cuña, B rectángulo, C disco y D barra. A la izquierda, cij /ε0 y la suma de cada
+   columna; a la derecha, ε0 pij , la matriz inversa.
+
+       cij /ε0           A       B       C       D
+                                                        ε0 pij     A          B        C          D
+           A          9,83    -1,10   -2,02   -0,11
+           B          -1,10   5,95    -0,66   -0,59         A      0,1177     0,0312   0,0593     0,0286
+           C          -2,02   -0,66   5,41    -2,18         B      0,0312     0,1832   0,0498     0,0393
+           D          -0,11   -0,59   -2,18   5,62          C      0,0593     0,0498   0,2555     0,1056
+                                                            D      0,0286     0,0393   0,1056     0,2237
+                      6,60    3,60    0,55    2,73
+      P
+          i cij /ε0
+
+
+
+
+6. Condensadores
+
+   El sistema de dos conductores en influencia total tiene un nombre propio y una importancia
+práctica enorme: es el condensador, el dispositivo que almacena carga (y, como veremos, energía)
+con una diferencia de potencial dada.
+
+6.1. Definición y capacidad
+
+  Definición 6.1 (Condensador). Un condensador es un sistema de dos conductores en
+  influencia total cargados con cargas de igual módulo y signo contrario, Q1 = Q y Q2 = −Q
+  (Q > 0). Cada uno de los conductores se llama placa o armadura. Su capacidad es el cociente
+  entre el valor absoluto de la carga común y la diferencia de potencial entre las armaduras:
+
+                                                       Q       Q
+                                              C=            =    .                                         (6.1)
+                                                    ϕ1 − ϕ2   ∆V
+
+
+  Teorema 6.2 (Capacidad en función de los coeficientes). La capacidad de un condensador
+  solo depende de la geometría de las armaduras y del medio, es positiva, y vale
+
+                                                1                  c11 c22 − c212
+                                 C=                         =                     .                         (6.2)
+                                       p11 + p22 − 2p12          c11 + c22 + 2c12
+
+Demostración. Haciendo Q1 = Q y Q2 = −Q en las ecuaciones de los coeficientes de potencial
+ecuación (5.1),
+
+            ϕ1 = p11 Q1 + p12 Q2 = (p11 − p12 ) Q
+                                                       )
+                                                            =⇒ ϕ1 − ϕ2 = p11 + p22 − 2p12 Q,
+                                                                                                  
+            ϕ2 = p21 Q1 + p22 Q2 = (p21 − p22 ) Q
+
+donde hemos usado p21 = p12 . Dividiendo, C = Q/(ϕ1 − ϕ2 ) = (p11 + p22 − 2p12 )−1 , que solo
+depende de la geometría. Es positiva porque p11 + p22 − 2p12 = v T P v con v = (1, −1)T , y P es
+definida positiva (lema 5.9). Para la segunda forma basta sustituir los elementos de la inversa
+de C: con D = det C = c11 c22 − c212 , p11 = c22 /D, p22 = c11 /D y p12 = −c12 /D, de modo que
+p11 + p22 − 2p12 = (c11 + c22 + 2c12 )/D.                                                     ■
+
+
+
+
+                                                       23
+Electromagnetismo I · Tema 3                                                              Condensadores
+
+
+Corolario 6.3 (Conductor encerrado). Si la armadura 1 está encerrada por la armadura 2,
+entonces
+                               C = c11 = −c12 = −c21 .                            (6.3)
+En particular, con la armadura exterior a tierra (ϕ2 = 0) y la interior a potencial V , se tiene
+Q1 = c11 V y Q2 = c21 V = −Q1 : es exactamente un condensador cargado a ∆V = V , y
+C = 12 (c11 − c21 ).
+
+Demostración. Con ϕ2 = 0 y ϕ1 = V , ecuación (5.8) da Q1 = c11 V y Q2 = c21 V . Al estar 1
+encerrado por 2, todas sus líneas acaban en 2 (influencia total, teorema 5.12): Q2 = −Q1 , es decir,
+c21 = −c11 . Entonces C = Q1 /(ϕ1 − ϕ2 ) = c11 . Restando las dos ecuaciones, 2Q = (c11 − c21 )V ,
+que es la última forma. (Esta última expresión no es general: solo vale cuando ϕ2 = 0 y hay
+influencia total.)                                                                               ■
+
+Observación 6.4 (Condensador «generalizado»). La fórmula (6.2) tiene sentido aunque los dos
+conductores no estén en influencia total (por ejemplo, dos esferas próximas): es la capacidad
+que se mide al transferir una carga Q de un conductor al otro. En un condensador de verdad,
+en cambio, la influencia total garantiza que el campo fuera de las armaduras es nulo y que la
+capacidad no depende de los objetos del entorno.
+
+6.2. Ejemplo: condensador esférico
+Ejemplo 6.5 (Condensador esférico de armaduras delgadas). Una esfera conductora de radio
+a (armadura 1) está rodeada por una cáscara esférica delgada y concéntrica de radio b > a
+(armadura 2). Calculemos sus coeficientes y su capacidad.
+   Coeficientes de potencial. Por el ejemplo 5.7 (o la regla (5.5)),
+                      
+       1 1/a 1/b                           1                      1       1 2 −1        1   1 −1
+ P=                ,           C=                         = 4πε0         +     −     = 4πε0    −       ,
+      4πε0 1/b 1/b                   p11 + p22 − 2p12                a       b   b           a b
+
+                                                         ab
+                                           C = 4πε0         .                                        (6.4)
+                                                        b−a
+
+    Coeficientes de capacidad e influencia. El determinante es
+                                    1 2  1 1         1 1   1 2 b − a
+                         det P =                   −         =             ,
+                                    4πε0     a b        b b    4πε0   ab2
+
+y la inversa de una matriz 2 × 2 es P−1 = det1 P −p
+                                                  p22 −p12
+                                                           :
+                                                                
+                                                    12 p11
+
+                                                                                      
+                              ab2   1  1/b −1/b          ab  1 −1 
+                C = (4πε0 )2                      = 4πε0               .
+                             b − a 4πε0 −1/b 1/a         b − a −1 b/a
+
+Se comprueban todas las propiedades: C es simétrica, c11 , c22 > 0 y c12 < 0. Además, c11 =
+−c21 = C: la esfera interior está en influencia total (corolario 6.3). En cambio, c22 + c12 =
+      2 −ab
+4πε0 bb−a   = 4πε0 b > 0: parte de las líneas que salen de la cáscara se van al infinito, y lo que
+«sobra» es justamente la capacidad de una esfera aislada de radio b.
+                                                                        2
+   Placas próximas. Si b = a + d con d ≪ a, C = 4πε0 a(a+d)
+                                                          d    ≃ 4πε0 ad = ε0 Ad con A = 4πa2 : el
+condensador esférico se comporta como uno plano de área A y separación d (sección 7.6).
+
+
+
+
+                                                   24
+Electromagnetismo I · Tema 3                                                                                 Condensadores
+
+
+                                                              −              −
+                                                                                             −Q
+
+                                                       −             +                   −
+                                                                 +         +
+                                                                     +Q
+                                                             +                 +
+                                                                      a
+                                                                 +         +
+                                                       −             +                   −
+
+
+
+                                                              −              −
+                                                                                             b
+
+                                                           ⃗ = ⃗0 fuera de b
+                                                           E
+                                                                     (a)
+
+
+
+              1
+                                                                                   0,5
+     E/E0
+
+
+
+
+                                                                      ϕ/ϕ0
+             0,5                                                               0,25                              ∆V
+
+            0,25
+                                 ∆V
+                       E=0                   E=0
+              0                                                                     0
+                   0         1           2         3                                     0        1          2        3
+                                  r/a                                                                 r/a
+                                   (b)                                                                 (c)
+
+   Figura 14. Condensador esférico con b = 2a. (a) Sección: toda la carga −Q de la armadura
+   exterior está en su cara interior, y la gaussiana entre armaduras solo encierra +Q. (b) Campo,
+   con E0 = kQ/a2 : es nulo dentro de la esfera y fuera de la cáscara, y el área bajo la curva entre a
+   y b es ∆V /ϕ0 . (c) Potencial con la armadura exterior a tierra, ϕ0 = kQ/a: constante en la esfera y
+   nulo desde la cáscara hacia fuera.
+
+
+Ejemplo 6.6 (El mismo sistema, en otras situaciones). Los coeficientes resuelven cualquier
+situación del sistema, no solo la del condensador.
+    Esfera interior a tierra. Si ϕ1 = 0 y ϕ2 ̸= 0, Q2 = c22 ϕ2 y Q1 = c12 ϕ2 , de modo que
+                                                 Q1   c12   a
+                                                    =     =− :
+                                                 Q2   c22   b
+el sistema no está en influencia total respecto de la cáscara, y la esfera interior adquiere menos
+carga (en valor absoluto) que la exterior. Si b = 2a, Q1 = −Q2 /2: la cara interior de la cáscara
+lleva +Q2 /2 y la exterior +Q2 /2.
+    Cargas dadas. Si conocemos Q1 y Q2 , los potenciales salen directamente con los coeficientes
+de potencial,
+                                       1  Q1 Q2                                                       1 Q1 + Q2
+      ϕ1 = p11 Q1 + p12 Q2 =                 +     ,                 ϕ2 = p21 Q1 + p22 Q2 =                       ,
+                                      4πε0 a   b                                                       4πε0  b
+mientras que con los coeficientes de capacidad habría que resolver un sistema lineal. Es útil
+comprobarlo resolviendo el problema «como en el Tema 1»: por Gauss,
+                                                  Q1 + Q2
+                                                
+                                                
+                                                          ûr ,            r > b,
+                                                  4πε0 r2
+                                                
+                                                
+                                                
+                                                
+                                                
+                                       ⃗ r) =
+                                                
+                                       E(⃗          Q1
+                                                          ûr ,            a < r < b,
+                                                
+                                                
+                                                
+                                                 4πε0 r2
+                                                ⃗0,
+                                                
+                                                                           r < a,
+                                                
+
+
+                                                            25
+Electromagnetismo I · Tema 3                                                           Condensadores
+
+
+con un salto de E
+                ⃗ en r = b debido a la carga de la cáscara. El potencial es continuo, con ϕ(∞) = 0:
+                  1 +Q2
+para r ≥ b, ϕ = Q4πε 0r
+                        ; para a ≤ r ≤ b,
+
+                                                              Q1  1 1             1  Q1 Q2 
+                    ˆ r                ˆ b
+                                               Q1
+  ϕ(r) − ϕ(b) = −         ⃗ · d⃗r′ =
+                          E                           dr ′
+                                                           =        −    =⇒ ϕ(r) =        +     ,
+                     b                  r    4πε0 r′2        4πε0 r   b            4πε0 r   b
+                   1
+y para r ≤ a, ϕ = 4πε0  a + b , que coincide con ϕ1 . Con los coeficientes de potencial el cálculo
+                       Q1        Q2 
+
+es inmediato; con los de capacidad, para pasar de cargas a potenciales, habría que invertir la
+matriz.
+
+6.3. Ejemplo: condensador esférico con armadura exterior gruesa
+Ejemplo 6.7 (Esfera y corteza esférica gruesa). El conductor 1 es una esfera de radio a;
+el conductor 2, una corteza esférica concéntrica de radio interior b y exterior c. Escribimos
+k = 1/(4πε0 ).
+    Caso A: Q1 = Q, Q2 = 0. Por influencia total, la cara interior de la corteza adquiere −Q
+(Gauss con una superficie dentro del metal) y, por conservación de la carga, la exterior +Q. Fuera
+de la corteza el campo es el de una carga Q en el centro, y ϕ(⃗r) = − ∞ E   ⃗ · d⃗ℓ da, sobre la corteza
+                                                                       ´ ⃗r
+
+y sobre la esfera,
+                   ˆ ∞
+                       kQ        kQ
+                                                      ˆ b
+                                                          kQ        kQ          1      1
+             ϕ2 =        2
+                           dr  =     ,    ϕ1 =  ϕ 2 +      2
+                                                             dr =        + kQ        − ,
+                    c  r          c                    a r           c             a b
+
+luego p11 = k a1 − 1b + 1c y p21 = k/c.
+                            
+
+    Caso B: Q1 = 0, Q2 = Q. La carga se reparte en la cara exterior de la corteza; dentro el
+campo es nulo y la esfera interior queda al mismo potencial que la corteza, ϕ1 = ϕ2 = kQ/c. Así
+p12 = p22 = k/c, y
+                                              1 1 1 1
+                                                           
+                                                −   +
+                                        1  a    b   c c
+                                  P=                        .
+                                       4πε0      1       1
+                                                  c       c
+    Capacidad del condensador.
+                       Q             1                 4πε0         ab
+              C=            =                  = 1 1 1 1 2 = 4πε0      ,
+                    ϕ1 − ϕ2   p11 + p22 − 2p12   a − b + c + c − c
+                                                                   b−a
+
+la misma que con armaduras delgadas: el espesor de la armadura exterior no influye, porque
+entre
+√      las armaduras el campo solo depende de Q. Con d = b − a, C = ε0 Aef /d con Aef = 4πab =
+  4πa · 4πb2 , la media geométrica de las áreas de las armaduras.
+       2
+
+    Inversión de la matriz. Con det P = p11 p22 − p212 = k 2 b−a
+                                                              abc y la matriz adjunta, P
+                                                                                          −1 =
+  1               1
+det P [adj P] = det P −p21 p11 . Como P es simétrica, la matriz de cofactores también lo es, y
+             T         p22 −p12 
+
+trasponer no cambia nada: por eso C sale simétrica automáticamente. Resulta
+                          p22          ab                              p12           ab
+                c11 =          = 4πε0     ,           c12 = c21 = −         = −4πε0     ,
+                         det P        b−a                             det P         b−a
+                                          p11                ab 
+                                       c22 =   = 4πε0 c +
+                                                       
+                                                                  .
+                                         det P              b−a
+Interpretación. c11 > 0 y c12 < 0; c11 = −c21 es la igualdad de la influencia total, pues todas las
+líneas de la esfera interior acaban en la corteza; en cambio c22 > −c12 , porque parte de las líneas
+de la corteza van al infinito: c22 = C + 4πε0 c, la capacidad del condensador más la de una esfera
+aislada de radio c.
+
+
+                                                       26
+Electromagnetismo I · Tema 3                                                               Seminarios prácticos
+
+                           2
+
+
+                                                              0,9                   caso A: Q1 = Q
+                               a
+                                                                                    caso B: Q2 = Q
+
+
+
+
+                                                 ϕ / (kQ/a)
+                    b      1                                            ϕ1 − ϕ2
+                                   c
+                                                              0,4
+
+
+
+                                                               0
+                         (a)                                        0      1      2 2,5          4
+
+                                                                                  r/a
+                                                                                  (b)
+
+   Figura 15. Condensador esférico con armadura exterior gruesa (a = 1, b = 2, c = 2,5). (a)
+   Geometría: la corteza, entre b y c, es un volumen equipotencial. (b) Potencial en los dos estados
+   que definen los coeficientes de potencial: con la esfera cargada (caso A) el potencial cae entre a y
+   b, y la diferencia ϕ1 − ϕ2 solo depende de a y b; con la corteza cargada (caso B) el interior queda
+   a potencial constante kQ/c.
+
+
+6.4. Los tres condensadores canónicos
+    Para geometrías indefinidas (cilindros o planos infinitos) no se puede tomar ϕ(∞) = 0, porque
+el potencial de una distribución infinita de carga diverge; los coeficientes de potencial solo pueden
+definirse respecto de una referencia arbitraria (sección 7.5). En un condensador, sin embargo,
+esto no supone ningún problema: el campo fuera de las armaduras es nulo y solo interesa la
+diferencia de potencial, que es finita. La tabla 3 reúne los tres casos clásicos, que se deducen en
+detalle en los seminarios (secciones 7.4 a 7.6).
+
+   Tabla 3. Los tres condensadores canónicos. El campo entre las armaduras se obtiene con la
+   ley de Gauss, la diferencia de potencial integrándolo de la armadura positiva a la negativa, y la
+   capacidad como C = Q/∆V .
+
+ Condensador                                Campo entre armaduras                         ∆V         Capacidad
+                                                                Q                    Q 1 1                 ab
+ Esférico (radios a < b)                                                                  −          4πε0
+                                                              4πε0 r2               4πε0 a b                b−a
+                                                                λ                        λ     b       2πε0 ℓ
+ Cilíndrico (radios a < b, longitud ℓ)                                                      ln
+                                                              2πε0 r                    2πε0 a        ln(b/a)
+                                                                Q                         Qd                A
+ Plano (área A, separación d)                                                                          ε0
+                                                               ε0 A                       ε0 A              d
+
+
+Observación 6.8 (Un límite común). Cuando la separación entre armaduras es pequeña frente a
+sus radios de curvatura, los tres casos tienden a la misma expresión C ≃ ε0 A/d: localmente, dos
+superficies muy próximas se ven planas. Para el cilíndrico, con b = a + d, ln(1 + d/a) ≃ d/a y
+C/ℓ ≃ 2πε0 a/d = ε0 (A/ℓ)/d.
+
+
+7. Seminarios prácticos
+
+   Esta sección resuelve, con todo detalle, los siete problemas de la relación del tema [16], más un
+ejemplo modelo del método de los coeficientes de potencial [17]. Cada problema sigue la misma
+
+                                                       27
+Electromagnetismo I · Tema 3                                                        Seminarios prácticos
+
+
+estructura que en los temas anteriores: el enunciado, la idea que guía la resolución, la resolución
+paso a paso y un comentario sobre la interpretación del resultado y sus comprobaciones. Salvo
+que se diga lo contrario, ϕ(∞) = 0 y k = 1/(4πε0 ).
+
+7.1. Cómo plantear un problema de conductores
+    Todo problema de conductores se reduce a un sistema lineal: cada conductor aporta una
+ecuación y una incógnita, porque de cada uno se conoce o su carga o su potencial. La primera
+tarea es, pues, traducir el enunciado (tabla 4); la segunda, escoger el método (tabla 5).
+
+                         Tabla 4. Traducción de la situación física a ecuaciones.
+
+Situación                     Dato                                             Incógnita
+
+Aislado                       Qi conocida (se conserva)                        ϕi
+Conectado a tierra            ϕi = 0                                           Qi (fluye carga desde o
+                                                                               hacia tierra)
+Unido a j por un hilo fino    ϕi = ϕj y Qi + Qj conservada                     el reparto Qi , Qj
+Batería V0 entre i y j        ϕi − ϕj = V0 y Qi + Qj conservada                Qi (y Qj = −Qi si eran
+                                                                               neutros)
+Se conecta y se desconecta    tras desconectar, la carga queda congelada       la carga de cada etapa
+
+
+            Tabla 5. Mapa de decisión: qué método conviene según lo que pide el enunciado.
+
+Lo que pide el enunciado                                  Método                                    Problemas
+
+Potencial o campo de un conductor aislado; ruptura        M1. Conductor aislado                        3.1
+dieléctrica; efecto punta
+Esferas o cilindros concéntricos con cargas, tierras o    M2. Cadena de Gauss y potenciales          3.2, 3.4
+baterías
+«Calcula los coeficientes de capacidad e influencia»      M3. Coeficientes (caminos A y B)             3.3
+Placas planas paralelas; cargas en cada cara              M4. Superposición de planos                  3.5
+Esferas pequeñas y lejanas (d ≫ R); tierras sucesivas     M5. Esferas lejanas con pij                3.6, 3.7
+                                                          aproximados
+
+
+
+  Los cinco métodos
+
+  M1. Conductor aislado. ϕ = kQ/R, Esup = σ/ε0 = ϕ/R (esfera).
+  M2. Concéntricos. (1) Cargas en cada cara con la regla de las caras (proposición 4.6); (2)
+      Gauss en cada hueco: E = kQenc /r2 (o λenc /2πε0 r), con Qenc la suma de las cargas netas
+                    ⃗ = ⃗0 dentro del metal; (3) potencial del más externo, ϕN = kQtotal /RN ;
+      interiores, y E
+      (4) cadena hacia dentro, ϕk − ϕk+1 = kQenc R1k − Rk+1 1
+                                                                 ; (5) imponer tierras, baterías
+                                                               
+
+      y aislamientos.
+  M3. Coeficientes. Camino A (directo): ϕj = 1, los demás a tierra; las cargas obtenidas son
+      la columna j de C. Camino B: Qj = 1, los demás descargados; los potenciales son la
+      columna j de P; luego se invierte.
+  M4. Placas paralelas. Cada cara es un plano que crea ±σ/2ε0 ; se impone conservación de
+      carga y E
+              ⃗ = ⃗0 dentro de cada placa.
+
+
+
+                                                     28
+Electromagnetismo I · Tema 3                                                  Seminarios prácticos
+
+
+  M5. Esferas lejanas. pii ≃ k/Ri , pij ≃ k/dij ; en procesos por etapas, solo cambia la carga
+      de la esfera conectada.
+
+
+7.2. Problema 3.1. Globo conductor y campo de ruptura
+
+  Problema 3.1 (Potencial máximo de un globo). Supongamos un globo esférico de radio
+  5 cm recubierto por una fina película conductora. Si el campo electrostático de ruptura en la
+  atmósfera es de 3 · 106 V/m, calcula el máximo potencial al que puede conectarse el globo.
+
+Resolución. Idea. La ruptura dieléctrica es el fenómeno por el que un aislante (aquí el aire) se
+ioniza y se convierte en un medio conductor cuando el campo supera un valor crítico Erup : el
+globo empezaría a descargarse a través del aire. Como el campo es máximo justo en la superficie
+del conductor, la condición de ruptura hay que imponerla allí. Es el método M1.
+Paso 1: campo y potencial del globo. La película conductora es una esfera conductora de
+radio R. Con carga Q, la carga se reparte uniformemente y, por Gauss, el campo exterior es el
+de una carga puntual en el centro:
+
+             ⃗ r) =    1 Q                                  1 Q                 1 Q
+             E(⃗              ûr   (r > R),     E(R) =            ,    ϕ=            .
+                      4πε0 r2                              4πε0 R2             4πε0 R
+
+Paso 2: relación entre campo superficial y potencial. Dividiendo E(R) entre ϕ desaparecen
+la carga y la constante:
+                      E(R)   kQ/R2   R   1
+                           =       = 2 =               =⇒       ϕ = E(R) R.
+                       ϕ     kQ/R   R    R
+
+Paso 3: condición de ruptura. Como E(r) decrece fuera del globo, el campo más intenso
+está en la superficie. Si E(R) supera Erup , el aire se ioniza y el globo se descarga. Por tanto,
+                                 V
+      ϕmáx = Erup R = 3 · 106     · 5 · 10−2 m = 1,5 · 105 V     =⇒          ϕmáx = 150 kV
+                                 m
+                                                                                                   ■
+
+Observación 7.1 (Interpretación y órdenes de magnitud). La carga máxima es Qmáx =
+                     −2 )2 ·3·106
+4πε0 R2 Erup = (5·10
+                   8,988·109
+                                  C ≃ 0,83 µC, con densidad σmáx = ε0 Erup ≃ 2,7 · 10−5 C/m2 y
+presión electrostática P = ε0 Erup  2 /2 ≃ 40 Pa. La relación ϕ
+                                                                máx = Erup R explica por qué los
+conductores pequeños o con puntas se descargan antes (figura 16 (b)): a igual potencial, cuanto
+menor es R, mayor es el campo en la superficie. Una esfera de 1 mm no soporta más de 3 kV; por
+eso los generadores de Van de Graaff tienen cúpulas grandes y lisas, y los pararrayos, puntas
+finas (observación 2.7).
+
+7.3. Problema 3.2. Cuatro esferas concéntricas con una batería
+
+  Problema 3.2 (Cuatro superficies esféricas concéntricas). Sean cuatro superficies con-
+  ductoras esféricas concéntricas S1 , S2 , S3 y S4 de radios R1 < R2 < R3 < R4 . Suponiendo
+  que son inicialmente neutras y aplicando una diferencia de potencial V0 entre S1 y S4
+  (V0 = ϕ1 − ϕ4 ), calcula los potenciales de las esferas S2 y S3 así como la carga que adquiere
+  S1 .
+
+
+                                                 29
+Electromagnetismo I · Tema 3                                                                                                   Seminarios prácticos
+
+
+                                                                                                     107
+
+
+     magnitud normalizada
+                                                              umbral de ruptura                            ϕmáx = Erup R
+                             1
+
+
+
+
+                                                                                         ϕmáx (V)
+                                                                           E/Erup
+                                                                                                     105                            150 kV
+
+
+
+                                       globo
+                                                                           ϕ/ϕmáx
+                            0,5
+
+                                                                                                     103
+
+                             0
+                                  0             1         2            3             4                 10−4     10−3        10−2    10−1     100
+                                                          r/R                                                               R (m)
+                                                    (a)                                                                (b)
+
+   Figura 16. Problema 3.1. (a) Campo y potencial de una esfera conductora cargada justo en
+   el umbral de ruptura: el campo es máximo en la superficie y decae como 1/r2 , de modo que la
+   ruptura empieza allí. (b) Potencial máximo frente al radio: cuanto más pequeño es el conductor,
+   antes se descarga (efecto punta). El punto marca el globo del enunciado.
+
+
+Resolución. Idea. La batería, conectada entre S1 y S4 (a través de pequeños orificios en S2 y
+S3 , cuyo efecto se desprecia), traslada carga de una a otra: como estaban neutras, Q4 = −Q1 .
+Las esferas S2 y S3 siguen aisladas y neutras. Lo resolvemos de dos formas: con coeficientes de
+potencial (M3, camino B) y con la cadena de Gauss (M2).
+Método 1: coeficientes de potencial. Por la regla (5.5), pij = k/ máx(Ri , Rj ). Si ponemos
+una carga Q en la esfera Sj , para la esfera Si hay dos posibilidades: si está dentro (Ri < Rj ),
+está en el interior de la capa cargada y su potencial es kQ/Rj ; si está fuera (Ri > Rj ), ve la
+carga como puntual y su potencial es kQ/Ri . Con Q2 = Q3 = 0 y Q4 = −Q1 :
+                                                                                                     k
+                                                      ϕ4 = p41 Q1 + p44 Q4 =                            Q1 + Q4 = 0,
+                                                                                                               
+                                                                                                     R4
+así que la esfera exterior queda al mismo potencial que el infinito (la carga total es nula). La
+condición de la batería da
+                                                                                          Q1  1   1     Q1 R4 − R1
+                                      V0 = ϕ1 − ϕ4 = p11 − p14 Q1 =                                    =
+                                                                             
+                                                                                                 −                   ,
+                                                                                         4πε0 R1 R4      4πε0 R1 R4
+de donde
+                                                                                                  R1 R4
+                                                                       Q1 = 4πε0 V0                      .
+                                                                                                 R4 − R1
+Para las esferas intermedias,
+                                                                                                  Q1  1   1       R1 R4 − R2
+                            ϕ2 = p21 Q1 + p24 Q4 = p21 − p24 Q1 =                                              = V0
+                                                                                   
+                                                                                                         −                     ,
+                                                                                                 4πε0 R2 R4         R2 R4 − R1
+                                                                                  Q1  1   1       R1 R4 − R3
+                                               ϕ3 = p31 − p34 Q1 =                             = V0
+                                                                   
+                                                                                         −                     .
+                                                                                 4πε0 R3 R4         R3 R4 − R1
+Método 2: cadena de Gauss. Las esferas neutras S2 y S3 llevan ∓Q1 en sus caras interior y
+exterior, ambas en el mismo radio, y no modifican el campo. Por Gauss con esferas concéntricas,
+                                                           
+                                                           
+                                                           
+                                                           ⃗0,                      r > R4 (Qenc = Q1 + Q4 = 0),
+                                                           
+                                                            Q
+                                                                   1
+                                                           
+                                                 ⃗ r) =
+                                                 E(⃗                       ûr ,     R1 < r < R4 ,
+                                                           
+                                                           
+                                                           
+                                                             4πε0 r2
+                                                              0,
+                                                           ⃗
+                                                           
+                                                                                    r < R1 ,
+
+                                                                                         30
+Electromagnetismo I · Tema 3                                                                           Seminarios prácticos
+
+              S4              −
+                S3
+                                                                                   ϕ1 = V0
+                  S2                                              1
+                    S1
+                         +
+                      +
+                       + +                       +
+
+
+
+
+                                                          ϕ/V0
+          −
+                                                 V0
+                         Q1
+                                                                  1
+                                                                                             ϕ2
+                                                                  3
+        −Q1       −
+                                                                  1
+                                                                                                   ϕ3
+                                                                  9                                         ϕ4 = 0
+                                                                  0
+                       (a)                                                0   R1         R2       R3       R4
+
+                                                                                        r (con Ri = i)
+                                                                                               (b)
+
+   Figura 17. Problema 3.2. (a) Cuatro esferas concéntricas; la batería conecta S1 y S4 a través de
+   pequeños orificios en S2 y S3 . (b) Potencial con Ri = i: entre R1 y R4 es el de la carga Q1 y fuera
+   de S4 es nulo; las esferas neutras S2 y S3 solo toman el valor del potencial en su radio.
+
+
+y, como ϕ(r) − ϕ(R4 ) =                  E dr′ con ϕ(R4 ) = 0,
+                                  ´ R4
+                                   r
+
+
+                                            0,
+                                           
+                                           
+                                           
+                                                                                  r ≥ R4 ,
+                                                     1        1 
+                                           
+                                            Q  1
+                                           
+                                           
+                              ϕ(r) =         4πε0 r R4
+                                                          −           ,            R1 ≤ r ≤ R4 ,
+                                              Q1  1   1 
+                                           
+                                           
+                                           
+                                                           = V0 ,
+                                           
+                                                     −                             r ≤ R1 .
+                                           
+                                             4πε0 R1
+                                           
+                                                                 R4
+                                           
+
+Evaluando en R2 y R3 se recuperan ϕ2 y ϕ3 , y la última línea reproduce Q1 .                                             ■
+
+Observación 7.2 (Interpretación). Las esferas S1 y S4 están en influencia total: forman un
+condensador esférico de capacidad C = Q1 /V0 = 4πε0 R1 R4 /(R4 − R1 ), que no depende de la
+presencia de S2 y S3 . Es un error frecuente pensar que estas modifican el campo: al ser neutras y
+delgadas, solo adoptan el potencial del radio en el que están, V0 > ϕ2 > ϕ3 > 0 (figura 17 (b)).
+
+7.4. Problema 3.3. Condensador esférico: coeficientes
+
+  Problema 3.3 (Coeficientes de un condensador esférico). Sea un condensador esférico
+  formado por una esfera conductora de radio a rodeada concéntricamente por otra esfera
+  conductora de radio b. Calcula los coeficientes de capacidad e influencia y la capacidad del
+  condensador.
+
+Resolución. Idea. Hay dos caminos (método M3). Con conductores concéntricos y cargas fijas,
+el camino B (coeficientes de potencial y luego inversión) es muy rápido; el camino A (potenciales
+impuestos) sirve de comprobación.
+Camino B: coeficientes de potencial. Estado Q1 = 1, Q2 = 0: la esfera exterior queda
+neutra, con −1 y +1 en sus caras; fuera de la esfera interior el campo es el de una carga unidad
+en el centro, luego ϕ1 = k/a y ϕ2 = k/b: p11 = k/a, p21 = k/b. Estado Q1 = 0, Q2 = 1: el campo
+dentro de la esfera exterior es nulo, y ϕ1 = ϕ2 = k/b: p12 = p22 = k/b. Así,
+                                                
+                                       1/a 1/b                                1        1      b−a
+                         P = k                  ,           det P = k 2           −    2
+                                                                                           = k2      ,
+                                       1/b 1/b                                ab        b        ab2
+
+
+
+                                                                 31
+Electromagnetismo I · Tema 3                                                                     Seminarios prácticos
+
+
+                      ϕ1 = 1, ϕ2 = 0: columna 1 de C                        ϕ1 = 0, ϕ2 = 1: columna 2 de C
+
+
+             1                                                     1
+
+                                          Q1 = c11 > 0
+                                          Q2 = c21 = −c11
+        ϕ
+
+
+
+
+                                                             ϕ
+            0,5                                                   0,5
+                                                                                                    Q1 = c12 < 0
+                                                                                                    Q2 = c22 > 0
+
+
+             0                                                     0
+                  0        1          2         3       4               0        1           2          3          4
+                                      r/a                                                    r/a
+                                (a)                                                    (b)
+
+   Figura 18. Problema 3.3, camino A (b = 2a). En cada estado se fija el potencial de un conductor
+   a la unidad y el otro a tierra; las cargas que aparecen son una columna de la matriz de coeficientes
+   de capacidad e influencia. (a) La esfera interior a potencial unidad: todo su flujo acaba en la
+   exterior. (b) La esfera exterior a potencial unidad: parte de su flujo va al infinito y parte induce
+   carga negativa en la interior, a tierra.
+
+                                                                                                 
+                                    1          p22   −p12              ab2          1/b     −1/b
+                      C = P−1 =                              =                                     .
+                                  det P −p12                                                  1/a
+                                                                               
+                                                      p11         k(b − a)       −1/b
+
+Camino A: potenciales impuestos. Estado ϕ1 = 1, ϕ2 = 0: entre las esferas el campo es
+el de Q1 en el centro, y ϕ1 − ϕ2 = kQ1 a1 − 1b = 1, de donde c11 = Q1 = 4πε0 b−a    ab
+                                                                                       . La exterior
+                                                  
+
+está a tierra, así que fuera el potencial es nulo y la carga total también: c21 = Q2 = −Q1 = −c11 .
+Estado ϕ1 = 0, ϕ2 = 1: ahora ϕ1 − ϕ2 = kQ1 a1 − 1b = −1 da c12 = Q1 = −4πε0 b−a               ab
+                                                                                                 ; y
+                                                             
+
+ϕ2 = k(Q1 + Q2 )/b = 1 da Q1 + Q2 = 4πε0 b, es decir, c22 = 4πε0 b − c12 (figura 18). Ambos
+caminos coinciden:
+
+                   ab                                  ab                              b2                           ab
+   c11 = 4πε0         ,        c12 = c21 = −4πε0          ,             c22 = 4πε0        ,          C = 4πε0          .
+                  b−a                                 b−a                             b−a                          b−a
+
+La capacidad sale de ecuación (6.2), C = 1/(p11 +p22 −2p12 ) = 1/[k(1/a−1/b)], o del corolario 6.3,
+C = c11 .                                                                                       ■
+
+Observación 7.3 (Comprobaciones obligatorias). (i) Simetría: c12 = c21 . (ii) Signos: c11 , c22 > 0
+y c12 < 0. (iii) Influencia: c11 = −c21 , porque la esfera interior está en influencia total; y
+c22 + c12 = 4πε0 b > 0, porque parte de las líneas de la exterior van al infinito. (iv) Límites: si
+b = a + d con d ≪ a, C ≃ ε0 4πa2 /d (condensador plano); si b → ∞, C → 4πε0 a, la capacidad
+de la esfera aislada. (v) Unidades: ε0 por una longitud, es decir, faradios.
+
+7.5. Problema 3.4. Condensador cilíndrico
+
+  Problema 3.4 (Capacidad por unidad de longitud). Un condensador cilíndrico se compone
+  de dos cilindros conductores coaxiales de radio interno a y externo b. Calcula la capacidad
+  por unidad de longitud del condensador.
+
+Resolución. Idea. Trabajamos con cilindros de longitud ℓ ≫ b y despreciamos los efectos
+de borde, de modo que hay simetría cilíndrica. Cargamos las armaduras con ±Q, es decir,
+±λ = ±Q/ℓ por unidad de longitud, y seguimos los cinco pasos del método directo (M2).
+
+                                                            32
+Electromagnetismo I · Tema 3                                                           Seminarios prácticos
+
+
+Paso 1: campo entre armaduras. Por la simetría, E        ⃗ = E(r) ûρ . Con una superficie gaussiana
+cilíndrica coaxial de radio a < r < b y longitud ℓ, las tapas no aportan flujo y solo se encierra la
+carga de la armadura interior:
+                                 λℓ                         λ
+                      2πrℓ E =         =⇒          ⃗ =
+                                                   E             ûρ      (a < r < b),
+                                 ε0                       2πε0 r
+y el campo es nulo dentro del cilindro interior y fuera del exterior (la carga encerrada es λ−λ = 0).
+Paso 2: diferencia de potencial. Integrando de la armadura positiva a la negativa,
+                                 ˆ a          ˆ b
+                                                   λ          λ      b
+                ∆V = ϕa − ϕb = −     E · dℓ =
+                                     ⃗    ⃗             dr =      ln .
+                                   b           a 2πε0 r      2πε0   a
+
+Paso 3: capacidad.
+
+                              Q      λℓ                                C    2πε0
+                       C=       = λ                        =⇒            =         .
+                             ∆V  2πε ln(b/a)
+                                                                       ℓ   ln(b/a)
+                                         0
+
+
+
+Con coeficientes de potencial. Para un cilindro indefinido no se puede tomar ϕ(∞) = 0:
+el potencial de un hilo cargado diverge logarítmicamente. Tomamos el origen de potenciales a
+una distancia arbitraria r0 del eje. Un cilindro de radio R con carga Q en una longitud ℓ crea
+entonces (figura 19 (b))
+                                        
+                                             Q      r0
+                                                  ln , r ≥ R,
+                                           2πε0 ℓ
+                                        
+                                        
+                                                    r
+                                 ϕ(r) =
+                                        
+                                             Q      r0
+                                                  ln , r ≤ R,
+                                        
+                                        
+                                           2πε0 ℓ
+                                        
+                                                    R
+y, razonando como en el caso esférico,
+                                                                         
+                                      1 ln(r0 /a) ln(r0 /b)
+                                 P=                            .
+                                    2πε0 ℓ ln(r0 /b) ln(r0 /b)
+
+Como p22 = p12 , p11 + p22 − 2p12 = p11 − p12 y
+                                      −1                  r0      r0 i−1    2πε0 ℓ
+                     C = p11 − p12           = 2πε0 ℓ ln      − ln        =
+                                                     h
+                                                                                    ,
+                                                           a        b       ln(b/a)
+
+que no depende de r0 , como debe ser. Elegir r0 = b simplifica mucho el problema, porque entonces
+ln(r0 /b) = ln 1 = 0.                                                                          ■
+
+Observación 7.4 (Interpretación). Con placas próximas, b = a + d y d ≪ a, ln(1 + d/a) ≃ d/a y
+C/ℓ ≃ 2πε0 a/d = ε0 (A/ℓ)/d, con A/ℓ = 2πa: de nuevo el condensador plano. Los coeficientes
+de potencial respecto de r0 ya no cumplen todas las propiedades del teorema 5.5 (si r0 < b,
+p22 < 0), porque estas usaban ϕ(∞) = 0; las diferencias de potencial y la capacidad, en cambio,
+son independientes de la referencia.
+
+7.6. Problema 3.5. Placas planas paralelas
+
+  Problema 3.5 (Condensador plano y reparto de carga por caras). Sean dos conductores
+  planos paralelos de superficie A y separados una distancia d. Despreciando el efecto de
+  bordes, calcula la capacidad del condensador. Si la carga de cada conductor es Q1 y Q2 ,
+
+
+                                                     33
+Electromagnetismo I · Tema 3                                                                                  Seminarios prácticos
+
+
+                                                        −λ
+                          −                 −
+
+
+                                                                                         ln(r0 /R)
+                 −    r           +
+                                                    −                          1
+       corte                  +         +
+                          +       +λ    +
+
+
+
+
+                                                                     0ℓ
+                                                                           0,5
+
+
+
+
+                                                                    Q
+                                                              ϕ / 2πε
+                              +         +
+                              a+
+                 −                                  −                                                     referencia ϕ(r0 ) = 0
+                                                                               0                                                  r
+                                                b                                    R               r0
+                          −                 −
+                                                                          −0,5
+
+                                  (a)
+                                                                                                      (b)
+
+   Figura 19. Problema 3.4. (a) Sección transversal del condensador cilíndrico (longitud ℓ), con las
+   caras de corte rayadas; el esquema en perspectiva indica el plano de corte. La gaussiana coaxial de
+   radio a < r < b solo encierra la carga de la armadura interior. (b) Potencial de un cilindro cargado
+   de radio R: como diverge en el infinito, se refiere a una distancia arbitraria r0 ; las diferencias de
+   potencial, y por tanto la capacidad, no dependen de esa elección.
+
+
+  calcula las cargas en cada una de las caras de los conductores.
+
+Resolución. Idea. Si las dimensiones de las placas son grandes frente a d, cada cara se comporta
+como un plano indefinido cargado, que crea un campo σ/2ε0 a cada lado, dirigido hacia fuera
+del plano si σ > 0 (método M4). Con dos placas hay cuatro caras, con cargas q1 , q2 , q3 , q4 de
+izquierda a derecha (figura 20).
+Paso 1: condensador (Q1 = Q, Q2 = −Q). Las cargas ±Q se sitúan en las caras enfrentadas,
+con densidades ±σ = ±Q/A. El campo entre las placas puede obtenerse de dos formas. Por
+superposición: entre las placas los campos de ambas se suman, σ/2ε0 + σ/2ε0 = σ/ε0 , y fuera se
+anulan. Por Gauss, con una caja que tiene una tapa dentro del metal (E ⃗ = ⃗0) y otra entre las
+placas:
+                                       σAcaja             σ     Q
+                            E Acaja =          =⇒ E =        =      .
+                                        ε0                ε0   ε0 A
+El campo es uniforme, de modo que ∆V = E d = εQd
+                                              0A
+                                                 y
+
+                                                                     Q     A
+                                                             C=        = ε0 .
+                                                                    ∆V     d
+
+Paso 2: cargas cualesquiera Q1 y Q2 . Tomamos como positivo el sentido hacia la derecha.
+Un punto interior a la placa 1 está a la derecha de la cara q1 y a la izquierda de q2 , q3 y q4 ; uno
+interior a la placa 2, a la derecha de q1 , q2 , q3 y a la izquierda de q4 . Imponiendo E
+                                                                                        ⃗ = ⃗0 en ambos
+y la conservación de la carga en cada placa:
+               q1 − q2 − q3 − q4 = 0                                                (campo nulo en la placa 1),
+               q1 + q2 + q3 − q4 = 0                                                (campo nulo en la placa 2),
+                              q1 + q2 = Q1 ,                 q3 + q4 = Q2 (conservación de la carga).
+Restando las dos primeras, 2(q2 + q3 ) = 0, es decir, q3 = −q2 ; sumándolas, 2(q1 − q4 ) = 0, es
+decir, q1 = q4 . Con la conservación, q1 + q2 = Q1 y q1 − q2 = Q2 , de donde
+
+                     Q1 + Q2                                                                 Q1 − Q2
+      q1 = q4 =              (caras exteriores),                               q2 = −q3 =            (caras interiores).
+                        2                                                                       2
+
+                                                                          34
+Electromagnetismo I · Tema 3                                                             Seminarios prácticos
+
+
+                      d
+                                                                q1      q2                         q3       q4
+
+               +                −
+               +                −
+               +                −                        Q1 + Q2                     Q1 − Q2                    Q1 + Q2
+  gaussiana
+                                                          2ε0 A                       2ε0 A                      2ε0 A
+
+
+
+
+                                                                   ⃗ = ⃗0
+
+
+
+
+                                                                                                       ⃗ = ⃗0
+               +           σ    −
+               +
+                    E=
+
+
+
+
+                                                                   E
+
+
+
+
+                                                                                                       E
+                                −
+                           ε0
+    E=0        +                −
+               +                −
+                                     E=0
+               +                −
+
+              +Q                −Q                                 Q1                                  Q2
+                                                                             q1 = q4 = 21 (Q1 + Q2 )
+                                                                            q2 = −q3 = 21 (Q1 − Q2 )
+                     (a)                                                               (b)
+
+   Figura 20. Problema 3.5. (a) Condensador plano ideal: la carga está en las caras enfrentadas y el
+   campo, uniforme, solo existe entre las placas; la caja de Gauss con una tapa dentro del metal da
+   E = σ/ε0 . (b) Placas con cargas cualesquiera: las caras exteriores se reparten la carga total y las
+   interiores llevan cargas opuestas; se indica el campo en cada región (para Q1 > Q2 y Q1 + Q2 > 0).
+
+
+                                                                                                                          ■
+
+Observación 7.5 (Interpretación). Las caras exteriores comparten la carga total a partes iguales,
+y las enfrentadas llevan cargas opuestas: solo estas forman el condensador. El campo es Q2ε1 −Q2
+                                                                                             0A
+                     1 +Q2
+entre las placas y Q2ε 0A
+                           fuera, hacia fuera a cada lado (tabla 6). Con Q1 = Q  y  Q 2 = −Q  se
+recupera el condensador ideal: caras exteriores descargadas y campo nulo fuera. Si, por ejemplo,
+Q2 = 0, cada cara de la placa neutra lleva ∓Q1 /2: la placa neutra «parte» el campo pero no lo
+anula.
+
+   Tabla 6. Campo de cada placa del condensador plano ideal (±σ) en las tres regiones (positivo
+   hacia la derecha).
+
+                                        Izquierda    Entre placas           Derecha
+                                             σ             σ                    σ
+                           Placa +σ       −             +                    +
+                                            2ε0           2ε0                  2ε0
+                                             σ             σ                    σ
+                           Placa −σ       +             +                    −
+                                            2ε0           2ε0                  2ε0
+                                                          σ
+                           Total            0                                    0
+                                                          ε0
+
+
+
+7.7. Problema 3.6. Tres esferas alineadas
+
+  Problema 3.6 (Tres esferas alineadas, laterales a tierra). Tres esferas conductoras de
+  radio R se sitúan alineadas con sus centros separados entre sí d (d ≫ R). Las laterales se
+  conectan a tierra y a la central se le suministra una carga Q. Halla el potencial de esta
+  última.
+
+Resolución. Idea. Como d ≫ R, aplicamos el método M5: las esferas se ven entre sí como
+cargas puntuales y los coeficientes de potencial son los de la regla (5.6). Numeramos 1 (izquierda),
+2 (central) y 3 (derecha), con d12 = d23 = d y d13 = 2d.
+
+                                                    35
+Electromagnetismo I · Tema 3                                                                             Seminarios prácticos
+
+
+                    ϕ1 = ϕ3 = 0
+         q                  Q                q                        1
+
+
+
+
+                                                      ϕ2 / (kQ/R)
+         1                  2                3                      0,95
+                        R                                            0,9                                  esfera aislada
+                                                                                                          resultado
+                                                                    0,85
+                                                                                                          1 − 2R2 /d2
+                d                      d
+                                                                     0,8
+                                                                                5            10             15              20
+                            (a)
+                                                                                                  d/R
+                                                                                                   (b)
+
+   Figura 21. Problema 3.6. (a) Esfera central con carga Q entre dos esferas a tierra. (b) Potencial
+   de la esfera central normalizado al de una esfera aislada: las cargas negativas inducidas en las
+   laterales lo rebajan en una cantidad de orden (R/d)2 .
+
+
+Paso 1: matriz de coeficientes de potencial.
+
+                                                     1/R            1/d     1/(2d)
+                                                                                     
+
+                                           P = k
+                                                 1/d               1/R         1/d 
+                                                                                     
+                                                                                    .
+                                                 1/(2d)             1/d         1/R
+
+Paso 2: clasificación. Las esferas 1 y 3 tienen como dato ϕ = 0 y como incógnita su carga; la
+2 tiene como dato Q2 = Q y como incógnita ϕ2 . Por simetría, Q1 = Q3 ≡ q.
+Paso 3: esferas a tierra.
+                            q        Q    q                       2d + R    Q                                   2QR
+          0 = ϕ1 = k              +     +        =⇒           q            =−                =⇒          q=−            .
+                             R        d   2d                         2dR      d                                  2d + R
+
+Paso 4: potencial buscado.
+
+               Q       2q     Q h1     4R                                                   Q 2d2 + Rd − 4R2
+      ϕ2 = k        +        =                                             =⇒         ϕ2 =
+                                                i
+                                     −                                                                         .
+               R        d      4πε0 R d(2d + R)                                              4πε0 Rd (2d + R)
+
+                                                                                                                                 ■
+
+Observación 7.6 (Interpretación y orden de la aproximación). Las esferas a tierra adquieren carga
+negativa, q ≃ −QR/d, que rebaja el potencial de la central respecto del de una esfera aislada,
+kQ/R:
+                               Q h          4R2 i        Q        2R2 
+                       ϕ2 =         1−              ≃         1− 2 .
+                             4πε0 R      d(2d + R)     4πε0 R       d
+La corrección es pequeña, de orden (R/d)2 (figura 21 (b)). El resultado solo tiene sentido al
+orden más bajo en R/d: los términos de orden superior (como el R3 /d3 que aparece al desarrollar
+la expresión exacta) no son significativos dentro de la aproximación de esferas lejanas, porque
+se han despreciado efectos del mismo orden (la deformación de la carga de cada esfera por las
+vecinas).
+
+7.8. Problema 3.7. Tres esferas en triángulo, a tierra por etapas
+
+
+
+                                                                36
+Electromagnetismo I · Tema 3                                                                           Seminarios prácticos
+
+
+  Problema 3.7 (Tres esferas a tierra una a una). Sean tres esferas conductoras de radio
+  a situadas en los vértices de un triángulo equilátero de lado b (b ≫ a). Las tres esferas
+  tienen carga q. Sucesivamente, una a una se llevan a potencial de tierra mediante una
+  conexión con un hilo conductor muy delgado hasta que se alcanza el equilibrio electrostático,
+  desconectándolas posteriormente. Calcula las cargas q1 , q2 y q3 de las esferas al final del
+  proceso.
+
+Resolución. Idea. Método M5 por etapas (figura 22). En cada etapa, solo la esfera conectada a
+tierra tiene su carga como incógnita; las demás están aisladas y conservan la carga que tenían,
+incluidas las ya desconectadas: lo que se congela es la carga, no el potencial.
+Paso 1: matriz de coeficientes de potencial. Como b ≫ a, cada esfera se ve desde las
+otras como una carga puntual. El coeficiente propio es el potencial de una esfera aislada con
+carga unidad, pii ≃ k/a, y el mutuo, el que crea una carga unidad a distancia b, pij ≃ k/b; por
+la simetría del triángulo, los tres mutuos son iguales:
+
+                                     1/a 1/b              1/b
+                                                               
+                                                                                   Q        Qj + Ql 
+                     P = k                                               ϕi = k         +
+                                                                                     i
+                           1/b 1/a 1/b  ,
+                                                               
+                                                                                                      ,
+                                                                                    a           b
+                            1/b 1/b 1/a
+
+con j y l las otras dos esferas.
+Paso 2: clasificación, etapa por etapa. En la etapa 1 la esfera 1 está a tierra y Q2 = Q3 = q;
+en la etapa 2, la esfera 2 está a tierra, Q1 = q1 (congelada) y Q3 = q; en la etapa 3, la esfera 3
+está a tierra y Q1 = q1 , Q2 = q2 (congeladas).
+Paso 3: una ecuación por etapa. Solo se usa la ecuación de la esfera a tierra:
+                                                           q
+                                                                1       q + q                        2qa
+                    Etapa 1:             0 = ϕ1 = k                 +              =⇒        q1 = −       ,
+                                                                a         b                            b
+                        q
+                             2        q1 + q                                a            qa     2a     qa (b − 2a)
+Etapa 2:   0 = ϕ2 = k            +                    =⇒            q2 = −     q + q1 = −      1−      =−
+                                                                                     
+                                                                                                                      ,
+                          a              b                                   b             b       b           b2
+                                             q1 + q2 
+                                                 q
+                                                      3
+               Etapa 3:          0 = ϕ3 = k               +
+                                                         =⇒
+                                        a       b
+                                   a           a qa                   qa2 (3b − 2a)
+                             q3 = − q1 + q2 =        2b + (b   2a)   =
+                                                                  
+                                                             −                       .
+                                   b           b b2                          b3
+En resumen,
+
+                                 2qa                       qa (b − 2a)                    qa2 (3b − 2a)
+                   q1 = −            ,      q2 = −                     ,           q3 =                 .
+                                  b                             b2                              b3
+
+                                                                                                                         ■
+
+Observación 7.7 (Comprobaciones e interpretación). Patrón común: la esfera que se conecta a
+tierra adquiere −a/b veces la suma de las cargas actuales de las otras dos, Qfinal
+                                                                              i    = − ab (Qj + Ql ).
+Signos: q1 < 0 porque las otras dos son positivas; q2 < 0 porque q + q1 = q(1 − 2a/b) > 0 al ser
+b ≫ a; y q3 > 0 porque las otras dos son ya negativas. Tamaños: |q1 |, |q2 | ∼ qa/b y q3 ∼ qa2 /b2 :
+cada esfera conectada a tierra pierde casi toda su carga, y lo que le queda es lo que inducen las
+vecinas lejanas. Lo que se congela es la carga: al terminar la etapa 2, la esfera 1 ya no está a
+potencial cero,
+                                    q
+                                       1    q2 + q     q2 − q
+                             ϕ1 = k      +           =k        ̸= 0 :
+                                      a        b           b
+
+                                                                    37
+Electromagnetismo I · Tema 3                                                                                  Seminarios prácticos
+
+
+                                                          lado b, radio a
+         q                  q           q1               q                      q1                 q2          q1               q2
+          1                 2            1               2                      1                  2           1                2
+
+
+
+
+                3    q                           3   q                                     3   q                       3   q3
+
+              Inicial                  Etapa 1: ϕ1 = 0                         Etapa 2: ϕ2 = 0                Etapa 3: ϕ3 = 0
+                                                                     (a)
+
+                                                                 esfera 1           esfera 2       esfera 3
+
+                                   1
+
+
+                                 0,5
+                    Qi /q
+
+
+
+
+                                   0
+                                −0,2
+
+                                       Inicial                   Etapa 1                       Etapa 2              Etapa 3
+
+                                                                                     (b)
+
+   Figura 22. Problema 3.7. (a) Esquema del proceso: en cada etapa se conecta a tierra una esfera
+   (sombreada) y después se desconecta; las demás conservan su carga. (b) Cargas de las tres esferas
+   tras cada etapa para a/b = 0,1: cada esfera conectada a tierra pierde casi toda su carga, y la
+   última acaba con una pequeña carga positiva porque sus vecinas ya son negativas.
+
+
+al conectar la esfera 2 su carga cambia y eso modifica el potencial de la 1, pero como la 1 está
+aislada su carga no puede variar. Por último, los términos como 2a/b dentro de q2 y q3 provienen
+de propagar la aproximación de una etapa a la siguiente, y coinciden con la solución de la relación.
+
+7.9. Ejemplo modelo: tres esferas concéntricas, la interior a tierra
+
+  Problema 3.8 (Método de los coeficientes de potencial). Tres esferas conductoras concén-
+  tricas de radios a, b = 2a y c = 3a tienen cargas qa = q, qb = 2q y qc = 3q. ¿Cuánto varía
+  el potencial de la esfera externa cuando la interna se conecta a tierra?
+
+Resolución. Paso 1: matriz. Con la regla (5.5),
+
+                                                                 1         1/2 1/3
+                                                                                          
+                                                         k
+                                                 P=        1/2 1/2 1/3 .
+                                                                       
+                                                         a            
+                                                            1/3 1/3 1/3
+
+Paso 2: estado inicial. Todas aisladas, con cargas conocidas: ϕc = pca qa + pcb qb + pcc qc =
+                   2kq
+3a (q + 2q + 3q) = a .
+k
+
+Paso 3: clasificación tras conectar. Para a, el dato es ϕa = 0 y la incógnita qa′ ; las esferas b
+y c siguen aisladas, con qb = 2q y qc = 3q.
+Paso 4: ecuación de la esfera a tierra.
+                                                                       q′           2q   3q 
+              0 = ϕa = paa qa′ + pab qb + pac qc = k                       a
+                                                                               +        +                =⇒   qa′ = −2q.
+                                                                           a         2a 3a
+
+                                                                      38
+Electromagnetismo I · Tema 3                                                                Seminarios prácticos
+
+                     3q
+
+                     2q
+                                                         3                                 antes
+                                                                                           interior a tierra
+                     q        hilo
+
+
+
+
+                                            ϕ / (kq/a)
+                     a                                   2
+                                                                                          ∆ϕc
+                                                         1
+
+
+                                                         0
+                    (a)                                      0        1    2          3          4             5
+                                                                               r/a
+                                                                                (b)
+
+    Figura 23. Ejemplo modelo. (a) Tres esferas concéntricas de radios a, 2a y 3a; la interior se
+    conecta a tierra. (b) Potencial antes y después de la conexión: la esfera interior pasa de q a −2q, el
+    potencial de la externa baja de 2kq/a a kq/a y, entre 2a y 3a, el campo se anula porque la carga
+    encerrada es −2q + 2q = 0.
+
+
+Por el hilo pasa a tierra una carga qa − qa′ = 3q.
+Paso 5: variación del potencial. Como P solo depende de la geometría, si en un proceso
+cambian algunas cargas, ∆ϕi = j pij ∆Qj , y solo hay que sumar sobre los conductores cuya
+                             P
+
+carga cambia:
+
+                                            k                                               q
+                  ∆ϕc = pca qa′ − qa =         (−2q − q)              =⇒   ∆ϕc = −
+                                       
+                                                                                                 .
+                                            3a                                            4πε0 a
+
+                                                                                                                   ■
+
+Observación 7.8 (Comprobación con Gauss). Fuera de todo, la carga total pasa de 6q a 3q, así que
+ϕc = kQtot /c pasa de k 6q/3a = 2kq/a a k 3q/3a = kq/a: coincide. También se comprueba ϕ′a = 0
+                                                                                          2kq 1
+con la cadena de Gauss (figura 23 (b)): ϕ′a = ϕ′c +kqa′ a1 − 1b +k(qa′ +qb ) 1b − 1c = kq
+                                                                                       a − a · 2 +0 = 0.
+                                                                                   
+
+Trampa habitual: al conectar a tierra cambia la carga del conductor conectado, no la de los
+aislados; pero cambian todos los potenciales.
+
+
+7.10. Resumen de resultados y lista de control
+
+
+
+
+                                                                 39
+Electromagnetismo I · Tema 3                                                  Formulario del Tema 3
+
+
+                           Tabla 7. Resultados de los seminarios del Tema 3.
+
+      Problema    Resultado                                                                 Método
+
+         3.1      ϕmáx = Erup R = 150 kV                                                    M1
+                                 R1 R4            Q1  1     1 
+         3.2      Q1 = 4πε0 V0          , ϕ2,3 =           −                                M2, M3
+                               R4 − R1           4πε0 R2,3   R4
+                                       ab               b2             ab
+         3.3      c11 = −c12 = 4πε0       , c22 = 4πε0     , C = 4πε0                        M3
+                                      b−a              b−a            b−a
+         3.4      C/ℓ = 2πε0 / ln(b/a)                                                       M2
+         3.5      C = ε0 A/d;    caras: q1 = q4 = 12 (Q1 + Q2 ), q2 = −q3 = 12 (Q1 − Q2 )    M4
+                                 2           2
+                          Q 2d + Rd − 4R
+         3.6      ϕ2 =                                                                       M5
+                         4πε0 Rd (2d + R)
+                           2qa          qa(b − 2a)         qa2 (3b − 2a)
+         3.7      q1 = −       , q2 = −            , q 3 =                                   M5
+                            b               b2                   b3
+       Modelo     ∆ϕc = −q/(4πε0 a)                                                          M3
+
+
+  Lista de control
+   ▶ ¿He asignado la carga de cada cara con la regla de las caras?
+
+   ▶ ¿He distinguido a tierra (ϕ = 0, pero Q ̸= 0 en general) de descargado (Q = 0, pero
+      ϕ ̸= 0 en general)?
+   ▶ En los pij , ¿los demás conductores están descargados? En los cij , ¿están a tierra?
+
+   ▶ ¿Son simétricas las matrices? ¿Tienen los signos correctos (pij > 0, cii > 0, cij < 0)?
+
+   ▶ ¿Se cumple cjj ≥ − i̸=j cij , con igualdad en influencia total?
+                         P
+
+   ▶ ¿Coincide la capacidad calculada directamente con 1/(p11 + p22 − 2p12 )?
+
+   ▶ En procesos por etapas, ¿he congelado la carga de los conductores ya desconectados?
+
+   ▶ Un hilo fino solo iguala potenciales: ¿he despreciado su carga y su influencia?
+
+
+
+A. Formulario del Tema 3
+
+   La tabla 8 reúne las expresiones centrales del tema, con la referencia al enunciado en que se
+demuestran.
+   Tabla 8. Formulario del Tema 3. Conductores en equilibrio electrostático (k = 1/4πε0 , ϕ(∞) = 0).
+
+
+
+
+                                                   40
+Electromagnetismo I · Tema 3                                                             Referencias
+
+
+Magnitud o resultado                                     Expresión                           Referencia
+
+Conductor en equilibrio
+Interior                                          ⃗ = ⃗0, ϕ = cte, ρ = 0
+                                                  E                                         teorema 2.1
+Campo junto a la superficie                              E⃗ = σ n̂                       ecuación (2.1)
+                                                              ε0
+Esferas unidas por un hilo                             σ1 R1 = σ2 R2                    proposición 2.5
+Campo del resto de la carga                 E⃗ resto = σ n̂ = 1 (E ⃗1 + E
+                                                                        ⃗ 2)                   lema 3.1
+                                                        2ε0     2
+                                                     2
+                                                   σ       ε0
+Presión electrostática                      P=         = E 2 (hacia fuera)                  teorema 3.3
+                                                  2ε0      2
+Ecuaciones de Poisson y                           ∇2 ϕ = −ρ/ε0 , ∇2 ϕ = 0               proposición 4.1
+Laplace
+Cavidad vacía                                               ⃗ cav = ⃗0
+                                                            E                               teorema 4.5
+Regla de las caras                             Qint = −q, Qext = Q + q                  proposición 4.6
+Capacidad de un conductor                      C = Q/ϕ, Cesfera = 4πε0 R                    teorema 4.9
+aislado
+
+Sistemas de conductores
+                                                                         ϕi
+Coeficientes de potencial                  ϕi =     j pij Qj ,   pij =                      teorema 5.1
+                                                  P
+                                                                         Qj Qk̸=j =0
+Propiedades                                       pij = pji , pjj ≥ pij ≥ 0                 teorema 5.5
+Esferas concéntricas                               pij = k/ máx(Ri , Rj )              proposición 5.8
+delgadas
+Esferas lejanas                                   pii ≃ k/Ri , pij ≃ k/dij              proposición 5.8
+                                                                        Qi
+Coeficientes de capacidad e         Qi =     j cij ϕj , C = P
+                                                             −1
+                                                                , cij =                  definición 5.10
+                                           P
+                                                                        ϕj ϕk̸=j =0
+influencia
+Propiedades                                cij = cji , cjj > 0, cij ≤ 0                   teorema 5.11
+Desigualdad de influencia           cjj ≥ − i̸=j cij (igualdad: influencia total)         teorema 5.12
+                                           P
+                                                                          
+                                                   1         p
+                                                            22
+                                                                     −p 12
+Inversa 2 × 2                            C=                                                 ejemplo 6.5
+                                             p11 p22 − p212 −p
+                                                                           
+                                                                      p  12   11
+
+
+Condensadores
+                                        Q          1             c11 c22 − c212
+Capacidad                         C=      =                  =                              teorema 6.2
+                                       ∆V   p11 + p22 − 2p12   c11 + c22 + 2c12
+Armadura encerrada                                   C = c11 = −c12                        corolario 6.3
+                                                     ab     2πε0 ℓ      A
+Esférico, cilíndrico, plano                    4πε0     ,          , ε0                         tabla 3
+                                                    b−a    ln(b/a)      d
+
+
+
+Referencias
+
+ [1]   D. Martín Guerrero. Leyes básicas de la electrostática en el vacío (Electromagnetismo I, Tema 1).
+       Apuntes formalizados con seminarios prácticos. Grado en Física, Universidad de Salamanca. 2026.
+ [2]   D. Martín Guerrero. Desarrollo multipolar (Electromagnetismo I, Tema 2). Apuntes formalizados
+       con seminarios prácticos. Grado en Física, Universidad de Salamanca. 2026.
+
+
+                                                       41
+Electromagnetismo I · Tema 3                                                                 Referencias
+
+
+ [3]   Departamento de Física Aplicada. Electromagnetismo I. Tema III: Conductores en equilibrio
+       electrostático. Apuntes de teoría. Material de la asignatura Electromagnetismo I. Grado en Física,
+       Universidad de Salamanca. 2025.
+ [4]   Departamento de Física Aplicada. Electromagnetismo I. Tema 3: Conductores en equilibrio electros-
+       tático (figuras). Material de la asignatura Electromagnetismo I (figuras elaboradas con Mathematica).
+       Grado en Física, Universidad de Salamanca. 2025.
+ [5]   D. J. Griffiths. Introduction to Electrodynamics. 4.a ed. Cap. 2, §2.5: «Conductors»; cap. 3, §3.1:
+       «Laplace’s equation» y teoremas de unicidad. Cambridge University Press, 2017.
+ [6]   R. K. Wangsness. Electromagnetic Fields. 2.a ed. Cap. 6: «Conductors», §6-1 a §6-4, coeficientes de
+       potencial, capacidad e inducción. John Wiley & Sons, 1986.
+ [7]   V. López Rodríguez. Electromagnetismo I. Cap. 3 y cap. 6: conductores y sistemas de conductores.
+       Madrid: Universidad Nacional de Educación a Distancia (UNED).
+ [8]   E. M. Purcell y D. J. Morin. Electricity and Magnetism. 3.a ed. Cap. 3: «The electric field around
+       conductors». Cambridge University Press, 2013.
+ [9]   R. P. Feynman, R. B. Leighton y M. Sands. The Feynman Lectures on Physics. Volume II: Mainly
+       Electromagnetism and Matter. Caps. 5 y 6: aplicaciones de la ley de Gauss y el campo eléctrico en
+       diversas circunstancias. Addison-Wesley, 1964.
+[10]   D. Martín Guerrero. Herramientas matemáticas para el electromagnetismo (Electromagnetismo I,
+       Tema 0). Apuntes formalizados con seminarios prácticos. Grado en Física, Universidad de Salamanca.
+       2026.
+[11]   E. Tiesinga, P. J. Mohr, D. B. Newell y B. N. Taylor. CODATA recommended values of the
+       fundamental physical constants: 2018. En: Reviews of Modern Physics 93 (2021), pág. 025010. doi:
+       10.1103/RevModPhys.93.025010.
+[12]   J. D. Jackson. Classical Electrodynamics. 3.a ed. §1.9–§1.13: problemas de contorno, unicidad y
+       capacidad; §2.2: método de las imágenes. John Wiley & Sons, 1999.
+[13]   O. D. Kellogg. Foundations of Potential Theory. Cap. VIII: principio del máximo y unicidad de las
+       funciones armónicas. Berlín: Springer, 1929.
+[14]   J. C. Maxwell. A Treatise on Electricity and Magnetism. Vol. 1. Parte I, cap. III: «Systems of
+       conductors» (coeficientes de potencial, de capacidad y de inducción). Oxford: Clarendon Press, 1873.
+[15]   G. Green. An Essay on the Application of Mathematical Analysis to the Theories of Electricity and
+       Magnetism. Nottingham: T. Wheelhouse, 1828.
+[16]   Departamento de Física Aplicada. Electromagnetismo I. Tema 3: Conductores en equilibrio electros-
+       tático (relación de problemas). Material de la asignatura Electromagnetismo I. Grado en Física,
+       Universidad de Salamanca. Curso 2025-2026. 2025.
+[17]   D. Martín Guerrero. Tema 3. Conductores: formulario y métodos; condensadores; método de los
+       coeficientes de potencial. Guías de estudio de Electromagnetismo I. Grado en Física, Universidad de
+       Salamanca. 2026.
+
+
+
+
+                                                    42
+
