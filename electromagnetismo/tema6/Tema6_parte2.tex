@@ -1,0 +1,581 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[contorno]{apuntes-electro}
+\asignatura{Electromagnetismo I}
+\cabecera{Tema 6 · Teoría del potencial (II)}
+\hypersetup{pdftitle={Tema 6. Teoría del potencial (parte II)},pdfauthor={Daniel Martín Guerrero}}
+% Continúa la parte I: páginas 1–18, secciones 1–5, figuras 1–11 y tabla 1 (numeración global).
+\setcounter{page}{19}
+\setcounter{section}{5}
+\counterwithout{figure}{section}\setcounter{figure}{11}
+\counterwithout{table}{section}\setcounter{table}{1}
+\pgfplotsset{campo/.style={unbounded coords=jump,no markers,line width=0.45pt,acc},
+             equi/.style={unbounded coords=jump,no markers,line width=0.45pt,gold}}
+\tikzset{carga+/.style={circle,fill=rojo,draw=rojo,inner sep=1.7pt},
+         carga-/.style={circle,fill=azul,draw=azul,inner sep=1.7pt},
+         imagen+/.style={circle,fill=white,draw=rojo,line width=0.8pt,inner sep=1.5pt},
+         imagen-/.style={circle,fill=white,draw=azul,line width=0.8pt,inner sep=1.5pt},
+         tierra/.pic={\draw[line width=0.6pt,muted] (0,0)--(0,-0.18) (-0.2,-0.18)--(0.2,-0.18)
+                      (-0.13,-0.25)--(0.13,-0.25) (-0.06,-0.32)--(0.06,-0.32);}}
+\newcommand\ld{\lambda}
+\begin{document}
+
+% ===================================================================== cabecera de la parte
+\thispagestyle{plain}
+\vspace*{-0.4cm}
+{\centering
+ {\color{acc}\small\espaciado{Electromagnetismo I\ \ ·\ \ Tema 6\ \ ·\ \ Parte II}}\par\vspace{10pt}
+ {\fontsize{24}{28}\selectfont Teoría del potencial}\par\vspace{5pt}
+ {\large\itshape\color{tinta} Más imágenes · Separación de variables · Seminario de problemas}\par\vspace{8pt}
+ {\color{acc}\rule{3.2cm}{0.8pt}}\par\vspace{8pt}
+ {\large Daniel Martín Guerrero}\par\vspace{2pt}
+ {\small\itshape\color{muted} Grado en Física, Facultad de Ciencias, Universidad de Salamanca}\par}
+\vspace{16pt}
+\noindent{\color{acc}\small\espaciado{Resumen.}}\ {\small
+Completamos el tema. Primero extendemos el método de las imágenes a la esfera aislada (con carga o a un
+potencial dado), al hilo cargado frente a un cilindro y a los planos que se cortan. Después resolvemos
+la ecuación de Laplace por separación de variables en coordenadas cartesianas, esféricas con simetría
+axial (polinomios de Legendre) y cilíndricas. El seminario resuelve los doce problemas de la hoja: cuatro
+por integración directa o separación de variables (6.1–6.4) y ocho por imágenes (6.5–6.12).}
+
+\vspace{8pt}
+\noindent{\color{acc}\small\espaciado{Palabras clave.}}\ {\small esfera aislada · circunferencias de
+Apolonio · planos en ángulo · funciones separables · truco de Fourier · polinomios de Legendre ·
+esfera en un campo uniforme · capacidad de un cable bifilar}
+
+\vspace{14pt}
+{\color{rulec}\hrule height 0.4pt}
+\vspace{6pt}
+\begingroup\small
+\noindent{\bfseries\color{fg}Contenido de la segunda parte}\par\vspace{4pt}
+\makeatletter\@starttoc{toc}\makeatother
+\endgroup
+
+\newpage
+% =====================================================================
+\section{Ampliación del método de las imágenes}\label{sec:mas-imagenes}
+
+En la parte I (sección 4) vimos el fundamento del método y sus dos casos básicos: la carga frente a un
+plano y frente a una esfera, ambos a tierra. Los problemas de la hoja necesitan tres extensiones más.
+La lógica es siempre la misma: buscar cargas ficticias \emph{fuera} del recinto $V$ que, junto con las
+reales, reproduzcan las condiciones de contorno; el teorema de unicidad garantiza entonces que la
+solución es la buena.
+
+\subsection{Esfera aislada: con carga o a un potencial dado}
+
+Si la esfera no está a tierra hay que modificar la condición en $r=a$, pero sigue siendo una
+superficie equipotencial. La imagen $q'$ de la esfera a tierra ya hace $\varphi=0$ sobre ella; para
+cambiar el valor de ese potencial, o la carga total, basta añadir una carga $q''$ en el \emph{centro},
+cuyo potencial es constante sobre la esfera.
+
+\begin{proposicion}[Imágenes de una esfera aislada]\label{prop:esfera-aislada}
+Sea una esfera conductora de radio $a$ y una carga $q$ a distancia $d>a$ de su centro. Fuera de la esfera
+el potencial es el de $q$ y de las imágenes
+\begin{equation}\label{eq:imagenes-esfera}
+q'=-\frac{a}{d}\,q\ \ \text{en}\ \ d'=\frac{a^2}{d},\qquad
+q''=\begin{cases}Q-q'=Q+\dfrac{a}{d}\,q & \text{(esfera con carga }Q),\\[8pt]
+4\pi\eo aV & \text{(esfera a potencial }V),\end{cases}
+\end{equation}
+esta última situada en el centro de la esfera.
+\end{proposicion}
+
+\begin{demostracion}
+Sobre la esfera, $q$ y $q'$ dan $\varphi=0$ (parte I, problema 4.5), y $q''$ da
+$q''/(4\pi\eo a)$, constante: la esfera es equipotencial. Si se fija la carga, el teorema de Gauss sobre
+una superficie que encierre la esfera exige que las cargas encerradas sumen $Q$: $q'+q''=Q$. Si se fija el
+potencial, $q''/(4\pi\eo a)=V$. En ambos casos las imágenes están dentro de la esfera, fuera del recinto.
+\end{demostracion}
+
+\begin{observacion}[Una esfera neutra siempre atrae]
+Con $Q=0$ las imágenes forman un par $q'$, $q''=-q'$ que equivale aproximadamente a un dipolo
+orientado hacia $q$: la carga se ve atraída por la esfera, sea cual sea su signo. Es el mecanismo de la
+atracción de objetos neutros (problema 6.5).
+\end{observacion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \fill[conductor!55] (0,0) circle (1.2);
+  \draw[line width=0.8pt,muted] (0,0) circle (1.2);
+  \draw[muted,line width=0.4pt] (-1.7,0)--(4.0,0);
+  \draw[cota] (0,0)--(230:1.2) node[midway,above left=-1pt,etiqueta]{$a$};
+  \node[carga+,label={[etiqueta]above:$q$}] at (3.4,0) {};
+  \node[imagen-,label={[etiqueta]above right=-1pt:$q'$}] at (0.424,0) {};
+  \node[imagen+,label={[etiqueta]above left=-1pt:$q''$}] at (0,0) {};
+  \draw[cota] (0,-1.55)--(3.4,-1.55) node[midway,fill=white,inner sep=1pt,etiqueta]{$d$};
+  \draw[cota] (0,0.0)++(0,-0.38)--++(0.424,0);
+  \node[etiqueta,anchor=west,font=\footnotesize] at (0.5,-0.4) {$d'=a^2/d$};
+  \node[etiqueta,anchor=west,align=left,font=\small] at (4.4,0.45)
+   {$q'=-\frac ad\,q$: anula $\varphi$ sobre la esfera};
+  \node[etiqueta,anchor=west,align=left,font=\small] at (4.4,-0.45)
+   {$q''=Q-q'$ o $q''=4\pi\eo aV$: fija\\ la carga o el potencial de la esfera};
+\end{tikzpicture}
+\caption{Imágenes de una esfera aislada. Los círculos huecos son cargas ficticias; sólo valen para
+calcular el campo \emph{fuera} de la esfera. Dentro, el campo es nulo.}
+\label{fig:esfera-aislada}
+\end{figure}
+
+\subsection{Hilo cargado frente a un cilindro conductor}
+
+En dos dimensiones el papel de la carga puntual lo hace un hilo indefinido de densidad $\ld$, cuyo
+potencial es logarítmico, $\varphi=-\frac{\ld}{2\pi\eo}\ln\rho+C$. El resultado clave es geométrico.
+
+\begin{lema}[Circunferencias de Apolonio]\label{lema:apolonio}
+Dados dos puntos $A$ y $B$ separados $2c$, el lugar geométrico de los puntos cuyo cociente de distancias
+es constante, $\rho_B/\rho_A=k\neq1$, es una circunferencia de centro en la recta $AB$, a distancia
+$x_0=c\,\frac{k^2+1}{k^2-1}$ del punto medio, y de radio $R=\frac{2ck}{|k^2-1|}$. Para $k=1$ es la
+mediatriz.
+\end{lema}
+
+\begin{demostracion}
+Con $A=(c,0)$ y $B=(-c,0)$, la condición $(x+c)^2+y^2=k^2[(x-c)^2+y^2]$ se reordena como
+$(k^2-1)(x^2+y^2)-2c(k^2+1)x+(k^2-1)c^2=0$. Dividiendo por $k^2-1$ y completando el cuadrado,
+$(x-x_0)^2+y^2=x_0^2-c^2=R^2$.
+\end{demostracion}
+
+\begin{proposicion}[Hilo frente a un cilindro]\label{prop:hilo-cilindro}
+Un hilo $\ld$ paralelo al eje de un cilindro conductor de radio $a$, a distancia $d$ del eje, tiene como
+imagen un hilo $-\ld$ a distancia $d'=a^2/d$ del eje, en el mismo plano. El potencial del par,
+\begin{equation}\label{eq:par-hilos}
+\varphi=\frac{\ld}{2\pi\eo}\ln\frac{\rho'}{\rho}+C ,
+\end{equation}
+es constante sobre el cilindro, donde $\rho'/\rho=a/d$. A diferencia de la esfera, la imagen tiene la
+\emph{misma} magnitud que la carga real.
+\end{proposicion}
+
+\begin{demostracion}
+Basta comprobar que la circunferencia de radio $a$ es una de Apolonio de los dos hilos. Para el punto del
+cilindro más cercano al hilo, $\rho=d-a$ y $\rho'=a-a^2/d=\frac ad(d-a)$; para el más lejano, $\rho=d+a$ y
+$\rho'=a+\frac{a^2}d=\frac ad(d+a)$. En ambos $\rho'/\rho=a/d$, y por el lema~\ref{lema:apolonio}, con
+$k=a/d$, la circunferencia que pasa por esos dos puntos es exactamente el lugar $\rho'/\rho=a/d$.
+\end{demostracion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.9]
+ \begin{scope}
+  \clip (-4.3,-2.6) rectangle (4.3,2.6);
+  \foreach \k in {1.18,1.35,1.8,2.6,4.2}{
+    \pgfmathsetmacro\xo{(\k*\k+1)/(\k*\k-1)}
+    \pgfmathsetmacro\rr{2*\k/(\k*\k-1)}
+    \draw[gold,line width=0.5pt] (\xo,0) circle (\rr);}
+  \foreach \k in {1.18,1.35}{
+    \pgfmathsetmacro\xo{(\k*\k+1)/(\k*\k-1)}
+    \pgfmathsetmacro\rr{2*\k/(\k*\k-1)}
+    \draw[gold,line width=0.5pt] (-\xo,0) circle (\rr);}
+  \draw[gold,line width=0.5pt] (0,-2.6)--(0,2.6);
+ \end{scope}
+ \pgfmathsetmacro\xo{(1.8*1.8+1)/(1.8*1.8-1)}
+ \pgfmathsetmacro\rr{2*1.8/(1.8*1.8-1)}
+ \fill[conductor!60] (-\xo,0) circle (\rr);
+ \draw[line width=0.9pt,muted] (-\xo,0) circle (\rr);
+ \draw[muted,line width=0.35pt] (-4.3,0)--(4.3,0);
+ \node[carga+,label={[etiqueta,fill=white,inner sep=1pt]above:$\ld$}] at (1,0) {};
+ \node[imagen-,label={[etiqueta,fill=white,inner sep=1pt]above:$-\ld$}] at (-1,0) {};
+ \node[etiqueta,fill=white,inner sep=1pt] at (-\xo,-\rr-0.3) {cilindro de radio $a$};
+ \node[etiqueta,fill=white,inner sep=1pt,anchor=west] at (2.6,1.9) {\small $\rho'/\rho=k>1$};
+\end{tikzpicture}
+\caption{Equipotenciales de un par de hilos $\pm\ld$: circunferencias de Apolonio (oro). Cualquiera de
+ellas (aquí la de $k=1{,}8$) puede sustituirse por un cilindro conductor (gris) sin alterar el campo exterior a él: por eso el
+hilo $-\ld$ es la imagen de $\ld$ respecto de ese cilindro. La mediatriz ($k=1$) es el caso del plano.}
+\label{fig:apolonio}
+\end{figure}
+
+\begin{observacion}[Límite del plano]
+Si $a,d\to\infty$ con $d-a=h$ fijo, la imagen está a distancia $h$ al otro lado de la superficie: se
+recupera el hilo frente a un plano a tierra, con imagen $-\ld$ simétrica. Es lo que usa el problema 6.12.
+\end{observacion}
+
+\subsection{Planos conductores que se cortan}
+
+Si dos planos a tierra forman un ángulo $\alpha$ y hay una carga $q$ entre ellos, la imagen de $q$
+respecto de un plano debe a su vez reflejarse en el otro, y así sucesivamente.
+
+\begin{proposicion}[Imágenes en un diedro]\label{prop:diedro}
+Si $\alpha=\pi/n$ con $n$ entero, las reflexiones sucesivas se cierran: hay $2n-1$ imágenes, situadas en la
+circunferencia de radio $r_0$ (la distancia de $q$ a la arista), en los ángulos
+\begin{equation}\label{eq:diedro}
+\varphi=\varphi_0+\frac{2k\pi}{n}\ \ \text{con carga } +q,\qquad
+\varphi=-\varphi_0+\frac{2k\pi}{n}\ \ \text{con carga } -q,\qquad k=0,1,\dots,n-1,
+\end{equation}
+excluida la propia $q$ (en $\varphi_0$). Si $\pi/\alpha$ no es entero, alguna imagen cae dentro del
+recinto y el método no funciona. Para planos paralelos ($\alpha\to0$) hay infinitas imágenes.
+\end{proposicion}
+
+\begin{demostracion}
+Las reflexiones en los dos planos generan el grupo diédrico de orden $2n$: $n$ giros de ángulo
+$2\pi/n$, que conservan el signo, y $n$ reflexiones, que lo invierten. Cada plano del diedro es eje de
+simetría del conjunto con cambio de signo, así que su potencial es nulo. Si $\pi/\alpha\notin\mathbb Z$,
+los ángulos $\pm\varphi_0+2k\alpha$ no se repiten periódicamente y alguno cae en $0<\varphi<\alpha$.
+\end{demostracion}
+
+% =====================================================================
+\section{Separación de variables}\label{sec:separacion}
+
+Utilizamos este método en recintos \emph{libres de carga}, de medio lineal y homogéneo, en los que se
+conocen las condiciones de contorno de $\varphi$ o de $\partial\varphi/\partial n$. Hay que resolver la
+ecuación de Laplace,
+\begin{equation}\label{eq:laplace}
+\nabla^2\varphi=0 .
+\end{equation}
+
+\begin{definicion}[Ecuación separable]
+Una ecuación en derivadas parciales en las variables $(u_1,u_2,u_3)$ es \emph{separable} si admite
+soluciones producto,
+\begin{equation}\label{eq:producto}
+\Phi(u_1,u_2,u_3)=U_1(u_1)\,U_2(u_2)\,U_3(u_3),
+\end{equation}
+de modo que la ecuación original se descompone en tres ecuaciones diferenciales ordinarias, una para cada
+$U_i(u_i)$.
+\end{definicion}
+
+La ecuación de Laplace es separable en once sistemas de coordenadas. Veremos tres: cartesianas, esféricas y
+cilíndricas. La estrategia es siempre la misma: elegir el sistema en el que la frontera sea superficie
+coordenada, separar, resolver las tres ecuaciones ordinarias, superponer y ajustar los coeficientes con
+las condiciones de contorno. El teorema de unicidad (parte I, sección 3) garantiza que la solución hallada
+es la única.
+
+\subsection{Coordenadas cartesianas}
+
+Con $\varphi=X(x)Y(y)Z(z)$, las derivadas parciales pasan a ser ordinarias y
+\[
+\nabla^2\varphi=YZ\,\frac{\dd^2X}{\dd x^2}+XZ\,\frac{\dd^2Y}{\dd y^2}+XY\,\frac{\dd^2Z}{\dd z^2}=0 .
+\]
+Dividiendo por $\varphi$,
+\begin{equation}\label{eq:sep-cart}
+\frac1X\frac{\dd^2X}{\dd x^2}+\frac1Y\frac{\dd^2Y}{\dd y^2}+\frac1Z\frac{\dd^2Z}{\dd z^2}=0 .
+\end{equation}
+Cada sumando depende de una variable distinta. Si fijamos $y$ y $z$ y variamos $x$, sólo podría cambiar el
+primero; como la suma es nula, no cambia. Cada sumando es, pues, una constante:
+\begin{equation}\label{eq:constantes}
+\frac1X\frac{\dd^2X}{\dd x^2}=K_x^2,\qquad \frac1Y\frac{\dd^2Y}{\dd y^2}=K_y^2,\qquad
+\frac1Z\frac{\dd^2Z}{\dd z^2}=K_z^2,\qquad K_x^2+K_y^2+K_z^2=0 .
+\end{equation}
+Para que la suma se anule, alguna constante ha de ser real y alguna imaginaria (o nula). Para cada una:
+
+\begin{table}[ht]
+\centering\small
+\caption{Soluciones de $X''=K_x^2X$ según el signo de la constante de separación.}
+\label{tab:cart}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Constante & Solución & Comportamiento \\ \midrule
+$K_x^2>0$ & $X=A\,\e^{K_xx}+B\,\e^{-K_xx}$ & exponencial: crece o decae \\
+$K_x^2<0$ & $X=A\sen|K_x|x+B\cos|K_x|x$ & oscilante: puede anularse dos veces \\
+$K_x^2=0$ & $X=Ax+B$ & lineal \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Las constantes se fijan con las condiciones de contorno, y como cualquier combinación lineal de soluciones
+también lo es, la solución general es
+\begin{equation}\label{eq:sol-cart}
+\varphi(x,y,z)=\sum_i X_i(x)\,Y_i(y)\,Z_i(z).
+\end{equation}
+
+\begin{receta}{Cómo elegir el signo de cada constante}
+Una dirección en la que $\varphi$ se anula en \emph{dos} planos (o es periódica) necesita oscilaciones:
+$K^2<0$. Una dirección que llega al infinito con $\varphi\to0$, o en la que $\varphi$ sólo debe crecer o
+decrecer, necesita exponenciales: $K^2>0$. La relación $\sum K_i^2=0$ fija el resto.
+\end{receta}
+
+\begin{ejemplo}[Ranura semiinfinita]\label{ej:ranura}
+Dos placas conductoras a tierra, paralelas al plano $XZ$, están en $y=0$ y en $y=a$. En $x=0$ se cierran
+con otra placa, aislada de ellas, a potencial $V_0$ (figura~\ref{fig:ranura}a). Hallar $\varphi$ en la
+ranura.
+\end{ejemplo}
+
+\paso{Planteamiento} Las condiciones de contorno son
+\[
+\varphi(x,0)=0,\qquad \varphi(x,a)=0,\qquad \varphi(0,y)=V_0,\qquad \varphi(x\to\infty,y)=0 .
+\]
+Por la simetría de traslación según $z$, $\varphi=\varphi(x,y)=X(x)Y(y)$ y
+\[
+X''=K_x^2X,\qquad Y''=K_y^2Y,\qquad K_x^2+K_y^2=0 .
+\]
+
+\paso{Elección de las constantes} Al variar $y$, $\varphi$ parte de $0$, crece y vuelve a $0$ en $y=a$:
+oscila. Al variar $x$, parte de $V_0$ y decae hasta $0$ en el infinito. Tomamos $K_x^2=K^2$ y
+$K_y^2=-K^2$:
+\[
+\varphi(x,y)=\big(A_x\e^{Kx}+B_x\e^{-Kx}\big)\big(A_y\sen Ky+B_y\cos Ky\big).
+\]
+
+\paso{Condiciones homogéneas}
+\begin{itemize}
+\item $\varphi(x\to\infty,y)=0\ \Rightarrow\ A_x=0$.
+\item $\varphi(x,0)=0\ \Rightarrow\ B_y=0$.
+\item $\varphi(x,a)=0\ \Rightarrow\ \sen Ka=0\ \Rightarrow\ K=n\pi/a$, con $n=1,2,\dots$
+\end{itemize}
+Cada $n$ da una solución, $C_n\e^{-n\pi x/a}\sen(n\pi y/a)$ con $C_n=B_xA_y$, y la general es su
+superposición:
+\begin{equation}\label{eq:ranura-serie}
+\varphi(x,y)=\sum_{n=1}^{\infty}C_n\,\e^{-n\pi x/a}\,\sen\frac{n\pi y}{a}.
+\end{equation}
+
+\paso{Truco de Fourier} La condición no homogénea, en $x=0$, exige
+$\sum_nC_n\sen(n\pi y/a)=V_0$. Multiplicamos por $\sen(n'\pi y/a)$ e integramos entre $0$ y $a$, usando la
+ortogonalidad
+\begin{equation}\label{eq:ortog-seno}
+\int_0^a\sen\frac{n\pi y}{a}\,\sen\frac{n'\pi y}{a}\,\dd y=\frac a2\,\delta_{nn'} .
+\end{equation}
+Del sumatorio sólo sobrevive el término $n=n'$:
+\[
+C_n=\frac2a\int_0^aV_0\sen\frac{n\pi y}{a}\,\dd y=\frac{2V_0}{n\pi}\,(1-\cos n\pi)
+=\begin{cases}0 & n\ \text{par},\\[2pt] \dfrac{4V_0}{n\pi} & n\ \text{impar}.\end{cases}
+\]
+
+\paso{Resultado} Sumando sólo los impares, $n=2i+1$:
+\begin{equation}\label{eq:ranura}
+\res{\varphi(x,y)=\frac{4V_0}{\pi}\sum_{i=0}^{\infty}\frac{1}{2i+1}\,
+\exp\!\Big[-\frac{(2i+1)\pi x}{a}\Big]\sen\frac{(2i+1)\pi y}{a}}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=A,width=7.6cm,height=6.4cm,xmin=-0.08,xmax=1.3,ymin=-0.1,ymax=1.12,
+  axis lines=none,axis equal image,clip=false]
+ \addplot[equi] table {figuras/t6/ranura_equi.dat};
+ \addplot[campo] table {figuras/t6/ranura_lineas.dat};
+ \draw[line width=1.6pt,conductor!80!black] (axis cs:0,0)--(axis cs:1.3,0) (axis cs:0,1)--(axis cs:1.3,1);
+ \draw[line width=1.6pt,rojo] (axis cs:-0.02,0.01)--(axis cs:-0.02,0.99);
+ \node[etiqueta,anchor=east] at (axis cs:-0.05,0.5) {$V_0$};
+ \node[etiqueta,anchor=south] at (axis cs:0.75,1.02) {\small $\varphi=0$};
+ \node[etiqueta,anchor=north] at (axis cs:0.75,-0.02) {\small $\varphi=0$};
+ \draw[cota] (axis cs:1.36,0)--(axis cs:1.36,1) node[midway,right,etiqueta]{$a$};
+ \draw[flecha,muted] (axis cs:1.0,-0.2)--(axis cs:1.3,-0.2) node[right,etiqueta]{$x$};
+\end{axis}
+\node[etiqueta] at ([yshift=-0.15cm]A.south) {(a)};
+\begin{axis}[name=B,at={(A.east)},anchor=west,xshift=2.3cm,yshift=0.2cm,width=6.4cm,height=5.4cm,caja,
+  xmin=0,xmax=1,ymin=0,ymax=1.35,xlabel={$y/a$},ylabel={$\varphi(0,y)/V_0$},
+  legend style={at={(0.5,0.04)},anchor=south},legend columns=3,xtick={0,0.25,0.5,0.75,1},
+  ytick={0,0.5,1}]
+ \addplot[c2,line width=0.7pt] table {figuras/t6/ranura_suma1.dat};
+ \addplot[c5,line width=0.7pt] table {figuras/t6/ranura_suma3.dat};
+ \addplot[acc,line width=0.7pt] table {figuras/t6/ranura_suma15.dat};
+ \addplot[muted,dashed,line width=0.5pt,domain=0:1] {1};
+ \legend{$1$ término,$3$,$15$}
+\end{axis}
+\node[etiqueta] at ([yshift=-0.15cm]B.south|-A.south) {(b)};
+\end{tikzpicture}
+\caption{Ranura semiinfinita. (a) Equipotenciales $\varphi/V_0=0{,}05,\,0{,}1,\,0{,}2,\dots,0{,}9$ (oro) y
+líneas de campo (azul petróleo), calculadas con la serie \eqref{eq:ranura}. El potencial decae en una
+longitud del orden de $a/\pi$. (b) Sumas parciales de la serie en $x=0$: convergen a $V_0$ en el
+interior, con oscilaciones (fenómeno de Gibbs) cerca de las esquinas, donde el potencial es discontinuo.}
+\label{fig:ranura}
+\end{figure}
+
+\begin{observacion}[Convergencia y esquinas]
+Para $x>0$ la serie converge muy deprisa: cada término está amortiguado por $\e^{-(2i+1)\pi x/a}$, y a
+partir de $x\approx a/2$ el primer término basta. En $x=0$ converge lentamente (como $1/n$) y en las
+esquinas $(0,0)$ y $(0,a)$, donde $\varphi$ salta de $V_0$ a $0$, el campo diverge. En la práctica las
+placas no se tocan: hay un pequeño aislante entre ellas.
+\end{observacion}
+
+\subsection{Coordenadas esféricas}
+
+En esféricas,
+\[
+\nabla^2=\frac1{r^2}\pd{}{r}\Big(r^2\pd{}{r}\Big)+\frac1{r^2\sen\theta}\pd{}{\theta}\Big(\sen\theta\pd{}{\theta}\Big)
++\frac1{r^2\sen^2\theta}\pd{^2}{\phi^2},
+\]
+donde llamamos $\phi$ al ángulo acimutal para no confundirlo con el potencial. Con
+$\varphi=R(r)\,\Theta(\theta)\,\Phi(\phi)$, multiplicando por $r^2\sen^2\theta/\varphi$:
+\[
+\frac{\sen^2\theta}{R}\dv{}{r}\Big(r^2\dv Rr\Big)+\frac{\sen\theta}{\Theta}\dv{}{\theta}\Big(\sen\theta\dv{\Theta}{\theta}\Big)
++\frac1\Phi\dv{^2\Phi}{\phi^2}=0 .
+\]
+El primer sumando depende de $r$ y de $\theta$, y el caso general (armónicos esféricos) es más largo. Nos
+restringimos a problemas con \emph{simetría de revolución} alrededor del eje $z$: $\varphi=R(r)\Theta(\theta)$
+y
+\begin{equation}\label{eq:sep-esf}
+\frac1R\dv{}{r}\Big(r^2\dv Rr\Big)+\frac1{\Theta\sen\theta}\dv{}{\theta}\Big(\sen\theta\dv{\Theta}{\theta}\Big)=0 .
+\end{equation}
+Cada sumando depende de una variable, así que ambos son constantes opuestas: $+K$ para la parte radial y
+$-K$ para la angular, que debe ser periódica.
+
+\paso{Parte radial} $r^2R''+2rR'-KR=0$ es una ecuación de Euler. Con $R=r^l$ se obtiene
+$[l(l+1)-K]R=0$, luego $K=l(l+1)$, y sus dos soluciones son $r^l$ y $r^{-(l+1)}$ (las dos raíces de
+$l(l+1)=K$):
+\begin{equation}\label{eq:radial}
+R(r)=A_l\,r^l+\frac{B_l}{r^{l+1}} .
+\end{equation}
+
+\paso{Parte angular} Es la \emph{ecuación de Legendre},
+\begin{equation}\label{eq:legendre}
+\frac1{\sen\theta}\dv{}{\theta}\Big(\sen\theta\dv{\Theta}{\theta}\Big)+l(l+1)\Theta=0 .
+\end{equation}
+Sus únicas soluciones finitas en $\theta=0$ y en $\theta=\pi$ (los dos polos del eje) se obtienen con
+$l=0,1,2,\dots$ y son los \emph{polinomios de Legendre} $\Theta=P_l(\cos\theta)$:
+\begin{equation}\label{eq:Pl}
+P_0=1,\qquad P_1=\cos\theta,\qquad P_2=\tfrac12(3\cos^2\theta-1),\qquad P_3=\tfrac12(5\cos^3\theta-3\cos\theta),\ \dots
+\end{equation}
+
+\begin{proposicion}[Solución general con simetría axial]\label{prop:sol-esf}
+Toda solución de la ecuación de Laplace con simetría de revolución alrededor del eje $z$ es de la forma
+\begin{equation}\label{eq:sol-esf}
+\res{\varphi(r,\theta)=\sum_{l=0}^{\infty}\Big(A_l\,r^l+\frac{B_l}{r^{l+1}}\Big)P_l(\cos\theta)}
+\end{equation}
+\end{proposicion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[caja,width=8.4cm,height=5.0cm,xmin=0,xmax=180,ymin=-1.1,ymax=1.1,
+  xlabel={$\theta$ (grados)},ylabel={$P_l(\cos\theta)$},xtick={0,45,90,135,180},
+  legend style={at={(1.03,0.5)},anchor=west},samples=181,domain=0:180]
+ \addplot[muted] {1};
+ \addplot[c0] {cos(x)};
+ \addplot[c2] {0.5*(3*cos(x)^2-1)};
+ \addplot[c5] {0.5*(5*cos(x)^3-3*cos(x))};
+ \legend{$l=0$,$l=1$,$l=2$,$l=3$}
+\end{axis}
+\end{tikzpicture}
+\caption{Primeros polinomios de Legendre en función de $\theta$. $P_l$ tiene $l$ ceros entre $0$ y $\pi$,
+como los modos de una cuerda: el índice $l$ mide la «complejidad angular» del potencial.}
+\label{fig:legendre}
+\end{figure}
+
+\begin{ampliacion}[Ortogonalidad]
+Los coeficientes de \eqref{eq:sol-esf} se obtienen como en cartesianas, con la ortogonalidad
+\begin{equation}\label{eq:ortog-legendre}
+\int_0^{\pi}P_l(\cos\theta)\,P_{l'}(\cos\theta)\,\sen\theta\,\dd\theta=\frac{2}{2l+1}\,\delta_{ll'} .
+\end{equation}
+Si en $r=a$ se impone $\varphi(a,\theta)=V(\theta)$, se multiplica por $P_{l'}\sen\theta$ y se integra.
+Cuando $V(\theta)$ es un polinomio sencillo en $\cos\theta$ no hace falta: basta identificar coeficientes,
+como en el ejemplo siguiente.
+\end{ampliacion}
+
+\begin{observacion}[Lectura multipolar]\label{obs:multipolar}
+Cada término de \eqref{eq:sol-esf} tiene un significado físico (tema 2):
+\begin{itemize}
+\item $l=0$: $A_0$ es el origen de potenciales; $B_0/r$, el potencial de una carga puntual en el origen.
+\item $l=1$: $A_1r\cos\theta=A_1z$ es el potencial de un campo uniforme $\vE=-A_1\uv z$;
+$B_1\cos\theta/r^2$, el de un dipolo $\vec p\parallel\uv z$ en el origen, con $p=4\pi\eo B_1$.
+\item $l\ge2$: los $A_l$ describen campos externos no uniformes, y los $B_l$, los multipolos de orden
+superior (cuadrupolo, octupolo\dots).
+\end{itemize}
+En un recinto que contiene el origen, los $B_l$ deben anularse (el potencial no diverge); en uno que llega
+al infinito, los $A_l$ con $l\ge1$ quedan fijados por el campo externo.
+\end{observacion}
+
+\begin{ejemplo}[Esfera conductora en un campo uniforme]\label{ej:esfera-campo}
+Se introduce una esfera conductora descargada de radio $a$ en un campo eléctrico inicialmente uniforme
+$\vE_0=E_0\uv z$. Hallar el potencial dentro y fuera, tomando origen de potencial en la esfera.
+\end{ejemplo}
+
+\paso{Planteamiento} El problema tiene simetría de revolución alrededor de $z$. Dentro del conductor,
+$\varphi=0$. Fuera,
+\[
+\varphi=\Big(A_0+\frac{B_0}r\Big)+\Big(A_1r+\frac{B_1}{r^2}\Big)\cos\theta+\sum_{l\ge2}\Big(A_lr^l+\frac{B_l}{r^{l+1}}\Big)P_l .
+\]
+
+\paso{Lejos de la esfera} Para $r\gg a$ el campo vuelve a ser $E_0\uv z$, luego
+$\varphi\to-E_0z+\text{cte}=-E_0r\cos\theta+\text{cte}$: $A_1=-E_0$ y $A_l=0$ para $l\ge2$.
+
+\paso{Carga total} La esfera está descargada; el término $B_0/r$ correspondería a una carga $4\pi\eo B_0$, así
+que $B_0=0$.
+
+\paso{Sobre la esfera} En $r=a$ debe ser $\varphi=0$ para todo $\theta$:
+\[
+0=A_0+\Big(-E_0a+\frac{B_1}{a^2}\Big)\cos\theta+\sum_{l\ge2}\frac{B_l}{a^{l+1}}P_l(\cos\theta).
+\]
+Como los $P_l$ son independientes, cada coeficiente se anula: $A_0=0$, $B_1=E_0a^3$ y $B_l=0$ para $l\ge2$.
+
+\paso{Resultado}
+\begin{equation}\label{eq:esfera-campo}
+\res{\varphi(r,\theta)=-E_0\Big(r-\frac{a^3}{r^2}\Big)\cos\theta\quad(r\ge a),\qquad \varphi=0\quad(r\le a)}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12.5cm,height=8.2cm,xmin=-3.2,xmax=3.2,ymin=-2.2,ymax=2.2,axis lines=none,
+  axis equal image,clip=true]
+ \addplot[equi] table {figuras/t6/esf_cond_equi.dat};
+ \addplot[campo] table {figuras/t6/esf_cond_lineas.dat};
+ \fill[conductor!70] (axis cs:0,0) circle[radius=1];
+ \draw[line width=0.8pt,muted] (axis cs:0,0) circle[radius=1];
+ \pgfplotsinvokeforeach{-60,-30,0,30,60}{\node[font=\scriptsize\bfseries,text=azul] at (axis cs:{-0.82*cos(#1)},{0.82*sin(#1)}) {$-$};
+   \node[font=\scriptsize\bfseries,text=rojo] at (axis cs:{0.82*cos(#1)},{0.82*sin(#1)}) {$+$};}
+ \draw[flecha,acc,line width=0.9pt] (axis cs:-3.1,2.0)--(axis cs:-2.4,2.0) node[right,etiqueta,fill=white,inner sep=1pt]{$\vE_0$};
+\end{axis}
+\end{tikzpicture}
+\caption{Esfera conductora descargada en un campo uniforme (corte meridiano; $z$ horizontal). Las líneas
+de campo (azul petróleo) llegan perpendiculares a la esfera; las equipotenciales (oro) se curvan para
+rodearla. La carga inducida, $\sigma=3\eo E_0\cos\theta$, es negativa en el hemisferio de entrada y
+positiva en el de salida.}
+\label{fig:esfera-campo}
+\end{figure}
+
+\begin{observacion}[Carga inducida y dipolo equivalente]
+La densidad de carga es $\sigma=\eo E_r(a)=-\eo\,\partial_r\varphi|_{a}=3\eo E_0\cos\theta$, de carga total
+nula, como debe ser. Fuera, la esfera se comporta como un dipolo $\vec p=4\pi\eo a^3\vE_0$: su
+\emph{polarizabilidad} es $4\pi\eo a^3$, proporcional al volumen. El problema 6.9 obtiene el mismo
+resultado por imágenes, y el 6.3 lo generaliza a una esfera dieléctrica.
+\end{observacion}
+
+\subsection{Coordenadas cilíndricas}
+
+En cilíndricas,
+\[
+\nabla^2=\frac1r\pd{}{r}\Big(r\pd{}{r}\Big)+\frac1{r^2}\pd{^2}{\phi^2}+\pd{^2}{z^2},
+\]
+y con $\varphi=R(r)\Phi(\phi)Z(z)$,
+\[
+\frac1{rR}\dv{}{r}\Big(r\dv Rr\Big)+\frac1{r^2\Phi}\dv{^2\Phi}{\phi^2}+\frac1Z\dv{^2Z}{z^2}=0 .
+\]
+Para problemas con \emph{simetría de traslación} a lo largo de $z$, $\varphi=R(r)\Phi(\phi)$ y, multiplicando
+por $r^2$,
+\[
+\frac rR\dv{}{r}\Big(r\dv Rr\Big)+\frac1\Phi\dv{^2\Phi}{\phi^2}=0 .
+\]
+La parte angular ha de ser periódica: $\Phi''=-m^2\Phi$. La radial, $r(rR')'=m^2R$, es de nuevo de Euler.
+
+\begin{proposicion}[Solución general con simetría de traslación]\label{prop:sol-cil}
+\begin{equation}\label{eq:sol-cil}
+\res{\varphi(r,\phi)=A_0+B_0\ln r+\sum_{m=1}^{\infty}\Big(A_mr^m+\frac{B_m}{r^m}\Big)\big(C_m\sen m\phi+D_m\cos m\phi\big)}
+\end{equation}
+Si el recinto no da la vuelta completa al eje (una cuña), $m$ no tiene por qué ser entero y se admite
+además el término $C_0\,\phi$.
+\end{proposicion}
+
+\begin{nota}{Errata en los apuntes de teoría}
+Los apuntes escriben $[A_mr^m+B_mr^{-m}][C_m\sen\phi+D_m\cos\phi]$. La dependencia angular correcta es
+$\sen m\phi$, $\cos m\phi$; y para $m=0$ las dos soluciones radiales no son $r^0$ y $r^{-0}$ (que coinciden)
+sino $1$ y $\ln r$.
+\end{nota}
+
+Si además hay \emph{simetría de revolución}, $\varphi=\varphi(r)$ y la ecuación queda
+$\frac{\dd}{\dd r}\big(r\frac{\dd\varphi}{\dd r}\big)=0$, con solución $\varphi=A\ln r+B$: el potencial del hilo
+cargado o del condensador cilíndrico. En cada caso las constantes se obtienen imponiendo las condiciones
+de contorno.
+
+\begin{ejemplo}[Cilindro conductor en un campo transversal]\label{ej:cilindro}
+\emph{(Añadido.)} Un cilindro conductor descargado de radio $a$, a potencial cero, se coloca en un campo
+uniforme $E_0\uv x$ perpendicular a su eje. Igual que en el ejemplo~\ref{ej:esfera-campo}, lejos del cilindro
+$\varphi\to-E_0r\cos\phi$, lo que deja sólo el término $m=1$ con coseno; la condición $\varphi(a,\phi)=0$
+fija $B_1=E_0a^2$, y el cilindro neutro exige $B_0=0$:
+\[
+\varphi=-E_0\Big(r-\frac{a^2}{r}\Big)\cos\phi,\qquad \sigma=2\eo E_0\cos\phi .
+\]
+El factor $2$ (frente al $3$ de la esfera) se debe a que el potencial inducido decae como $1/r$ (una
+«línea de dipolos») y no como $1/r^2$: en la superficie el campo radial vale $E_0(1+1)\cos\phi$ en lugar de
+$E_0(1+2)\cos\theta$.
+\end{ejemplo}
+
+\begin{receta}{Separación de variables en cuatro pasos}
+\begin{pasos}
+\item Elegir coordenadas en las que la frontera sea superficie coordenada, y usar la simetría para quitar
+variables.
+\item Escribir la solución general (\eqref{eq:sol-cart}, \eqref{eq:sol-esf} o \eqref{eq:sol-cil}).
+\item Imponer primero las condiciones «fáciles»: comportamiento en el infinito, regularidad en el origen,
+carga total y condiciones homogéneas (que cuantizan las constantes).
+\item Ajustar los coeficientes restantes con la condición no homogénea, identificando términos o con el
+truco de Fourier. En las superficies de separación entre dieléctricos se imponen la continuidad de
+$\varphi$ y la de $D_n$.
+\end{pasos}
+\end{receta}
+
+\input{tema6/Tema6_seminario}
+
+\end{document}

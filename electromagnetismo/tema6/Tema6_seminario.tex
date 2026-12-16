@@ -1,0 +1,797 @@
+% =====================================================================
+%  Tema 6, parte II · Seminario de problemas (se incluye desde Tema6_parte2.tex)
+% =====================================================================
+\section{Seminario de problemas}\label{sec:seminario}
+
+La hoja tiene doce problemas que se reparten en dos bloques: en los cuatro primeros se integra la ecuación
+de Laplace o de Poisson, aprovechando que el potencial depende de una sola coordenada; en los ocho
+restantes se usan imágenes.
+
+\begin{table}[ht]
+\centering\small
+\caption{Problemas del seminario y método que resuelve cada uno.}
+\label{tab:metodos6}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Problema & Geometría & Método \\ \midrule
+6.1 & dos planos en ángulo $\alpha$ & Laplace en cilíndricas, $\varphi(\phi)$ \\
+6.2 & cono sobre un plano & Laplace en esféricas, $\varphi(\theta)$ \\
+6.3 & esfera dieléctrica en campo uniforme & Legendre, $l=1$ \\
+6.4 & placas con carga en volumen & Poisson en una dimensión \\
+6.5, 6.6, 6.7 & esfera y carga, anillo o dipolo & imágenes en una esfera (prop.~\ref{prop:esfera-aislada}) \\
+6.8 & esfera entre dos planos & imágenes múltiples (prop.~\ref{prop:diedro}) \\
+6.9 & esfera neutra en campo uniforme & imágenes de cargas en el infinito \\
+6.10, 6.12 & hilos, cilindro y plano & imágenes de hilos (prop.~\ref{prop:hilo-cilindro}) \\
+6.11 & esfera y varilla cargada & imagen de una distribución continua \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Potencial que depende de una sola coordenada}
+
+\begin{problema}{6.1}[Planos en ángulo]
+Se aplica una diferencia de potencial $V_0$ entre dos grandes placas rectangulares que forman un ángulo
+$\alpha$. Despreciando el efecto de bordes, calcula el campo entre las placas, la densidad de carga y la
+capacidad por unidad de superficie.
+\end{problema}
+
+\begin{resolucion}
+\paso{Planteamiento} Tomamos el eje $z$ en la arista común, la placa a tierra en $\phi=0$ y la de potencial
+$V_0$ en $\phi=\alpha$. Sin efectos de borde, cada placa es una superficie $\phi=\text{cte}$ de potencial
+fijo para todo $r$: el potencial sólo depende de $\phi$. Es el término $C_0\phi+A_0$ de
+\eqref{eq:sol-cil}; directamente,
+\[
+\nabla^2\varphi=\frac1{r^2}\dv{^2\varphi}{\phi^2}=0\ \Longrightarrow\ \varphi=A\phi+B .
+\]
+
+\paso{Condiciones de contorno} $\varphi(0)=0\Rightarrow B=0$; $\varphi(\alpha)=V_0\Rightarrow A=V_0/\alpha$.
+Así $\varphi=V_0\phi/\alpha$.
+
+\paso{Campo} Sólo hay componente angular, $E_\phi=-\frac1r\pd\varphi\phi$:
+\[
+\res{\vE=-\frac{V_0}{r\alpha}\,\uv\phi}
+\]
+Las líneas de campo son arcos de circunferencia que van de la placa a $V_0$ a la placa a tierra.
+
+\paso{Densidad de carga} $\sigma=\eo\vE\cdot\hat n$, con $\hat n$ dirigida del conductor hacia el hueco. En
+$\phi=\alpha$, $\hat n=-\uv\phi$; en $\phi=0$, $\hat n=+\uv\phi$:
+\[
+\res{\sigma(\alpha)=\frac{\eo V_0}{r\alpha},\qquad \sigma(0)=-\frac{\eo V_0}{r\alpha}}
+\]
+
+\paso{Capacidad por unidad de superficie} Un elemento de placa $\dd S$ almacena $\dd Q=\sigma\,\dd S$:
+\[
+\res{\frac{\dd C}{\dd S}=\frac{\sigma}{V_0}=\frac{\eo}{r\alpha}}
+\]
+
+\paso{Comprobación} A distancia $r$ de la arista las placas están separadas $r\alpha$ (longitud del arco):
+el resultado es el del condensador plano, $\eo/\text{separación}$, aplicado localmente. Para placas de
+anchura $w$ entre $r_1$ y $r_2$, integrando, $C=\frac{\eo w}{\alpha}\ln\frac{r_2}{r_1}$.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+ \def\al{36}
+ \fill[conductor!25] (0,0)--(6.2,0) arc (0:\al:6.2)--cycle;
+ \foreach \f/\lab in {0.25/{$\tfrac14V_0$},0.5/{$\tfrac12V_0$},0.75/{$\tfrac34V_0$}}{
+   \draw[gold,dashed,line width=0.5pt] (0,0)--({\f*\al}:6.2) node[anchor=west,etiqueta,text=gold,font=\scriptsize]{\lab};}
+ \foreach \r in {1.6,2.6,3.6,4.6,5.6}{
+   \draw[acc,line width=0.55pt,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=4pt,width=3.4pt]}}}]
+     (\al:\r) arc (\al:0:\r);}
+ \draw[line width=1.8pt,conductor!70!black] (0,0)--(6.2,0);
+ \draw[line width=1.8pt,rojo] (0,0)--(\al:6.2);
+ \node[etiqueta,anchor=west] at (\al:6.3) {$V_0$};
+ \node[etiqueta,anchor=north] at (5.4,-0.1) {$\varphi=0$};
+ \pic at (6.4,0) {tierra};
+ \draw[muted,line width=0.4pt] (1.0,0) arc (0:\al:1.0);
+ \node[etiqueta] at ({\al/2}:1.25) {$\alpha$};
+ \draw[flecha,muted] (0,0)--(0,1.0) node[left,etiqueta]{$z$\,\textsuperscript{\tiny(saliente)}};
+\end{tikzpicture}
+\caption{Problema 6.1. Las equipotenciales (oro, discontinuas) son semiplanos que salen de la arista; las
+líneas de campo (azul petróleo), arcos centrados en ella. El campo crece como $1/r$ al acercarse a la arista,
+donde las placas se juntan.}
+\label{fig:p61}
+\end{figure}
+
+\begin{problema}{6.2}[Punta cónica sobre un plano]
+Una punta cónica infinitamente grande, a potencial $V_0$, está sobre un plano conductor infinito a tierra,
+separada de él por una distancia despreciable. Calcula el potencial entre la punta y el plano.
+\end{problema}
+
+\begin{resolucion}
+\paso{Planteamiento} Con el vértice en el origen y el eje del cono según $z$ (hacia arriba), la superficie del
+cono es $\theta=\alpha$ y el plano, $\theta=\pi/2$. Ambas son superficies $\theta=\text{cte}$ de potencial fijo
+para todo $r$ y todo $\phi$: $\varphi=\varphi(\theta)$. La ecuación de Laplace en esféricas se reduce a
+\[
+\frac1{r^2\sen\theta}\dv{}{\theta}\Big(\sen\theta\dv\varphi\theta\Big)=0\ \Longrightarrow\
+\sen\theta\dv\varphi\theta=A\ \Longrightarrow\ \varphi=A\int\frac{\dd\theta}{\sen\theta}=A\ln\Big(\tan\frac\theta2\Big)+B .
+\]
+(No es un polinomio de Legendre: la solución $l=0$ singular en el eje es admisible porque el eje,
+$\theta=0$, queda dentro del cono, fuera del recinto.)
+
+\paso{Condiciones de contorno} En el plano, $\tan(\pi/4)=1$ y $\ln1=0$, así que $\varphi(\pi/2)=0$ da $B=0$.
+En el cono, $\varphi(\alpha)=V_0$ da $A=V_0/\ln\tan(\alpha/2)$:
+\[
+\res{\varphi(\theta)=V_0\,\frac{\ln\tan(\theta/2)}{\ln\tan(\alpha/2)}}\qquad(\alpha\le\theta\le\pi/2).
+\]
+
+\paso{Campo y cargas (añadido)} $\vE=-\frac1r\pd\varphi\theta\uv\theta
+=-\dfrac{V_0}{r\sen\theta\,\ln\tan(\alpha/2)}\,\uv\theta$. Como $\ln\tan(\alpha/2)<0$, apunta hacia $\theta$
+creciente: del cono al plano. En el plano ($\hat n=-\uv\theta$) la carga inducida es
+$\sigma=\eo V_0/[r\ln\tan(\alpha/2)]<0$, y decae como $1/r$ lejos del vértice.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \def\al{25}
+ \fill[conductor!35] (-4.2,0) rectangle (4.2,-0.35);
+ \draw[line width=1.2pt,conductor!70!black] (-4.2,0)--(4.2,0);
+ \pic at (3.9,-0.35) {tierra};
+ \foreach \th/\lab in {35.8/{$\tfrac34$},50.4/{$\tfrac12$},68.9/{$\tfrac14$}}{
+   \draw[gold,dashed,line width=0.5pt] (0,0)--({90-\th}:4.1) node[anchor=south west,inner sep=1pt,text=gold,font=\scriptsize]{\lab};
+   \draw[gold,dashed,line width=0.5pt] (0,0)--({90+\th}:4.1);}
+ \foreach \r in {1.6,2.6,3.6}{
+   \draw[acc,line width=0.55pt,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=4pt,width=3.4pt]}}}]
+     ({90-\al}:\r) arc ({90-\al}:0:\r);
+   \draw[acc,line width=0.55pt,postaction={decorate},decoration={markings,mark=at position 0.55 with {\arrow{Stealth[length=4pt,width=3.4pt]}}}]
+     ({90+\al}:\r) arc ({90+\al}:180:\r);}
+ \fill[rojo!18] (0,0)--({90-\al}:4.3)--({90+\al}:4.3)--cycle;
+ \draw[line width=1.4pt,rojo] ({90-\al}:4.3)--(0,0)--({90+\al}:4.3);
+ \node[etiqueta] at (0.75,3.75) {$V_0$};
+ \draw[muted,line width=0.4pt] (90:1.1) arc (90:{90-\al}:1.1);
+ \node[etiqueta,font=\scriptsize] at ({90-\al/2}:1.38) {$\alpha$};
+ \draw[muted,dotted] (0,0)--(0,4.3);
+ \node[etiqueta,anchor=north] at (-3.3,-0.05) {$\varphi=0$};
+\end{tikzpicture}\hspace{0.6cm}
+\begin{tikzpicture}
+\begin{axis}[caja,width=6.0cm,height=5.0cm,xmin=25,xmax=90,ymin=0,ymax=1.05,
+  xlabel={$\theta$ (grados)},ylabel={$\varphi/V_0$},xtick={25,45,60,75,90},ytick={0,0.25,0.5,0.75,1},
+  domain=25:90,samples=120]
+ \addplot[acc] {ln(tan(x/2))/ln(tan(12.5))};
+ \addplot[muted,dashed,line width=0.5pt] {(90-x)/65};
+\end{axis}
+\end{tikzpicture}
+\caption{Problema 6.2 con $\alpha=25^\circ$. Izquierda: corte meridiano; las equipotenciales
+$\varphi/V_0=\frac14,\frac12,\frac34$ (oro) son conos coaxiales y las líneas de campo (azul petróleo), arcos
+centrados en el vértice. Derecha: $\varphi(\theta)$ frente a una interpolación lineal (discontinua); el
+potencial cae más deprisa cerca de la punta.}
+\label{fig:p62}
+\end{figure}
+
+\begin{problema}{6.3}[Esfera dieléctrica en un campo uniforme]
+Una esfera dieléctrica de radio $a$ y permitividad $\varepsilon$ se introduce en el seno de un campo
+electrostático inicialmente uniforme $\vE=E_0\uv z$. Calcula el potencial dentro y fuera de la esfera y el
+campo en la esfera. Considera por extensión el caso de la cavidad esférica en un medio dieléctrico.
+\end{problema}
+
+\begin{resolucion}
+\paso{Planteamiento} Hay simetría de revolución y no hay carga libre: vale \eqref{eq:sol-esf} en cada región.
+Dentro, el potencial es finito en el origen ($B_l=0$); fuera, tiende a $-E_0r\cos\theta$ ($A_1=-E_0$, $A_l=0$
+para $l\ge2$). Como el campo aplicado sólo tiene término $l=1$, las condiciones de contorno sólo acoplan
+$l=1$ (los demás coeficientes resultan nulos):
+\[
+\varphi_{\rm in}=A\,r\cos\theta,\qquad \varphi_{\rm out}=-E_0r\cos\theta+\frac{B}{r^2}\cos\theta .
+\]
+
+\paso{Condiciones en $r=a$} Continuidad del potencial y de la componente normal de $\vD$ (no hay carga libre):
+\begin{align*}
+\varphi_{\rm in}(a)&=\varphi_{\rm out}(a) &&\Longrightarrow\quad Aa=-E_0a+\frac B{a^2},\\
+-\varepsilon\,\pd{\varphi_{\rm in}}r\Big|_a&=-\eo\,\pd{\varphi_{\rm out}}r\Big|_a &&\Longrightarrow\quad
+\varepsilon A=\eo\Big(-E_0-\frac{2B}{a^3}\Big).
+\end{align*}
+De la primera, $B=a^3(A+E_0)$; llevándolo a la segunda, $\varepsilon A=-\eo(3E_0+2A)$:
+\[
+A=-\frac{3\eo}{\varepsilon+2\eo}E_0,\qquad B=\frac{\varepsilon-\eo}{\varepsilon+2\eo}\,a^3E_0 .
+\]
+
+\paso{Resultado}
+\[
+\varphi_{\rm in}=-\frac{3\eo}{\varepsilon+2\eo}\,E_0\,r\cos\theta,\qquad
+\varphi_{\rm out}=-E_0r\cos\theta+\frac{\varepsilon-\eo}{\varepsilon+2\eo}\,\frac{a^3E_0}{r^2}\cos\theta,
+\]
+\[
+\res{\vE_{\rm esfera}=\frac{3\eo}{\varepsilon+2\eo}\,E_0\,\uv z}
+\]
+Dentro, el campo es uniforme y menor que $E_0$: la polarización
+$\vP=(\varepsilon-\eo)\vE_{\rm esfera}$ crea cargas $\sigma_P=P\cos\theta$ que se oponen al campo aplicado.
+Fuera, la esfera equivale a un dipolo $\vec p=\frac43\pi a^3\vP=4\pi\eo a^3\frac{\varepsilon-\eo}{\varepsilon+2\eo}\vE_0$.
+
+\paso{Cavidad} Una cavidad esférica vacía en un dieléctrico $\varepsilon$ con campo lejano $E_0$ es el mismo
+problema con $\varepsilon\leftrightarrow\eo$:
+\[
+\res{\vE_{\rm cavidad}=\frac{3\varepsilon}{\eo+2\varepsilon}\,E_0\,\uv z}
+\]
+mayor que $E_0$ si $\varepsilon>\eo$.
+
+\paso{Comprobaciones} Con $\varepsilon=\eo$, $\vE_{\rm esfera}=\vE_0$: no hay esfera. Con $\varepsilon\to\infty$,
+$\vE_{\rm esfera}\to0$ y $B\to a^3E_0$: se recupera la esfera conductora del ejemplo~\ref{ej:esfera-campo}.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=A,width=7.6cm,height=5.8cm,xmin=-3.2,xmax=3.2,ymin=-2.2,ymax=2.2,axis lines=none,
+  axis equal image,clip=true]
+ \fill[dielec2] (axis cs:0,0) circle[radius=1];
+ \addplot[equi] table {figuras/t6/esf_diel_equi.dat};
+ \addplot[campo] table {figuras/t6/esf_diel_lineas.dat};
+ \draw[line width=0.8pt,lav] (axis cs:0,0) circle[radius=1];
+\end{axis}
+\node[etiqueta,anchor=north] at ([yshift=-2pt]A.south) {(a) esfera, $\varepsilon=4\eo$};
+\begin{axis}[name=B,at={(A.east)},anchor=west,xshift=0.4cm,width=7.6cm,height=5.8cm,xmin=-3.2,xmax=3.2,
+  ymin=-2.2,ymax=2.2,axis lines=none,axis equal image,clip=true]
+ \fill[dielec2] (axis cs:-3.2,-2.2) rectangle (axis cs:3.2,2.2);
+ \fill[white] (axis cs:0,0) circle[radius=1];
+ \addplot[equi] table {figuras/t6/esf_cav_equi.dat};
+ \addplot[campo] table {figuras/t6/esf_cav_lineas.dat};
+ \draw[line width=0.8pt,lav] (axis cs:0,0) circle[radius=1];
+\end{axis}
+\node[etiqueta,anchor=north] at ([yshift=-2pt]B.south) {(b) cavidad en $\varepsilon=4\eo$};
+\end{tikzpicture}
+\caption{Problema 6.3 con $\varepsilon/\eo=4$ ($z$ horizontal). Las curvas azules son líneas de $\vD$ (sus
+trayectorias coinciden con las de $\vE$, y su densidad es continua). (a) La esfera concentra las líneas:
+dentro $D=\varepsilon E=2\eo E_0$, el doble del valor exterior, aunque $E=E_0/2$. (b) La cavidad las
+desvía: dentro $D=\eo E=\frac43\eo E_0$, un tercio del valor exterior $4\eo E_0$.}
+\label{fig:p63}
+\end{figure}
+
+\begin{problema}{6.4}[Placas con carga en volumen]
+Se aplica una diferencia de potencial $V_0$ entre dos planos conductores paralelos separados una distancia
+$d$. Entre ellos hay una densidad volúmica de carga uniforme $\rho$. Calcula el potencial y el campo entre
+las placas y la densidad superficial de carga en cada placa.
+\end{problema}
+
+\begin{resolucion}
+\paso{Planteamiento} Tomamos la placa a $V_0$ en $x=0$ y la de tierra en $x=d$. Por la simetría,
+$\varphi=\varphi(x)$, y ahora hay carga: la ecuación es la de Poisson,
+\[
+\dv{^2\varphi}{x^2}=-\frac\rho\eo\ \Longrightarrow\ \varphi(x)=-\frac{\rho}{2\eo}x^2+Bx+A .
+\]
+
+\paso{Condiciones de contorno} $\varphi(0)=V_0\Rightarrow A=V_0$;
+$\varphi(d)=0\Rightarrow B=\frac{\rho d}{2\eo}-\frac{V_0}d$.
+
+\paso{Resultado}
+\[
+\res{\varphi(x)=-\frac{\rho}{2\eo}x^2+\Big(\frac{\rho d}{2\eo}-\frac{V_0}{d}\Big)x+V_0},\qquad
+\res{\vE=-\dv\varphi x\,\uv x=\Big[\frac{V_0}d+\frac{\rho}{2\eo}(2x-d)\Big]\uv x}
+\]
+
+\paso{Cargas en las placas} Con la normal hacia el interior ($+\uv x$ en $x=0$, $-\uv x$ en $x=d$):
+\[
+\res{\sigma(0)=\eo\Big(\frac{V_0}d-\frac{\rho d}{2\eo}\Big),\qquad \sigma(d)=-\eo\Big(\frac{V_0}d+\frac{\rho d}{2\eo}\Big)}
+\]
+
+\paso{Comprobación} $\sigma(0)+\sigma(d)=-\rho d$: las placas llevan en total la carga opuesta a la del
+volumen (por unidad de superficie), como exige el teorema de Gauss con campo nulo fuera. Con $\rho=0$ se
+recupera el condensador plano.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[caja,width=8.2cm,height=5.4cm,xmin=0,xmax=1,ymin=-0.5,ymax=2.3,
+  xlabel={$x/d$},ylabel={$\varphi/V_0$},legend style={at={(1.03,0.5)},anchor=west},domain=0:1,samples=80]
+ \addplot[c0] {1-x};
+ \addplot[c2] {-2*x^2+(2-1)*x+1};
+ \addplot[c5] {-4*x^2+(4-1)*x+1};
+ \addplot[c4] {2*x^2+(-2-1)*x+1};
+ \legend{$\beta=0$,$\beta=4$,$\beta=8$,$\beta=-4$}
+\end{axis}
+\end{tikzpicture}
+\caption{Problema 6.4: perfil de potencial para varios valores de $\beta=\rho d^2/(\eo V_0)$. Con $\beta>2$ el
+potencial tiene un máximo dentro, $\sigma(0)<0$ y el campo junto a la placa a $V_0$ apunta hacia ella.}
+\label{fig:p64}
+\end{figure}
+
+\subsection{Imágenes en una esfera}
+
+\begin{problema}{6.5}[Esfera cargada y carga puntual]
+Una esfera conductora de radio $R$ tiene carga $Q$. A una distancia $d>R$ de su centro hay una carga puntual
+$q$. Calcula la fuerza entre ambos. Si $Q$ y $q$ tienen el mismo signo, ¿puede ser atractiva?
+\end{problema}
+
+\begin{resolucion}
+\paso{Imágenes} Por la proposición~\ref{prop:esfera-aislada}, con el eje $z$ hacia $q$:
+$q'=-qR/d$ en $z=R^2/d$, y $q''=Q+qR/d$ en el centro.
+
+\paso{Fuerza} La fuerza sobre $q$ es la que ejercen las imágenes (no su propio campo):
+\[
+\res{\vF=\frac{q}{4\pi\eo}\left[\frac{Q+qR/d}{d^2}-\frac{qR/d}{(d-R^2/d)^2}\right]\uv z}
+\]
+y la esfera sufre la opuesta.
+
+\paso{Lejos de la esfera} Desarrollando en $R/d$,
+$\vF\approx\frac{q}{4\pi\eo}\big(\frac Q{d^2}-\frac{2qR^3}{d^5}\big)\uv z$: la repulsión de Coulomb, más
+una atracción $\propto1/d^5$ del dipolo inducido.
+
+\paso{¿Atracción con el mismo signo?} Sí. Con $x=d/R$, la fuerza es atractiva cuando
+\[
+\frac{Q}{q}<\frac{x^3}{(x^2-1)^2}-\frac1x ,
+\]
+y el segundo miembro tiende a infinito cuando $x\to1$. Por grande que sea $Q$, una carga del mismo signo
+lo bastante cerca es atraída: la carga de la esfera se redistribuye y la parte más próxima acaba teniendo
+el signo opuesto. Con $Q=q$ la frontera está en $d/R=(1+\sqrt5)/2\approx1{,}618$, el número áureo.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[caja,width=9.2cm,height=5.6cm,xmin=1,xmax=4,ymin=-1.6,ymax=1.6,
+  xlabel={$d/R$},ylabel={$F\,\big/\,\frac{q^2}{4\pi\eo R^2}$},legend style={at={(1.03,0.5)},anchor=west},
+  domain=1.04:4,samples=200,xtick={1,1.618,2,3,4},xticklabels={$1$,$\phi$,$2$,$3$,$4$},
+  extra y ticks={0},extra y tick style={grid style={muted,line width=0.5pt}}]
+ \addplot[c4] {(0+1/x)/x^2 - x/(x^2-1)^2};
+ \addplot[c2] {(1+1/x)/x^2 - x/(x^2-1)^2};
+ \addplot[c0] {(3+1/x)/x^2 - x/(x^2-1)^2};
+ \addplot[only marks,mark=*,mark size=1.6pt,fg] coordinates {(1.618,0) (1.3434,0)};
+ \legend{$Q=0$,$Q=q$,$Q=3q$}
+\end{axis}
+\end{tikzpicture}
+\caption{Problema 6.5: fuerza sobre $q$ ($>0$ repulsiva). Una esfera neutra siempre atrae; con carga del
+mismo signo, la fuerza cambia de signo en $d/R=1{,}618$ ($Q=q$) o $1{,}343$ ($Q=3q$).}
+\label{fig:p65}
+\end{figure}
+
+\begin{problema}{6.6}[Anillo alrededor de una esfera a tierra]
+Un conductor esférico de radio $a$ a potencial nulo está rodeado por un anillo de radio $b$, en el plano
+ecuatorial y concéntrico con la esfera, con carga $q$ uniformemente repartida. Calcula el potencial en el eje
+de simetría perpendicular al anillo.
+\end{problema}
+
+\begin{resolucion}
+\paso{Imagen del anillo} Cada elemento $\dd q$ del anillo está a distancia $b$ del centro; su imagen es
+$-\frac ab\dd q$ a distancia $a^2/b$, en el mismo radio. Juntando todas, la imagen es un \emph{anillo
+concéntrico} de radio $a^2/b$ y carga $q'=-\frac ab\,q$, también en el plano ecuatorial.
+
+\paso{Potencial en el eje} Un anillo de radio $\rho$ y carga $Q$ crea en el eje
+$\varphi=Q/\big(4\pi\eo\sqrt{\rho^2+z^2}\big)$. Sumando el real y la imagen:
+\[
+\res{\varphi(z)=\frac{q}{4\pi\eo}\left[\frac1{\sqrt{b^2+z^2}}-\frac{a/b}{\sqrt{a^4/b^2+z^2}}\right]}\qquad(|z|\ge a).
+\]
+
+\paso{Comprobaciones} En $z=a$: $\sqrt{a^4/b^2+a^2}=\frac ab\sqrt{a^2+b^2}$, y los dos términos se cancelan
+($\varphi=0$ en la esfera). Para $z\to\infty$, $\varphi\to\frac{q(1-a/b)}{4\pi\eo z}$: la carga neta vista de
+lejos es la del anillo más la inducida en la esfera, $-qa/b$.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.0]
+ \def\a{1.3}\def\b{2.6}
+ \draw[muted,line width=0.4pt] (-3.4,0)--(3.4,0);
+ \draw[flecha,muted] (0,-2.0)--(0,2.6) node[above,etiqueta]{$z$};
+ \fill[conductor!55] (0,0) circle (\a);
+ \draw[line width=0.8pt,muted] (0,0) circle (\a);
+ \draw[rojo,line width=0.6pt,dashed] (0,0) ellipse ({\b} and 0.35);
+ \draw[azul,line width=0.6pt,dashed] (0,0) ellipse ({\a*\a/\b} and 0.12);
+ \node[carga+] at (\b,0) {}; \node[carga+] at (-\b,0) {};
+ \node[imagen-] at ({\a*\a/\b},0) {}; \node[imagen-] at ({-\a*\a/\b},0) {};
+ \node[etiqueta,anchor=south west] at (\b,0.05) {$q$};
+ \node[etiqueta,anchor=north,font=\scriptsize] at ({\a*\a/\b},-0.12) {$q'$};
+ \node[punto,label={[etiqueta]right:$P$}] at (0,2.1) {};
+ \draw[cota] (0,-1.75)--(\b,-1.75) node[midway,below,etiqueta]{$b$};
+ \draw[cota] (0,0)--(135:\a) node[midway,above left=-2pt,etiqueta]{$a$};
+\end{tikzpicture}\hspace{0.5cm}
+\begin{tikzpicture}
+\begin{axis}[caja,width=6.6cm,height=5.2cm,xmin=0,xmax=4,ymin=0,ymax=1.05,
+  xlabel={$z/b$},ylabel={$\varphi\,\big/\,\frac{q}{4\pi\eo b}$},legend style={at={(0.97,0.97)},anchor=north east},
+  samples=150]
+ \addplot[muted,dashed,domain=0:4] {1/sqrt(1+x^2)};
+ \addplot[acc,domain=0.5:4] {1/sqrt(1+x^2)-0.5/sqrt(0.0625+x^2)};
+ \addplot[only marks,mark=*,mark size=1.5pt,acc] coordinates {(0.5,0)};
+ \legend{sin esfera,$a=b/2$}
+\end{axis}
+\end{tikzpicture}
+\caption{Problema 6.6. Izquierda: el anillo (rojo) y su imagen (azul, radio $a^2/b$). Derecha: potencial en
+el eje; la esfera a tierra lo anula en $z=a$ y lo reduce en todo el eje.}
+\label{fig:p66}
+\end{figure}
+
+\begin{problema}{6.7}[Dipolo frente a una esfera a tierra]
+Un dipolo $\vec p$ está a una distancia $d$ de una esfera conductora de radio $a$ ($d>a$) conectada a tierra.
+Calcula las cargas imagen que traducen la presencia de la esfera.
+\end{problema}
+
+\begin{resolucion}
+\paso{Modelo del dipolo} Lo representamos como $-q$ en $z=d$ y $+q$ en $z=d+\ell$, sobre el eje que pasa por el
+centro de la esfera ($p=q\ell$, dirigido hacia fuera).
+
+\paso{Imágenes} Cada carga tiene la suya (parte I, ec. 4.4):
+\[
+\res{q_1'=-\frac{aq}{d+\ell}\ \text{en}\ z=\frac{a^2}{d+\ell},\qquad q_2'=\frac{aq}{d}\ \text{en}\ z=\frac{a^2}{d}}
+\]
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+ \fill[conductor!55] (0,0) circle (1.4);
+ \draw[line width=0.8pt,muted] (0,0) circle (1.4);
+ \pic at (-1.6,-1.0) {tierra}; \draw[muted,line width=0.5pt] (-1.6,-1.0)--(-1.2,-0.73);
+ \draw[muted,line width=0.4pt] (-1.9,0)--(5.2,0);
+ \node[carga-,label={[etiqueta]above:$-q$}] at (2.6,0) {};
+ \node[carga+,label={[etiqueta]above:$+q$}] at (4.4,0) {};
+ \node[imagen+,label={[etiqueta,font=\scriptsize]above right=-2pt:$q_2'$}] at ({1.4*1.4/2.6},0) {};
+ \node[imagen-,label={[etiqueta,font=\scriptsize]below left=-2pt:$q_1'$}] at ({1.4*1.4/4.4},0) {};
+ \draw[cota] (0,-1.75)--(2.6,-1.75) node[midway,below,etiqueta]{$d$};
+ \draw[cota] (2.6,-0.6)--(4.4,-0.6) node[midway,below,etiqueta]{$\ell$};
+ \draw[cota] (0,0)--(120:1.4) node[midway,left,etiqueta]{$a$};
+\end{tikzpicture}
+\caption{Problema 6.7. Las imágenes forman un dipolo, más pequeño e invertido en posición, pero con la
+misma orientación; además su carga neta no es nula.}
+\label{fig:p67}
+\end{figure}
+
+\begin{ampliacion}[Límite de dipolo puntual]
+Si $\ell\to0$ con $p=q\ell$ fijo, las imágenes equivalen a una carga neta y un dipolo en $z=a^2/d$:
+\[
+Q'=q_1'+q_2'=\frac{aq\ell}{d(d+\ell)}\to\frac{a\,p}{d^2},\qquad
+p'=q_1'\Big(\frac{a^2}{d+\ell}-\frac{a^2}{d}\Big)\to\frac{a^3}{d^3}\,p ,
+\]
+con $\vec p\,'$ paralelo a $\vec p$. La carga $Q'$ aparece porque el flujo del dipolo que acaba en la esfera
+no es nulo: la parte de $-q$, más cercana, domina.
+\end{ampliacion}
+
+\begin{problema}{6.8}[Esfera entre dos planos]
+Una pequeña esfera conductora de radio $R$ y carga $Q$ está entre dos planos conductores paralelos infinitos
+a potencial cero. Determina el sistema de cargas que permite conocer el potencial en cualquier punto entre los
+planos. ¿Cuál sería ese sistema si los planos formaran un ángulo $\alpha=\pi/4$?
+\end{problema}
+
+\begin{resolucion}
+\paso{Esfera pequeña} Como $R$ es pequeño frente a las distancias a los planos, la tratamos como una carga
+puntual $Q$ en su centro; las imágenes de las imágenes dentro de la propia esfera son correcciones de orden
+$R/b$.
+
+\paso{Planos paralelos} Sean los planos $x=0$ y $x=L$, y la esfera en $x=b$. La imagen $-Q$ en $x=-b$ anula el
+potencial en el primer plano, pero no en el segundo; su imagen respecto del segundo, $+Q$ en $x=2L+b$, rompe a
+su vez el primero, y así indefinidamente. El sistema resultante es
+\[
+\res{+Q\ \text{en}\ x=b+2nL,\qquad -Q\ \text{en}\ x=-b+2nL,\qquad n\in\mathbb Z\ (\text{excluida la carga real})}
+\]
+Es invariante por traslaciones $2L$ y antisimétrico respecto de cada plano, así que ambos quedan a potencial
+nulo. La serie del potencial converge agrupando cada carga con su imagen más próxima, que forman dipolos.
+
+\paso{Planos a $\pi/4$} Ahora $\pi/\alpha=4$ es entero y, por la proposición~\ref{prop:diedro}, el sistema es
+\emph{finito}: siete imágenes en la circunferencia de radio $r_0$ que pasa por la esfera,
+\[
+\res{+Q\ \text{en}\ \phi_0+\tfrac{k\pi}2\ (k=1,2,3),\qquad -Q\ \text{en}\ -\phi_0+\tfrac{k\pi}2\ (k=0,1,2,3)}
+\]
+con $\phi_0$ el ángulo de la esfera respecto de uno de los planos.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.62]
+ \def\L{2.2}\def\b{0.8}
+ \fill[conductor!35] (0,-1.3) rectangle (-0.15,1.3);
+ \fill[conductor!35] (\L,-1.3) rectangle ({\L+0.15},1.3);
+ \draw[line width=1.2pt,conductor!70!black] (0,-1.3)--(0,1.3) (\L,-1.3)--(\L,1.3);
+ \draw[muted,line width=0.4pt] (-6.6,0)--(8.8,0);
+ \foreach \n in {-1,0,1}{
+   \pgfmathsetmacro\xp{\b+2*\n*\L}\pgfmathsetmacro\xm{-\b+2*\n*\L}
+   \ifnum\n=0 \node[carga+] at (\xp,0) {};\else\node[imagen+] at (\xp,0) {};\fi
+   \node[imagen-] at (\xm,0) {};}
+ \node[imagen-] at ({-\b+4*\L},0) {};
+ \node[etiqueta,anchor=south] at (\b,0.15) {$Q$};
+ \node[etiqueta,font=\scriptsize,anchor=north] at (-\b,-0.15) {$-Q$};
+ \node[etiqueta,font=\scriptsize,anchor=north] at ({-\b+2*\L},-0.15) {$-Q$};
+ \node[etiqueta,font=\scriptsize,anchor=north] at ({\b+2*\L},-0.15) {$+Q$};
+ \node[muted] at (-6.2,0.35) {$\cdots$}; \node[muted] at (8.5,0.35) {$\cdots$};
+ \draw[cota] (0,-1.7)--(\L,-1.7) node[midway,below,etiqueta]{$L$};
+ \draw[cota] (0,1.6)--(\b,1.6) node[midway,above,etiqueta]{$b$};
+ \node[etiqueta] at (1.1,-3.0) {(a) planos paralelos};
+\end{tikzpicture}
+\hspace{0.5cm}
+\begin{tikzpicture}[scale=0.85]
+ \def\ro{2.0}\def\fo{15}
+ \fill[conductor!30] (0,0)--(3.0,0) arc (0:45:3.0)--cycle;
+ \draw[line width=1.2pt,conductor!70!black] (0,0)--(3.0,0) (0,0)--(45:3.0);
+ \draw[muted,dotted,line width=0.4pt] (0,0) circle (\ro);
+ \foreach \k in {0,1,2,3}{
+   \draw[muted,line width=0.3pt,dashed] ({\k*45}:-2.6)--({\k*45}:2.6);}
+ \foreach \k in {1,2,3}{\node[imagen+] at ({\fo+\k*90}:\ro) {};}
+ \foreach \k in {0,1,2,3}{\node[imagen-] at ({-\fo+\k*90}:\ro) {};}
+ \node[carga+,label={[etiqueta]right:$Q$}] at (\fo:\ro) {};
+ \draw[muted,line width=0.4pt] (0.8,0) arc (0:45:0.8);
+ \node[etiqueta,font=\scriptsize] at (22.5:1.1) {$\tfrac\pi4$};
+ \node[etiqueta] at (0,-3.1) {(b) $\alpha=\pi/4$};
+\end{tikzpicture}
+\caption{Problema 6.8. (a) Planos paralelos: serie infinita de imágenes alternadas (huecas), con periodo $2L$.
+(b) Planos a $\pi/4$ (gris): siete imágenes en los vértices de un «octógono» girado; las rectas discontinuas
+son los ejes de reflexión. Rojo, $+Q$; azul, $-Q$.}
+\label{fig:p68}
+\end{figure}
+
+\begin{problema}{6.9}[Esfera en un campo uniforme por imágenes]
+Una esfera conductora de radio $a$ sin carga se introduce en un campo electrostático inicialmente uniforme
+$\vE=E_0\uv z$. Obtén el potencial fuera de la esfera por el método de las imágenes, tomando la esfera como
+origen de potenciales.
+\end{problema}
+
+\begin{resolucion}
+\paso{El campo uniforme como límite} Un campo uniforme cerca del origen lo crean $+Q$ en $z=-D$ y $-Q$ en
+$z=+D$, con $D\to\infty$ y $Q\to\infty$ de modo que
+\[
+E_0=\frac{2Q}{4\pi\eo D^2}=\text{cte}.
+\]
+
+\paso{Imágenes} $+Q$ en $-D$ tiene imagen $-Qa/D$ en $-a^2/D$, y $-Q$ en $+D$ tiene imagen $+Qa/D$ en $+a^2/D$.
+Forman un dipolo en el origen de momento
+\[
+p=\frac{Qa}{D}\cdot\frac{2a^2}{D}=\frac{2Qa^3}{D^2}=4\pi\eo a^3E_0 ,\qquad \vec p\parallel\uv z ,
+\]
+que permanece finito en el límite. Su carga neta es nula, como corresponde a la esfera descargada, y cada
+pareja carga-imagen da potencial nulo sobre la esfera.
+
+\paso{Resultado}
+\[
+\res{\varphi(r,\theta)=-E_0r\cos\theta+E_0\frac{a^3}{r^2}\cos\theta}\qquad(r\ge a),
+\]
+igual que por separación de variables \eqref{eq:esfera-campo}.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \draw[muted,line width=0.4pt] (-6.0,0)--(6.0,0);
+ \fill[conductor!55] (0,0) circle (1.2);
+ \draw[line width=0.8pt,muted] (0,0) circle (1.2);
+ \node[carga+,label={[etiqueta]above:$+Q$}] at (-5.4,0) {};
+ \node[carga-,label={[etiqueta]above:$-Q$}] at (5.4,0) {};
+ \node[imagen-] at (-0.42,0) {}; \node[imagen+] at (0.42,0) {};
+ \node[etiqueta,font=\scriptsize,anchor=south] at (-0.48,0.12) {$-\tfrac{Qa}{D}$};
+ \node[etiqueta,font=\scriptsize,anchor=south] at (0.48,0.12) {$+\tfrac{Qa}{D}$};
+ \draw[cota] (0,-1.6)--(5.4,-1.6) node[midway,below,etiqueta]{$D\to\infty$};
+ \draw[cota] (-5.4,-1.6)--(0,-1.6) node[midway,below,etiqueta]{$D\to\infty$};
+ \draw[flecha,acc,line width=0.9pt] (-3.2,0.8)--(-2.2,0.8) node[right,etiqueta]{$\vE_0$};
+ \draw[flecha,lav,line width=0.9pt] (-0.42,-0.42)--(0.42,-0.42) node[below=1pt,etiqueta,font=\scriptsize,text=lav]{$\vec p$};
+\end{tikzpicture}
+\caption{Problema 6.9. Las cargas lejanas $\pm Q$ crean el campo uniforme; sus imágenes, muy próximas al centro,
+forman el dipolo $\vec p=4\pi\eo a^3\vE_0$ (compárese con la figura~\ref{fig:esfera-campo}).}
+\label{fig:p69}
+\end{figure}
+
+\begin{problema}{6.11}[Esfera y varilla cargada]
+Una esfera conductora de radio $a$, con carga $Q_0$, tiene enfrente una varilla de longitud $\ell=a$ con carga
+$Q$ uniformemente distribuida, entre $x=3a$ y $x=4a$ medidos desde el centro (figura~\ref{fig:p611}).
+(a)~Calcula el sistema de cargas que da el potencial fuera de la esfera. (b)~Obtén el potencial en el punto
+$P$, en $x=2a$. (c)~Discute cualitativamente si el potencial puede anularse en algún punto del eje de la
+varilla.
+\end{problema}
+
+\begin{resolucion}
+\paso{(a) Imagen de la varilla} El elemento $\dd q=\frac Qa\dd x$ en $x$ tiene imagen
+$\dd q'=-\frac ax\dd q=-\frac Qx\dd x$ en $x'=a^2/x$. Cambiando a la variable $x'$, $x=a^2/x'$ y
+$\dd x=\frac{a^2}{x'^2}\dd x'$ (en valor absoluto), de modo que $\dd q'=-\frac{Q}{x'}\dd x'$. La imagen es
+otra varilla, entre $x'=a/4$ y $x'=a/3$, con densidad no uniforme:
+\[
+\res{\ld(x')=-\frac{Q}{x'}},\qquad q'=-Q\int_{a/4}^{a/3}\frac{\dd x'}{x'}=-Q\ln\frac43 .
+\]
+Para que la esfera tenga carga $Q_0$ se añade en el centro
+\[
+\res{Q''=Q_0-q'=Q_0+Q\ln\frac43}
+\]
+
+\paso{(b) Potencial en $P$} Sumamos las tres contribuciones en $x=2a$:
+\begin{align*}
+\text{varilla:}&\quad \frac{1}{4\pi\eo}\int_{3a}^{4a}\frac{(Q/a)\,\dd x}{x-2a}=\frac{Q}{4\pi\eo a}\ln2 ,\\
+\text{imagen:}&\quad -\frac{Q}{4\pi\eo}\int_{a/4}^{a/3}\frac{\dd x'}{x'(2a-x')}
+=-\frac{Q}{8\pi\eo a}\Big[\ln\frac{x'}{2a-x'}\Big]_{a/4}^{a/3}=-\frac{Q}{8\pi\eo a}\ln\frac75 ,\\
+\text{centro:}&\quad \frac{Q''}{4\pi\eo\,2a}=\frac{Q_0+Q\ln(4/3)}{8\pi\eo a},
+\end{align*}
+donde se ha usado $\frac1{x'(2a-x')}=\frac1{2a}\big(\frac1{x'}+\frac1{2a-x'}\big)$. Juntando logaritmos,
+$2\ln2-\ln\frac75+\ln\frac43=\ln\frac{80}{21}$:
+\[
+\res{\varphi(P)=\frac{Q}{8\pi\eo a}\ln\frac{80}{21}+\frac{Q_0}{8\pi\eo a}}
+\]
+
+\paso{(c) ¿Puede anularse?} Tomemos $Q>0$. El potencial de la esfera es $Q''/(4\pi\eo a)$ y fuera de
+ella no hay más carga que la varilla, positiva. Si $Q''>0$, el potencial es positivo en la esfera, en la varilla
+y nulo en el infinito; por el principio del mínimo (una función armónica no tiene mínimos interiores) es
+positivo en todo el exterior y no se anula. Si $Q''<0$, es decir $Q_0<-Q\ln\frac43$, la esfera queda a
+potencial negativo y la varilla a positivo: entre ambas, sobre el eje, el potencial se anula en algún punto.
+En particular, se anula en $P$ cuando
+\[
+\res{Q_0=-Q\ln\frac{80}{21}}
+\]
+que cumple la condición anterior, pues $\ln\frac{80}{21}\approx1{,}34>\ln\frac43\approx0{,}29$. (Según el signo
+de la carga total $Q_0+Q$, puede haber además otro cero detrás de la esfera o más allá de la varilla.)
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.25]
+ \fill[conductor!55] (0,0) circle (1);
+ \draw[line width=0.8pt,muted] (0,0) circle (1);
+ \draw[muted,line width=0.4pt] (-1.4,0)--(4.6,0) node[right,etiqueta]{$x$};
+ \draw[line width=2.4pt,rojo] (3,0)--(4,0);
+ \draw[line width=2.4pt,azul!55] (0.25,0)--(0.333,0);
+ \node[imagen+,label={[etiqueta,font=\scriptsize]below left=-1pt:$Q''$}] at (0,0) {};
+ \node[punto,label={[etiqueta]above:$P$}] at (2,0) {};
+ \node[etiqueta,anchor=south] at (3.5,0.08) {$Q$};
+ \draw[muted,line width=0.4pt] (0.3,0.06)--(1.25,0.7) node[right,etiqueta,font=\scriptsize]{$\ld=-Q/x'$};
+ \draw[cota] (0,-0.5)--(2,-0.5) node[midway,below,etiqueta,font=\scriptsize]{$2a$};
+ \draw[cota] (0,-0.95)--(3,-0.95) node[midway,below,etiqueta,font=\scriptsize]{$3a$};
+ \draw[cota] (0,-1.4)--(4,-1.4) node[midway,below,etiqueta,font=\scriptsize]{$4a$};
+ \draw[cota] (0,0)--(140:1) node[midway,above=1pt,etiqueta,font=\scriptsize]{$a$};
+\end{tikzpicture}
+\caption{Problema 6.11. La varilla (roja) tiene como imagen una varilla corta entre $a/4$ y $a/3$ (azul) con
+densidad $-Q/x'$, más intensa cerca del centro; $Q''$ completa la carga $Q_0$ de la esfera.}
+\label{fig:p611}
+\end{figure}
+
+\subsection{Imágenes de hilos}
+
+\begin{problema}{6.10}[Cable bifilar apantallado]
+Un cable está formado por dos líneas conductoras de radio $e$ separadas una distancia $2a$ ($a\gg e$), rodeadas
+por un cilindro conductor de radio $R$ ($R\gg e$) conectado a tierra. Calcula la capacidad por unidad de
+longitud del sistema.
+\end{problema}
+
+\begin{resolucion}
+\paso{Imágenes} Cargamos las líneas con $+\ld$ en $x=a$ y $-\ld$ en $x=-a$. Por la
+proposición~\ref{prop:hilo-cilindro}, la imagen de $+\ld$ en el cilindro es $-\ld$ en $x=R^2/a$, y la de
+$-\ld$ es $+\ld$ en $x=-R^2/a$. Cada pareja hace el cilindro equipotencial, con potenciales opuestos que se
+cancelan: el cilindro queda a $\varphi=0$, como debe.
+
+\paso{Potencial de la línea positiva} En su superficie (distancia $e$ de su eje, y $\approx$ la distancia entre
+ejes a las demás, porque $e\ll a$), con $\varphi=-\frac{\ld_i}{2\pi\eo}\ln\rho_i$ para cada hilo:
+\[
+\varphi_+=\frac{\ld}{2\pi\eo}\Big[-\ln e+\ln2a+\ln\Big(\frac{R^2}a-a\Big)-\ln\Big(\frac{R^2}a+a\Big)\Big]
+=\frac{\ld}{2\pi\eo}\ln\frac{2a(R^2-a^2)}{e\,(R^2+a^2)} .
+\]
+Por simetría, $\varphi_-=-\varphi_+$.
+
+\paso{Capacidad} La diferencia de potencial entre las líneas es $2\varphi_+$:
+\[
+\res{\frac C\ell=\frac{\ld}{\varphi_+-\varphi_-}=\frac{\pi\eo}{\ln\dfrac{2a(R^2-a^2)}{e\,(R^2+a^2)}}}
+\]
+
+\paso{Comprobación} Con $R\to\infty$ se recupera la línea bifilar en el vacío, $C/\ell=\pi\eo/\ln(2a/e)$. El
+blindaje reduce el logaritmo y, por tanto, \emph{aumenta} la capacidad.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.85]
+ \def\R{2.0}\def\a{0.85}
+ \draw[line width=4pt,conductor!70] (0,0) circle (\R);
+ \draw[muted,line width=0.6pt] (0,{-\R-0.07})--(0,{-\R-0.3}); \pic at (0,{-\R-0.3}) {tierra};
+ \draw[muted,line width=0.4pt] (-5.6,0)--(5.6,0);
+ \node[carga+,label={[etiqueta]above:$+\ld$}] at (\a,0) {};
+ \node[carga-,label={[etiqueta]above:$-\ld$}] at (-\a,0) {};
+ \node[imagen-,label={[etiqueta]above:$-\ld$}] at ({\R*\R/\a},0) {};
+ \node[imagen+,label={[etiqueta]above:$+\ld$}] at ({-\R*\R/\a},0) {};
+ \draw[cota] (-\a,-0.55)--(\a,-0.55) node[midway,below,etiqueta,font=\scriptsize]{$2a$};
+ \draw[cota] (0,0)--(115:\R) node[midway,left,etiqueta]{$R$};
+ \draw[cota] (0,-2.95)--({\R*\R/\a},-2.95) node[midway,below,etiqueta,font=\scriptsize]{$R^2/a$};
+\end{tikzpicture}
+\caption{Problema 6.10: sección del cable. Las imágenes (huecas) quedan fuera del cilindro, a $\pm R^2/a$, con
+el signo opuesto al de la línea más próxima.}
+\label{fig:p610}
+\end{figure}
+
+\begin{problema}{6.12}[Hilo a tierra en el campo terrestre]
+Sobre la superficie terrestre, que consideramos plana, hay un campo electrostático vertical uniforme
+$\vE_0$ dirigido hacia abajo. A una altura $h$ hay un hilo conductor horizontal indefinido, de radio $R\ll h$,
+conectado a tierra. Calcula el campo en el plano vertical que contiene al hilo. Dibuja las líneas de fuerza y
+las equipotenciales.
+\end{problema}
+
+\begin{resolucion}
+\paso{Planteamiento} Con $z$ vertical y el suelo en $z=0$ ($\varphi=0$), el campo aplicado
+$\vE_0=-E_0\uv z$ tiene potencial $E_0z$. El hilo, a tierra, adquiere una carga $\ld$ por unidad de longitud
+que hay que determinar. Su imagen respecto del suelo es $-\ld$ en $z=-h$.
+
+\paso{Condición en el hilo} El potencial total es
+$\varphi=E_0z+\frac{\ld}{2\pi\eo}\ln\frac{\rho_2}{\rho_1}$, con $\rho_1$ y $\rho_2$ las distancias al hilo y a la
+imagen. En la superficie del hilo, $\rho_1=R$, $\rho_2\approx2h$, y debe ser $\varphi=0$:
+\[
+E_0h+\frac{\ld}{2\pi\eo}\ln\frac{2h}{R}=0\ \Longrightarrow\ \ld=-\frac{2\pi\eo E_0h}{\ln(2h/R)} .
+\]
+
+\paso{Campo en la vertical del hilo} En un punto $(0,z)$, el hilo da
+$\frac{\ld}{2\pi\eo(z-h)}\uv z$ y la imagen $-\frac{\ld}{2\pi\eo(z+h)}\uv z$; su suma es
+$\frac{\ld}{2\pi\eo}\frac{2h}{z^2-h^2}\uv z$. Añadiendo $\vE_0$ y sustituyendo $\ld$:
+\[
+\res{\vE=\vE_0\left[1+\frac{2h^2}{\ln(2h/R)\,(z^2-h^2)}\right]}
+\]
+
+\paso{Interpretación} Por encima del hilo el campo se refuerza (las líneas convergen hacia él). Por debajo
+se debilita, y se anula en $z_0=h\sqrt{1-2/\ln(2h/R)}$ si $\ln(2h/R)>2$: es un punto de estancamiento del
+que salen las líneas que van al hilo por abajo y las que van al suelo.
+\end{resolucion}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=A,width=8.4cm,height=5.6cm,xmin=-2.6,xmax=2.6,ymin=-0.15,ymax=2.6,axis lines=none,
+  axis equal image,clip=true]
+ \addplot[equi] table {figuras/t6/hilo_equi.dat};
+ \addplot[campo] table {figuras/t6/hilo_lineas.dat};
+ \fill[conductor!40] (axis cs:-2.6,-0.15) rectangle (axis cs:2.6,0);
+ \draw[line width=1.0pt,conductor!70!black] (axis cs:-2.6,0)--(axis cs:2.6,0);
+ \fill[fg] (axis cs:0,1) circle[radius=0.05];
+ \node[punto,fill=lav,inner sep=1.1pt] at (axis cs:0,0.6766) {};
+\end{axis}
+\begin{axis}[at={(A.east)},anchor=west,xshift=1.2cm,width=6.4cm,height=5.4cm,caja,xmin=0,xmax=3,
+  ymin=-2,ymax=3,xlabel={$z/h$},ylabel={$E/E_0$},unbounded coords=jump,restrict y to domain=-2.5:3.5,
+  xtick={0,0.68,1,2,3},xticklabels={$0$,$z_0$,$1$,$2$,$3$},ytick={-2,-1,0,1,2,3}]
+ \addplot[acc,domain=0:0.97,samples=120] {1+2/(ln(40)*(x^2-1))};
+ \addplot[acc,domain=1.03:3,samples=120] {1+2/(ln(40)*(x^2-1))};
+ \addplot[muted,dashed,line width=0.5pt,domain=0:3] {1};
+ \addplot[muted,dotted,line width=0.5pt] coordinates {(1,-2) (1,3)};
+\end{axis}
+\end{tikzpicture}
+\caption{Problema 6.12 con $R=h/20$. Izquierda: líneas de campo (azul petróleo) y equipotenciales (oro); el
+hilo, a tierra, recoge líneas por arriba y por abajo, y el punto violeta es el de campo nulo,
+$z_0\approx0{,}68\,h$. Derecha: $E/E_0$ en la vertical del hilo (positivo: campo hacia abajo).}
+\label{fig:p612}
+\end{figure}
+
+% =====================================================================
+\section{Resumen operativo (parte II)}\label{sec:resumen2}
+
+\begin{table}[ht]
+\centering\small
+\caption{Resultados de la segunda parte del tema.}
+\label{tab:resumen2}
+\renewcommand\arraystretch{1.45}
+\begin{tabular}{@{}p{3.3cm}p{10.6cm}@{}}
+\toprule
+Esfera aislada & $q'=-\frac adq$ en $\frac{a^2}d$;\quad $q''=Q-q'$ (carga $Q$) o $q''=4\pi\eo aV$ (potencial $V$), en el centro \\
+Hilo y cilindro & $-\ld$ en $a^2/d$; equipotenciales: circunferencias de Apolonio $\rho'/\rho=\text{cte}$ \\
+Diedro $\alpha=\pi/n$ & $2n-1$ imágenes: $+q$ en $\phi_0+2k\pi/n$, $-q$ en $-\phi_0+2k\pi/n$ \\
+Cartesianas & $X''=K_x^2X$, $\sum K_i^2=0$; oscilante entre dos planos, exponencial hacia el infinito \\
+Esféricas (axial) & $\varphi=\sum_l\big(A_lr^l+B_lr^{-(l+1)}\big)P_l(\cos\theta)$;\quad $\int_0^\pi P_lP_{l'}\sen\theta\,\dd\theta=\frac{2\delta_{ll'}}{2l+1}$ \\
+Cilíndricas & $\varphi=A_0+B_0\ln r+\sum_m\big(A_mr^m+B_mr^{-m}\big)(C_m\sen m\phi+D_m\cos m\phi)$ \\
+Esfera en $E_0$ & conductora: $\varphi=-E_0(r-a^3/r^2)\cos\theta$, $\sigma=3\eo E_0\cos\theta$; dieléctrica: $E_{\rm in}=\frac{3\eo}{\varepsilon+2\eo}E_0$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Resultados de los problemas del seminario.}
+\label{tab:resultados6}
+\renewcommand\arraystretch{1.5}
+\begin{tabular}{@{}cl@{}}
+\toprule
+6.1 & $\vE=-\frac{V_0}{r\alpha}\uv\phi$,\quad $\sigma=\pm\frac{\eo V_0}{r\alpha}$,\quad $\frac{\dd C}{\dd S}=\frac{\eo}{r\alpha}$ \\
+6.2 & $\varphi=V_0\ln\tan\frac\theta2\big/\ln\tan\frac\alpha2$ \\
+6.3 & $\vE_{\rm esfera}=\frac{3\eo E_0}{\varepsilon+2\eo}\uv z$,\quad $\vE_{\rm cavidad}=\frac{3\varepsilon E_0}{\eo+2\varepsilon}\uv z$ \\
+6.4 & $\varphi=-\frac{\rho}{2\eo}x^2+\big(\frac{\rho d}{2\eo}-\frac{V_0}d\big)x+V_0$,\quad $\sigma(0)=\eo\big(\frac{V_0}d-\frac{\rho d}{2\eo}\big)$,\quad $\sigma(d)=-\eo\big(\frac{V_0}d+\frac{\rho d}{2\eo}\big)$ \\
+6.5 & $F=\frac{q}{4\pi\eo}\Big[\frac{Q+qR/d}{d^2}-\frac{qR/d}{(d-R^2/d)^2}\Big]$; atractiva si $d$ es pequeño \\
+6.6 & $\varphi(z)=\frac{q}{4\pi\eo}\Big[\frac1{\sqrt{b^2+z^2}}-\frac{a/b}{\sqrt{a^4/b^2+z^2}}\Big]$ \\
+6.7 & $q_1'=-\frac{aq}{d+\ell}$ en $\frac{a^2}{d+\ell}$,\quad $q_2'=\frac{aq}d$ en $\frac{a^2}d$ \\
+6.8 & $\pm Q$ en $\pm b+2nL$ (infinitas); con $\alpha=\pi/4$, siete imágenes \\
+6.9 & $\varphi=-E_0r\cos\theta+E_0\frac{a^3}{r^2}\cos\theta$ \\
+6.10 & $\frac C\ell=\pi\eo\Big/\ln\frac{2a(R^2-a^2)}{e(R^2+a^2)}$ \\
+6.11 & $\ld(x')=-\frac Q{x'}$, $Q''=Q_0+Q\ln\frac43$;\quad $\varphi(P)=\frac{Q\ln(80/21)+Q_0}{8\pi\eo a}$;\quad $Q_0=-Q\ln\frac{80}{21}$ \\
+6.12 & $\vE=\vE_0\Big[1+\frac{2h^2}{\ln(2h/R)(z^2-h^2)}\Big]$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{receta}{Claves para el seminario}
+\begin{itemize}
+\item Si cada conductor es una superficie coordenada y el potencial no depende de las otras dos
+coordenadas, basta integrar una ecuación ordinaria (6.1, 6.2, 6.4).
+\item En separación de variables, las condiciones en el infinito y en el origen eliminan la mitad de los
+coeficientes antes de hacer ninguna cuenta.
+\item En las imágenes de una esfera, la carga neta de la esfera se ajusta siempre con una carga en el
+centro; en las de un cilindro, la imagen tiene la misma magnitud que el hilo.
+\item Comprobar siempre un límite: $\varepsilon\to\eo$, $\varepsilon\to\infty$, $R\to\infty$, $d\to\infty$.
+\end{itemize}
+\end{receta}
+
+\begin{thebibliography}{9}
+\bibitem{teoria} L.~López Díaz, \emph{Electromagnetismo I. Apuntes de teoría}, tema VI, Universidad de
+Salamanca.
+\bibitem{griffiths} D.~J.~Griffiths, \emph{Introduction to Electrodynamics}, cap.~3, pp.~110–144.
+\bibitem{wangsness} R.~K.~Wangsness, \emph{Campos electromagnéticos}, cap.~11, pp.~217–247.
+\bibitem{victoriano} Texto citado como «Victoriano» en la bibliografía de los apuntes de teoría, caps.~8–9.
+\bibitem{reitz} J.~R.~Reitz, F.~J.~Milford y R.~W.~Christy, \emph{Fundamentos de la teoría electromagnética},
+sección~3.10 (imágenes de un hilo y un cilindro).
+\end{thebibliography}

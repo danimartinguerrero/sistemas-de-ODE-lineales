@@ -1,0 +1,853 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage{apuntes-electro}
+\asignatura{Electromagnetismo I}
+\cabecera{Tema 5 · Energía y fuerzas (II)}
+\hypersetup{pdftitle={Tema 5. Energía y fuerzas (segunda parte)},pdfauthor={Daniel Martín Guerrero}}
+\setcounter{page}{27}
+\setcounter{section}{7}
+\begin{document}
+
+% ===================================================================== cabecera de la parte
+\thispagestyle{plain}
+\vspace*{-0.4cm}
+{\centering
+ {\color{acc}\small\espaciado{Electromagnetismo I\ \ ·\ \ Tema 5\ \ ·\ \ Parte 2}}\par\vspace{10pt}
+ {\fontsize{24}{28}\selectfont Energía y fuerzas}\par\vspace{5pt}
+ {\large\itshape\color{tinta} Segunda parte: energía en presencia de dieléctricos}\par\vspace{8pt}
+ {\color{acc}\rule{3.2cm}{0.8pt}}\par\vspace{8pt}
+ {\large Daniel Martín Guerrero}\par\vspace{2pt}
+ {\small\itshape\color{muted} Grado en Física, Facultad de Ciencias, Universidad de Salamanca}\par}
+\vspace{16pt}
+\noindent{\color{acc}\small\espaciado{Resumen.}}\ {\small
+Extendemos la energía electrostática a sistemas con materiales dieléctricos. La energía que interesa
+es el trabajo realizado sobre las cargas \emph{libres}, $U_e=\frac12\int\rho_f\varphi\,\dd V$, y en
+función de los campos se escribe $U_e=\int\dd V\int_0^{\vec D}\vec E\cdot\delta\vec D$, que para medios
+lineales se reduce a $\frac12\int\vec E\cdot\vec D\,\dd V$. Calculamos cómo cambia la energía al sustituir
+un medio por otro, $\Delta U_e=\frac12\int_V(\varepsilon_1-\varepsilon_2)\vec E\cdot\vec E_i\,\dd V$, y
+deducimos que los dieléctricos son atraídos hacia las regiones de campo intenso (dielectroforesis).
+Las fuerzas sobre dieléctricos se obtienen con los mismos trabajos virtuales de la primera parte.
+Los seminarios resuelven los problemas 5.1(b), 5.6 y 5.10.}
+
+\vspace{8pt}
+\noindent{\color{acc}\small\espaciado{Palabras clave.}}\ {\small energía de las cargas libres ·
+densidad de energía $\frac12\vec E\cdot\vec D$ · cambio de medio · dielectroforesis · efecto de bordes ·
+voltímetro electrostático}
+
+\vspace{14pt}
+{\color{rulec}\hrule height 0.4pt}
+\vspace{6pt}
+\begingroup\small
+\noindent{\bfseries\color{fg}Contenido de la segunda parte}\par\vspace{4pt}
+\makeatletter\@starttoc{toc}\makeatother
+\endgroup
+
+\newpage
+% =====================================================================
+\section{Energía en presencia de dieléctricos}\label{sec:energia-dielectricos}
+
+En la primera parte definimos la energía electrostática como el trabajo reversible necesario para formar
+un sistema de cargas en el vacío. Si hay materia polarizable, al traer carga cambia el campo, el medio se
+polariza y aparecen cargas ligadas que, a su vez, modifican el campo. Hay que precisar qué trabajo
+contamos.
+
+\subsection{¿Sobre qué cargas se realiza el trabajo?}
+
+Sólo controlamos las cargas libres: son las que podemos traer desde el infinito, depositar en un conductor
+o retirar. Las cargas ligadas aparecen y desaparecen solas, como respuesta del medio. Por eso el trabajo que
+nos interesa es el que realizamos sobre la distribución libre, en presencia de la materia~\cite{teoria6}.
+
+\begin{definicion}[Energía electrostática con dieléctricos]\label{def:energia-dielectricos}
+La \emph{energía electrostática} de un sistema con dieléctricos es el trabajo reversible necesario para formar
+la distribución de carga libre $\rho_f$ trayéndola desde el infinito, donde $\varphi=0$, con el material ya
+presente. Si en un estado intermedio añadimos una cantidad $\delta\rho_f$, el trabajo es
+\begin{equation}\label{eq:dW-libre}
+\delta W=\int_V \delta\rho_f\,\varphi\,\dd V ,
+\end{equation}
+donde $\varphi$ es el potencial \emph{total} en ese estado, creado por las cargas libres y por las ligadas.
+\end{definicion}
+
+\begin{observacion}[Las cargas ligadas sí cuentan]
+Que el trabajo se calcule sólo sobre $\rho_f$ no significa que ignoremos la polarización: $\varphi$ incluye
+el potencial de las cargas ligadas. Lo que no aparece es un trabajo «sobre» $\rho_P$, porque no la movemos
+nosotros; la mueve el campo.
+\end{observacion}
+
+Para un medio \emph{lineal}, $\varphi$ es proporcional a la carga libre total en cada estado intermedio.
+Llevando el sistema de forma proporcional, $\rho_f(\lambda)=\lambda\rho_f$ con $\lambda\in[0,1]$, se tiene
+$\varphi(\lambda)=\lambda\varphi$, y el mismo cálculo de la primera parte (proposición~3.1) da
+\begin{equation}\label{eq:U-libre}
+\res{U_e=\frac12\int_V\rho_f\,\varphi\,\dd V+\frac12\int_S\sigma_f\,\varphi\,\dd S}\qquad\text{(medio lineal).}
+\end{equation}
+Es la misma expresión que en el vacío, con dos diferencias: sólo intervienen las cargas libres, y el
+potencial es el total.
+
+\subsection{Energía en función de los campos}
+
+\begin{proposicion}[Energía en función de $\vec E$ y $\vec D$]\label{prop:U-campos}
+Para un dieléctrico cualquiera, no necesariamente lineal, homogéneo ni isótropo, con las cargas libres
+localizadas,
+\begin{equation}\label{eq:U-general}
+\delta W=\int_{\R^3}\vec E\cdot\delta\vec D\,\dd V,
+\qquad
+\res{U_e=\int_{\R^3}\dd V\int_0^{\vec D}\vec E\cdot\delta\vec D} .
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+\paso{Paso 1: de $\rho_f$ a $\vec D$} Por la ley de Gauss en medios materiales (Tema 4), $\rho_f=\nab\cdot\vec D$,
+así que $\delta\rho_f=\nab\cdot(\delta\vec D)$ y \eqref{eq:dW-libre} queda
+$\delta W=\int_V\varphi\,\nab\cdot(\delta\vec D)\,\dd V$.
+
+\paso{Paso 2: integrar por partes} Con la identidad
+$\nab\cdot(\varphi\,\delta\vec D)=\nab\varphi\cdot\delta\vec D+\varphi\,\nab\cdot(\delta\vec D)$ y
+$\vec E=-\nab\varphi$,
+\begin{equation*}
+\delta W=\int_V\nab\cdot(\varphi\,\delta\vec D)\,\dd V+\int_V\vec E\cdot\delta\vec D\,\dd V
+=\oint_{S}\varphi\,\delta\vec D\cdot\dd\vec S+\int_V\vec E\cdot\delta\vec D\,\dd V .
+\end{equation*}
+
+\paso{Paso 3: extender a todo el espacio} Como las cargas están localizadas, podemos tomar como $V$ una esfera
+de radio $R\to\infty$: fuera de las cargas el integrando de \eqref{eq:dW-libre} es nulo. En la superficie,
+$\varphi=\mathcal O(1/R)$, $\delta D=\mathcal O(1/R^2)$ y $\dd S=\mathcal O(R^2)$, así que la integral de superficie es
+$\mathcal O(1/R)\to0$. Queda $\delta W=\int_{\R^3}\vec E\cdot\delta\vec D\,\dd V$.
+
+\paso{Paso 4: sumar} Integrando desde el estado sin carga ($\vec D=\vec 0$) hasta el final se obtiene $U_e$.
+\end{demostracion}
+
+\begin{corolario}[Medios lineales]\label{cor:U-lineal}
+Si el medio es lineal, $\vec D=\varepsilon\vec E$ (o con un tensor de permitividad simétrico),
+\begin{equation}\label{eq:U-lineal}
+\res{U_e=\frac12\int_{\R^3}\vec E\cdot\vec D\,\dd V},
+\qquad
+u_e=\frac12\,\vec E\cdot\vec D ,
+\end{equation}
+y si además es homogéneo e isótropo (lhi) en todo el espacio,
+$U_e=\dfrac{\varepsilon}{2}\displaystyle\int E^2\,\dd V=\dfrac{1}{2\varepsilon}\displaystyle\int D^2\,\dd V$.
+Si el dieléctrico ocupa sólo un volumen $V$,
+\begin{equation}\label{eq:U-volumen}
+U_e=\frac{\varepsilon}{2}\int_V E^2\,\dd V+\frac{\varepsilon_0}{2}\int_{\R^3\setminus V}E^2\,\dd V .
+\end{equation}
+\end{corolario}
+
+\begin{demostracion}
+Con $\vec D=\varepsilon\vec E$ y $\varepsilon$ independiente del campo,
+$\vec E\cdot\delta\vec D=\varepsilon\,\vec E\cdot\delta\vec E=\delta\big(\tfrac12\varepsilon E^2\big)=\delta\big(\tfrac12\vec E\cdot\vec D\big)$;
+con un tensor simétrico, $E_i\,\varepsilon_{ij}\,\delta E_j=\delta\big(\tfrac12E_i\varepsilon_{ij}E_j\big)$. La integral en
+$\delta\vec D$ de \eqref{eq:U-general} vale entonces $\frac12\vec E\cdot\vec D$.
+\end{demostracion}
+
+Para medios lhi basta, pues, sustituir $\varepsilon_0$ por $\varepsilon$ en las fórmulas del vacío. La
+expresión~\eqref{eq:U-lineal} también se obtiene de~\eqref{eq:U-libre} deshaciendo los pasos 2 y 3 de la
+demostración anterior.
+
+\begin{ejemplo}[Condensador plano relleno]\label{ej:condensador-relleno}
+Un condensador plano de área $S$ y separación $d$, relleno de un dieléctrico lhi, tiene $C=\varepsilon S/d=\varepsilon_rC_0$
+(Tema 4). Con la carga fija, $U_e=Q^2/2C$ es $\varepsilon_r$ veces \emph{menor} que en el vacío: el campo es
+$\varepsilon_r$ veces menor. Con la diferencia de potencial fija, $U_e=\frac12CV^2$ es $\varepsilon_r$ veces
+\emph{mayor}: la batería ha suministrado $\varepsilon_r$ veces más carga. En ambos casos
+$u_e=\frac12\varepsilon E^2$ integrado en el volumen $Sd$ da el mismo resultado.
+\end{ejemplo}
+
+\begin{observacion}[¿Dónde está la energía?]\label{obs:donde-energia}
+Con $\vec D=\varepsilon_0\vec E+\vec P$,
+\begin{equation}\label{eq:reparto}
+\frac12\vec E\cdot\vec D=\underbrace{\frac{\varepsilon_0}{2}E^2}_{\text{campo}}+\underbrace{\frac12\vec E\cdot\vec P}_{\text{dipolos}} .
+\end{equation}
+El primer término es la energía del campo que crearían todas las cargas, libres y ligadas, en el vacío:
+$\frac{\varepsilon_0}{2}\int E^2=\frac12\int(\rho_f+\rho_P)\varphi$. El segundo es la energía almacenada en los
+propios dipolos al deformarlos: en el modelo de nube del Tema 4, el trabajo elástico necesario para separar
+el núcleo de su nube~\cite{griffiths}. El trabajo que hacemos sobre las cargas libres paga las dos cosas.
+\end{observacion}
+
+\begin{trampa}
+En presencia de dieléctricos, $\frac{\varepsilon_0}{2}\int E^2\,\dd V$ y $\frac12\int(\rho_f+\rho_P)\varphi\,\dd V$
+\emph{no} son la energía del sistema: falta la energía de polarización $\frac12\int\vec E\cdot\vec P\,\dd V$.
+Hay que usar $\frac12\int\vec E\cdot\vec D\,\dd V$ o $\frac12\int\rho_f\varphi\,\dd V$ (problema~5.1(b)).
+\end{trampa}
+
+% =====================================================================
+\section{Cambio de medio y fuerzas sobre dieléctricos}\label{sec:cambio-medio}
+
+Queremos saber si a un sistema le conviene, energéticamente, que un trozo de dieléctrico entre en una región
+de campo o salga de ella. Para eso comparamos la energía de dos configuraciones que sólo difieren en el medio
+que ocupa un volumen $V$ (figura~\ref{fig:cambio-medio}).
+
+\subsection{Un lema de ortogonalidad}
+
+\begin{lema}[Campos irrotacional y solenoidal]\label{lem:TQ}
+Sean $\vec T$ y $\vec Q$ dos campos continuos y con derivadas continuas en todo el espacio salvo en ciertas
+superficies, a través de las cuales $\vec T$ tiene componentes tangenciales continuas y $\vec Q$ componente
+normal continua. Si en todo punto $\nab\times\vec T=\vec 0$ y $\nab\cdot\vec Q=0$, y ambos se anulan en el
+infinito suficientemente rápido ($\lim_{r\to\infty} r\,T=\lim_{r\to\infty}r\,Q=0$), entonces
+\begin{equation}\label{eq:TQ}
+\int_{\R^3}\vec T\cdot\vec Q\,\dd V=0 .
+\end{equation}
+\end{lema}
+
+\begin{demostracion}
+Como $\nab\times\vec T=\vec 0$ y sus componentes tangenciales son continuas, $\vec T=-\nab\psi$ con $\psi$
+continua en todo el espacio. Entonces $\vec T\cdot\vec Q=-\nab\cdot(\psi\vec Q)+\psi\,\nab\cdot\vec Q=-\nab\cdot(\psi\vec Q)$
+en cada región. Aplicando el teorema de la divergencia en cada región y sumando, en las superficies de
+discontinuidad aparece $\psi\,(Q_{2n}-Q_{1n})=0$, y en una esfera de radio $R\to\infty$ queda
+$\oint\psi\vec Q\cdot\dd\vec S\to0$ por el decaimiento de los campos.
+\end{demostracion}
+
+\begin{observacion}[Sobre el decaimiento]
+Para campos creados por fuentes localizadas, $\psi=\mathcal O(1/r)$ y $Q=\mathcal O(1/r^2)$, y el término de superficie es
+$\mathcal O(1/R)$. Es el caso de todos los campos de este tema.
+\end{observacion}
+
+\subsection{Variación de la energía al cambiar el medio}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+ \begin{scope}
+  \fill[dielec2!70] (-2.6,-1.5) rectangle (2.6,1.6);
+  \node[font=\small,anchor=north west] at (-2.55,1.55) {$\varepsilon_1$};
+  \foreach \y in {-1.1,-0.55,0.1,0.75,1.25}{\draw[linea=0.5,acc] (-2.3,\y) -- (2.3,\y);}
+  \fill[acc] (-2.45,-1.35) circle (0pt);
+  \node[font=\small,acc,anchor=north] at (0,-1.55) {$\vec E_i,\ \vec D_i=\varepsilon_1\vec E_i$};
+  \draw[dashed,muted] (0,0.1) ellipse (0.75 and 0.42);
+  \node[font=\small,fill=dielec2!70,inner sep=1pt] at (1.0,0.32) {$V$};
+  \node[font=\small] at (0,1.95) {(a) Estado inicial};
+ \end{scope}
+ \draw[-{Stealth[length=6pt]},line width=0.8pt,gold] (2.9,0.1) -- (3.7,0.1);
+ \begin{scope}[xshift=6.6cm]
+  \fill[dielec2!70] (-2.6,-1.5) rectangle (2.6,1.6);
+  \node[font=\small,anchor=north west] at (-2.55,1.55) {$\varepsilon_1$};
+  \fill[dielec] (0,0.1) ellipse (0.75 and 0.5);
+  \draw[gold,line width=0.6pt] (0,0.1) ellipse (0.75 and 0.5);
+  \node[font=\small] at (0,0.1) {$\varepsilon_2$};
+  \foreach \yy/\dy in {-1.1/0.15,-0.55/0.3,0.55/-0.3,1.1/-0.15}{%
+    \draw[acc,line width=0.55pt,-{Stealth[length=4pt,width=3.4pt]}] plot[smooth,variable=\xx,domain=-2.3:2.3,samples=40] (\xx,{\yy+\dy*exp(-(\xx)^2/0.6)});}
+  \draw[linea=0.5,acc] (-2.3,0.1) -- (-0.75,0.1);
+  \draw[linea=0.5,acc] (0.75,0.1) -- (2.3,0.1);
+  \node[font=\small,acc,anchor=north] at (0,-1.55) {$\vec E,\ \vec D$};
+  \node[font=\small] at (0,1.95) {(b) Estado final};
+ \end{scope}
+\end{tikzpicture}
+\caption{Cambio de medio. (a) Las cargas libres, situadas fuera del dibujo, crean $\vec E_i$ y $\vec D_i$ en un
+medio de permitividad $\varepsilon_1$. (b) En el volumen $V$ se sustituye el medio por otro de permitividad
+$\varepsilon_2$ (aquí $\varepsilon_2>\varepsilon_1$): los campos cambian en todo el espacio, no sólo en $V$, y las
+líneas de $\vec D$ se concentran en el material más polarizable. Las cargas libres no cambian.}
+\label{fig:cambio-medio}
+\end{figure}
+
+\begin{proposicion}[Variación de energía al cambiar el medio]\label{prop:cambio-medio}
+Sea un medio lineal e isótropo de permitividad $\varepsilon_1$ en el que unas cargas libres fijas crean
+$\vec E_i$ y $\vec D_i$. Si en un volumen $V$ sin carga libre se sustituye el medio por otro lineal e isótropo
+de permitividad $\varepsilon_2$, y los campos pasan a ser $\vec E$ y $\vec D$, la energía cambia en
+\begin{equation}\label{eq:DeltaU}
+\res{\Delta U_e=\frac12\int_V(\varepsilon_1-\varepsilon_2)\,\vec E\cdot\vec E_i\,\dd V} .
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+\paso{Paso 1: reordenar} Por \eqref{eq:U-lineal},
+$\Delta U_e=\frac12\int(\vec E\cdot\vec D-\vec E_i\cdot\vec D_i)\,\dd V$, y sumando y restando $\vec E\cdot\vec D_i$,
+\begin{equation*}
+\Delta U_e=\frac12\int_{\R^3}\vec E\cdot(\vec D-\vec D_i)\,\dd V+\frac12\int_{\R^3}\vec D_i\cdot(\vec E-\vec E_i)\,\dd V .
+\end{equation*}
+
+\paso{Paso 2: la primera integral es nula} Tomamos $\vec T=\vec E$ y $\vec Q=\vec D-\vec D_i$ en el
+lema~\ref{lem:TQ}: $\nab\times\vec E=\vec 0$ y $E_t$ es continua; $\nab\cdot(\vec D-\vec D_i)=\rho_f-\rho_f=0$, y
+como la carga libre no ha cambiado, los saltos de las componentes normales son iguales,
+$D_{2n}-D_{1n}=\sigma_f=D_{i,2n}-D_{i,1n}$, de modo que $(\vec D-\vec D_i)_n$ es continua.
+
+\paso{Paso 3: separar $V$ del resto} Fuera de $V$ el medio no ha cambiado: $\vec D_i=\varepsilon_1\vec E_i$ y
+$\vec D=\varepsilon_1\vec E$, luego $\vec D_i\cdot(\vec E-\vec E_i)=\vec E_i\cdot(\vec D-\vec D_i)$. Así
+\begin{equation*}
+\Delta U_e=\frac12\int_V\vec D_i\cdot(\vec E-\vec E_i)\,\dd V+\frac12\int_{\R^3\setminus V}\vec E_i\cdot(\vec D-\vec D_i)\,\dd V .
+\end{equation*}
+
+\paso{Paso 4: aplicar otra vez el lema} Con $\vec T=\vec E_i$ y $\vec Q=\vec D-\vec D_i$, la integral en todo el
+espacio es nula, así que la integral fuera de $V$ es la opuesta de la integral en $V$:
+\begin{equation*}
+\Delta U_e=\frac12\int_V\big[\vec D_i\cdot(\vec E-\vec E_i)-\vec E_i\cdot(\vec D-\vec D_i)\big]\dd V
+=\frac12\int_V\big(\vec D_i\cdot\vec E-\vec E_i\cdot\vec D\big)\,\dd V .
+\end{equation*}
+
+\paso{Paso 5: usar las relaciones constitutivas en $V$} Allí $\vec D_i=\varepsilon_1\vec E_i$ (estado inicial)
+y $\vec D=\varepsilon_2\vec E$ (estado final), y se obtiene~\eqref{eq:DeltaU}.
+\end{demostracion}
+
+\begin{corolario}[Hacia dónde va el dieléctrico]\label{cor:signo}
+Si el cambio de campo es pequeño, $\vec E\simeq\vec E_i$ en $V$, y
+\begin{equation}\label{eq:DeltaU-aprox}
+\Delta U_e\simeq\frac12\int_V(\varepsilon_1-\varepsilon_2)\,E_i^2\,\dd V,
+\qquad
+\Delta U_e<0\iff\varepsilon_2>\varepsilon_1 .
+\end{equation}
+\end{corolario}
+
+Como el sistema está aislado (cargas libres fijas), evoluciona hacia menor energía. Un material \emph{más}
+polarizable que el medio ($\varepsilon_2>\varepsilon_1$) rebaja la energía al ocupar una región con campo, y
+tiende a meterse en ella; uno \emph{menos} polarizable es expulsado.
+
+\begin{corolario}[Dieléctrico en el vacío]\label{cor:vacio}
+Si el medio original es el vacío ($\varepsilon_1=\varepsilon_0$, campo $\vec E_0$) y se introduce un dieléctrico
+de permitividad $\varepsilon$ en $V$, como en él $(\varepsilon-\varepsilon_0)\vec E=\vec P$,
+\begin{equation}\label{eq:DeltaU-vacio}
+\Delta U_e=-\frac12\int_V\vec P\cdot\vec E_0\,\dd V .
+\end{equation}
+\end{corolario}
+
+La energía que pierde el sistema es la que corresponde a polarizar el dieléctrico en el campo inicial; es el
+análogo de la energía de interacción $-\vec p\cdot\vec E$ de un dipolo, con el factor $\frac12$ propio de los
+dipolos \emph{inducidos}, que se crean a medida que el campo actúa.
+
+\subsection{Fuerza sobre un dieléctrico pequeño: dielectroforesis}
+
+\begin{proposicion}[Fuerza sobre un dieléctrico pequeño]\label{prop:DEP}
+Sea un dieléctrico de permitividad $\varepsilon$ próxima a $\varepsilon_0$ y volumen $V$ tan pequeño que el
+campo externo $\vec E_0$ es prácticamente uniforme en él. Su energía de interacción y la fuerza que actúa sobre
+él son
+\begin{equation}\label{eq:FDEP}
+\Delta U_e\simeq-\frac12(\varepsilon-\varepsilon_0)\,E_0^2\,V,
+\qquad
+\res{\vec F\simeq\frac12(\varepsilon-\varepsilon_0)\,V\,\nab\big(E_0^2\big)} .
+\end{equation}
+\end{proposicion}
+
+\begin{demostracion}
+La primera igualdad es \eqref{eq:DeltaU-aprox} con $E_0$ constante en $V$. Al desplazar el cuerpo con las cargas
+libres fijas, el trabajo mecánico sale de la energía electrostática (teorema~6.3 de la primera parte):
+$\vec F=-\nab(\Delta U_e)\big|_{Q}$, y $\varepsilon$, $\varepsilon_0$ y $V$ son constantes.
+\end{demostracion}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.2]
+ \def\h{1.1}
+ \begin{scope}
+  \clip (-3.4,0) rectangle (3.4,2.9);
+  \foreach \k in {1.5,2.1,3.2,5.5}{
+    \pgfmathsetmacro{\yc}{\h*(\k*\k+1)/(\k*\k-1)}
+    \pgfmathsetmacro{\rc}{2*\h*\k/(\k*\k-1)}
+    \draw[gold!80,line width=0.45pt,densely dashed] (0,\yc) circle (\rc);}
+  \foreach \c in {-3.6,-1.7,-0.8,-0.3,0.3,0.8,1.7,3.6}{
+    \pgfmathsetmacro{\R}{sqrt(\c*\c+\h*\h)}
+    \draw[acc,line width=0.5pt] (\c,0) circle (\R);}
+  \draw[acc,line width=0.5pt] (0,0) -- (0,\h);
+ \end{scope}
+ \fill[conductor] (-3.4,-0.22) rectangle (3.4,0);
+ \draw[line width=0.6pt] (-3.4,0) -- (3.4,0);
+ \node[font=\small,anchor=north] at (0,-0.25) {electrodo plano};
+ \shade[ball color=conductor!70!white] (0,\h) circle (0.14);
+ \node[font=\small,fill=white,inner sep=1.2pt,anchor=south west] at (0.12,\h+0.12) {hilo};
+ % pDEP
+ \fill[acc!25] (-2.05,1.55) circle (0.15);
+ \draw[acc] (-2.05,1.55) circle (0.15);
+ \draw[-{Stealth[length=6pt]},line width=1.1pt,verde] (-2.05,1.55) -- (-1.35,1.38);
+ \node[font=\small\sffamily,verde,fill=white,inner sep=1.2pt,anchor=south] at (-2.05,1.75) {pDEP};
+ % nDEP
+ \fill[white] (2.0,1.75) circle (0.15);
+ \draw[lav,line width=0.7pt] (2.0,1.75) circle (0.15);
+ \draw[-{Stealth[length=6pt]},line width=1.1pt,lav] (2.0,1.75) -- (2.65,2.1);
+ \node[font=\small\sffamily,lav,fill=white,inner sep=1.2pt,anchor=north] at (2.0,1.52) {nDEP};
+\end{tikzpicture}
+\caption{Dielectroforesis entre un hilo y un electrodo plano. El campo es el de un hilo cargado y su imagen
+(Tema 6): las líneas de $\vec E$ son arcos de circunferencia que pasan por el hilo y las equipotenciales son
+circunferencias de Apolonio, cada vez más apretadas cerca del hilo, donde $E^2$ es máximo. Una partícula más
+polarizable que el medio (pDEP) es arrastrada hacia el hilo; una menos polarizable (nDEP), hacia las regiones de
+campo débil. Trazo continuo: líneas de $\vec E$; trazos: equipotenciales. Basada en~\cite{figuras5}.}
+\label{fig:DEP}
+\end{figure}
+
+\begin{observacion}[Dielectroforesis]\label{obs:DEP}
+La fuerza \eqref{eq:FDEP} apunta en la dirección de $\nab(E_0^2)$: un dieléctrico es atraído hacia las regiones de
+campo \emph{más intenso} (figura~\ref{fig:DEP}). En un campo uniforme no hay fuerza neta, de acuerdo con la
+observación~7.7 de la primera parte. Si el cuerpo está inmerso en un fluido de permitividad $\varepsilon_1$, la
+proposición~\ref{prop:cambio-medio} da la misma fórmula con $\varepsilon-\varepsilon_1$: si la partícula es menos
+polarizable que el fluido, la fuerza se invierte (dielectroforesis negativa). Como la fuerza depende de $E^2$, no
+del signo de $\vec E$, también actúa con campos alternos; se usa para separar células, bacterias o
+micropartículas en dispositivos de microfluídica~\cite{figuras5}.
+\end{observacion}
+
+\begin{ampliacion}[Esfera dieléctrica: el factor de Clausius--Mossotti]\label{amp:CM}
+La proposición~\ref{prop:DEP} supone $\vec E\simeq\vec E_0$ dentro del cuerpo, lo que sólo es cierto si
+$\varepsilon\simeq\varepsilon_0$. Para una esfera de radio $a$ el resultado exacto es sencillo. En un campo uniforme
+adquiere el momento dipolar $\vec p=4\pi\varepsilon_0a^3K\vec E_0$, con $K=(\varepsilon_r-1)/(\varepsilon_r+2)$ (Tema 4,
+sección 6), y la fuerza sobre un dipolo es $\vec F=(\vec p\cdot\nab)\vec E_0$ (problema 5.8). Como
+$(\vec E_0\cdot\nab)\vec E_0=\nab(E_0^2/2)-\vec E_0\times(\nab\times\vec E_0)=\nab(E_0^2/2)$,
+\begin{equation}\label{eq:CM}
+\vec F=2\pi\varepsilon_0a^3\,\frac{\varepsilon_r-1}{\varepsilon_r+2}\,\nab\big(E_0^2\big).
+\end{equation}
+Para $\varepsilon_r\to1$, $K\simeq(\varepsilon_r-1)/3$ y se recupera \eqref{eq:FDEP} con $V=\frac43\pi a^3$. Para
+$\varepsilon_r\gg1$ la fuerza no crece sin límite: el factor $K$ tiende a $1$, el valor de una esfera conductora.
+\end{ampliacion}
+
+\subsection{Fuerzas sobre dieléctricos por trabajos virtuales}
+
+Los teoremas~6.3 y~6.4 de la primera parte sólo usan el balance de energía,
+$\dd W_\text{mec}+\dd U_e=\dd W_\text{bat}$, y la expresión $U_e=\frac12\sum_iQ_i\varphi_i$, que sigue valiendo con
+dieléctricos lineales por \eqref{eq:U-libre}: la carga libre está en los conductores. Por tanto siguen siendo
+válidos, y en particular el corolario~6.7.
+
+\begin{proposicion}[Fuerza generalizada con dieléctricos]\label{prop:TV-dielectricos}
+Si en un condensador con dieléctricos lineales la capacidad depende de una coordenada $\xi$ (la posición de una
+lámina dieléctrica, la altura de un líquido, un ángulo\dots), la fuerza generalizada sobre la parte móvil es
+\begin{equation}\label{eq:F-dielectrico}
+F_\xi=-\pd{U_e}{\xi}\bigg|_Q=+\pd{U_e}{\xi}\bigg|_{V}=\frac12V^2\dv{C}{\xi}=\frac{Q^2}{2C^2}\dv{C}{\xi},
+\end{equation}
+y el sistema tiende a aumentar su capacidad.
+\end{proposicion}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.0]
+ % lámina (asoma por la izquierda)
+ \fill[dielec] (-2.4,-0.9) rectangle (1.4,0.9);
+ \draw[acc!60,line width=0.5pt] (-2.4,-0.9) rectangle (1.4,0.9);
+ \node[font=\small] at (-1.85,0) {$\varepsilon$};
+ % placas
+ \fill[conductor] (0,0.9) rectangle (4.6,1.06);
+ \fill[conductor] (0,-1.06) rectangle (4.6,-0.9);
+ \node[font=\small,anchor=west] at (4.65,0.98) {$+\sigma$};
+ \node[font=\small,anchor=west] at (4.65,-0.98) {$-\sigma$};
+ % campo uniforme en el interior
+ \foreach \x in {0.75,2.2,2.9,3.6} {\draw[linea=0.55,acc] (\x,0.88) -- (\x,-0.88);}
+ % campo de bordes en la entrada (atraviesa la parte que asoma)
+ \foreach \s in {0.45,0.85,1.25}{
+   \draw[linea=0.6,acc] (0,0.88) .. controls ++(-\s,0) and ++(-\s,0) .. (0,-0.88);}
+ % campo de bordes a la salida (en el aire)
+ \foreach \s in {0.4,0.75}{
+   \draw[linea=0.6,acc!55] (4.6,0.88) .. controls ++(\s,0) and ++(\s,0) .. (4.6,-0.88);}
+ % cargas ligadas inducidas por el campo de bordes
+ \node[font=\scriptsize,rojo] at (-1.05,0.62) {$+$};
+ \node[font=\scriptsize,azul] at (-1.05,-0.62) {$-$};
+ \draw[-{Stealth[length=6pt]},line width=1.1pt,gold] (-0.6,1.35) -- (0.6,1.35) node[anchor=west,font=\small] {$\vec F$};
+ \node[font=\small,anchor=north] at (-1.2,-1.15) {lámina dieléctrica};
+ \node[font=\small,anchor=north] at (3.0,-1.15) {aire};
+ \draw[muted,densely dotted] (0,-1.1) -- (0,1.6);
+ \node[font=\scriptsize,muted,anchor=south] at (0,1.6) {borde de las placas};
+\end{tikzpicture}
+\caption{Origen de la fuerza sobre una lámina dieléctrica parcialmente introducida en un condensador. Entre
+las placas el campo es uniforme, perpendicular a ellas y tangente al frente de la lámina, y no la empuja. En el
+borde por el que entra la lámina el campo se curva y tiene componente paralela a las placas: polariza la parte de
+la lámina que asoma y, como no es uniforme, tira de ella hacia dentro (proposición~\ref{prop:DEP}). El método de
+los trabajos virtuales da esta fuerza sin calcular el campo de bordes.}
+\label{fig:bordes}
+\end{figure}
+
+\begin{observacion}[¿Dónde actúa la fuerza?]\label{obs:bordes}
+Si el campo de un condensador plano fuera exactamente perpendicular a las placas, no podría tirar de una lámina
+paralela a ellas. La fuerza procede del campo de bordes en la entrada (figura~\ref{fig:bordes}). Sin embargo, al
+calcularla con~\eqref{eq:F-dielectrico} despreciamos los bordes en $C(\xi)$ y el resultado es correcto: al avanzar la
+lámina, la región de bordes no cambia, porque sigue ocupada por la lámina, y la variación de energía se debe sólo al
+tramo interior que pasa de aire a dieléctrico~\cite{griffiths}.
+\end{observacion}
+
+\begin{ejemplo}[Ascenso de un líquido dieléctrico]\label{ej:liquido}
+Dos placas verticales paralelas de anchura $w$, separadas $d$ y a una diferencia de potencial $V$, se sumergen
+parcialmente en un líquido dieléctrico de permitividad $\varepsilon$ y densidad $\rho_m$
+(figura~\ref{fig:liquido}). Si el líquido sube una altura $h$ sobre su nivel exterior, despreciando los bordes,
+$C(h)=C_0+(\varepsilon-\varepsilon_0)\,wh/d$, y por~\eqref{eq:F-dielectrico} la fuerza hacia arriba sobre el líquido es
+\begin{equation*}
+F_h=\frac12V^2\dv{C}{h}=\frac{(\varepsilon-\varepsilon_0)\,wV^2}{2d}.
+\end{equation*}
+No depende de $h$. El equilibrio con el peso de la columna, $\rho_m g\,h\,wd$, da
+\begin{equation}\label{eq:h-liquido}
+h=\frac{(\varepsilon-\varepsilon_0)\,V^2}{2\rho_m g\,d^2}.
+\end{equation}
+Para un aceite de transformador ($\varepsilon_r\simeq2{,}2$, $\rho_m\simeq880\ \mathrm{kg/m^3}$), con
+$d=1\ \mathrm{mm}$ y $V=5\ \mathrm{kV}$, se obtiene $h\simeq1{,}5\ \mathrm{cm}$.
+\end{ejemplo}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.95]
+ \fill[dielec] (-2.6,-1.6) rectangle (2.6,0);
+ \fill[dielec] (-0.35,0) rectangle (0.35,1.2);
+ \draw[acc!50] (-2.6,0) -- (-0.45,0);
+ \draw[acc!50] (0.45,0) -- (2.6,0);
+ \fill[conductor] (-0.5,-1.1) rectangle (-0.35,2.4);
+ \fill[conductor] (0.35,-1.1) rectangle (0.5,2.4);
+ \draw (-0.425,2.4) -- (-0.425,2.75) -- (-0.15,2.75);
+ \draw (0.425,2.4) -- (0.425,2.75) -- (0.15,2.75);
+ \draw[line width=0.8pt] (-0.15,2.55) -- (-0.15,2.95);
+ \draw[line width=0.8pt] (0.15,2.62) -- (0.15,2.88);
+ \node[font=\small,anchor=south] at (0,2.95) {$V$};
+ \draw[cota] (0.9,0) -- (0.9,1.2) node[midway,anchor=west,font=\small,fg] {$h$};
+ \draw[muted,densely dotted] (0.5,1.2) -- (1.0,1.2);
+ \draw[cota] (-0.35,-1.35) -- (0.35,-1.35) node[midway,anchor=north,font=\small,fg] {$d$};
+ \node[font=\small] at (-1.7,-0.8) {$\varepsilon,\ \rho_m$};
+ \draw[-{Stealth[length=5pt]},line width=0.9pt,gold] (0,0.35) -- (0,0.95);
+\end{tikzpicture}
+\caption{Un líquido dieléctrico asciende entre las placas de un condensador conectado a una batería
+(ejemplo~\ref{ej:liquido}): el sistema aumenta su capacidad sustituyendo aire por líquido hasta que el peso de la
+columna compensa la fuerza eléctrica.}
+\label{fig:liquido}
+\end{figure}
+
+% =====================================================================
+\section{Seminarios prácticos (segunda parte)}\label{sec:seminarios2}
+
+Esta sección resuelve los problemas de la relación del tema~\cite{problemas5} que requieren la energía en presencia
+de dieléctricos. Se añade un método a los cinco de la primera parte.
+
+\subsection{Cómo plantear un problema con dieléctricos}
+
+\begin{table}[h]
+\centering\small
+\caption{Métodos para la segunda parte (M1--M5 son los de la tabla~7.1 de la primera parte).}
+\label{tab:metodos2}
+\begin{tabular}{@{}p{5.6cm}p{5.4cm}l@{}}
+\toprule
+Lo que pide el enunciado & Método & Problemas\\
+\midrule
+Energía de cargas libres en un dieléctrico & M6. $\tfrac12\int\vec E\cdot\vec D\,\dd V$ o $\tfrac12\int\rho_f\varphi\,\dd V$ & 5.1(b)\\
+Fuerza o par sobre un dieléctrico o un condensador con dieléctrico & M4. Trabajos virtuales con $C(\xi)$ que incluye el dieléctrico & 5.6, 5.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{receta}{M6. Energía con dieléctricos}
+\begin{pasos}
+\item Calcular $\vec D$ a partir de la carga libre (Gauss en medios materiales, si hay simetría) y después
+$\vec E=\vec D/\varepsilon$ en cada medio.
+\item Integrar $u_e=\frac12\vec E\cdot\vec D=D^2/2\varepsilon$ en todo el espacio, separando las regiones con distinta
+permitividad.
+\item Comprobar con $\frac12\int\rho_f\varphi\,\dd V$ o con el límite $\varepsilon\to\varepsilon_0$.
+\end{pasos}
+\end{receta}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 5.1(b). Esfera dieléctrica cargada}
+
+\begin{problema}{5.1(b)}[Esfera dieléctrica uniformemente cargada]
+Calcula la energía electrostática asociada a una distribución uniforme de carga $Q$ en una esfera de radio $a$
+cuando la esfera es un dieléctrico de permitividad $\varepsilon$ mientras que el resto del espacio es el vacío.
+\end{problema}
+
+\begin{resolucion}
+\paso{Idea} Método M6. La carga $Q$ es libre y está repartida en el dieléctrico. Con simetría esférica, Gauss
+para $\vec D$ sólo ve la carga libre.
+
+\paso{Paso 1: campos} Con $\rho_f=3Q/(4\pi a^3)$ y una esfera gaussiana de radio $r$,
+\begin{equation*}
+\vec D=\begin{cases}\dfrac{Q\,r}{4\pi a^3}\,\uv r, & r<a,\\[8pt] \dfrac{Q}{4\pi r^2}\,\uv r, & r>a,\end{cases}
+\qquad
+\vec E=\begin{cases}\dfrac{Q\,r}{4\pi\varepsilon a^3}\,\uv r, & r<a,\\[8pt] \dfrac{Q}{4\pi\varepsilon_0 r^2}\,\uv r, & r>a.\end{cases}
+\end{equation*}
+$D_r$ es continua en $r=a$ (no hay carga libre superficial) y $E_r$ salta en el factor $\varepsilon_r$
+(figura~\ref{fig:p51b}\,(a)).
+
+\paso{Paso 2: energía} Con $u_e=D^2/2\varepsilon$ y $\dd V=4\pi r^2\dd r$,
+\begin{align*}
+U_\text{dentro}&=\int_0^a\frac{1}{2\varepsilon}\Big(\frac{Qr}{4\pi a^3}\Big)^2 4\pi r^2\,\dd r
+=\frac{Q^2}{8\pi\varepsilon a^6}\int_0^a r^4\,\dd r=\frac{Q^2}{40\pi\varepsilon a},\\
+U_\text{fuera}&=\int_a^\infty\frac{1}{2\varepsilon_0}\Big(\frac{Q}{4\pi r^2}\Big)^2 4\pi r^2\,\dd r
+=\frac{Q^2}{8\pi\varepsilon_0}\int_a^\infty\frac{\dd r}{r^2}=\frac{Q^2}{8\pi\varepsilon_0 a}.
+\end{align*}
+Sumando,
+\begin{equation}\label{eq:p51b}
+\res{U_e=\frac{Q^2}{8\pi a}\Big(\frac{1}{5\varepsilon}+\frac{1}{\varepsilon_0}\Big)} .
+\end{equation}
+
+\paso{Comprobación 1: con el potencial} Integrando $\vec E$ desde el infinito,
+$\varphi(r)=\dfrac{Q}{4\pi\varepsilon_0a}+\dfrac{Q}{8\pi\varepsilon a^3}(a^2-r^2)$ para $r<a$. Entonces
+\begin{equation*}
+\frac12\int\rho_f\varphi\,\dd V=\frac12\bigg[\frac{Q^2}{4\pi\varepsilon_0a}+\frac{3Q}{4\pi a^3}\,\frac{Q}{8\pi\varepsilon a^3}\int_0^a(a^2-r^2)\,4\pi r^2\,\dd r\bigg]
+=\frac{Q^2}{8\pi\varepsilon_0a}+\frac{Q^2}{40\pi\varepsilon a},
+\end{equation*}
+ya que $\int_0^a(a^2-r^2)r^2\dd r=2a^5/15$. Coincide con~\eqref{eq:p51b}.
+
+\paso{Comprobación 2: límite} Con $\varepsilon\to\varepsilon_0$,
+$U_e\to\frac{Q^2}{8\pi a}\cdot\frac{6}{5\varepsilon_0}=\frac{3Q^2}{20\pi\varepsilon_0a}$, el resultado del apartado (a).
+\end{resolucion}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.48\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[caja,width=6.6cm,height=4.9cm,xmin=0,xmax=3,ymin=0,ymax=1.12,
+  xlabel={$r/a$},ylabel={campo (normalizado)},xtick={0,1,2,3},ytick={0,0.333,0.5,1},
+  yticklabels={$0$,$1/\varepsilon_r$,$0{,}5$,$1$},legend pos=north east]
+ \addplot[acc,domain=0:1,samples=2] {x};
+ \addplot[acc,domain=1:3,forget plot] {1/x^2};
+ \addplot[gold,domain=0:1,samples=2] {x/3};
+ \addplot[gold,domain=1:3,forget plot] {1/x^2};
+ \draw[gold,densely dotted,line width=0.6pt] (axis cs:1,0.333) -- (axis cs:1,1);
+ \legend{$D/D(a)$,$E/E(a^+)$}
+\end{axis}
+\end{tikzpicture}
+\caption{}
+\end{subfigure}\hfill
+\begin{subfigure}{0.48\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[caja,width=6.6cm,height=4.9cm,xmin=0,xmax=3,ymin=0,ymax=1.12,
+  xlabel={$r/a$},ylabel={$\dd U_e/\dd r$ (normalizada)},xtick={0,1,2,3},ytick={0,0.333,1},
+  yticklabels={$0$,$1/\varepsilon_r$,$1$}]
+ \addplot[name path=a,lav,domain=0:1] {x^4/3};
+ \addplot[name path=b,lav,domain=1:3] {1/x^2};
+ \addplot[name path=z0,draw=none,domain=0:1] {0};
+ \addplot[name path=z1,draw=none,domain=1:3] {0};
+ \addplot[lav!25] fill between[of=a and z0];
+ \addplot[acc!18] fill between[of=b and z1];
+ \node[font=\scriptsize,lav,anchor=south] at (axis cs:0.62,0.16) {$\tfrac{1}{5\varepsilon_r}$};
+ \node[font=\scriptsize,acc] at (axis cs:1.55,0.2) {$1$};
+\end{axis}
+\end{tikzpicture}
+\caption{}
+\end{subfigure}
+\caption{Problema 5.1(b) con $\varepsilon_r=3$. (a) $D$ es continuo en la superficie de la esfera y $E$ salta en
+el factor $\varepsilon_r$. (b) Reparto radial de la energía, $\dd U_e/\dd r=4\pi r^2u_e$, en unidades de
+$Q^2/(8\pi\varepsilon_0a^2)$: vale $r^4/(\varepsilon_ra^4)$ dentro y $a^2/r^2$ fuera. Las áreas sombreadas son las
+dos contribuciones de \eqref{eq:p51b} en unidades de $Q^2/(8\pi\varepsilon_0a)$.}
+\label{fig:p51b}
+\end{figure}
+
+\begin{observacion}[Energía del campo y energía de polarización]
+La energía del campo, $\frac{\varepsilon_0}{2}\int E^2\,\dd V=\frac{Q^2}{8\pi a}\big(\frac{\varepsilon_0}{5\varepsilon^2}+\frac{1}{\varepsilon_0}\big)$, es
+menor que~\eqref{eq:p51b}. La diferencia es la energía de polarización de la observación~\ref{obs:donde-energia},
+\begin{equation*}
+\frac12\int_V\vec E\cdot\vec P\,\dd V=\frac{\varepsilon-\varepsilon_0}{2}\int_V E^2\,\dd V=\frac{(\varepsilon-\varepsilon_0)\,Q^2}{40\pi\varepsilon^2a}.
+\end{equation*}
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 5.6. Lámina dieléctrica en un condensador}
+
+\begin{problema}{5.6}[Lámina dieléctrica parcialmente introducida]
+Un condensador plano consta de dos armaduras de área $S=ab$ y separación $d$ con carga $+Q$ y $-Q$
+respectivamente. Se introduce parcialmente una lámina dieléctrica de permitividad $4\varepsilon_0$ como se indica
+en la figura. Calcula la fuerza que experimenta la lámina.
+\end{problema}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}{0.5\linewidth}\centering
+\begin{tikzpicture}[scale=0.95,x={(1cm,0cm)},y={(0.5cm,0.36cm)},z={(0cm,1cm)}]
+ \def\B{4.0}\def\A{2.6}\def\D{1.0}\def\X{1.6}
+ \fill[conductor!80] (0,0,0) -- (\B,0,0) -- (\B,\A,0) -- (0,\A,0) -- cycle;
+ \fill[dielec!80!acc!25] (-1.4,0,0) -- (\X,0,0) -- (\X,0,\D) -- (-1.4,0,\D) -- cycle;
+ \fill[dielec!60] (\X,0,0) -- (\X,\A,0) -- (\X,\A,\D) -- (\X,0,\D) -- cycle;
+ \fill[dielec!75] (-1.4,0,\D) -- (0,0,\D) -- (0,\A,\D) -- (-1.4,\A,\D) -- cycle;
+ \draw[acc!60,line width=0.4pt] (-1.4,0,0) -- (\X,0,0) -- (\X,0,\D) -- (-1.4,0,\D) -- cycle;
+ \draw[acc!60,line width=0.4pt] (\X,0,0) -- (\X,\A,0) -- (\X,\A,\D);
+ \draw[acc!60,line width=0.4pt] (-1.4,0,\D) -- (-1.4,\A,\D) -- (0,\A,\D);
+ \fill[conductor,opacity=0.8] (0,0,\D) -- (\B,0,\D) -- (\B,\A,\D) -- (0,\A,\D) -- cycle;
+ \draw[muted,line width=0.4pt] (0,0,\D) -- (\B,0,\D) -- (\B,\A,\D) -- (0,\A,\D) -- cycle;
+ \draw[muted,line width=0.4pt] (0,0,0) -- (\B,0,0) -- (\B,\A,0);
+ \node[font=\small] at (2.6,1.3,\D) {$+Q$};
+ \node[font=\small] at (3.0,0,0.45) {$-Q$};
+ \node[font=\small] at (-0.7,0,0.5) {$4\varepsilon_0$};
+ \draw[cota] (0,0,-0.3) -- (\X,0,-0.3) node[midway,anchor=north,font=\small,fg] {$x$};
+ \draw[cota] (0,\A,\D+0.25) -- (\B,\A,\D+0.25) node[midway,anchor=south,font=\small,fg] {$b$};
+ \draw[cota] (\B+0.35,0,0) -- (\B+0.35,\A,0) node[midway,anchor=north west,font=\small,fg] {$a$};
+ \draw[cota] (\B+0.3,\A,0) -- (\B+0.3,\A,\D) node[midway,anchor=west,font=\small,fg] {$d$};
+ \draw[-{Stealth[length=5pt]},line width=0.9pt,gold] (0.55,0,0.5) -- (1.35,0,0.5) node[anchor=south,font=\small] {$F$};
+\end{tikzpicture}
+\caption{}
+\end{subfigure}\hfill
+\begin{subfigure}{0.46\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[caja,width=6.2cm,height=4.8cm,xmin=0,xmax=1,ymin=0,ymax=1.15,
+  xlabel={$x/b$},ylabel={$F/F(0)$},xtick={0,0.5,1},ytick={0.0625,0.5,1},
+  yticklabels={$\tfrac1{16}$,$0{,}5$,$1$},legend style={at={(0.97,0.62)},anchor=east}]
+ \addplot[acc,domain=0:1] {1/(1+3*x)^2};
+ \addplot[gold,dashed,domain=0:1,samples=2] {1};
+ \legend{carga $Q$ fija,potencial $V$ fijo}
+\end{axis}
+\end{tikzpicture}
+\caption{}
+\end{subfigure}
+\caption{Problema 5.6. (a) Lámina de permitividad $4\varepsilon_0$ introducida una longitud $x$ entre las armaduras
+de un condensador de lados $a$ y $b$. (b) A carga fija la fuerza disminuye al entrar la lámina, hasta $1/16$ de
+su valor inicial; con una batería sería constante. Basada en~\cite{problemas5}.}
+\label{fig:p56}
+\end{figure}
+
+\begin{resolucion}
+\paso{Idea} Condensador aislado (carga $Q$ fija) con un dieléctrico móvil: trabajos virtuales a carga constante
+(M4) con la longitud introducida $x$ como coordenada, según la proposición~\ref{prop:TV-dielectricos}.
+
+\paso{Paso 1: capacidad} Despreciando los bordes, la parte con dieléctrico (área $ax$) y la parte con aire
+(área $a(b-x)$) son dos condensadores planos en paralelo, a la misma diferencia de potencial:
+\begin{equation*}
+C(x)=\frac{4\varepsilon_0\,ax}{d}+\frac{\varepsilon_0\,a(b-x)}{d}=\frac{\varepsilon_0a\,(b+3x)}{d},
+\qquad
+\dv{C}{x}=\frac{3\varepsilon_0a}{d}.
+\end{equation*}
+
+\paso{Paso 2: fuerza} Con $U_e=Q^2/2C(x)$,
+\begin{equation*}
+F_x=-\pd{U_e}{x}\bigg|_Q=\frac{Q^2}{2C^2}\dv{C}{x}=\frac{Q^2}{2}\,\frac{d^2}{\varepsilon_0^2a^2(b+3x)^2}\,\frac{3\varepsilon_0a}{d}
+=\frac{3Q^2d}{2\varepsilon_0a\,(b+3x)^2},
+\end{equation*}
+y multiplicando numerador y denominador por $b$,
+\begin{equation}\label{eq:p56}
+\res{F_x=\frac{3Q^2bd}{2\varepsilon_0S\,(b+3x)^2}} ,
+\end{equation}
+positiva: la lámina es atraída hacia dentro del condensador.
+
+\paso{Comprobaciones} Las dimensiones son las de $Q^2/(\varepsilon_0\,\text{longitud}^2)$, una fuerza. La fuerza
+disminuye de $F(0)=3Q^2d/(2\varepsilon_0ab^2)$ a $F(b)=F(0)/16$ (figura~\ref{fig:p56}\,(b)): al entrar la lámina
+aumenta $C$, baja la tensión $V=Q/C$ y con ella el campo de bordes que tira de la lámina. El trabajo total
+realizado al introducirla entera es $\int_0^bF_x\,\dd x=\frac{Q^2}{2}\big(\frac1{C(0)}-\frac1{C(b)}\big)$, la energía que
+pierde el condensador.
+\end{resolucion}
+
+\begin{observacion}[Con una batería]
+Si las armaduras se mantuvieran a una diferencia de potencial $V$, la fuerza sería
+$F_x=\frac12V^2\dv{C}{x}=\frac{3\varepsilon_0aV^2}{2d}$, constante. En cada configuración, con $V=Q/C(x)$, coincide
+con~\eqref{eq:p56}, como exige la proposición~6.6 de la primera parte.
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\subsection{Problema 5.10. Voltímetro electrostático}
+
+\begin{problema}{5.10}[Voltímetro electrostático]
+Un voltímetro electrostático está formado por dos semicilindros coaxiales de longitud $\ell$ y radios $R_i$
+(interior) y $R_e$ (exterior). Los cilindros están rígidamente unidos y pueden girar alrededor de su eje, que
+está situado sobre la superficie de un líquido dieléctrico de permitividad $3\varepsilon_0$ según se ve en la
+figura. Halla el par de giro cuando se aplica entre bornes una diferencia de potencial $V_0$. Desprecia el efecto
+de bordes.
+\end{problema}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=1.05]
+ \def\Ri{1.1}\def\Re{2.1}\def\al{120}
+ \fill[dielec] (-3.2,-2.6) rectangle (3.2,0);
+ \draw[acc!50,line width=0.5pt] (-3.2,0) -- (3.2,0);
+ \node[font=\small,anchor=north east] at (3.15,-0.08) {$3\varepsilon_0$};
+ \node[font=\small,anchor=south east] at (3.15,0.08) {$\varepsilon_0$};
+ % región entre los semicilindros
+ \fill[acc!10,opacity=0.9] (\al:\Ri) arc (\al:\al-180:\Ri) -- (\al-180:\Re) arc (\al-180:\al:\Re) -- cycle;
+ \fill[acc!22] (0:\Ri) arc (0:\al-180:\Ri) -- (\al-180:\Re) arc (\al-180:0:\Re) -- cycle;
+ % semicilindros
+ \draw[line width=2.2pt,conductor!60!fg] (\al:\Ri) arc (\al:\al-180:\Ri);
+ \draw[line width=2.2pt,conductor!60!fg] (\al:\Re) arc (\al:\al-180:\Re);
+ % campo radial
+ \foreach \t in {100,70,40,15,-15,-40}{\draw[linea=0.6,acc] (\t:\Ri+0.08) -- (\t:\Re-0.08);}
+ \draw[muted,densely dashed] (0,0) -- (\al:\Re+0.4);
+ \draw[muted,densely dashed] (0,0) -- (\al-180:\Re+0.4);
+ \fill (0,0) circle (1.2pt);
+ \draw[gold,line width=0.7pt,-{Stealth[length=4pt]}] (\al:0.55) arc (\al:0:0.55);
+ \node[gold,font=\small] at (60:0.82) {$\alpha$};
+ \draw[cota] (0,0) -- (155:\Ri) node[pos=0.65,anchor=south,font=\small,fg] {$R_i$};
+ \draw[cota] (0,0) -- (205:\Re);
+ \node[font=\small,anchor=north] at (205:1.4) {$R_e$};
+ \draw[-{Stealth[length=5pt]},line width=0.9pt,gold] (-40:2.45) arc (-40:-15:2.45);
+ \node[font=\small,gold,anchor=west] at (-20:2.55) {$\tau$};
+\end{tikzpicture}
+\caption{Problema 5.10, sección transversal. Entre los semicilindros el campo es radial; una abertura angular
+$\alpha$ del hueco está en aire y el resto, $\pi-\alpha$, en el líquido. El par hace girar el conjunto en el
+sentido que sumerge más hueco en el líquido. Basada en~\cite{problemas5}.}
+\label{fig:p510}
+\end{figure}
+
+\begin{resolucion}
+\paso{Idea} Batería: trabajos virtuales a potencial constante (M4) con el ángulo $\alpha$ de hueco que queda
+fuera del líquido como coordenada. Basta conocer $C(\alpha)$.
+
+\paso{Paso 1: campo} Despreciando los bordes, el potencial
+$\varphi(r)=V_0\,\dfrac{\ln(R_e/r)}{\ln(R_e/R_i)}$ (con el semicilindro interior a $V_0$) cumple la ecuación de
+Laplace en ambos medios y las condiciones en las armaduras. En las superficies de separación, que son planos
+radiales, el campo $\vec E=\dfrac{V_0}{r\ln(R_e/R_i)}\,\uv r$ es tangente: $E_t$ es continua y $D_n=0$ a ambos lados.
+Se cumplen todas las condiciones, y por unicidad (Tema 6) éste es el campo. El mismo $\vec E$ en los dos medios
+implica distinto $\vec D$: $\vec D=\varepsilon_0\vec E$ en el aire y $3\varepsilon_0\vec E$ en el líquido.
+
+\paso{Paso 2: capacidad} La carga del semicilindro interior es $Q=\int D_r(R_i)\,\dd S$, con $\dd S=R_i\,\dd\theta\,\dd z$:
+\begin{equation*}
+Q=\ell R_i\,\frac{V_0}{R_i\ln(R_e/R_i)}\big[\varepsilon_0\,\alpha+3\varepsilon_0(\pi-\alpha)\big]
+\quad\Longrightarrow\quad
+C(\alpha)=\frac{\varepsilon_0\ell\,(3\pi-2\alpha)}{\ln(R_e/R_i)} .
+\end{equation*}
+
+\paso{Paso 3: par} A potencial constante, por la proposición~\ref{prop:TV-dielectricos},
+\begin{equation}\label{eq:p510}
+\tau_\alpha=+\pd{U_e}{\alpha}\bigg|_{V_0}=\frac12V_0^2\dv{C}{\alpha}=\res{-\frac{\varepsilon_0V_0^2\,\ell}{\ln(R_e/R_i)}} .
+\end{equation}
+El signo negativo indica que el par tiende a disminuir $\alpha$: el sistema gira para meter más hueco en el
+líquido, donde la capacidad es mayor.
+
+\paso{Comprobaciones} $\varepsilon_0V_0^2\ell$ tiene dimensiones de energía, como un par. El par no depende de
+$\alpha$, por la misma razón que la fuerza del problema~5.9: girar sólo transfiere un sector idéntico de un medio
+al otro.
+\end{resolucion}
+
+\begin{observacion}[Por qué es un voltímetro]
+Si un muelle de torsión de constante $\kappa$ se opone al giro, el equilibrio se alcanza con un ángulo girado
+$\Delta\alpha=\varepsilon_0\ell V_0^2/\big(\kappa\ln(R_e/R_i)\big)$, proporcional a $V_0^2$. Como sólo depende del
+cuadrado de la tensión, el instrumento mide igual tensiones de un signo que del otro y, con tensión alterna, su valor
+eficaz. Además no consume corriente en régimen estacionario.
+\end{observacion}
+
+% ---------------------------------------------------------------------
+\subsection{Resumen de resultados}
+
+\begin{table}[h]
+\centering\small
+\caption{Resultados de los seminarios del Tema 5 (segunda parte).}
+\label{tab:resultados2}
+\renewcommand\arraystretch{1.7}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problema & Resultado & Método\\
+\midrule
+5.1(b) & $U_e=\dfrac{Q^2}{8\pi a}\Big(\dfrac{1}{5\varepsilon}+\dfrac1{\varepsilon_0}\Big)$ & M6\\
+5.6 & $F=\dfrac{3Q^2bd}{2\varepsilon_0S(b+3x)^2}$ (hacia dentro) & M4\\
+5.10 & $\tau=-\dfrac{\varepsilon_0V_0^2\ell}{\ln(R_e/R_i)}$ (hacia el líquido) & M4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{receta}{Lista de control (segunda parte)}
+\begin{itemize}
+\item ¿He calculado $\vec D$ con la carga \emph{libre} y después $\vec E=\vec D/\varepsilon$ en cada medio?
+\item ¿He usado $\frac12\vec E\cdot\vec D$, y no $\frac{\varepsilon_0}{2}E^2$, donde hay dieléctrico?
+\item En las fuerzas, ¿la capacidad $C(\xi)$ incluye el dieléctrico? ¿Está el sistema aislado o con batería?
+\item ¿El signo indica que el sistema aumenta su capacidad (el dieléctrico entra en la región de campo)?
+\item ¿Recupero el resultado del vacío con $\varepsilon\to\varepsilon_0$?
+\end{itemize}
+\end{receta}
+
+% =====================================================================
+\appendix
+\renewcommand\thesection{B}
+\section{Formulario del Tema 5 (segunda parte)}
+
+\begin{table}[h]
+\centering\small
+\caption{Formulario del Tema 5. Energía y fuerzas, segunda parte (medios lineales salvo indicación).}
+\renewcommand\arraystretch{1.75}
+\begin{tabular}{@{}p{3.5cm}p{7.6cm}l@{}}
+\toprule
+Magnitud o resultado & Expresión & Referencia\\
+\midrule
+Trabajo sobre la carga libre & $\delta W=\displaystyle\int\delta\rho_f\,\varphi\,\dd V$,\quad $U_e=\dfrac12\displaystyle\int\rho_f\varphi\,\dd V$ & def.~\ref{def:energia-dielectricos}\\
+Energía en función de los campos & $U_e=\displaystyle\int\dd V\int_0^{\vec D}\vec E\cdot\delta\vec D$ (cualquier medio) & prop.~\ref{prop:U-campos}\\
+Medio lineal & $U_e=\dfrac12\displaystyle\int\vec E\cdot\vec D\,\dd V$,\quad $u_e=\dfrac12\vec E\cdot\vec D=\dfrac{\varepsilon}{2}E^2=\dfrac{D^2}{2\varepsilon}$ & cor.~\ref{cor:U-lineal}\\
+Reparto & $\dfrac12\vec E\cdot\vec D=\dfrac{\varepsilon_0}{2}E^2+\dfrac12\vec E\cdot\vec P$ & obs.~\ref{obs:donde-energia}\\
+Cambio de medio & $\Delta U_e=\dfrac12\displaystyle\int_V(\varepsilon_1-\varepsilon_2)\,\vec E\cdot\vec E_i\,\dd V$ & prop.~\ref{prop:cambio-medio}\\
+Dieléctrico en el vacío & $\Delta U_e=-\dfrac12\displaystyle\int_V\vec P\cdot\vec E_0\,\dd V$ & cor.~\ref{cor:vacio}\\
+Dielectroforesis & $\vec F\simeq\dfrac12(\varepsilon-\varepsilon_0)V\,\nab E_0^2$;\quad esfera: $2\pi\varepsilon_0a^3\dfrac{\varepsilon_r-1}{\varepsilon_r+2}\nab E_0^2$ & prop.~\ref{prop:DEP}, ampl.~\ref{amp:CM}\\
+Trabajos virtuales & $F_\xi=\dfrac12V^2\dv{C}{\xi}=\dfrac{Q^2}{2C^2}\dv{C}{\xi}$, con $C$ que incluye el dieléctrico & prop.~\ref{prop:TV-dielectricos}\\
+Líquido entre placas & $h=\dfrac{(\varepsilon-\varepsilon_0)V^2}{2\rho_mg\,d^2}$ & ej.~\ref{ej:liquido}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}\small
+\bibitem[4]{tema4} D. Martín Guerrero. \emph{Materiales dieléctricos} (Electromagnetismo I, Tema 4). Apuntes formalizados
+con seminarios prácticos. Grado en Física, Universidad de Salamanca, 2026.
+\bibitem[7]{figuras5} Departamento de Física Aplicada. \emph{Electromagnetismo I. Tema 5: Energía y fuerzas (figuras)}.
+Incluye la dielectroforesis (UCM-ELEC Group). Material de la asignatura. Grado en Física, Universidad de Salamanca, 2025.
+\bibitem[8]{problemas5} Departamento de Física Aplicada. \emph{Electromagnetismo I. Tema 5: Energía y fuerzas
+(relación de problemas)}. Material de la asignatura. Grado en Física, Universidad de Salamanca, curso 2025-2026.
+\bibitem[10]{griffiths} D. J. Griffiths. \emph{Introduction to Electrodynamics}. 4.ª ed. §4.4.3: «Energy in dielectric
+systems»; §4.4.4: «Forces on dielectrics». Cambridge University Press, 2017.
+\bibitem[11]{wangsness} R. K. Wangsness. \emph{Electromagnetic Fields}. 2.ª ed. Cap. 10, §10-6 y 10-7: energía y fuerzas
+con dieléctricos. John Wiley \& Sons, 1986.
+\bibitem[14]{jackson} J. D. Jackson. \emph{Classical Electrodynamics}. 3.ª ed. §4.7: «Electrostatic energy in dielectric
+media». John Wiley \& Sons, 1999.
+\bibitem[15]{teoria6} Departamento de Física Aplicada. \emph{Electromagnetismo I. Tema V: Energía y fuerzas}. Apuntes de
+teoría, §V.6: «Energía en presencia de dieléctricos». Material de la asignatura. Grado en Física, Universidad de
+Salamanca, 2025.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,340 @@
+% =====================================================================
+%  apuntes-electro.sty · Apuntes formalizados de Electromagnetismo I
+%  Versión clara (para imprimir) del estilo de los apuntes: fondo blanco,
+%  paleta azul petróleo / violeta / cobre, entornos en cajas con pestaña.
+%  Opción [contorno]: pestañas perfiladas en versalitas (como el Tema 6, parte I).
+%  Compilar con LuaLaTeX.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{apuntes-electro}[2026/12/16 apuntes formalizados, Electromagnetismo I]
+\newif\if@contorno
+\DeclareOption{contorno}{\@contornotrue}
+\ProcessOptions\relax
+
+% ---------------------------------------------------------------------
+%  Idioma, tipografía y matemáticas
+% ---------------------------------------------------------------------
+\RequirePackage[spanish,es-noshorthands,es-lcroman,es-tabla,es-nodecimaldot]{babel}
+\RequirePackage{fontspec}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}]
+\setsansfont{Latin Modern Sans}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{bm}
+\RequirePackage{esint}
+\RequirePackage[protrusion=true,expansion=false,tracking=true]{microtype}
+\RequirePackage{geometry}
+\geometry{a4paper,top=2.6cm,bottom=2.6cm,inner=2.6cm,outer=2.6cm,headsep=0.9cm}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{array,booktabs,multicol}
+\RequirePackage{enumitem}
+\RequirePackage{xparse}
+\RequirePackage[font=small,labelsep=period]{caption}
+\RequirePackage{subcaption}
+\RequirePackage{titlesec,titletoc}
+\RequirePackage{fancyhdr}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.markings,decorations.pathmorphing,
+  shapes.geometric,fit,patterns,3d,angles,quotes,intersections,fadings}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween,colormaps}
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\pretocmd{\section}{\Needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{6\baselineskip}}{}{}
+
+% ---------------------------------------------------------------------
+%  Paleta de Electromagnetismo I (versión clara)
+% ---------------------------------------------------------------------
+\definecolor{bg}{HTML}{FFFFFF}
+\definecolor{fg}{HTML}{1C2028}
+\definecolor{boxbg}{HTML}{F2F5F8}
+\definecolor{acc}{HTML}{0B6F82}    % azul petróleo
+\definecolor{lav}{HTML}{5B3BB0}    % violeta
+\definecolor{gold}{HTML}{A35F0C}   % cobre
+\definecolor{rojo}{HTML}{B2302B}
+\definecolor{azul}{HTML}{2B53C2}
+\definecolor{verde}{HTML}{1B7A44}
+\definecolor{muted}{HTML}{5B6270}
+\definecolor{rulec}{HTML}{CDD3DB}
+\definecolor{sky}{HTML}{2E5A88}
+\definecolor{tinta}{HTML}{343B47}
+% gradiente para familias de curvas
+\definecolor{c0}{HTML}{0B6F82}
+\definecolor{c1}{HTML}{2B53C2}
+\definecolor{c2}{HTML}{5B3BB0}
+\definecolor{c3}{HTML}{A3307A}
+\definecolor{c4}{HTML}{B2302B}
+\definecolor{c5}{HTML}{A35F0C}
+% rellenos suaves para regiones (conductores, dieléctricos, líquidos)
+\definecolor{conductor}{HTML}{B9C1CC}
+\definecolor{dielec}{HTML}{DCEBF0}
+\definecolor{dielec2}{HTML}{E7E1F5}
+
+\color{fg}
+\AtBeginDocument{\color{fg}}
+
+\RequirePackage[colorlinks=true,linkcolor=acc,citecolor=acc,urlcolor=acc,
+  bookmarksnumbered=true,pdfborder={0 0 0}]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Datos del documento
+% ---------------------------------------------------------------------
+\newcommand\asignatura[1]{\gdef\@asignatura{#1}}
+\newcommand\cabecera[1]{\gdef\@cabecera{#1}}
+\asignatura{Electromagnetismo I}
+\cabecera{}
+
+% ---------------------------------------------------------------------
+%  Cabeceras y pies
+% ---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\headrule{{\color{rulec}\hrule height\headrulewidth width\headwidth\vskip-\headrulewidth}}
+\fancyhead[LE]{\color{muted}\small\thepage}
+\fancyhead[RE]{\color{muted}\small\textsc{\@asignatura}}
+\fancyhead[LO]{\color{muted}\small\textsc{\@cabecera}}
+\fancyhead[RO]{\color{muted}\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand\headrulewidth{0pt}}
+\setlength{\headheight}{14pt}
+
+% ---------------------------------------------------------------------
+%  Secciones
+% ---------------------------------------------------------------------
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{fg}}
+  {\color{acc}\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{fg}}
+  {\color{acc}\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{fg}}
+  {\color{acc}\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{3.0ex plus 1ex minus .3ex}{1.8ex plus .3ex}
+\titlespacing*{\subsection}{0pt}{2.6ex plus 1ex minus .3ex}{1.4ex plus .2ex}
+\titlespacing*{\subsubsection}{0pt}{2.0ex plus .8ex minus .2ex}{1.0ex plus .2ex}
+
+\titlecontents{section}[1.6em]{\addvspace{6pt}\bfseries\color{acc}}
+  {\contentslabel[\thecontentslabel]{1.6em}}{}
+  {\normalfont\color{rulec}\titlerule*[0.6pc]{.}\bfseries\color{acc}\contentspage}
+\titlecontents{subsection}[3.9em]{\addvspace{1pt}\small\color{acc}}
+  {\contentslabel[\thecontentslabel]{2.3em}}{}
+  {\color{rulec}\titlerule*[0.6pc]{.}\color{muted}\contentspage}
+\renewcommand\contentsname{Índice}
+\setcounter{tocdepth}{2}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\captionsetup{labelfont={sc,color=acc},textfont={color=tinta},
+  margin=1.2em,justification=justified,singlelinecheck=true}
+\captionsetup[figure]{name=Figura}
+\captionsetup[sub]{labelfont={color=fg},textfont={color=fg},labelformat=parens,labelsep=space}
+
+% ---------------------------------------------------------------------
+%  Listas
+% ---------------------------------------------------------------------
+\setlist{itemsep=2pt,topsep=4pt}
+\setlist[enumerate,1]{label=\textcolor{acc}{\bfseries\arabic*.},leftmargin=1.7em}
+\setlist[enumerate,2]{label=\textcolor{lav}{(\alph*)},leftmargin=1.8em}
+\setlist[itemize,1]{label={\color{acc}\scriptsize$\blacktriangleright$},leftmargin=1.4em}
+\setlist[itemize,2]{label={\color{lav}\tiny$\blacksquare$},leftmargin=1.4em}
+\newlist{pasos}{enumerate}{1}
+\setlist[pasos]{label=\textcolor{acc}{\bfseries\arabic*.},leftmargin=1.7em,itemsep=4pt,topsep=4pt}
+
+% ---------------------------------------------------------------------
+%  Entornos en caja con pestaña
+% ---------------------------------------------------------------------
+\newcounter{entorno}[section]
+\let\@numfijo\relax
+\newcommand\fijanum[1]{\gdef\@numfijo{#1}}
+\renewcommand\theentorno{\ifx\@numfijo\relax\thesection.\arabic{entorno}\else\@numfijo\fi}
+
+\if@contorno
+  % pestaña perfilada, título en versalitas del color del marco
+  \tcbset{caja/.style={enhanced,breakable,colback=boxbg,coltext=fg,colframe=#1,
+      boxrule=0.6pt,arc=1.2pt,left=8pt,right=8pt,top=10pt,bottom=7pt,
+      before skip=12pt,after skip=10pt,
+      attach boxed title to top left={xshift=8pt,yshift=-7pt},
+      boxed title style={colback=boxbg,colframe=#1,boxrule=0.5pt,arc=1pt,
+        left=4pt,right=4pt,top=1.5pt,bottom=1.5pt},
+      fonttitle=\normalfont\small,coltitle=#1}}
+  \newcommand\@titulo[3]{\textcolor{#1}{\textsc{#2~\theentorno}}%
+    \if\relax\detokenize{#3}\relax\else\ \textcolor{fg}{\itshape(#3)}\fi}
+  \newcommand\@titulosn[3]{\textcolor{#1}{\textsc{#2}}%
+    \if\relax\detokenize{#3}\relax\else\ \textcolor{fg}{\itshape(#3)}\fi}
+\else
+  % pestaña rellena, título en paloseco blanco
+  \tcbset{caja/.style={enhanced,breakable,colback=boxbg,coltext=fg,colframe=#1,
+      boxrule=0.6pt,arc=1.6pt,left=8pt,right=8pt,top=11pt,bottom=7pt,
+      before skip=13pt,after skip=10pt,
+      attach boxed title to top left={xshift=7pt,yshift=-7.5pt},
+      boxed title style={colback=#1,colframe=#1,boxrule=0pt,arc=1.4pt,
+        left=4pt,right=4pt,top=1.6pt,bottom=1.6pt},
+      fonttitle=\sffamily\small,coltitle=white}}
+  \newcommand\@titulo[3]{\textbf{#2~\theentorno}%
+    \if\relax\detokenize{#3}\relax\else\ (#3)\fi}
+  \newcommand\@titulosn[3]{\textbf{#2}%
+    \if\relax\detokenize{#3}\relax\else\ (#3)\fi}
+\fi
+
+\NewDocumentEnvironment{definicion}{O{}}
+  {\refstepcounter{entorno}\begin{tcolorbox}[caja=acc,title={\@titulo{acc}{Definición}{#1}}]\upshape}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{proposicion}{O{}}
+  {\refstepcounter{entorno}\begin{tcolorbox}[caja=lav,title={\@titulo{lav}{Proposición}{#1}}]\itshape}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{lema}{O{}}
+  {\refstepcounter{entorno}\begin{tcolorbox}[caja=lav,title={\@titulo{lav}{Lema}{#1}}]\itshape}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{corolario}{O{}}
+  {\refstepcounter{entorno}\begin{tcolorbox}[caja=lav,title={\@titulo{lav}{Corolario}{#1}}]\itshape}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{teorema}{O{}}
+  {\refstepcounter{entorno}\begin{tcolorbox}[caja=lav,title={\@titulo{lav}{Teorema}{#1}}]\itshape}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{principio}{O{}}
+  {\refstepcounter{entorno}\begin{tcolorbox}[caja=gold,title={\@titulo{gold}{Principio}{#1}}]\itshape}
+  {\end{tcolorbox}}
+
+\NewDocumentEnvironment{demostracion}{O{}}
+  {\par\addvspace{6pt}\Needspace{4\baselineskip}\noindent{\color{acc}\bfseries\itshape Demostración%
+     \if\relax\detokenize{#1}\relax\else\ \normalfont\itshape(#1)\fi.}\ \ignorespaces}
+  {\par\nobreak\vspace{-2pt}\noindent\hfill\textcolor{muted}{\small$\blacksquare$}\par\addvspace{8pt}}
+\NewDocumentEnvironment{observacion}{O{}}
+  {\par\addvspace{8pt}\refstepcounter{entorno}\noindent
+   {\color{lav}\bfseries\itshape Observación~\theentorno}%
+   \if\relax\detokenize{#1}\relax\else\ \textcolor{lav}{\itshape(#1)}\fi\textcolor{lav}{.}\ \ignorespaces}
+  {\par\addvspace{8pt}}
+\NewDocumentEnvironment{ejemplo}{O{}}
+  {\par\addvspace{8pt}\refstepcounter{entorno}\noindent
+   {\color{acc}\bfseries Ejemplo~\theentorno}%
+   \if\relax\detokenize{#1}\relax\else\ \textcolor{acc}{\itshape(#1)}\fi\textcolor{acc}{.}\ \ignorespaces}
+  {\par\addvspace{8pt}}
+\NewDocumentEnvironment{notacion}{O{}}
+  {\par\addvspace{8pt}\refstepcounter{entorno}\noindent
+   {\color{acc}\bfseries Notación~\theentorno}%
+   \if\relax\detokenize{#1}\relax\else\ \textcolor{acc}{\itshape(#1)}\fi\textcolor{acc}{.}\ \ignorespaces}
+  {\par\addvspace{8pt}}
+\NewDocumentEnvironment{ampliacion}{O{}}
+  {\par\addvspace{8pt}\refstepcounter{entorno}\noindent
+   {\color{gold}\bfseries\itshape Ampliación~\theentorno}%
+   \if\relax\detokenize{#1}\relax\else\ \textcolor{gold}{\itshape(#1)}\fi\textcolor{gold}{.}\ \ignorespaces}
+  {\par\addvspace{8pt}}
+
+% Problemas: enunciado en caja cobre, resolución con pasos
+\newcounter{problema}
+\NewDocumentEnvironment{problema}{m O{}}
+  {\begin{tcolorbox}[caja=gold,colback=white,title={\@titulosn{gold}{Problema~#1}{#2}}]\upshape}
+  {\end{tcolorbox}}
+\NewDocumentEnvironment{resolucion}{}
+  {\par\addvspace{4pt}\noindent{\color{acc}\bfseries\itshape Resolución.}\par\nobreak\vspace{2pt}}
+  {\par\nobreak\vspace{-2pt}\noindent\hfill\textcolor{muted}{\small$\blacksquare$}\par\addvspace{8pt}}
+\newcommand\paso[1]{\par\addvspace{5pt}\noindent{\color{acc}\bfseries #1.}\ \ignorespaces}
+
+% Cajas con barra lateral
+\newtcolorbox{receta}[1]{enhanced,breakable,colback=boxbg,coltext=fg,frame hidden,
+  borderline west={2.4pt}{0pt}{acc},arc=0pt,left=10pt,right=10pt,top=7pt,bottom=7pt,
+  before skip=12pt,after skip=12pt,
+  before upper={{\sffamily\bfseries\color{acc}#1}\par\vspace{4pt}}}
+\newtcolorbox{trampa}[1][Trampa habitual]{enhanced,breakable,colback=boxbg,coltext=fg,frame hidden,
+  borderline west={2.4pt}{0pt}{rojo},arc=0pt,left=10pt,right=10pt,top=7pt,bottom=7pt,
+  before skip=12pt,after skip=12pt,
+  before upper={{\sffamily\bfseries\color{rojo}#1}\par\vspace{3pt}}}
+\newtcolorbox{nota}[1]{enhanced,breakable,colback=boxbg,coltext=fg,frame hidden,
+  borderline west={2.4pt}{0pt}{gold},arc=0pt,left=10pt,right=10pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt,fontupper=\small,
+  before upper={{\sffamily\bfseries\color{gold}#1.}\ }}
+\newtcolorbox{motivacion}[1]{enhanced,breakable,colback=boxbg,coltext=fg,frame hidden,
+  borderline west={2.4pt}{0pt}{acc},arc=0pt,left=10pt,right=10pt,top=6pt,bottom=6pt,
+  before skip=10pt,after skip=10pt,fontupper=\small,
+  before upper={{\sffamily\bfseries\color{acc}#1.}\ }}
+
+\newcommand\res[1]{\tcbhighmath[enhanced,colback=white,colframe=acc,boxrule=0.6pt,
+  arc=1pt,left=4pt,right=4pt,top=3pt,bottom=3pt]{\color{fg}#1}}
+
+% Cabecera de resúmenes / formularios
+\newcommand\titular[3]{%
+  {\centering
+   {\color{acc}\small\textls[180]{\textsc{#2}}}\par\vspace{4pt}
+   {\LARGE\bfseries #1}\par\vspace{3pt}
+   {\color{muted}\itshape\small #3}\par\vspace{4pt}
+   {\color{rulec}\rule{\linewidth}{0.5pt}}\par}\vspace{6pt}}
+
+% Rótulo espaciado (como en las portadas)
+\newcommand\espaciado[1]{\textls[160]{\textsc{#1}}}
+
+% ---------------------------------------------------------------------
+%  Notación
+% ---------------------------------------------------------------------
+\newcommand\dd{\mathop{}\!\mathrm{d}}
+\newcommand\dv[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand\pd[2]{\frac{\partial#1}{\partial#2}}
+\newcommand\norm[1]{\lVert#1\rVert}
+\newcommand\defeq{\mathrel{\overset{\mathrm{def}}{=}}}
+\newcommand\e{\mathrm{e}}
+\newcommand\R{\mathbb{R}}
+\providecommand\sen{\operatorname{sen}}
+\renewcommand\sin{\sen}
+\newcommand\eo{\varepsilon_0}
+\newcommand\vE{\vec E}
+\newcommand\vD{\vec D}
+\newcommand\vP{\vec P}
+\newcommand\vF{\vec F}
+\newcommand\nab{\vec\nabla}
+\newcommand\uv[1]{\hat u_{#1}}
+\newcommand\dV{\dd V}
+\newcommand\dS{\dd\vec S}
+
+% ---------------------------------------------------------------------
+%  Gráficos
+% ---------------------------------------------------------------------
+\pgfplotsset{
+  claro/.style={
+    axis lines=middle, axis line style={muted,line width=0.4pt,-{Stealth[length=4pt]}},
+    tick style={muted,line width=0.4pt}, major tick length=3pt,
+    tick label style={muted,font=\scriptsize},
+    label style={fg,font=\small},
+    every axis x label/.style={at={(ticklabel* cs:1)},anchor=west,font=\small},
+    every axis y label/.style={at={(ticklabel* cs:1)},anchor=south,font=\small},
+    grid=none, clip=true, legend style={draw=none,fill=none,text=fg,font=\scriptsize},
+    every axis plot/.append style={line width=0.9pt},
+    samples=200, /pgf/number format/use comma,
+  },
+  caja/.style={
+    axis lines=box, axis line style={muted,line width=0.4pt},
+    tick style={muted,line width=0.4pt}, major tick length=2.5pt,
+    tick label style={muted,font=\scriptsize}, label style={fg,font=\small},
+    grid=major, grid style={rulec!60,line width=0.3pt},
+    every axis plot/.append style={line width=0.9pt},
+    legend style={draw=none,fill=white,fill opacity=0.9,text opacity=1,font=\scriptsize},
+    /pgf/number format/use comma,
+  },
+}
+\tikzset{
+  >=Stealth,
+  flecha/.style={-{Stealth[length=5pt,width=4pt]},line width=0.6pt},
+  linea/.style={line width=0.55pt,postaction={decorate},decoration={markings,
+     mark=at position #1 with {\arrow{Stealth[length=4pt,width=3.4pt]}}}},
+  linea/.default=0.55,
+  punto/.style={circle,fill=fg,inner sep=1.3pt},
+  cota/.style={{Stealth[length=3.5pt]}-{Stealth[length=3.5pt]},line width=0.4pt,muted},
+  etiqueta/.style={font=\small,text=fg},
+}
+
+% Párrafos
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1pt plus 1pt}
+\linespread{1.06}
+\raggedbottom
+\setlength\emergencystretch{2.5em}
+\renewcommand\topfraction{0.9}
+\renewcommand\bottomfraction{0.8}
+\renewcommand\textfraction{0.07}
+\renewcommand\floatpagefraction{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\endinput
