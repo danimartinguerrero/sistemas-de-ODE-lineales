@@ -1,0 +1,108 @@
+% Guía T3 · secciones 1–2 (repaso teórico)
+\section{Propiedades del conductor en equilibrio}
+
+Un conductor perfecto es un cuerpo con carga libre ilimitada que se mueve sin oposición. En equilibrio
+electrostático las cargas están en reposo, y eso implica:
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item \textbf{Campo nulo en el interior}: $\vE=\vc0$. Si no lo fuera, las cargas se moverían. La
+    redistribución es prácticamente instantánea y crea un campo que anula al externo.
+  \item \textbf{Volumen equipotencial}: de $\vE=-\nab\phi=\vc0$ se sigue $\phi=\cte$ en todo el conductor,
+    incluida su superficie.
+  \item \textbf{Carga neta nula en el interior}: por Gauss, $\nab\cdot\vE=\rho/\eo=0\Rightarrow\rho=0$.
+  \item \textbf{La carga está en las superficies}, exteriores o de las cavidades.
+  \item \textbf{Campo justo fuera de la superficie}, normal a ella:
+    \begin{equation}\label{g3:campo-sup}
+      \vE=\frac{\sigma}{\eo}\,\un.
+    \end{equation}
+    Sale de las condiciones de contorno con $\vE=\vc0$ dentro: la componente tangencial es continua (nula)
+    y la normal salta $\sigma/\eo$.
+  \item \textbf{Efecto punta}: $\sigma$ es mayor donde el radio de curvatura es menor. Con dos esferas lejanas
+    unidas por un hilo, de igual potencial:
+    \begin{equation}\label{g3:punta}
+      \frac{Q_1}{4\pi\eo R_1}=\frac{Q_2}{4\pi\eo R_2}\ \Longrightarrow\ \frac{Q_1}{R_1}=\frac{Q_2}{R_2}
+      \ \Longrightarrow\ \sigma_1R_1=\sigma_2R_2.
+    \end{equation}
+  \item \textbf{Presión electrostática}: sobre cada elemento $\Delta S$ actúa el campo del resto de la carga,
+    que es el promedio del campo dentro ($0$) y fuera ($\sigma/\eo$), es decir, $\sigma/2\eo$. Un elemento no
+    ejerce fuerza sobre sí mismo. La presión es
+    \begin{equation}\label{g3:presion}
+      \mathcal P=\frac{\dif F}{\dif S}=\frac{\sigma^{2}}{2\eo},
+    \end{equation}
+    siempre hacia fuera, tanto si $\sigma>0$ como si $\sigma<0$.
+  \item \textbf{Capacidad de un conductor aislado}: al multiplicar la carga, $\sigma$ y $\phi$ se multiplican
+    en la misma proporción, así que
+    \begin{equation}\label{g3:capacidad}
+      C=\frac{Q}{\phi}\quad(\text{solo depende de la geometría}),\qquad C_{\text{esfera}}=4\pi\eo R.
+    \end{equation}
+    Unidades: faradio (F); en la práctica, $\mu$F, nF y pF.
+\end{enumerate}
+
+\subsection{Cavidades}
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  \textbf{Situación} & \textbf{Cara interior} & \textbf{Cara exterior} & $\vE_{\text{cav}}$ & $\vE_{\text{ext}}$\\
+  \midrule
+  Neutro, cavidad vacía & $0$ & $0$ & $\vc0$ & $\vc0$\\
+  Carga $Q$, cavidad vacía & $0$ & $Q$ & $\vc0$ & $\neq\vc0$\\
+  Neutro, carga $q$ en la cavidad & $-q$ & $+q$ & $\neq\vc0$ & $\neq\vc0$\\
+  Carga $Q$, carga $q$ en la cavidad & $-q$ & $Q+q$ & $\neq\vc0$ & $\neq\vc0$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{receta}{Regla de las caras}
+\begin{itemize}
+  \item \textbf{Cara interior}: lleva la carga opuesta a la que hay dentro de la cavidad. Una gaussiana
+    dentro del metal tiene $\vE=\vc0$, así que encierra carga neta nula.
+  \item \textbf{Cara exterior}: lleva la carga del conductor menos la de la cara interior,
+    $Q_{\text{ext}}=Q-Q_{\text{int}}=Q+q$.
+  \item Una cavidad vacía tiene campo nulo dentro, aunque el conductor esté cargado: es el
+    \textbf{apantallamiento} (jaula de Faraday).
+\end{itemize}
+\end{receta}
+
+\section{Sistemas de conductores: coeficientes}
+
+\subsection{Coeficientes de potencial \texorpdfstring{$p_{ij}$}{pij}}
+
+Para $N$ conductores, el potencial de cada uno depende linealmente de las cargas de todos, incluida la suya:
+\begin{equation}\label{g3:pij}
+  \phi_i=\sum_{j=1}^{N}p_{ij}\,Q_j,\qquad p_{ij}=\frac{\phi_i}{Q_j}\bigg|_{Q_{k\neq j}=0}.
+\end{equation}
+\begin{itemize}
+  \item Solo dependen de la geometría. Formalmente, $p_{ij}=\dfrac{1}{4\pi\eo}\dfrac{1}{Q_iQ_j}
+    \displaystyle\int_{S_i'}\!\int_{S_j'}\frac{\sigma_i\sigma_j}{R_{ij}}\,\dif S_j'\,\dif S_i'$, pero \textbf{no se
+    calculan así}, sino con su interpretación.
+  \item \textbf{Interpretación}: $p_{ij}$ es el potencial del conductor $i$ cuando $j$ tiene carga unidad y los
+    demás están \emph{descargados} (aislados, con carga nula; pueden tener carga inducida en sus caras, pero
+    su carga neta es cero).
+  \item \textbf{Simétricos}: $p_{ij}=p_{ji}$. Si una carga en $j$ lleva $i$ a un potencial $\phi$, la misma carga
+    en $i$ lleva $j$ al mismo $\phi$.
+  \item \textbf{Positivos}: $p_{ij}>0$. Además, como comprobación, $p_{ii}\ge p_{ij}$: un conductor cargado está
+    a mayor potencial que los que solo reciben su influencia.
+\end{itemize}
+
+\subsection{Coeficientes de capacidad e influencia \texorpdfstring{$c_{ij}$}{cij}}
+
+Invirtiendo el sistema \eqref{g3:pij}:
+\begin{equation}\label{g3:cij}
+  Q_i=\sum_{j=1}^{N}c_{ij}\,\phi_j,\qquad (c_{ij})=(p_{ij})^{-1},\qquad
+  c_{ij}=\frac{Q_i}{\phi_j}\bigg|_{\phi_{k\neq j}=0}.
+\end{equation}
+\begin{itemize}
+  \item \textbf{Interpretación}: la columna $j$ de la matriz $(c_{ij})$ son las cargas de todos los conductores
+    cuando $j$ está a potencial unidad y \emph{todos los demás a tierra}.
+  \item $c_{ii}>0$: coeficientes de \textbf{capacidad}.
+  \item $c_{ij}<0$ para $i\neq j$: coeficientes de \textbf{influencia}. Si $j$ está a potencial positivo, induce
+    carga negativa en los conductores a tierra.
+  \item \textbf{Simétricos}: $c_{ij}=c_{ji}$.
+  \item \textbf{Desigualdad de influencia}: las líneas de campo que salen de $j$ terminan en los otros
+    conductores o en el infinito, así que
+    \begin{equation}\label{g3:influencia}
+      c_{jj}\ \ge\ -\sum_{i\neq j}c_{ij}.
+    \end{equation}
+    La igualdad se da en \textbf{influencia total}: todas las líneas que salen de $j$ terminan en los demás
+    conductores, como ocurre con un conductor encerrado dentro de otro.
+\end{itemize}

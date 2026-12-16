@@ -1,0 +1,105 @@
+% Guía T3 · secciones 10–11 (fichas y lista de control)
+\newcommand\ficha[3]{\subsection*{Problema #1. #2\quad{\normalfont\small\color{muted}#3}}}
+\newcommand\trampaficha[1]{\par\noindent{\color{rojo}\itshape Trampa}: #1\par}
+
+\section{Fichas de los siete problemas}
+
+\ficha{1}{Globo conductor y campo de ruptura}{M1}
+\begin{itemize}
+  \item En la superficie, $E=\dfrac{Q}{4\pi\eo R^{2}}=\dfrac{\phi}{R}$.
+  \item El aire se ioniza si $E>E_{\text{rup}}$, así que $\phi_{\max}=E_{\text{rup}}R=3\cdot10^{6}\ \mathrm{V/m}
+    \cdot0{,}05\ \mathrm m$.
+\end{itemize}
+\[\res{\phi_{\max}=1{,}5\cdot10^{5}\ \mathrm V=150\ \mathrm{kV}}\]
+
+\ficha{2}{Cuatro esferas concéntricas, batería entre la primera y la última}{M2}
+\begin{itemize}
+  \item La batería lleva carga de $S_4$ a $S_1$: $Q_1$ y $Q_4=-Q_1$. $S_2$ y $S_3$ siguen neutras, con $\mp Q_1$ en
+    sus caras interior y exterior.
+  \item La carga total es nula, así que $\vE=\vc0$ fuera de $S_4$ y $\phi_4=\phi(\infty)=0$.
+  \item Entre $R_1$ y $R_4$, $\Qenc=Q_1$ siempre (las neutras no aportan):
+    $\phi(r)=\dfrac{Q_1}{4\pi\eo}\Bigl(\dfrac1r-\dfrac{1}{R_4}\Bigr)$.
+  \item Imponiendo $\phi_1-\phi_4=V_0$ se despeja $Q_1$.
+\end{itemize}
+\[\res{\phi_2=\frac{Q_1}{4\pi\eo}\Bigl(\frac{1}{R_2}-\frac{1}{R_4}\Bigr),\qquad
+  \phi_3=\frac{Q_1}{4\pi\eo}\Bigl(\frac{1}{R_3}-\frac{1}{R_4}\Bigr),\qquad
+  Q_1=4\pi\eo V_0\frac{R_1R_4}{R_4-R_1}}\]
+\trampaficha{pensar que $S_2$ y $S_3$ cambian el campo. Al ser neutras y finas, solo adoptan el potencial del
+radio donde están.}
+
+\ficha{3}{Condensador esférico: coeficientes}{M3}
+\paso{Camino B}Con $k=1/4\pi\eo$:
+\begin{itemize}
+  \item $Q_1=1$, $Q_2=0$: la esfera exterior queda neutra con $-1$ y $+1$ en sus caras. Entonces
+    $\phi_1=\dfrac ka$ y $\phi_2=\dfrac kb$, de modo que $p_{11}=\dfrac ka$ y $p_{21}=\dfrac kb$.
+  \item $Q_1=0$, $Q_2=1$: el campo dentro de la esfera exterior es nulo, así que $\phi_1=\phi_2=\dfrac kb$:
+    $p_{12}=p_{22}=\dfrac kb$.
+  \item Determinante: $p_{11}p_{22}-p_{12}^{2}=k^{2}\dfrac{b-a}{ab^{2}}$. Se invierte.
+\end{itemize}
+\paso{Camino A}Como comprobación:
+\begin{itemize}
+  \item $\phi_1=1$, $\phi_2=0$: entre las esferas, $\phi_1-\phi_2=kQ_1\bigl(\frac1a-\frac1b\bigr)=1$, de donde
+    $c_{11}=Q_1$. La exterior está a tierra, así que la carga total es nula y $c_{21}=-c_{11}$.
+  \item $\phi_1=0$, $\phi_2=1$: $kQ_1\bigl(\frac1a-\frac1b\bigr)=-1$ da $c_{12}$; y $k\dfrac{Q_1+Q_2}{b}=1$ da
+    $c_{22}=4\pi\eo b-c_{12}$.
+\end{itemize}
+\[\res{c_{11}=4\pi\eo\frac{ab}{b-a},\quad c_{12}=c_{21}=-4\pi\eo\frac{ab}{b-a},\quad
+  c_{22}=4\pi\eo\frac{b^{2}}{b-a},\quad C=4\pi\eo\frac{ab}{b-a}}\]
+\par\noindent{\itshape Comprobaciones}: $c_{11}=-c_{21}$ (la esfera interior está en influencia total) y
+$c_{22}+c_{12}=4\pi\eo b>0$ (parte de las líneas de la exterior van al infinito). Además,
+$C=\dfrac{1}{p_{11}+p_{22}-2p_{12}}=\dfrac{1}{k(1/a-1/b)}$.
+
+\ficha{4}{Condensador cilíndrico}{M2}
+\begin{itemize}
+  \item Cargas $\pm\lambda$ por unidad de longitud. Entre los cilindros, $E=\dfrac{\lambda}{2\pi\eo r}$.
+  \item $\phi_a-\phi_b=\displaystyle\int_a^{b}\frac{\lambda}{2\pi\eo r}\,\dif r=\frac{\lambda}{2\pi\eo}\ln\frac ba$.
+\end{itemize}
+\[\res{\frac{C}{\ell}=\frac{\lambda}{\phi_a-\phi_b}=\frac{2\pi\eo}{\ln(b/a)}}\]
+
+\ficha{5}{Placas planas paralelas}{M4}
+\begin{itemize}
+  \item Condensador ($Q_1=Q$, $Q_2=-Q$): las caras exteriores quedan descargadas y las interiores llevan
+    $\pm Q$. Entonces $E=\dfrac{Q}{\eo A}$, $\Delta\phi=\dfrac{Qd}{\eo A}$ y $C=\eo A/d$.
+  \item Cargas cualesquiera: las de la receta M4.
+\end{itemize}
+\[\res{C=\eo\frac Ad,\qquad \text{interiores: }\frac{Q_1-Q_2}{2},\ \frac{Q_2-Q_1}{2},\qquad
+  \text{exteriores: }\frac{Q_1+Q_2}{2}}\]
+
+\ficha{6}{Tres esferas alineadas, laterales a tierra}{M5}
+Esferas 1, 2 (central, carga $Q$) y 3. Distancias $d_{12}=d_{23}=d$ y $d_{13}=2d$.
+\begin{itemize}
+  \item Por simetría, $q_1=q_3=q$.
+  \item $\phi_1=0$: $\dfrac qR+\dfrac Qd+\dfrac{q}{2d}=0$, de donde $q=-\dfrac{2QR}{2d+R}$.
+  \item $\phi_2=\dfrac{1}{4\pi\eo}\Bigl(\dfrac QR+\dfrac{2q}{d}\Bigr)=\dfrac{Q}{4\pi\eo}\Bigl(\dfrac1R-\dfrac{4R}{d(2d+R)}\Bigr)$.
+\end{itemize}
+\[\res{\phi_2=\frac{Q}{4\pi\eo}\,\frac{2d^{2}+Rd-4R^{2}}{Rd\,(2d+R)}\ \simeq\
+  \frac{Q}{4\pi\eo R}\Bigl(1-\frac{2R^{2}}{d^{2}}\Bigr)}\]
+\par\noindent{\itshape Interpretación}: las esferas a tierra adquieren carga negativa y rebajan el potencial de
+la central respecto del de una esfera aislada, $Q/4\pi\eo R$.
+
+\ficha{7}{Tres esferas en triángulo, a tierra una a una}{M5}
+Todas las distancias valen $b$ y la carga inicial es $q$ en las tres.
+\begin{itemize}
+  \item \textbf{Etapa 1} (tierra en la 1; la 2 y la 3 tienen $q$): $\dfrac{q_1}{a}+\dfrac qb+\dfrac qb=0$, de donde
+    $q_1=-\dfrac{2qa}{b}$.
+  \item \textbf{Etapa 2} (tierra en la 2; la 1 tiene $q_1$ y la 3 tiene $q$): $\dfrac{q_2}{a}+\dfrac{q_1+q}{b}=0$,
+    de donde $q_2=-\dfrac ab\,(q+q_1)$.
+  \item \textbf{Etapa 3} (tierra en la 3): $q_3=-\dfrac ab\,(q_1+q_2)$.
+\end{itemize}
+\[\res{q_1=-\frac{2qa}{b},\qquad q_2=-\frac{qa\,(b-2a)}{b^{2}},\qquad q_3=\frac{qa^{2}\,(3b-2a)}{b^{3}}}\]
+\trampaficha{en cada etapa hay que usar las cargas \emph{actuales} de las demás, no las iniciales. La~3 acaba
+positiva porque las otras dos son ya negativas.}
+
+\section{Lista de control}
+
+\begin{nota}{Lista de control}
+\begin{itemize}
+  \item ¿He asignado la carga de \textbf{cada cara} con la regla de las caras?
+  \item ¿He distinguido \textbf{a tierra} ($\phi=0$) de \textbf{descargado} ($Q=0$)?
+  \item En $p_{ij}$, ¿los demás están \textbf{descargados}? En $c_{ij}$, ¿los demás están \textbf{a tierra}?
+  \item ¿Son simétricas las matrices? ¿Tienen los signos correctos ($p_{ij}>0$, $c_{ii}>0$, $c_{ij}<0$)?
+  \item ¿Se cumple $c_{jj}\ge-\sum_{i\neq j}c_{ij}$, con igualdad en influencia total?
+  \item ¿Coincide la capacidad calculada directamente con $1/(p_{11}+p_{22}-2p_{12})$?
+  \item En procesos por etapas, ¿he congelado la carga de los conductores ya desconectados?
+\end{itemize}
+\end{nota}

@@ -1,0 +1,209 @@
+% Guía T3 · secciones 2.3–9 (condensador, traducción y métodos M1–M5)
+\begin{nota}{Inversa de una matriz \texorpdfstring{$2\times2$}{2x2}}
+\begin{equation}\label{g3:inversa}
+  \begin{pmatrix}c_{11}&c_{12}\\ c_{12}&c_{22}\end{pmatrix}=\frac{1}{p_{11}p_{22}-p_{12}^{2}}
+  \begin{pmatrix}p_{22}&-p_{12}\\ -p_{12}&p_{11}\end{pmatrix}.
+\end{equation}
+Comprobación del signo: como $p_{12}>0$, sale $c_{12}<0$.
+\end{nota}
+
+\subsection{Condensador}
+
+Un condensador son dos conductores en influencia total, con cargas $+Q$ y $-Q$ (las placas o armaduras).
+Con \eqref{g3:pij}:
+\begin{equation}\label{g3:condensador}
+  \phi_1-\phi_2=Q\,(p_{11}+p_{22}-2p_{12})\ \Longrightarrow\ C=\frac{Q}{\phi_1-\phi_2}
+  =\frac{1}{p_{11}+p_{22}-2p_{12}}=\frac{c_{11}c_{22}-c_{12}^{2}}{c_{11}+c_{22}+2c_{12}}.
+\end{equation}
+La última forma sale de sustituir $p_{11}=c_{22}/D$, $p_{22}=c_{11}/D$ y $p_{12}=-c_{12}/D$, con
+$D=c_{11}c_{22}-c_{12}^{2}$.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+  \toprule
+  \textbf{Condensador} & \textbf{Campo entre placas} & \textbf{Capacidad}\\
+  \midrule
+  Esférico ($a<b$) & $\dfrac{Q}{4\pi\eo r^{2}}$ & $4\pi\eo\dfrac{ab}{b-a}$\\[2ex]
+  Cilíndrico ($a<b$, longitud $\ell$) & $\dfrac{Q/\ell}{2\pi\eo r}$ & $\dfrac{2\pi\eo\ell}{\ln(b/a)}$\\[2ex]
+  Plano (área $A$, separación $d$) & $\dfrac{Q}{\eo A}$ & $\eo\dfrac{A}{d}$\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\section{Traducir la situación física a ecuaciones}\label{g3:traduccion}
+
+Cada conductor aporta una ecuación y una incógnita: o se conoce su carga, o se conoce su potencial.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
+  \toprule
+  \textbf{Situación} & \textbf{Dato} & \textbf{Incógnita}\\
+  \midrule\endhead
+  Aislado & $Q_i$ conocida (se conserva) & $\phi_i$\\
+  Conectado a tierra & $\phi_i=0$ & $Q_i$ (fluye carga desde o hacia tierra)\\
+  Unido a $j$ por un hilo fino & $\phi_i=\phi_j$ y $Q_i+Q_j$ conservada & El reparto $Q_i$, $Q_j$\\
+  Batería $V_0$ entre $i$ y $j$ & $\phi_i-\phi_j=V_0$ y $Q_i+Q_j$ conservada & $Q_i$ (y $Q_j=-Q_i$ si eran neutros)\\
+  Se conecta y se desconecta & Tras desconectar, la carga queda congelada & La carga en el equilibrio de cada etapa\\
+  \bottomrule
+\end{longtable}}
+
+\begin{trampa}[Trampas habituales]
+\begin{itemize}
+  \item \textbf{A tierra no significa descargado}: $\phi=0$, pero $Q\neq0$ en general. Es lo que define los
+    coeficientes de influencia.
+  \item \textbf{Descargado no significa a potencial cero}: un conductor neutro cerca de otro cargado adquiere
+    potencial.
+  \item Un \textbf{hilo fino} solo iguala potenciales; su propia carga y su influencia se desprecian.
+\end{itemize}
+\end{trampa}
+
+\section{Mapa de decisión}\label{g3:mapa}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.38\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+  \toprule
+  \textbf{Lo que pide el enunciado} & \textbf{Método}\\
+  \midrule\endhead
+  Potencial o campo de un conductor aislado; ruptura dieléctrica; efecto punta &
+    \textbf{M1.} Conductor aislado (\S\ref{g3:M1}). Problema 1.\\
+  Esferas o cilindros concéntricos con cargas, tierras o baterías &
+    \textbf{M2.} Cadena de Gauss y potenciales (\S\ref{g3:M2}). Problemas 2 y 4.\\
+  «Calcula los coeficientes de capacidad e influencia» & \textbf{M3.} Coeficientes (\S\ref{g3:M3}). Problema 3.\\
+  Placas planas paralelas; cargas en cada cara & \textbf{M4.} Superposición de planos (\S\ref{g3:M4}). Problema 5.\\
+  Esferas pequeñas y lejanas ($d\gg R$); tierras sucesivas &
+    \textbf{M5.} Esferas lejanas con $p_{ij}$ aproximados (\S\ref{g3:M5}). Problemas 6 y 7.\\
+  \bottomrule
+\end{longtable}}
+
+\section{M1: conductor aislado}\label{g3:M1}
+
+\begin{receta}{Receta}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Potencial de la esfera aislada: $\phi=\dfrac{Q}{4\pi\eo R}$, con $C=4\pi\eo R$.
+  \item Campo justo fuera: $E=\dfrac{\sigma}{\eo}=\dfrac{Q}{4\pi\eo R^{2}}=\dfrac{\phi}{R}$.
+  \item La relación $E_{\text{sup}}=\phi/R$ liga potencial y campo en la superficie: a igual potencial, el campo
+    en la superficie es mayor cuanto menor es el radio. Es otra cara del efecto punta.
+\end{enumerate}
+\end{receta}
+
+\section{M2: conductores concéntricos}\label{g3:M2}
+
+\begin{receta}{Receta}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item \textbf{Cargas en cada cara}, de dentro hacia fuera, con la regla de las caras: cada cara interior
+    lleva menos la carga total encerrada, y la exterior el resto de la carga del conductor.
+  \item \textbf{Gauss en cada hueco}: en el hueco entre los conductores $k$ y $k+1$, el campo es
+    $\dfrac{\Qenc}{4\pi\eo r^{2}}$ (o $\dfrac{\lambda_{\text{enc}}}{2\pi\eo r}$ en cilíndricas), con $\Qenc$ la suma
+    de las cargas netas de los conductores interiores. Dentro del metal, $\vE=\vc0$.
+  \item \textbf{Potencial del más externo}: $\phi_N=\dfrac{Q_{\text{total}}}{4\pi\eo R_N}$. Si está a tierra,
+    $Q_{\text{total}}=0$ y el campo exterior es nulo.
+  \item \textbf{Cadena hacia dentro}: $\phi_k-\phi_{k+1}=\dfrac{\Qenc}{4\pi\eo}\Bigl(\dfrac{1}{R_k}-\dfrac{1}{R_{k+1}}\Bigr)$.
+  \item \textbf{Imponer las condiciones} (tierra, batería, aislado) y despejar.
+\end{enumerate}
+\end{receta}
+
+\begin{nota}{Observación}
+Una cáscara conductora fina y neutra no altera el campo: lleva $-Q$ en su cara interior y $+Q$ en la
+exterior, ambas en el mismo radio. Sí cambia su potencial, que es el del radio donde está.
+\end{nota}
+
+\section{M3: coeficientes de capacidad e influencia}\label{g3:M3}
+
+Hay dos caminos, según qué sea más fácil calcular.
+
+\begin{receta}{Camino A: directo, con potenciales impuestos}
+Para cada $j$:
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Fijar $\phi_j=1$ y poner \textbf{todos los demás a tierra}.
+  \item Calcular las cargas de todos los conductores en esa situación (Gauss y cadena de potenciales).
+  \item Esas cargas son la columna $j$: $c_{ij}=Q_i$.
+\end{enumerate}
+\end{receta}
+
+\begin{receta}{Camino B: con coeficientes de potencial}
+Para cada $j$:
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Poner $Q_j=1$ y \textbf{todos los demás descargados}.
+  \item Calcular los potenciales de todos los conductores: $p_{ij}=\phi_i$.
+  \item Invertir la matriz $(p_{ij})$ para obtener $(c_{ij})$.
+\end{enumerate}
+\end{receta}
+
+\paso{Cuándo usar cada uno}Con conductores concéntricos y cargas fijas, el camino~B es muy rápido: las cargas
+son conocidas y Gauss da los potenciales. Con esferas lejanas, los $p_{ij}$ son inmediatos
+(sección~\ref{g3:M5}). El camino~A conviene cuando las condiciones naturales del problema son de potencial.
+
+\begin{receta}{Comprobaciones obligatorias}
+\begin{itemize}
+  \item Simetría: $c_{ij}=c_{ji}$.
+  \item Signos: $c_{ii}>0$ y $c_{ij}<0$.
+  \item Desigualdad \eqref{g3:influencia}, con igualdad para el conductor encerrado (influencia total).
+  \item La capacidad del condensador con \eqref{g3:condensador} debe coincidir con la calculada directamente.
+\end{itemize}
+\end{receta}
+
+\section{M4: placas planas paralelas}\label{g3:M4}
+
+Cada cara es un plano cargado que crea $\pm\sigma/2\eo$ a cada lado. Con dos placas hay cuatro caras con cargas
+$q_1,q_2,q_3,q_4$ de izquierda a derecha.
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \foreach \x/\Q in {0/Q_1,2.6/Q_2}{
+    \fill[boxbg] (\x,0) rectangle ++(0.32,1.9);
+    \draw[acc,line width=0.7pt] (\x,0) rectangle ++(0.32,1.9);
+    \node[acc,below] at (\x+0.16,0) {$\Q$};}
+  \node[left]  at (0,0.95) {$q_1$};    \node[right] at (0.32,0.95) {$q_2$};
+  \node[left]  at (2.6,0.95) {$q_3$};  \node[right] at (2.92,0.95) {$q_4$};
+  \draw[muted,<->,>=stealth] (0.16,2.15) -- node[above]{$d$} (2.76,2.15);
+\end{tikzpicture}
+\end{center}
+
+\begin{receta}{Receta}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Conservación de la carga: $q_1+q_2=Q_1$ y $q_3+q_4=Q_2$.
+  \item Campo nulo dentro de cada placa, sumando las contribuciones de las cuatro caras. Un punto dentro de
+    la placa~1 está a la derecha de $q_1$ y a la izquierda de $q_2,q_3,q_4$:
+    \begin{equation}\label{g3:placas}
+      q_1-q_2-q_3-q_4=0,\qquad q_1+q_2+q_3-q_4=0.
+    \end{equation}
+  \item Sumando y restando: $q_1=q_4$ y $q_3=-q_2$.
+\end{enumerate}
+\end{receta}
+\[\res{q_1=q_4=\frac{Q_1+Q_2}{2},\qquad q_2=-q_3=\frac{Q_1-Q_2}{2}}\]
+Las caras exteriores comparten la carga total a partes iguales, y las caras enfrentadas tienen cargas
+opuestas. El campo entre placas es $\dfrac{q_2}{\eo A}=\dfrac{Q_1-Q_2}{2\eo A}$.
+
+\section{M5: esferas lejanas (\texorpdfstring{$d\gg R$}{d >> R})}\label{g3:M5}
+
+\begin{nota}{Aproximación de orden más bajo}
+Si las esferas están muy separadas, la carga de cada una se reparte casi uniformemente y, vista desde las
+demás, es una carga puntual:
+\begin{equation}\label{g3:lejanas}
+  p_{ii}\simeq\frac{1}{4\pi\eo R_i},\qquad p_{ij}\simeq\frac{1}{4\pi\eo d_{ij}}\quad(i\neq j),
+\end{equation}
+con $d_{ij}$ la distancia entre centros. Por tanto,
+\begin{equation}\label{g3:phi-lejanas}
+  \phi_i=\frac{1}{4\pi\eo}\Bigl(\frac{Q_i}{R_i}+\sum_{j\neq i}\frac{Q_j}{d_{ij}}\Bigr).
+\end{equation}
+\end{nota}
+
+\begin{receta}{Receta}
+\begin{enumerate}[label=\textbf{\arabic*)},leftmargin=2.2em]
+  \item Numerar las esferas y escribir $\phi_i$ para cada una con \eqref{g3:lejanas}.
+  \item Sustituir los datos según la tabla de la sección~\ref{g3:traduccion}: $\phi_i=0$ para las que están a
+    tierra y $Q_i$ conocida para las aisladas.
+  \item Usar la simetría para reducir incógnitas (por ejemplo, esferas laterales equivalentes).
+  \item Resolver el sistema lineal.
+  \item \textbf{Procesos por etapas}: en cada etapa, las esferas desconectadas conservan su carga anterior;
+    solo la conectada cambia. Se resuelve una ecuación por etapa.
+\end{enumerate}
+\end{receta}
+
+\begin{trampa}[Trampas habituales]
+\begin{itemize}
+  \item La carga que fluye a tierra es la que haga $\phi_i=0$: no es cero ni la carga opuesta a la que tenía.
+  \item El resultado tiene sentido al orden más bajo en $R/d$. Términos de orden superior no tienen
+    significado dentro de la aproximación.
+\end{itemize}
+\end{trampa}
