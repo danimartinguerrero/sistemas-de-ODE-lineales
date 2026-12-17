@@ -18,6 +18,8 @@ for t in T4 T5_p1 T6_p1; do
 done
 # pies de figura que nombran colores del original oscuro
 python3 herramientas/pies.py build/temas/T6_p1.pdf build/temas/T6_p1_t.pdf && mv build/temas/T6_p1_t.pdf build/temas/T6_p1.pdf
+# portadas de los Temas 4 y 5 con el diseño común
+bash herramientas/portadas45.sh
 python3 - <<'PY'
 from pypdf import PdfWriter
 for t, partes in {"T5": ["build/temas/T5_p1.pdf", "build/Tema5_parte2.pdf"],
